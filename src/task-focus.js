@@ -82,3 +82,16 @@ export function creditRun(state,runId,minutes,now){
  }
  state.entries.push(...add);r.credited=true;r.creditedMs=total;return total/MIN;
 }
+
+export function validTaskRuns(runs){
+ if(runs===undefined)return true;
+ if(!Array.isArray(runs)||runs.length>2000)return false;
+ const seen=new Set();
+ return runs.every(r=>{
+  if(!r||!id(r.id)||seen.has(r.id)||!id(r.taskId)||!id(r.act)||!num(r.startedAt)||!num(r.endedAt)||r.endedAt<r.startedAt||typeof r.completed!=='boolean'||typeof r.credited!=='boolean'||!Array.isArray(r.segments)||r.segments.length>500)return false;
+  seen.add(r.id);
+  if(!r.segments.every((x,i)=>x&&['focus','break'].includes(x.kind)&&num(x.s)&&num(x.e)&&x.s>=r.startedAt&&x.e>x.s&&x.e<=r.endedAt&&(!i||x.s>=r.segments[i-1].e)))return false;
+  const times=clocks({segments:r.segments,phase:'paused'},r.endedAt);
+  return r.focusMs===times.focusMs&&r.breakMs===times.breakMs&&r.elapsedMs===times.elapsedMs&&(!r.credited||(num(r.creditedMs)&&r.creditedMs<=r.focusMs));
+ });
+}
