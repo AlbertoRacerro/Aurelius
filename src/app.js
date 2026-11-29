@@ -37,6 +37,8 @@ import {loadMicro} from './microlearning.js';
 import {renderMicro} from './microlearning-view.js';
 import {uploadSnapshot,syncMeta,pausePrivateCopy} from './private-sync.js';
 import {CHAT_KEY,chatUrl,eveningSummary} from './closing.js';
+import {loadRadar} from './radar.js';
+import {renderRadar} from './radar-view.js';
 
 let defaultIdeas=[];
 fetch('./content/ideas.json').then(r=>r.json()).then(data=>{defaultIdeas=validateCatalog(data);if(ui.tab==='idee')render();scheduleSync();}).catch(()=>{});
@@ -74,6 +76,15 @@ async function refreshMicro(date=romeDate()) {
  let result=await loadMicro(localStorage,new URL(CONTENT_BASE,location.href),date);
  if(!result.edition&&CONTENT_BASE!=='./content/')result=await loadMicro(localStorage,new URL('./content/',location.href),date);
  if(request!==microRequest)return;micro=result;if(ui.tab==='microlearning')render();
+}
+let radarResult=null,radarBusy=false,radarLast=0;
+function radarQuiet(t){const m=partsAt(t,tz()).minute,close=parseHM(state.settings.habits?.shutdown?.time);return close!=null&&m>=close||m<7*60;}
+function paintRadar(){const el=$('#radar-home');if(!el)return;const open=!!el.querySelector('details[open]');el.innerHTML=renderRadar(radarResult,now(),open,radarQuiet(now()));}
+async function refreshRadar(){
+ if(radarBusy||document.visibilityState!=='visible'||now()-radarLast<300000)return;
+ radarBusy=true;radarLast=now();
+ try{radarResult=await loadRadar(localStorage,new URL(CONTENT_BASE,location.href),{now:now()});}
+ finally{radarBusy=false;paintRadar();}
 }
 let snapshotBusy=false,snapshotAgain=false,snapshotTimer=null,privateStatus='';
 function scheduleSnapshot(){clearTimeout(snapshotTimer);snapshotTimer=setTimeout(()=>syncSnapshot(),2500);}
@@ -289,6 +300,7 @@ function viewNow() {
   }
 
   out.push(`<div class="btns"><button class="btn ghost" data-act="manual">+ Registra altro tempo</button></div>`);
+  out.push(`<div id="radar-home">${renderRadar(radarResult,t,false,radarQuiet(t))}</div>`);
   return out.join('');
 }
 
@@ -1364,10 +1376,10 @@ document.addEventListener('change', (ev) => {
 document.addEventListener('input', (ev) => { if (ev.target.closest('#rows')) updateRemain(); if(ev.target.id==='inbox-text'){inboxDraft=ev.target.value;try{sessionStorage.setItem('aurelius.inbox.draft',inboxDraft);}catch{/* editor remains usable */}} });
 document.addEventListener('visibilitychange', () => {
   syncTaskWakeLock();
-  if (document.visibilityState === 'visible') {replanIfNeeded();if(ui.tab==='microlearning')refreshMicro(/^#microlearning\/\d/.test(location.hash)?microDate:romeDate());syncPersonal();settleTimer();render();syncNow(false);syncFeedback(localStorage,P.apiBase(state));if(!articleSelection&&editorialDate!==romeDate())refreshEditorial();}
+  if (document.visibilityState === 'visible') {refreshRadar();replanIfNeeded();if(ui.tab==='microlearning')refreshMicro(/^#microlearning\/\d/.test(location.hash)?microDate:romeDate());syncPersonal();settleTimer();render();syncNow(false);syncFeedback(localStorage,P.apiBase(state));if(!articleSelection&&editorialDate!==romeDate())refreshEditorial();}
 });
 window.addEventListener('hashchange',()=>{route();render();window.scrollTo(0,0);});
-window.addEventListener('online',()=>{syncPersonal();refreshEditorial(articleSelection?editorialDate:romeDate());syncFeedback(localStorage,P.apiBase(state));});
+window.addEventListener('online',()=>{refreshRadar();syncPersonal();refreshEditorial(articleSelection?editorialDate:romeDate());syncFeedback(localStorage,P.apiBase(state));});
 window.addEventListener('storage', (ev) => { if (ev.key === 'aurelius.v2') { state = load(localStorage).state; scheduleSnapshot(); render(); } });
 
 function route() {
@@ -1407,7 +1419,8 @@ syncNow(false);
 if(!editorialRequest)refreshEditorial();
 syncFeedback(localStorage,P.apiBase(state));
 syncPersonal();
-setInterval(()=>{if(document.visibilityState==='visible')syncPersonal();},60000);
+refreshRadar();
+setInterval(()=>{if(document.visibilityState==='visible'){syncPersonal();refreshRadar();}},60000);
 window.__aurelius = { get state() { return state; }, render, now };
 
 function privateControls(){
