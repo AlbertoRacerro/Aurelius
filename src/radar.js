@@ -26,7 +26,17 @@ export function validateRadar(doc,now=Date.now()){
   ids.add(x.id);
  }
  assert(new Set(doc.new_ids).size===doc.new_ids.length&&doc.new_ids.every(id=>typeof id==='string'&&ids.has(id)),'Novità non presenti nel radar');
+ assert(doc.new_ids.length===doc.items.filter(x=>x.observed_at===success).length&&doc.new_ids.every(id=>doc.items.find(x=>x.id===id).observed_at===success),'Novità non coerenti con il controllo');
  return doc;
+}
+export function validateRadarTransition(previous,next,now=Date.now()){
+ validateRadar(next,now);if(!previous||previous.status==='never')return next;validateRadar(previous,now);
+ assert(next.last_attempt_at&&Date.parse(next.last_attempt_at)>=Date.parse(previous.last_attempt_at),'Controllo obsoleto');
+ if(next.last_attempt_at===previous.last_attempt_at)assert(JSON.stringify(next)===JSON.stringify(previous),'Controllo modificato senza nuova data');
+ if(previous.last_success_at)assert(next.last_success_at&&Date.parse(next.last_success_at)>=Date.parse(previous.last_success_at),'Successo precedente perso');
+ if(next.last_success_at===previous.last_success_at)assert(JSON.stringify(next.items)===JSON.stringify(previous.items)&&JSON.stringify(next.new_ids)===JSON.stringify(previous.new_ids),'Notizie alterate senza verifica riuscita');
+ for(const x of next.items){const old=previous.items.find(a=>a.id===x.id);if(old)assert(JSON.stringify(old)===JSON.stringify(x),'ID notizia già usato per contenuto diverso');}
+ return next;
 }
 function cached(storage,now){try{return validateRadar(JSON.parse(storage.getItem(RADAR_CACHE)||'null'),now);}catch{return null;}}
 export async function loadRadar(storage,base,{now=Date.now(),fetchImpl=fetch}={}){
@@ -35,8 +45,7 @@ export async function loadRadar(storage,base,{now=Date.now(),fetchImpl=fetch}={}
   const r=await fetchImpl(new URL('radar/feed.json',base),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(6000)});
   if(!r.ok)throw Error('Radar non disponibile');
   const raw=await r.text();if(new TextEncoder().encode(raw).length>RADAR_MAX_BYTES)throw Error('Radar troppo grande');
-  const doc=validateRadar(JSON.parse(raw),now);
-  if(previous?.last_attempt_at&&(!doc.last_attempt_at||Date.parse(doc.last_attempt_at)<Date.parse(previous.last_attempt_at)))throw Error('Versione radar obsoleta');
+  const doc=validateRadarTransition(previous,JSON.parse(raw),now);
   try{storage.setItem(RADAR_CACHE,JSON.stringify(doc));}catch{/* cache best effort */}
   return {doc,networkError:false};
  }catch{return {doc:previous,networkError:true};}
