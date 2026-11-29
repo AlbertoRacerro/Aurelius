@@ -10,6 +10,7 @@ import * as T from './timer.js';
 import * as F from './task-focus.js';
 import {campaignProgress,planCampaign,replanCampaigns,validateCampaignState} from './campaign.js';
 import { actById, weeklyReview, legacyHistory } from './stats.js';
+import {estimateReview} from './estimate-review.js';
 import { reminderItems } from './reminders.js';
 import { applyPlanPatch } from './plan-import.js';
 import { remainingWindow, replanRemaining } from './replan.js';
@@ -489,10 +490,10 @@ function viewStats() {
   const tg = r.target;
   const max = Math.max(tg.stretch * 1.1, tg.hours);
   const pct = (x) => `${Math.min(100, (100 * x) / max).toFixed(1)}%`;
-  out.push(`<div class="card"><div class="row"><b class="grow">Studio attivo ${h(r.actualStudy)}</b><span class="tag">${esc(tg.level)}</span></div>
+  out.push(`<div class="card"><div class="row"><b class="grow">Studio attivo ${h(r.actualStudy)}</b><span class="tag">${esc(r.weekComplete?tg.level:'settimana in corso')}</span></div>
     <div class="target"><i style="width:${pct(tg.hours)}"></i>
     <u style="left:${pct(tg.floor)}"><span>${tg.floor}h</span></u><u style="left:${pct(tg.targetMin)}"><span>${tg.targetMin}–${tg.targetMax}h</span></u><u style="left:${pct(tg.stretch)}"><span>${tg.stretch}h</span></u></div>
-    <div class="mut small">Lezioni escluse. Pianificato: ${h(r.plannedStudy)}. Target provvisori dalle affermazioni.</div></div>`);
+    <div class="mut small">Lezioni escluse. Piano dell’intera settimana: ${h(r.plannedStudy)}. Riferimenti configurabili.${r.pendingStudy?` Misurati ma non ancora confermati: ${dur(r.pendingStudy)}.`:''}</div></div>`);
   out.push(`<div class="kpis">
     <div class="kpi"><b>${h(r.actualStudy)}</b><span>studio registrato</span></div>
     <div class="kpi"><b>${h(r.plannedStudy)}</b><span>studio pianificato</span></div>
@@ -519,12 +520,16 @@ function viewStats() {
 
   // Review.
   const lines = [];
-  lines.push(`Studio attivo ${h(r.actualStudy)} (${tg.level}; minimo ${tg.floor} h, target ${tg.targetMin}–${tg.targetMax} h).`);
+  lines.push(`Studio confermato ${h(r.actualStudy)} (${r.weekComplete?tg.level:'settimana in corso'}; minimo ${tg.floor} h, target ${tg.targetMin}–${tg.targetMax} h).`);
+  if(r.pendingStudy)lines.push(`${dur(r.pendingStudy)} misurati dal timer ma ancora da confermare: esclusi dallo studio confermato.`);
   if (r.subjects.length) lines.push(`Per materia: ${r.subjects.map((s) => `${s.name} ${dur(s.minutes)}`).join(', ')}.`);
   if (r.behind.length) lines.push(`Sotto il piano: ${r.behind.map((s) => `${s.name} ${dur(s.actual)}/${dur(s.planned)}`).join(', ')}.`);
   lines.push(`Palestra ${r.gymSessions}/${r.gymTarget}. Non registrato ${h(r.unaccounted)}${r.pendingCount ? `, ${r.pendingCount} blocchi ancora da registrare` : ''}.`);
   if (r.backlogOpen.length) lines.push(`Backlog aperto: ${r.backlogOpen.length}.`);
   out.push(`<h2>Review della settimana</h2><div class="card small">${lines.map((x) => `<p style="margin:0 0 6px">${esc(x)}</p>`).join('')}</div>`);
+
+  const estimates=estimateReview(state,ws,addDays(ws,6),now());
+  out.push(`<details class="card soft small"><summary>Durate osservate e stime</summary><p class="mut">Facoltativo. Confronto fra stima iniziale e tempo misurato nei timer di obiettivi completati, pause brevi incluse. Non misura la padronanza e non cambia automaticamente il piano.</p>${estimates.length?estimates.map(x=>`<p>${esc((state.campaigns||[]).find(c=>c.id===x.campaignId)?.title||x.campaignId)} · ${esc(({coverage:'prima passata',recall:'ripasso',application:'applicazione','exam-ready':'preparazione esame'})[x.stage]||x.stage)}: ${x.count} obiettivi${x.medianRatio===null?' · dati ancora insufficienti':` · rapporto mediano ${x.medianRatio.toFixed(2)}× rispetto alla stima, intervallo osservato ${x.minRatio.toFixed(2)}–${x.maxRatio.toFixed(2)}×`}</p>`).join(''):'<p>Nessun confronto affidabile per questa settimana.</p>'}</details>`);
 
   // Task management now has its own prominent navigation tab.
   out.push(`<div class="card soft small"><b>Da fare:</b> ${state.backlog.filter((x) => !x.done).length} attività aperte.
