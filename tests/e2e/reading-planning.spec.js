@@ -11,7 +11,8 @@ async function home(page){
 }
 test('home hierarchy and current-block edit: 75 available minutes, no actual hours invented',async({page})=>{
  await home(page);
- const tops=await page.locator('.now,.home-cycle,.home-inbox,.home-checklist,.day').evaluateAll(xs=>xs.map(x=>x.offsetTop));
+ const selectors=['.ritual-preview','.now','.home-checklist','.home-cycle','.home-inbox','.day'];
+ const tops=await Promise.all(selectors.map(selector=>page.locator(selector).evaluate(el=>el.getBoundingClientRect().top)));
  expect(tops).toEqual([...tops].sort((a,b)=>a-b));
  await expect(page.locator('.day [aria-current=time]')).toContainText('POCI');
  await page.locator('.home-checklist input').check();await expect(page.locator('.home-checklist .is-done')).toBeVisible();
@@ -50,4 +51,23 @@ test('Radar supports real bullet lists and accessible charts with numeric values
  await page.clock.install({time:at});
  await page.route('**/content/editions/2026-10-21.json',async route=>{const response=await route.fetch();const data=await response.json();const article=data.articles[2];article.kind='reduced';const s={heading:'Scheda di prova',paragraphs:['Testo sintetico riservato alla verifica del rendering. '.repeat(25)]};article.sections=[s];s.bullets=['Risultato sintetico di test','Condizioni del confronto di test'];s.chart={title:'Confronto di prova',unit:'token/s',bars:[{label:'A',value:10},{label:'B',value:20}],note:'Dati sintetici solo per questa prova',source_url:'https://example.org/benchmark'};await route.fulfill({json:data});});
  await page.goto('./#article/future/2026-10-21');await expect(page.locator('.reader .editorial-bullets li')).toHaveCount(2);await expect(page.locator('.editorial-chart')).toContainText('10 token/s');await expect(page.locator('.editorial-chart a')).toHaveAttribute('href','https://example.org/benchmark');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+test('return after inactivity keeps previous accounting optional and shows study tasks first',async({page})=>{
+ await page.clock.install({time:at});await page.goto('./');
+ await page.evaluate(()=>{
+  const s=JSON.parse(localStorage.getItem('aurelius.v2'));
+  s.settings.trackFrom=new Date('2026-10-10T00:00:00+02:00').getTime();
+  s.backlog=[{id:'home-other',text:'Commissione di prova',act:'vita',priority:'P0',done:false,at:1},{id:'home-study',text:'Argomento di prova',act:'atp',priority:'P1',done:false,at:2}];
+  localStorage.setItem('aurelius.v2',JSON.stringify(s));
+ });await page.reload();
+ await expect(page.locator('.home-checklist .todo-item').first()).toContainText('Argomento di prova');
+ await expect(page.getByText(/blocchi precedenti da registrare, solo se vuoi/)).toBeVisible();
+ const prior=await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')));
+ expect(prior.entries).toEqual([]);expect(prior.accounts).toEqual({});
+ await page.getByRole('button',{name:/Vedi tutti/}).click();
+ await expect(page.locator('#sheet .card.alert').first()).toBeVisible();
+ await page.locator('#sheet').getByRole('button',{name:'Chiudi'}).click();
+ const after=await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')));
+ expect(after.entries).toEqual(prior.entries);expect(after.accounts).toEqual(prior.accounts);
 });
