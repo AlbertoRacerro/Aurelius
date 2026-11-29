@@ -109,7 +109,7 @@ export function reminderItems(state, now, baseUrl, horizonDays = HORIZON_DAYS, p
     ]) {
       if (!h[key]?.enabled) continue;
       const at = parseHM(h[key].time);
-      if (at != null && at < 1440) addHabit(date, at, key, title, body);
+      if (at != null && at < 1440) addHabit(date, at, key, title, body,key==='shutdown'?`${baseUrl}#chiusura`:baseUrl);
     }
   }
   // Only expressly requested instants; never infer a reminder time from a due date.
