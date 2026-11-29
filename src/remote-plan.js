@@ -23,5 +23,5 @@ export async function receiveRemotePlan(state,storage,api,{now=Date.now(),fetchI
  const local=await makeSnapshot(state,storage,doc.base_captured_at);
  if(!unchanged()||local.data_hash!==doc.base_data_hash)return {status:'stale'};
  const result=applyRemotePlan(state,doc,clock());
- return {status:'ready',state:result.state,count:result.backlogAdded,unchanged};
+ return {status:'ready',state:result.state,count:result.backlogAdded,edited:result.tasksEdited||0,days:result.daysEdited||0,unchanged};
 }
