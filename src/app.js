@@ -342,7 +342,8 @@ function viewTaskFocus(t){
   <div class="task-focus-clock" id="tf-clock">${clock(c.leftMs)}</div><p id="tf-phase">${esc(stale?'Da recuperare':label)}</p>
   <p>Tempo dell'obiettivo (pause brevi incluse): <b id="tf-total">${clock(c.elapsedMs)}</b></p>
   <p class="small">Focus misurato: <span id="tf-net">${clock(c.focusMs)}</span> · da confermare, non ore di studio certe.</p>
-  ${Number.isFinite(task?.estimatedMinutes)?`<p class="small">Stima: ${dur(task.estimatedMinutes)}</p>`:''}
+  ${Number.isFinite(task?.estimatedMinutes)?`<p class="small">Stima: ${dur(task.estimatedMinutes)}${Number.isFinite(task.estimateMin)&&Number.isFinite(task.estimateMax)?` (range ${dur(task.estimateMin)}–${dur(task.estimateMax)})`:''}</p>`:''}
+  ${task?.criterion?`<p class="small">Completa quando: ${esc(task.criterion)}</p>`:''}
   ${stale?`<p>Il timer è rimasto aperto oltre il limite di sicurezza. L’ultima fase non verrà attribuita automaticamente.</p>
    <label>Fine fase (ora Europe/Rome)<input type="date" id="tf-recover-date" value="${esc(partsAt(f.phaseAt,tz()).date)}"><input type="time" id="tf-recover-time" value="${esc(timeOf(f.phaseAt))}"></label>
    <div class="btns"><button class="btn" data-act="tf-recover">Salva e interrompi</button><button class="btn" data-act="tf-recover-start">Escludi ultima fase</button></div>`:
@@ -999,7 +1000,7 @@ const actions = {
         act: $('#q-act').value, due: $('#q-due').value, importance:$('#q-importance').value,intent:ui.todoFilter==='want'?'want':'must',
       }, state.activities);
       ui.todoFilter=input.intent==='want'?'want':'open';
-      commit((st) => {const target=input.intent==='want'?(st.wants||=[]):st.backlog;target.push({ id: L.uid('k'), ...input, done: false, at: Date.now() });},{resync:true});
+      commit((st) => {const target=input.intent==='want'?(st.wants||=[]):st.backlog;if(input.intent==='want'&&target.length>=2000)throw Error('Archivio Voglio pieno');target.push({ id: L.uid('k'), ...input, done: false, at: Date.now() });},{resync:true});
       toast('Attività aggiunta alla checklist');
     } catch (err) { toast(err.message, 5000); }
   },
@@ -1014,10 +1015,11 @@ const actions = {
       const id = ui.sheet?.id;
       if (id && !findTask(state,id)) throw new Error('Attività non trovata');
       const existing=findTask(state,id);
+      if(state.taskFocus?.taskId===id&&existing&&input.act!==existing.act)throw Error('Termina prima il timer');
       if(existing?.campaignId&&(input.act!==existing.act||input.due!==existing.due))throw Error('Modifica materia o scadenza tramite piano di campagna');
       commit((st) => {
         if (id) Object.assign(findTask(st,id), input);
-        else (input.intent==='want'?(st.wants||=[]):st.backlog).push({ id: L.uid('k'), ...input, done: false, at: Date.now() });
+        else {const target=input.intent==='want'?(st.wants||=[]):st.backlog;if(input.intent==='want'&&target.length>=2000)throw Error('Archivio Voglio pieno');target.push({ id: L.uid('k'), ...input, done: false, at: Date.now() });}
       }, { resync: true });
       closeSheet();
       toast(id ? 'Attività aggiornata' : 'Attività aggiunta');
