@@ -33,7 +33,7 @@ export function applyPlanPatch(current, plan, now=Date.now()) {
       'Attività del piano non valida');
     assert(!seen.has(t.id), 'Attività duplicata nel piano');
     seen.add(t.id);
-    if (!next.backlog.some((x) => x.id === t.id)) {
+    if (!next.backlog.some((x) => x.id === t.id)&&!(next.wants||[]).some(x=>x.id===t.id)) {
       next.backlog.push({ id: t.id, act: t.act, text: t.text.trim(),
         priority: t.priority || 'P3', due: t.due || '', done: false, at: Date.now() });
     }
@@ -98,7 +98,7 @@ function applyCampaignPatch(current,plan,now){
  for(const raw of os){
   assert(only(raw,['id','act','text','campaignId','stage','criterion','estimatedMinutes','estimateMin','estimateMax','scheduledDate','due','prerequisites','lockedDate']),'Campi obiettivo non consentiti');
   const t=validateObjective(raw);
-  assert(!seenTasks.has(t.id)&&!next.backlog.some(x=>x.id===t.id)&&known.has(t.act),'Obiettivo duplicato o materia sconosciuta');seenTasks.add(t.id);
+  assert(!seenTasks.has(t.id)&&!next.backlog.some(x=>x.id===t.id)&&!(next.wants||[]).some(x=>x.id===t.id)&&known.has(t.act),'Obiettivo duplicato o materia sconosciuta');seenTasks.add(t.id);
   assert(t.due>=today&&(!t.scheduledDate||t.scheduledDate>=today),'Obiettivo nel passato');
   const c=next.campaigns.find(x=>x.id===t.campaignId);assert(c&&(!t.scheduledDate||t.scheduledDate<=c.planThrough),'Data oltre orizzonte campagna');
   next.backlog.push({...t,priority:'P1',done:false,at:now});backlogAdded++;

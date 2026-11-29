@@ -1,4 +1,5 @@
 // Task duration and Pomodoro are separate clocks. No study time is inferred from elapsed wall time.
+import {findTask} from './todos.js';
 import {uid,gaps} from './ledger.js';
 import {partsAt} from './time.js';
 const MIN=60000, MAX_RUN=6*60*MIN;
@@ -21,8 +22,8 @@ export function clocks(t,now){
 }
 export function startTask(state,taskId,now,{focusMin=25,breakMin=5}={}){
  if(state.timer||state.taskFocus)throw Error('C’è già un timer in corso');
- const task=state.backlog.find(x=>x.id===taskId&&!x.done);
- if(!task||!id(task.id)||!id(task.act)||!state.activities.some(a=>a.id===task.act))throw Error('Obiettivo non disponibile');
+ const task=findTask(state,taskId);
+ if(!task||task.done||!id(task.id)||!id(task.act)||!state.activities.some(a=>a.id===task.act))throw Error('Obiettivo non disponibile');
  if(!num(now)||!duration(focusMin)||!duration(breakMin))throw Error('Durata non valida');
  state.taskFocus={id:uid('tf'),taskId:task.id,act:task.act,startedAt:now,phase:'focus',phaseAt:now,focusMin,breakMin,phaseProgressMs:0,resumePhase:'focus',segments:[]};
  return state.taskFocus;
@@ -54,7 +55,7 @@ export function finishTask(state,now,{complete=false,confirmedEnd=null}={}){
  const end=confirmedEnd===null?now:confirmedEnd;
  if(!num(end)||end<t.phaseAt||end>now)throw Error('Fine non valida');
  if(t.phase!=='paused'&&end-t.phaseAt>MAX_RUN)throw Error('Fase troppo lunga: correggi l’orario');
- const task=state.backlog.find(x=>x.id===t.taskId);
+ const task=findTask(state,t.taskId);
  if(complete&&!task)throw Error('Obiettivo non trovato');
  const copy=structuredClone(t);closePhase(copy,end);
  const times=clocks({...copy,phase:'paused'},end);
