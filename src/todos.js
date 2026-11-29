@@ -59,6 +59,7 @@ export function moveTask(state,id,destination){
  if(t.campaignId&&destination==='want')throw Error('Obiettivo di campagna: modifica prima la campagna');
  if(state.taskFocus?.taskId===id)throw Error('Termina prima il timer');
  if(to.some(t=>t.id===id))throw Error('Identificativo duplicato');
+ if(destination==='want'&&to.length>=2000)throw Error('Archivio Voglio pieno: esporta un backup');
  from.splice(i,1);to.push({...t,intent:destination});return true;
 }
 export function validWants(state){
