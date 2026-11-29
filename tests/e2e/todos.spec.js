@@ -72,10 +72,17 @@ test('personal plan import feeds Da fare without duplicating tasks', async ({ pa
   await page.locator('#f-plan').setInputFiles({
     name:'plan.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(plan)),
   });
-  await expect(page.getByText('Piano personale importato', { exact: true })).toBeVisible();
+  // Assert durable state rather than a transient toast (which may expire under a slow runner).
+  await expect.poll(async()=>page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')).importedPlans)).toContain('test-import-checklist');
   await page.locator('#nav [data-tab=todos]').click();
   await expect(page.locator('.todo-item')).toContainText('Pulizia e riordino');
   const state = await page.evaluate(() => JSON.parse(localStorage.getItem('aurelius.v2')));
   expect(state.importedPlans).toContain('test-import-checklist');
   expect(state.backlog).toHaveLength(1);
+  await page.locator('#nav [data-tab=altro]').click();
+  await page.locator('#f-plan').setInputFiles({
+    name:'plan.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(plan)),
+  });
+  await expect(page.getByText('Piano già importato; nessun duplicato', { exact: true })).toBeVisible();
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')).backlog.length)).toBe(1);
 });
