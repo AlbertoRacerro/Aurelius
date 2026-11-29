@@ -58,7 +58,7 @@ test('return after inactivity keeps previous accounting optional and shows study
  await page.evaluate(()=>{
   const s=JSON.parse(localStorage.getItem('aurelius.v2'));
   s.settings.trackFrom=new Date('2026-10-10T00:00:00+02:00').getTime();
-  s.backlog=[{id:'home-other',text:'Commissione di prova',act:'vita',priority:'P0',done:false,at:1},{id:'home-study',text:'Argomento di prova',act:'atp',priority:'P1',done:false,at:2}];
+  s.backlog=[{id:'home-other',text:'Commissione di prova',act:'vita',priority:'P2',done:false,at:1},{id:'home-study',text:'Argomento di prova',act:'atp',priority:'P1',done:false,at:2}];
   localStorage.setItem('aurelius.v2',JSON.stringify(s));
  });await page.reload();
  await expect(page.locator('.home-checklist .todo-item').first()).toContainText('Argomento di prova');
