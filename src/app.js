@@ -36,6 +36,7 @@ import { renderInbox, renderPersonalItems } from './inbox-view.js';
 import {loadMicro} from './microlearning.js';
 import {renderMicro} from './microlearning-view.js';
 import {uploadSnapshot,syncMeta,pausePrivateCopy} from './private-sync.js';
+import {receiveRemotePlan} from './remote-plan.js';
 
 let defaultIdeas=[];
 fetch('./content/ideas.json').then(r=>r.json()).then(data=>{defaultIdeas=validateCatalog(data);if(ui.tab==='idee')render();scheduleSync();}).catch(()=>{});
@@ -75,9 +76,22 @@ async function refreshMicro(date=romeDate()) {
  if(request!==microRequest)return;micro=result;if(ui.tab==='microlearning')render();
 }
 let snapshotBusy=false,snapshotAgain=false,snapshotTimer=null,privateStatus='';
+let remoteBusy=false,remoteLast=0,remoteStatus='';
+async function syncRemotePlan(force=false){
+ if(remoteBusy||snapshotBusy||state.settings.remotePlans!==true||state.settings.privateSync===false||!navigator.onLine||state.taskFocus||state.timer||ui.sheet||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||(!force&&now()-remoteLast<300000))return;
+ remoteBusy=true;remoteLast=now();const originalState=state,epoch=personalEpoch;
+ try{
+  const r=await receiveRemotePlan(originalState,localStorage,PUSH_API);
+  if(epoch!==personalEpoch||state!==originalState)return;
+  if(r.status==='ready'){
+   if(!r.unchanged()||ui.sheet||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){remoteStatus='Piano non applicato: modifiche locali in corso';return;}
+   save(localStorage,r.state);state=r.state;scheduleSnapshot();scheduleSync();render();toast('Obiettivi sincronizzati: '+r.count);remoteStatus='Obiettivi applicati; storico intatto';
+  }else remoteStatus=({none:'Nessun nuovo piano',stale:'Copia cambiata: rigenera il piano', 'not-connected':'Collega archivio e notifiche', 'no-copy':'Aggiorna prima la copia privata',disabled:'Aggiornamenti sospesi'})[r.status]||'Piano non verificabile';
+ }catch(e){remoteStatus=e.message;}finally{remoteBusy=false;const el=$('#remote-plan-status');if(el)el.textContent=remoteStatus;if(snapshotAgain){snapshotAgain=false;scheduleSnapshot();}}
+}
 function scheduleSnapshot(){clearTimeout(snapshotTimer);snapshotTimer=setTimeout(()=>syncSnapshot(),2500);}
 async function syncSnapshot(force=false){
- if(snapshotBusy){snapshotAgain=true;return;}
+ if(snapshotBusy||remoteBusy){snapshotAgain=true;return;}
  if(!localStorage.getItem(PERSONAL_AUTH)||state.settings.privateSync===false||!navigator.onLine)return;
  snapshotBusy=true;const epoch=personalEpoch;
  try{const result=await uploadSnapshot(state,localStorage,PUSH_API,{force});if(epoch!==personalEpoch)return;if(result){privateStatus='Copia privata aggiornata alle '+new Date(result.synced_at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});}}
@@ -139,7 +153,7 @@ async function syncPersonal() {
   const waiting=(state.personalInbox?.notes||[]).filter(x=>x.status==='sent').length, remaining=(state.personalInbox?.notes||[]).filter(x=>x.status==='queued').length;
   inboxStatus=remaining?`${remaining} note da inviare · ${waiting} in attesa`:'Archivio sincronizzato'+(waiting?` · ${waiting} in attesa`:'');
  }catch(e){inboxStatus=e.message;}
- finally{personalBusy=false;inboxPaint(updated);syncSnapshot();}
+ finally{personalBusy=false;inboxPaint(updated);await syncRemotePlan();syncSnapshot();}
 }
 
 // ---------- helpers ----------
@@ -764,6 +778,8 @@ const actions = {
  'micro-retry'(){refreshMicro(microDate||romeDate());},
  'micro-save'(el){const c=micro?.edition?.cards.find(x=>x.id===el.dataset.id)||(state.microSaved||[]).find(x=>x.id===el.dataset.id);if(!c)return;commit(s=>{s.microSaved||=[];const i=s.microSaved.findIndex(x=>x.id===c.id);if(i>=0)s.microSaved.splice(i,1);else if(s.microSaved.length<2000)s.microSaved.push({...c,date:el.dataset.date});else toast('Archivio delle preferite pieno: esporta un backup.');},{repaint:false});el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));el.textContent=el.getAttribute('aria-pressed')==='true'?'Conservata ✓':'Conserva';},
  'private-sync-now'(){syncSnapshot(true);},
+ 'remote-plan-now'(){syncRemotePlan(true);},
+ 'remote-plan-toggle'(el){commit(s=>{s.settings.remotePlans=el.checked;},{repaint:false});remoteStatus=el.checked?'Aggiorna la copia privata prima di preparare un piano':'Aggiornamenti sospesi';const n=$('#remote-plan-status');if(n)n.textContent=remoteStatus;syncSnapshot(true);},
  async 'private-sync-toggle'(el){commit(s=>{s.settings.privateSync=el.checked;},{repaint:false});if(el.checked)syncSnapshot(true);else {try{await pausePrivateCopy(localStorage,PUSH_API);privateStatus='Copia automatica e suggerimenti remoti sospesi; copie già salvate conservate';}catch(e){privateStatus=e.message;}const status=$('#private-sync-status');if(status)status.textContent=privateStatus;}},
  'ai-suggestions-toggle'(el){commit(s=>{s.settings.aiSuggestions=el.checked;},{repaint:false});syncSnapshot(true);},
  'inbox-add'(){try{const text=$('#inbox-text').value;mutatePersonal(s=>addNote(s,text));inboxDraft='';sessionStorage.removeItem('aurelius.inbox.draft');inboxStatus='Nota salvata sul dispositivo';render();syncPersonal();}catch(e){toast(e.message,6000);}},
@@ -1403,5 +1419,5 @@ window.__aurelius = { get state() { return state; }, render, now };
 
 function privateControls(){
  if(!localStorage.getItem(PERSONAL_AUTH))return '';
- return `<section class="card private-status"><h2>Memoria privata</h2><p class="small">Una copia distinta per ogni dispositivo nel repository privato: piano, attività, storico, appunti, preferite e preferenze di lettura. I dati sanitari del calendario indicativo restano locali. Elaborazione tramite Cloudflare, GitHub e ChatGPT. Credenziali e sottoscrizioni push restano fuori dalla copia. Il ripristino fra dispositivi resta esplicito tramite backup: nessuna copia remota sostituisce automaticamente il piano locale.</p><label><input type="checkbox" data-act="private-sync-toggle" ${state.settings.privateSync!==false?'checked':''}> Copia privata automatica</label><label><input type="checkbox" data-act="ai-suggestions-toggle" ${state.settings.aiSuggestions!==false?'checked':''}> Suggerimenti personalizzati nelle notifiche</label><p class="small mut">Fino a tre al giorno, fra le 8 e le 21, evitando studio e lezioni. Per attivarli servono il Worker aggiornato e le notifiche abilitate su questo dispositivo.</p><button class="btn sm" data-act="private-sync-now">Aggiorna copia privata</button><p id="private-sync-status" role="status" class="small">${esc(privateStatus||'In attesa della prima copia privata.')}</p></section>`;
+ return `<section class="card private-status"><h2>Memoria privata</h2><p class="small">Una copia distinta per ogni dispositivo nel repository privato: piano, attività, storico, appunti, preferite e preferenze di lettura. I dati sanitari del calendario indicativo restano locali. Elaborazione tramite Cloudflare, GitHub e ChatGPT. Credenziali e sottoscrizioni push restano fuori dalla copia. Il ripristino fra dispositivi resta esplicito tramite backup: nessuna copia remota sostituisce automaticamente il piano locale. Gli aggiornamenti autorizzati aggiungono soltanto obiettivi alle campagne attive.</p><label><input type="checkbox" data-act="private-sync-toggle" ${state.settings.privateSync!==false?'checked':''}> Copia privata automatica</label><label><input type="checkbox" data-act="ai-suggestions-toggle" ${state.settings.aiSuggestions!==false?'checked':''}> Suggerimenti personalizzati nelle notifiche</label><p class="small mut">Fino a tre al giorno, fra le 8 e le 21, evitando studio e lezioni. Per attivarli servono il Worker aggiornato e le notifiche abilitate su questo dispositivo.</p><label><input type="checkbox" data-act="remote-plan-toggle" ${state.settings.remotePlans===true?'checked':''}> Accetta nuovi obiettivi di campagna da chat (sperimentale)</label><p class="small mut">Richiede Worker aggiornato, notifiche collegate e copia immutata. Nessuna modifica a scadenze, orari o storico.</p><button class="btn sm" data-act="remote-plan-now">Controlla piano remoto</button><p id="remote-plan-status" role="status" class="small">${esc(remoteStatus||'Non verificato')}</p><button class="btn sm" data-act="private-sync-now">Aggiorna copia privata</button><p id="private-sync-status" role="status" class="small">${esc(privateStatus||'In attesa della prima copia privata.')}</p></section>`;
 }
