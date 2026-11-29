@@ -8,7 +8,7 @@
 //   POST   /v1/test                       (Bearer token) -> { status }
 //   DELETE /v1/device                     (Bearer token)
 
-import {snapshotRequest,pausePrivate,refreshSuggestions,suggestionStillValid} from './private-sync.js';
+import {snapshotRequest,pausePrivate,refreshSuggestions,suggestionStillValid,remotePlanRequest} from './private-sync.js';
 import { personal } from './personal.js';
 import { feedback, flushFeedback } from './editorial.js';
 import { b64uDecode, b64uEncode, sendPush } from './webpush.js';
@@ -225,6 +225,7 @@ export default {
   async fetch(req, env) {
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
     const { pathname } = new URL(req.url);
+    if(pathname==='/v1/personal/plan'){const r=await remotePlanRequest(req,env);const response=json(req,env,r.status,r.body);response.headers.set('cache-control','no-store');return response;}
     if(pathname==='/v1/personal/pause'){const r=await pausePrivate(req,env);const response=json(req,env,r.status,r.body);response.headers.set('cache-control','no-store');return response;}
     if(pathname==='/v1/personal/snapshot'){const r=await snapshotRequest(req,env);const response=json(req,env,r.status,r.body);response.headers.set('cache-control','no-store');return response;}
     if(pathname.startsWith('/v1/personal/')) {
@@ -233,7 +234,7 @@ export default {
     }
     try {
       if (req.method === 'GET' && pathname === '/v1/vapid') return json(req, env, 200, { key: vapid(env).publicKey });
-      if (req.method === 'GET' && pathname === '/v1/health') return json(req, env, 200, { ok: true });
+      if (req.method === 'GET' && pathname === '/v1/health') return json(req, env, 200, { ok: true, personal_plan_protocol: 2 });
       if (req.method === 'PUT' && pathname === '/v1/feedback') {const r=await feedback(req,env);return json(req,env,r.status,r.body);}
       if (req.method === 'POST' && pathname === '/v1/register') return json(req, env, 200, await register(req, env));
       if (req.method === 'PUT' && pathname === '/v1/schedule') return json(req, env, 200, await schedule(req, env, await authDevice(req, env)));

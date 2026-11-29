@@ -1,4 +1,6 @@
 import {validateSnapshot,planningContext,digest,validateSuggestions,eligibleSuggestion,MAX_SNAPSHOT_BYTES} from '../../src/private-sync-contract.js';
+import {validateRemotePlan,checkRemoteBase,applyRemotePlan} from '../../src/remote-plan-contract.js';
+import {CLIENT_ID} from '../../src/private-sync-contract.js';
 import {partsAt,instantOf,addDays} from '../../src/time.js';
 import {b64uEncode} from './webpush.js';
 const TARGET='AlbertoRacerro/-Aurelius-Personal';
@@ -11,7 +13,12 @@ export async function privateGitHub(env,fetchImpl=fetch){
  const request=async(path,init={})=>{const r=await fetchImpl(base+path,{...init,headers:{authorization:'Bearer '+env.GITHUB_PERSONAL_TOKEN,accept:'application/vnd.github+json','content-type':'application/json','user-agent':'Aurelius-Private'},redirect:'manual',signal:AbortSignal.timeout(10000)});if(r.status>=300&&r.status<400){await r.body?.cancel();throw Error('redirect rejected');}const text=await r.text();if(text.length>1800000)throw Error('response limit');return {status:r.status,ok:r.ok,data:r.ok?JSON.parse(text):null};};
  const meta=await request('');if(!meta.ok||meta.data.private!==true)throw Error('private repository unavailable');return request;
 }
-async function readBody(req){const reader=req.body?.getReader();if(!reader)throw Error();let size=0,chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX_SNAPSHOT_BYTES+2000)throw Error();chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}const bytes=new Uint8Array(size);let n=0;for(const c of chunks){bytes.set(c,n);n+=c.length;}return JSON.parse(new TextDecoder().decode(bytes));}
+async function deviceId(env,token){
+ if(typeof token!=='string'||!/^[A-Za-z0-9_-]{20,100}$/.test(token))return null;
+ const hash=b64uEncode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
+ return (await env.DB.prepare('SELECT id FROM devices WHERE token_hash=?').bind(hash).first())?.id||null;
+}
+async function readBody(req,limit=MAX_SNAPSHOT_BYTES+2000){const reader=req.body?.getReader();if(!reader)throw Error();let size=0,chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit)throw Error();chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}const bytes=new Uint8Array(size);let n=0;for(const c of chunks){bytes.set(c,n);n+=c.length;}return JSON.parse(new TextDecoder().decode(bytes));}
 export async function snapshotRequest(req,env,fetchImpl=fetch,now=Date.now()){
  if(!/^[A-Za-z0-9_-]{32,128}$/.test(env.PERSONAL_TOKEN||'')||env.PERSONAL_REPO!==TARGET||!env.GITHUB_PERSONAL_TOKEN)return {status:503,body:{error:'Copia privata non ancora configurata'}};
  if(!equal(req.headers.get('authorization')||'','Bearer '+env.PERSONAL_TOKEN))return {status:401,body:{error:'Codice personale non valido'}};
@@ -22,7 +29,14 @@ export async function snapshotRequest(req,env,fetchImpl=fetch,now=Date.now()){
   // Durable rate limit before upstream traffic.
   const bucket=Math.floor(now/60000);const count=await env.DB.prepare('INSERT INTO personal_limits(bucket,count) VALUES (?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1 RETURNING count').bind(bucket).first();if(count.count>30)return {status:429,body:{error:'Sincronizzazione da riprovare fra un minuto'}};
   if(!!body.device_token!==snapshot.notifications_enabled)return {status:400,body:{error:'Stato notifiche non coerente'}};
-  let device='';if(body.device_token){if(!/^[A-Za-z0-9_-]{20,100}$/.test(body.device_token))return {status:401,body:{error:'Registrazione notifiche non valida'}};const tokenHash=b64uEncode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.device_token))));const dev=await env.DB.prepare('SELECT id FROM devices WHERE token_hash=?').bind(tokenHash).first();if(!dev)return {status:401,body:{error:'Riattiva le notifiche per collegare i suggerimenti'}};device=dev.id;}
+  let device='';if(body.device_token){device=await deviceId(env,body.device_token);if(!device)return {status:401,body:{error:'Riattiva le notifiche per collegare i suggerimenti'}};}
+  // Reserve the identity before any upstream read/write. INSERT OR IGNORE is atomic.
+  // Empty device is a deliberate unbound identity, not permission to claim an existing client later.
+  await env.DB.prepare('INSERT OR IGNORE INTO private_client_bindings(client,device) VALUES (?,?)').bind(snapshot.client_id,device).run();
+  const binding=await env.DB.prepare('SELECT device FROM private_client_bindings WHERE client=?').bind(snapshot.client_id).first();
+  if(!binding||binding.device!==device)return {status:403,body:{error:'Identità dispositivo cambiata; crea una nuova copia privata dal dispositivo. Originale conservato.'}};
+  const current=await env.DB.prepare('SELECT revision,context_hash FROM private_clients WHERE client=?').bind(snapshot.client_id).first();
+  if(current&&(snapshot.revision<current.revision||(snapshot.revision===current.revision&&current.context_hash==='disabled')))return {status:409,body:{error:'Revisione superata; nessun dato sostituito'}};
   const gh=await privateGitHub(env,fetchImpl),path='/contents/state/'+snapshot.client_id+'.json';
   const prior=await gh(path+'?ref=main');if(!prior.ok&&prior.status!==404)throw Error();
   if(prior.ok){const old=decode(prior.data);if(old.revision>snapshot.revision||(old.revision===snapshot.revision&&JSON.stringify(old)!==JSON.stringify({...snapshot,context,context_hash:contextHash,data_hash:body.data_hash})))return {status:409,body:{error:'Esiste una copia più recente di questo dispositivo; nessun dato sostituito'}};}
@@ -35,6 +49,8 @@ export async function snapshotRequest(req,env,fetchImpl=fetch,now=Date.now()){
   }
   // A late request can never restore an older context, even if GitHub accepted it earlier.
   await env.DB.prepare('INSERT INTO private_clients(client,revision,device,context_hash,context,captured,sha) VALUES (?,?,?,?,?,?,?) ON CONFLICT(client) DO UPDATE SET revision=excluded.revision,device=excluded.device,context_hash=excluded.context_hash,context=excluded.context,captured=excluded.captured,sha=excluded.sha WHERE excluded.revision>private_clients.revision').bind(snapshot.client_id,snapshot.revision,device,contextHash,JSON.stringify(context),snapshot.captured_at,sha).run();
+  const ack=await env.DB.prepare('SELECT revision,device,context_hash,sha FROM private_clients WHERE client=?').bind(snapshot.client_id).first();
+  if(!ack||ack.revision!==snapshot.revision||ack.device!==device||ack.context_hash!==contextHash||ack.sha!==sha)return {status:409,body:{error:'Copia non confermata: revisione cambiata; riprova'}};
   return {status:200,body:{received:true,revision:snapshot.revision,context_hash:contextHash}};
  }catch{return {status:503,body:{error:'Copia privata non confermata: aggiorna il Worker e riprova. I dati restano sul dispositivo.'}};}
 }
@@ -82,8 +98,50 @@ export async function suggestionStillValid(env,r,now){
 export async function pausePrivate(req,env,now=Date.now()){
  if(!env.PERSONAL_TOKEN||!equal(req.headers.get('authorization')||'','Bearer '+env.PERSONAL_TOKEN))return {status:401,body:{error:'Codice personale non valido'}};
  try{
-  const body=await readBody(req);if(req.method!=='POST'||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(body.client_id))return {status:400,body:{error:'Dispositivo non valido'}};
+  const body=await readBody(req,2048);if(req.method!=='POST'||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(body.client_id))return {status:400,body:{error:'Dispositivo non valido'}};
+  const binding=await env.DB.prepare('SELECT device FROM private_client_bindings WHERE client=?').bind(body.client_id).first();
+  if(!binding)return {status:404,body:{error:'Copia privata non registrata'}};
+  const device=body.device_token?await deviceId(env,body.device_token):'';
+  if(device===null||binding.device!==device)return {status:403,body:{error:'Dispositivo non autorizzato a sospendere questa copia'}};
   await env.DB.prepare("UPDATE private_clients SET context_hash='disabled',device='',revision=MAX(revision+1,?) WHERE client=?").bind(now+1,body.client_id).run();
   return {status:200,body:{paused:true}};
  }catch{return {status:503,body:{error:'Sospensione remota non confermata; riprova con rete disponibile'}};}
+}
+
+/** Read-only delivery. Requires both personal credentials and the push device bound to the latest copy. */
+export async function remotePlanRequest(req,env,fetchImpl=fetch,now=Date.now()){
+ const result=(status,body)=>({status,body});
+ if(!/^[A-Za-z0-9_-]{32,128}$/.test(env.PERSONAL_TOKEN||'')||env.PERSONAL_REPO!==TARGET||!env.GITHUB_PERSONAL_TOKEN)return result(503,{error:'Piani remoti non configurati'});
+ if(!equal(req.headers.get('authorization')||'','Bearer '+env.PERSONAL_TOKEN))return result(401,{error:'Codice personale non valido'});
+ if(req.method!=='POST')return result(405,{error:'Metodo non valido'});
+ let body;
+ try{
+  body=await readBody(req,2048);
+  if(!body||Object.keys(body).some(k=>!['client_id','device_token'].includes(k))||typeof body.client_id!=='string'||!CLIENT_ID.test(body.client_id)||typeof body.device_token!=='string'||!/^[A-Za-z0-9_-]{20,100}$/.test(body.device_token))throw Error();
+ }catch{return result(400,{error:'Dispositivo non valido'});}
+ try{
+  const bucket=Math.floor(now/60000),count=await env.DB.prepare('INSERT INTO personal_limits(bucket,count) VALUES (?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1 RETURNING count').bind(bucket).first();
+  if(count.count>30)return result(429,{error:'Riprova fra un minuto'});
+  const device=await deviceId(env,body.device_token);
+  const binding=await env.DB.prepare('SELECT device FROM private_client_bindings WHERE client=?').bind(body.client_id).first();
+  const client=await env.DB.prepare('SELECT * FROM private_clients WHERE client=?').bind(body.client_id).first();
+  if(!device||!binding||binding.device!==device||!client||client.device!==device||client.context_hash==='disabled')return result(403,{error:'Dispositivo non collegato alla copia privata'});
+  const gh=await privateGitHub(env,fetchImpl);
+  const remote=await gh('/contents/planning/updates/'+body.client_id+'.json?ref=main');
+  if(remote.status===404)return result(200,{status:'none'});
+  if(!remote.ok)throw Error();
+  const doc=decode(remote.data);
+  const source=await gh('/contents/state/'+body.client_id+'.json?ref=main');
+  if(!source.ok)throw Error();
+  const base=validateSnapshot(decode(source.data),now);
+  if(source.data.sha!==client.sha||base.client_id!==body.client_id||base.revision!==client.revision||base.context_hash!==client.context_hash)return result(200,{status:'stale'});
+  const context=planningContext(base.state,base.captured_at);
+  if(await digest(context)!==base.context_hash||await digest({state:base.state,preferences:base.preferences,context,notifications_enabled:base.notifications_enabled})!==base.data_hash)return result(200,{status:'stale'});
+  if(base.state.settings.remotePlans!==true||base.state.settings.privateSync===false)return result(200,{status:'none'});
+  if(typeof doc?.update_id==='string'&&(base.state.importedPlans||[]).includes(doc.update_id))return result(200,{status:'none'});
+  try{validateRemotePlan(doc,now);checkRemoteBase(doc,base);applyRemotePlan(base.state,doc,now);}catch{return result(200,{status:'stale'});}
+  const latest=await env.DB.prepare('SELECT revision,device,context_hash,sha FROM private_clients WHERE client=?').bind(body.client_id).first();
+  if(!latest||latest.revision!==client.revision||latest.device!==device||latest.context_hash!==client.context_hash||latest.sha!==client.sha)return result(200,{status:'stale'});
+  return result(200,{status:'ready',update:doc});
+ }catch{return result(503,{error:'Piano remoto non verificabile; dati locali intatti'});}
 }

@@ -1,0 +1,84 @@
+name: Deploy Aurelius Worker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy-worker.yml'
+permissions:
+  contents: read
+concurrency:
+  group: aurelius-production-worker
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run validate:content
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install deployment CLI without credentials
+        run: npm install --prefix "$RUNNER_TEMP/aurelius-cli" --no-audit --no-fund wrangler@4
+      - name: Preflight, migrate existing database and deploy
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Cloudflare Actions secrets missing"; exit 1; }
+          W="$RUNNER_TEMP/aurelius-cli/node_modules/.bin/wrangler"
+          URL='https://aurelius-push.albertoracerro.workers.dev'
+          PUB="$(grep '^export const VAPID_PUBLIC = ' ../src/config.js | cut -d "'" -f 2)"
+          test -n "$PUB"
+          curl -fsS --max-time 20 "$URL/v1/health" | jq -e '.ok == true' >/dev/null
+          curl -fsS --max-time 20 "$URL/v1/vapid" | jq -e --arg key "$PUB" '.key == $key' >/dev/null
+          "$W" d1 list --json | jq -e 'any(.[]; .name == "aurelius-push" and .uuid == "79633344-cd98-4d61-bdda-28d8743d5a9d")' >/dev/null
+          # Never create a database, replace credentials or touch the VAPID keys.
+          # The prior migrations must already be present in this existing production database.
+          "$W" d1 execute aurelius-push --remote --command "SELECT revision, device, context_hash FROM private_clients LIMIT 0;" --json >/dev/null
+          "$W" d1 execute aurelius-push --remote --file migrations/0005_private_client_bindings.sql -y
+          "$W" d1 execute aurelius-push --remote --command "SELECT client, device FROM private_client_bindings LIMIT 0;" --json >/dev/null
+          "$W" deploy --keep-vars
+      - name: Verify live public health, unchanged VAPID and rejection without auth
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL='https://aurelius-push.albertoracerro.workers.dev'
+          PUB="$(grep '^export const VAPID_PUBLIC = ' src/config.js | cut -d "'" -f 2)"
+          test -n "$PUB"
+          for i in {1..8}; do
+            if curl -fsS --max-time 15 "$URL/v1/health" | jq -e '.ok == true and .personal_plan_protocol == 2' >/dev/null; then break; fi
+            sleep 5
+          done
+          curl -fsS --max-time 20 "$URL/v1/health" | jq -e '.ok == true and .personal_plan_protocol == 2' >/dev/null
+          curl -fsS --max-time 20 "$URL/v1/vapid" | jq -e --arg key "$PUB" '.key == $key' >/dev/null
+          status="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{}' "$URL/v1/personal/plan")"
+          test "$status" = 401
+          echo "Worker protocol 2, public VAPID and unauthorized rejection verified. Device smoke remains required."
