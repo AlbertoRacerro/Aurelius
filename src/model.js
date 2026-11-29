@@ -127,6 +127,8 @@ export function emptyState() {
     quarantine: [],      // malformed entries found while loading, kept for manual recovery
     entries: [],         // actual time: { id, start, end, act, src, occ?, note?, approx?, at }
     accounts: {},        // per occurrence: { status, at, planned }
+    taskFocus: null,      // independent objective timer, never inferred study time
+    taskRuns: [],        // completed/paused objective attempts, separate from the ledger
     timer: null,         // { act, plannedMin, startedAt, segments:[{s,e}], pausedAt?, occ? }
     backlog: [],         // { id, act, text, done, at }
     importedPlans: [],   // IDs of local private plan patches applied; prevent duplicate imports

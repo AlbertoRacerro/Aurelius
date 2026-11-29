@@ -7,6 +7,7 @@ import { addDays, dur, hm, isoWeek, longDate, parseHM, partsAt, weekStart, GIORN
 import { dayPlan, occurrences, occurrencesBetween, nowAndNext, findOccurrence, validateBlocks } from './schedule.js';
 import * as L from './ledger.js';
 import * as T from './timer.js';
+import * as F from './task-focus.js';
 import { actById, weeklyReview, legacyHistory } from './stats.js';
 import { reminderItems } from './reminders.js';
 import { applyPlanPatch } from './plan-import.js';
@@ -195,6 +196,7 @@ const STATUS_LABEL = { all: ['✓ fatto', 'ok'], partial: ['◐ in parte', 'part
 
 function viewNow() {
   const t = now();
+  if(state.taskFocus)return viewTaskFocus(t);
   const { current, next } = nowAndNext(state, t);
   const out = [];
   out.push(`<h1>${esc(longDate(today()))} · ${timeOf(t)}</h1>`);
@@ -223,7 +225,7 @@ function viewNow() {
   const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>!x.done&&(!x.due||x.due<=today())||x.done&&partsAt(x.completedAt||0,tz()).date===today());
   // Explicitly urgent tasks remain first; otherwise foreground today's study without changing stored priority.
   dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study));
-  out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<label class="todo-item${x.done?' is-done':''}"><span class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}</span></span></label>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
+  out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<div class="todo-item${x.done?' is-done':''}"><label class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}${Number.isFinite(x.estimatedMinutes)?`<span class="mut small"> · ${dur(x.estimatedMinutes)} stimati</span>`:''}</span></label>${!x.done?`<button class="btn sm" data-act="tf-start" data-id="${esc(x.id)}" aria-label="Avvia obiettivo: ${esc(x.text)}"${state.timer?' disabled':''}>▶</button>`:''}</div>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
   if (next) {
     const nd = partsAt(next.startMs, tz()).date;
     out.push(`<div class="card soft next">${sw(next.act)}<span class="grow"><b>Dopo:</b> ${esc(actName(next.act))}</span>
@@ -251,6 +253,7 @@ function viewNow() {
     out.push(`</ul>`);
   }
   out.push(viewTimer(current));
+  out.push(viewRecentTaskRuns());
 
 
   // Daily presence is confirmed explicitly and expires at midnight.
@@ -299,6 +302,59 @@ function accountCard(o) {
     ${yes}
     <div class="btns" style="margin-top:8px"><button class="btn" data-act="acc-partial">In parte</button>
     <button class="btn" data-act="acc-other">Altro</button><button class="btn ghost" data-act="acc-unknown">Non so</button></div></div>`;
+}
+
+
+function viewTaskFocus(t){
+ const f=state.taskFocus, task=state.backlog.find(x=>x.id===f.taskId), stale=F.stale(f,t,tz());
+ const c=F.clocks(f,stale?f.phaseAt:t), label=f.phase==='focus'?'Focus':f.phase==='break'?'Pausa Pomodoro':'In pausa';
+ const nextPhase=f.phase==='paused'?f.resumePhase:f.phase==='focus'?'break':'focus';
+ return `<section class="task-focus card" aria-label="Timer obiettivo">
+  <p class="small">${esc(actName(f.act))}</p><h1>${esc(task?.text||'Obiettivo non più presente')}</h1>
+  <div class="task-focus-clock" id="tf-clock">${clock(c.leftMs)}</div><p id="tf-phase">${esc(stale?'Da recuperare':label)}</p>
+  <p>Tempo dell'obiettivo (pause brevi incluse): <b id="tf-total">${clock(c.elapsedMs)}</b></p>
+  <p class="small">Focus misurato: <span id="tf-net">${clock(c.focusMs)}</span> · da confermare, non ore di studio certe.</p>
+  ${Number.isFinite(task?.estimatedMinutes)?`<p class="small">Stima: ${dur(task.estimatedMinutes)}</p>`:''}
+  ${stale?`<p>Il timer è rimasto aperto oltre il limite di sicurezza. L’ultima fase non verrà attribuita automaticamente.</p>
+   <label>Fine fase (ora Europe/Rome)<input type="date" id="tf-recover-date" value="${esc(partsAt(f.phaseAt,tz()).date)}"><input type="time" id="tf-recover-time" value="${esc(timeOf(f.phaseAt))}"></label>
+   <div class="btns"><button class="btn" data-act="tf-recover">Salva e interrompi</button><button class="btn" data-act="tf-recover-start">Escludi ultima fase</button></div>`:
+  `<div class="btns"><button class="btn" data-act="tf-phase" data-phase="${nextPhase}">${f.phase==='paused'?'Riprendi':f.phase==='focus'?'Pausa Pomodoro':'Riprendi focus'}</button>
+   ${f.phase==='paused'?'':'<button class="btn" data-act="tf-phase" data-phase="paused">Pausa lunga</button>'}</div>
+   <div class="btns"><button class="btn pri" data-act="tf-finish" data-complete="1">Completa obiettivo</button><button class="btn" data-act="tf-finish">Interrompi, continua dopo</button></div>`}
+  <button class="btn ghost" data-act="tf-discard">Annulla timer</button></section>`;
+}
+function viewRecentTaskRuns(){
+ const runs=(state.taskRuns||[]).filter(r=>!r.credited&&r.focusMs>=60000).slice(-3).reverse();
+ return runs.map(r=>{
+  const task=state.backlog.find(x=>x.id===r.taskId);
+  return `<div class="card soft" data-run="${esc(r.id)}"><b>${esc(task?.text||actName(r.act))}</b><p class="small">Tempo misurato ${dur(r.elapsedMs/MIN)} · focus ${dur(r.focusMs/MIN)} · ${r.completed?'completato':'da riprendere'}. Conferma solo il tempo realmente dedicato.</p>
+   <label class="small">Minuti effettivi<input type="number" min="0" max="${Math.floor(r.focusMs/MIN)}" step="1" value="${Math.floor(r.focusMs/MIN)}" data-tf-credit></label>
+   <div class="btns"><button class="btn" data-act="tf-credit">Registra minuti</button><button class="btn ghost" data-act="tf-skip-credit">Non registrare ore</button></div></div>`;
+ }).join('');
+}
+let taskWakeLock=null,taskWakePending=false,taskAlarmKey='',taskRecoveryShown=false;
+async function syncTaskWakeLock(){
+ const active=state.taskFocus&&state.taskFocus.phase!=='paused'&&ui.tab==='ora'&&!F.stale(state.taskFocus,now(),tz())&&document.visibilityState==='visible';
+ if(!active){if(taskWakeLock){const old=taskWakeLock;taskWakeLock=null;try{await old.release();}catch{}}return;}
+ if(taskWakeLock||taskWakePending||!navigator.wakeLock)return;
+ taskWakePending=true;
+ try{const lock=await navigator.wakeLock.request('screen');
+  if(!state.taskFocus||state.taskFocus.phase==='paused'||ui.tab!=='ora'||document.visibilityState!=='visible'){await lock.release();return;}
+  taskWakeLock=lock;lock.addEventListener('release',()=>{if(taskWakeLock===lock)taskWakeLock=null;});
+ }catch{/* OS may deny wake lock; timer uses timestamps anyway */}finally{taskWakePending=false;}
+}
+function taskMutation(fn){
+ try{const next=load(localStorage).state;fn(next);save(localStorage,next);state=next;scheduleSnapshot();scheduleSync();render();return true;}catch(err){toast(err.message,6000);return false;}
+}
+function updateTaskClock(t){
+ const f=state.taskFocus;if(!f)return;
+ const stale=F.stale(f,t,tz());
+ if(stale){if(!taskRecoveryShown){taskRecoveryShown=true;render();}return;}
+ taskRecoveryShown=false;
+ const c=F.clocks(f,t);
+ for(const [id,value] of [['tf-clock',c.leftMs],['tf-total',c.elapsedMs],['tf-net',c.focusMs]]){const el=$('#'+id);if(el)el.textContent=clock(value);}
+ const key=f.id+':'+f.phase+':'+f.phaseAt;
+ if(f.phase!=='paused'&&c.leftMs<=0&&taskAlarmKey!==key){taskAlarmKey=key;chime();toast(f.phase==='focus'?'Pomodoro concluso: puoi fare una pausa':'Pausa conclusa: riprendi quando vuoi');}
 }
 
 function viewTimer(current) {
@@ -778,6 +834,16 @@ const actions = {
   },
   close() { closeSheet(); },
 
+  // objective timer
+  'tf-start'(el){unlockAudio();taskMutation(s=>F.startTask(s,el.dataset.id,now(),{focusMin:s.settings.focusMinutes||25,breakMin:5}));},
+  'tf-phase'(el){unlockAudio();taskMutation(s=>F.changePhase(s,el.dataset.phase,now()));},
+  'tf-finish'(el){taskMutation(s=>F.finishTask(s,now(),{complete:el.dataset.complete==='1'}));},
+  'tf-recover'(){const d=$('#tf-recover-date').value,m=parseHM($('#tf-recover-time').value);if(!d||m==null){toast('Indica una fine valida');return;}taskMutation(s=>F.finishTask(s,now(),{confirmedEnd:instantOf(d,m,tz())}));},
+  'tf-recover-start'(){taskMutation(s=>F.finishTask(s,now(),{confirmedEnd:s.taskFocus.phaseAt}));},
+  'tf-discard'(){if(confirm('Annullare il timer senza registrare questa sessione?'))taskMutation(s=>{s.taskFocus=null;});},
+  'tf-credit'(el){const box=el.closest('[data-run]'),input=box.querySelector('[data-tf-credit]');if(!input.checkValidity()||input.value===''){toast('Minuti non validi');return;}const n=Number(input.value);taskMutation(s=>F.creditRun(s,box.dataset.run,n,now()));},
+  'tf-skip-credit'(el){const id=el.closest('[data-run]').dataset.run;taskMutation(s=>F.creditRun(s,id,0,now()));},
+
   // timer
   't-subj'(el) { ui.timerAct = el.dataset.subj; render(); },
   't-min'(el) { ui.timerMin = Number(el.dataset.min); render(); },
@@ -925,6 +991,7 @@ const actions = {
   },
   'bl-del'(el) {
     const id = el.dataset.id;
+    if(state.taskFocus?.taskId===id){toast('Termina prima il timer di questa attività');return;}
     if (!state.backlog.some((x) => x.id === id) || !confirm('Eliminare definitivamente questa attività?')) return;
     commit((st) => { st.backlog = st.backlog.filter((x) => x.id !== id); }, { resync: true });
     if (ui.sheet?.id === id) closeSheet();
@@ -1176,6 +1243,7 @@ function render() {
     ? renderTodos(state, ui.todoFilter, today(), { esc, actOptions, sw, actName })
     : ui.tab === 'stats' ? viewStats() : ui.tab === 'altro' ? viewMore() : viewNow();
   ui.lastPaint = now();
+  syncTaskWakeLock();
 }
 
 /** Timer reaching its planned length stops at that instant (also after the app was closed for hours). */
@@ -1190,6 +1258,7 @@ function settleTimer() {
 
 function tick() {
   const t = now();
+  updateTaskClock(t);
   if(!articleSelection&&editorialDate!==romeDate(t))refreshEditorial();
   let repaint = false;
   if (settleTimer()) { chime(); toast('Focus completato: conferma la sessione'); repaint = true; }
@@ -1236,6 +1305,7 @@ document.addEventListener('change', (ev) => {
 });
 document.addEventListener('input', (ev) => { if (ev.target.closest('#rows')) updateRemain(); if(ev.target.id==='inbox-text'){inboxDraft=ev.target.value;try{sessionStorage.setItem('aurelius.inbox.draft',inboxDraft);}catch{/* editor remains usable */}} });
 document.addEventListener('visibilitychange', () => {
+  syncTaskWakeLock();
   if (document.visibilityState === 'visible') {if(ui.tab==='microlearning')refreshMicro(/^#microlearning\/\d/.test(location.hash)?microDate:romeDate());syncPersonal();settleTimer();render();syncNow(false);syncFeedback(localStorage,P.apiBase(state));if(!articleSelection&&editorialDate!==romeDate())refreshEditorial();}
 });
 window.addEventListener('hashchange',()=>{route();render();window.scrollTo(0,0);});

@@ -245,3 +245,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .micro-card:has(img) .micro-body p{font:16px/1.5 system-ui,sans-serif;margin:0 0 12px}
 .micro-card:has(img) footer{border-top:1px solid #0001;padding-top:12px;margin-top:14px}
 @media(min-width:700px){.micro-card:has(.micro-visual img){padding:28px}.micro-card:has(.micro-visual img) h2{font-size:34px}.micro-card:has(img) .micro-body p{font-size:17px}}
+
+
+/* Objective focus is deliberately finite and distraction-free. Native wake lock is opportunistic. */
+.task-focus{background:#000;color:#f0f0f0;border:1px solid #303030;min-height: min(76vh, 640px);display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center;padding:24px 16px}
+.task-focus h1{font-size:clamp(20px,5vw,28px);overflow-wrap:anywhere;margin:0;color:#f0f0f0}
+.task-focus p{margin:0;color:#d0d0d0}
+.task-focus-clock{font-size:clamp(48px,15vw,80px);font-variant-numeric:tabular-nums;line-height:1.15;font-weight:300;color:#fff}
+.task-focus .btn{color:#f0f0f0;background:#141414;border-color:#444}
+.task-focus .btn.pri{color:#fff;background:#285640;border-color:#3a7657}
+.task-focus input{background:#191919;color:#fff;border:1px solid #555}
+.home-checklist .todo-item{display:flex;align-items:center;gap:8px}
+.home-checklist .todo-main{flex:1;min-width:0}
