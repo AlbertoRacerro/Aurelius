@@ -356,3 +356,11 @@ test('activity additions preserve historical combined IDs, minutes and custom na
  assert.equal(result.actualBy.pausa,15);assert.equal(result.actualBy.bluerev,60);
  assert.equal(result.actualBy.jarvis,undefined);assert.equal(result.actualBy.pasto,undefined);
 });
+
+
+test('pending timer is not confirmed study and cannot shadow an older confirmed entry',()=>{
+ const s=plain();s.entries.push({id:'a',start:at(MON,9),end:at(MON,9,10),act:'poci',src:'manual',at:1});
+ T.start(s,'atp',25,at(MON,9));const r=T.stop(s,at(MON,9,25));
+ const pending=summarize(s,MON,MON,at(MON,10));assert.equal(pending.actualStudy,10);assert.equal(pending.actualBy.poci,10);assert.equal(pending.pendingStudy,15);
+ T.settleSession(s,r[0].session);const done=summarize(s,MON,MON,at(MON,10));assert.equal(done.actualStudy,25);assert.equal(done.pendingStudy,0);
+});
