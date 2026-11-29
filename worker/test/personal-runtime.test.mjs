@@ -13,7 +13,7 @@ test('Cloudflare runtime uploads private notes and refuses redirects without for
  let redirectAt = '';
  const mf = new Miniflare(convertV4MiniflareOptions({
   modulesRoot: fileURLToPath(new URL('../../', import.meta.url)),
-  modules: ['worker/src/index.js','worker/src/private-sync.js','src/private-sync-contract.js','src/store.js','src/task-focus.js','src/ledger.js','src/model.js','src/ideas.js','src/schedule.js','src/time.js', 'worker/src/personal.js', 'worker/src/editorial.js', 'worker/src/webpush.js', 'src/inbox-contract.js', 'src/editorial-contract.js'].map(path => ({ type: 'ESModule', path: fileURLToPath(new URL('../../' + path, import.meta.url)) })),
+  modules: ['worker/src/index.js','worker/src/private-sync.js','src/private-sync-contract.js','src/store.js','src/campaign.js','src/task-focus.js','src/ledger.js','src/model.js','src/ideas.js','src/schedule.js','src/time.js', 'worker/src/personal.js', 'worker/src/editorial.js', 'worker/src/webpush.js', 'src/inbox-contract.js', 'src/editorial-contract.js'].map(path => ({ type: 'ESModule', path: fileURLToPath(new URL('../../' + path, import.meta.url)) })),
   compatibilityDate: '2026-10-01',
   d1Databases: ['DB'],
   bindings: { PERSONAL_TOKEN: token, GITHUB_PERSONAL_TOKEN: 'synthetic-github-token', PERSONAL_REPO: 'AlbertoRacerro/-Aurelius-Personal' },
@@ -57,7 +57,7 @@ test('Cloudflare runtime accepts a private state copy, proves context digest and
  const files=new Map(),storage=new Map(),store={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};let redirected=false;
  const mf=new Miniflare(convertV4MiniflareOptions({
   modulesRoot:fileURLToPath(new URL('../../',import.meta.url)),
-  modules:['worker/src/index.js','worker/src/private-sync.js','src/private-sync-contract.js','src/store.js','src/task-focus.js','src/ledger.js','src/model.js','src/ideas.js','src/schedule.js','src/time.js','worker/src/personal.js','worker/src/editorial.js','worker/src/webpush.js','src/inbox-contract.js','src/editorial-contract.js'].map(path=>({type:'ESModule',path:fileURLToPath(new URL('../../'+path,import.meta.url))})),
+  modules:['worker/src/index.js','worker/src/private-sync.js','src/private-sync-contract.js','src/store.js','src/campaign.js','src/task-focus.js','src/ledger.js','src/model.js','src/ideas.js','src/schedule.js','src/time.js','worker/src/personal.js','worker/src/editorial.js','worker/src/webpush.js','src/inbox-contract.js','src/editorial-contract.js'].map(path=>({type:'ESModule',path:fileURLToPath(new URL('../../'+path,import.meta.url))})),
   compatibilityDate:'2026-10-01',d1Databases:['DB'],bindings:{PERSONAL_TOKEN:token,GITHUB_PERSONAL_TOKEN:'synthetic-github-token',PERSONAL_REPO:'AlbertoRacerro/-Aurelius-Personal'},
   outboundService:async request=>{assert.equal(new URL(request.url).hostname,'api.github.com');if(redirected)return new Response(null,{status:302,headers:{location:'https://unexpected.example/private'}});if(!request.url.includes('/contents/'))return Response.json({private:true});if(request.method==='PUT'){const body=await request.json();files.set(request.url,{content:body.content,sha:'synthetic-sha'});return Response.json({content:{sha:'synthetic-sha'}});}return Response.json({},{status:404});}
  }));
