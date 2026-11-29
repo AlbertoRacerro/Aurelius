@@ -58,7 +58,7 @@ export function campaignCapacity(state,c,now){
  }
  // Reserve non-campaign estimates in the same subject and other campaigns. No double assignment.
  for(const t of state.backlog||[]){if(t.done||t.campaignId===c.id||t.act!==c.act||!Object.hasOwn(days,t.scheduledDate))continue;
-  days[t.scheduledDate]=Math.max(0,days[t.scheduledDate]-(Number.isInteger(t.estimatedMinutes)?t.estimatedMinutes:0));}
+  days[t.scheduledDate]=Number.isInteger(t.estimatedMinutes)?Math.max(0,days[t.scheduledDate]-t.estimatedMinutes):0;}
  return days;
 }
 export function planCampaign(state,id,now,capacity=null){
