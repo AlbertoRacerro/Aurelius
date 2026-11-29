@@ -1,3 +1,4 @@
+import {validateRadar} from '../src/radar.js';
 import {validateMicroEdition,validateMicroManifest} from '../src/microlearning.js';
 import {readFile,readdir}from'node:fs/promises';
 import {validateEdition,validDate,wordCount}from'../src/editorial-contract.js';
@@ -23,6 +24,7 @@ export async function validateContent(root='content'){
     if(!ok)throw Error('Formato immagine incoerente: '+c.visual.src);
    }
   }}}
+ validateRadar(await read('radar/feed.json'));
  validateCatalog(await read('ideas.json'));
  const f=await read('feedback/ratings.json');if(f.schema!==1||!Array.isArray(f.ratings))throw Error('Feedback non valido');
  const q=await read('editorial/queue.json');if(q.schema!==1||!Array.isArray(q.ready))throw Error('Coda non valida');
