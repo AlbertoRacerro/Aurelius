@@ -291,6 +291,8 @@ function accountCard(o) {
   return `<div class="card alert" data-occ="${esc(o.id)}">
     <div class="row">${sw(o.act)}<b class="grow">${esc(actName(o.act))}</b><span class="mut small">${when}${esc(o.block.start)}–${esc(o.block.end)}</span></div>
     ${yes}
+    <div class="chips" style="margin-top:8px">${[A().bluerev, A().pausa].filter((a) => a && a.id !== o.act).map((a) =>
+      `<button class="chip" data-act="acc-quick" data-subj="${esc(a.id)}">${esc(a.name)}</button>`).join('')}</div>
     <div class="btns" style="margin-top:8px"><button class="btn" data-act="acc-partial">In parte</button>
     <button class="btn" data-act="acc-other">Altro</button><button class="btn ghost" data-act="acc-unknown">Non so</button></div></div>`;
 }
@@ -523,7 +525,7 @@ function sheetSplit(s) {
     <div class="mut small">${esc(actName(occ.act))} · ${esc(occ.block.start)}–${esc(occ.block.end)} · ${dur(avail)} disponibili</div>
     <div id="rows">${s.rows.map((r, i) => `<div class="alloc" data-i="${i}"><select data-f="act">${actOptions(r.act)}</select>
       <div class="step"><button data-act="step" data-d="-15" data-i="${i}">−</button><input type="number" inputmode="numeric" min="0" step="${planning?15:5}" max="${avail}" aria-label="Minuti attività ${i+1}" data-f="min" value="${r.minutes}"><button data-act="step" data-d="15" data-i="${i}">+</button></div></div>`).join('')}</div>
-    <div class="chips" style="margin:10px 0">${[...studyActs(), A().pausa, A().altro].filter(Boolean).map((a) =>
+    <div class="chips" style="margin:10px 0">${[...studyActs(), A().bluerev, A().pausa, A().altro].filter(Boolean).map((a) =>
       `<button class="chip" data-act="split-add" data-subj="${esc(a.id)}">+ ${esc(a.name)}</button>`).join('')}</div>
     <div class="small">Restano <span class="remain${used > avail ? ' over' : ''}" id="remain">${dur(originalLeft)}</span> ${planning?'sull’attività originale.':'non registrati (né studio né perso).'}</div>
     ${planning?`<p class="small mut">Cambiamento dalle ${hm(window.start)} · durate in passi di 15 minuti.</p>`:''}
@@ -708,6 +710,14 @@ const actions = {
   },
   'acc-partial'(el) { const o = occFrom(el); if (o) startSplit(o, 'partial'); },
   'acc-other'(el) { const o = occFrom(el); if (o) startSplit(o, 'other'); },
+  'acc-quick'(el) {
+    const o = occFrom(el), act = el.dataset.subj;
+    if (!o || !L.accountable(o, now()) || !['bluerev', 'pausa'].includes(act) || !A()[act]) return;
+    const minutes = Math.floor(L.availableMinutes(state, o, now()));
+    if (minutes < 1) return;
+    // Prefill only: no ledger changes until the existing split editor is saved.
+    openSheet({ type: 'split', occId: o.id, mode: 'other', rows: [{ act, minutes }] });
+  },
   'acc-unknown'(el) {
     const o = occFrom(el);
     if (!o) return;
