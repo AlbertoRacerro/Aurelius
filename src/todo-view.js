@@ -22,7 +22,7 @@ export function renderTodos(state,filter,date,{esc,actOptions,sw,actName}){
   <button class="btn pri big" data-act="bl-quick-add" style="margin-top:12px">${want?'+ Aggiungi a Voglio':'+ Aggiungi alla checklist'}</button></div>`);
  if(!want)out.push(`<div class="chips todo-filters" aria-label="Filtra gli impegni">${[['open','Aperte'],['done','Completate'],['all','Tutte']].map(([id,label])=>`<button class="chip${filter===id?' on':''}" data-act="todo-filter" data-filter="${id}" aria-pressed="${filter===id}">${label}</button>`).join('')}</div>`);
  out.push(`<h2>${want?'Voglio':'Devo'} · ${shown.length}</h2>`);
- if(shown.length)out.push(`<div class="card todo-list">${shown.map(x=>{
+ if(shown.length)out.push(`<div class="card todo-list todo-full">${shown.map(x=>{
   const due=!want&&x.due?`<span class="todo-date${!x.done&&x.due<date?' late':''}">${x.due<date&&!x.done?'Scaduta: ':'Entro: '}${esc(x.due)}</span>`:'';
   const score=!want?`<span class="todo-level todo-level-${esc(taskPriority(x))}">${validImportance(x.importance)?esc(String(x.importance).replace('.',','))+'/10':esc(taskPriority(x))}</span>`:'';
   return `<div class="todo-item${x.done?' is-done':''}" data-todo-id="${esc(x.id)}">
