@@ -14,7 +14,7 @@ test('runtime authenticates device and delivers only private, unchanged, opted-i
  let isPrivate=true,redirect=false;
  const mf=new Miniflare(convertV4MiniflareOptions({
  modulesRoot:fileURLToPath(new URL('../../',import.meta.url)),
- modules:['worker/src/index.js','worker/src/private-sync.js','src/private-sync-contract.js','src/remote-plan-contract.js','src/plan-import.js','src/store.js','src/todos.js','src/campaign.js','src/task-focus.js','src/ledger.js','src/model.js','src/ideas.js','src/schedule.js','src/time.js','worker/src/personal.js','worker/src/editorial.js','worker/src/webpush.js','src/inbox-contract.js','src/editorial-contract.js'].map(path=>({type:'ESModule',path:fileURLToPath(new URL('../../'+path,import.meta.url))})),
+ modules:['worker/src/index.js','worker/src/private-sync.js','src/private-sync-contract.js','src/remote-plan-contract.js','src/remote-plan-undo.js','src/plan-import.js','src/store.js','src/todos.js','src/campaign.js','src/task-focus.js','src/ledger.js','src/model.js','src/ideas.js','src/schedule.js','src/time.js','worker/src/personal.js','worker/src/editorial.js','worker/src/webpush.js','src/inbox-contract.js','src/editorial-contract.js'].map(path=>({type:'ESModule',path:fileURLToPath(new URL('../../'+path,import.meta.url))})),
  compatibilityDate:'2026-10-01',d1Databases:['DB'],bindings:{PERSONAL_TOKEN:token,GITHUB_PERSONAL_TOKEN:'synthetic-github-token',PERSONAL_REPO:'AlbertoRacerro/-Aurelius-Personal'},
  outboundService:async request=>{
   const u=new URL(request.url);assert.equal(u.hostname,'api.github.com');
@@ -25,7 +25,7 @@ test('runtime authenticates device and delivers only private, unchanged, opted-i
  }
  }));
  try{
-  const db=await mf.getD1Database('DB');for(const file of ['migrations/0003_personal.sql','migrations/0004_private_sync.sql'])await db.exec(readFileSync(new URL('../'+file,import.meta.url),'utf8').replace(/^--.*$/gm,'').replace(/\n/g,' '));
+  const db=await mf.getD1Database('DB');for(const file of ['migrations/0003_personal.sql','migrations/0004_private_sync.sql','migrations/0005_private_client_bindings.sql'])await db.exec(readFileSync(new URL('../'+file,import.meta.url),'utf8').replace(/^--.*$/gm,'').replace(/\n/g,' '));
   await db.exec('CREATE TABLE devices (id TEXT PRIMARY KEY, token_hash TEXT NOT NULL);');
   const hash=b64uEncode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(device))));
   await db.prepare('INSERT INTO devices(id,token_hash) VALUES (?,?)').bind('fixture-device',hash).run();
