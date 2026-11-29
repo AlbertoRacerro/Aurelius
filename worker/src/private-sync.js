@@ -98,7 +98,7 @@ export async function suggestionStillValid(env,r,now){
 export async function pausePrivate(req,env,now=Date.now()){
  if(!env.PERSONAL_TOKEN||!equal(req.headers.get('authorization')||'','Bearer '+env.PERSONAL_TOKEN))return {status:401,body:{error:'Codice personale non valido'}};
  try{
-  const body=await readBody(req);if(req.method!=='POST'||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(body.client_id))return {status:400,body:{error:'Dispositivo non valido'}};
+  const body=await readBody(req,2048);if(req.method!=='POST'||!/^([a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12})$/.test(body.client_id))return {status:400,body:{error:'Dispositivo non valido'}};
   const binding=await env.DB.prepare('SELECT device FROM private_client_bindings WHERE client=?').bind(body.client_id).first();
   if(!binding)return {status:404,body:{error:'Copia privata non registrata'}};
   const device=body.device_token?await deviceId(env,body.device_token):'';
@@ -140,6 +140,8 @@ export async function remotePlanRequest(req,env,fetchImpl=fetch,now=Date.now()){
   if(base.state.settings.remotePlans!==true||base.state.settings.privateSync===false)return result(200,{status:'none'});
   if(typeof doc?.update_id==='string'&&(base.state.importedPlans||[]).includes(doc.update_id))return result(200,{status:'none'});
   try{validateRemotePlan(doc,now);checkRemoteBase(doc,base);applyRemotePlan(base.state,doc,now);}catch{return result(200,{status:'stale'});}
+  const latest=await env.DB.prepare('SELECT revision,device,context_hash,sha FROM private_clients WHERE client=?').bind(body.client_id).first();
+  if(!latest||latest.revision!==client.revision||latest.device!==device||latest.context_hash!==client.context_hash||latest.sha!==client.sha)return result(200,{status:'stale'});
   return result(200,{status:'ready',update:doc});
  }catch{return result(503,{error:'Piano remoto non verificabile; dati locali intatti'});}
 }
