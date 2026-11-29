@@ -71,9 +71,13 @@ test('generic study block: one tap on the subject', async ({ page }) => {
 test('partial split: ATP 45 + POCI 30 + pausa 15, rest unaccounted', async ({ page }) => {
   await boot(page, T('13:20'));
   const card = page.locator('.card.alert', { hasText: '10:15–13:15' });
-  await card.getByRole('button', { name: 'Altro' }).click();
+  await card.getByRole('button', { name: 'Altro',exact:true }).click();
   const sheet = page.locator('#sheet');
-  await sheet.getByRole('button', { name: '+ ATP' }).click();
+  await expect(sheet.getByRole('button',{name:'+ ATP',exact:true})).toHaveCount(0);
+  await expect(sheet.getByRole('button',{name:'+ PSE B',exact:true})).toBeVisible();
+  await sheet.getByRole('button',{name:'Annulla'}).click();
+  // ATP is now a direct all-block choice on generic study blocks; use In parte to split.
+  await card.getByRole('button',{name:'In parte',exact:true}).click();
   await sheet.locator('.alloc').nth(0).locator('input').fill('45');
   await sheet.getByRole('button', { name: '+ POCI' }).click();
   await sheet.locator('.alloc').nth(1).locator('input').fill('30');
@@ -249,12 +253,12 @@ test('a block in progress cannot be closed early', async ({ page }) => {
 test('quick accounting shortcut prefills project time without changing the ledger until save', async ({ page }) => {
   await boot(page, T('13:20'));
   const card = page.locator('.card.alert', { hasText: '10:15–13:15' });
-  const button = card.locator('[data-act="acc-quick"][data-subj="bluerev"]');
+  const button = card.locator('[data-act="acc-quick"][data-subj="bluerev-only"]');
   await expect(button).toBeVisible();
   const before = await entries(page);
   await button.click();
   const sheet = page.locator('#sheet');
-  await expect(sheet.locator('.alloc select')).toHaveValue('bluerev');
+  await expect(sheet.locator('.alloc select')).toHaveValue('bluerev-only');
   await expect(sheet.locator('.alloc input')).toHaveValue('180');
   expect(await entries(page)).toEqual(before);
   await sheet.getByRole('button', { name: 'Annulla' }).click();
@@ -263,8 +267,8 @@ test('quick accounting shortcut prefills project time without changing the ledge
   await sheet.locator('.alloc input').fill('45');
   await sheet.getByRole('button', { name: 'Salva' }).click();
   await expect(card).toHaveCount(0);
-  expect(mins(await entries(page), 'bluerev')).toBe(45);
+  expect(mins(await entries(page), 'bluerev-only')).toBe(45);
   expect(mins(await entries(page), 'atp')).toBe(0);
   await page.reload();
-  expect(mins(await entries(page), 'bluerev')).toBe(45);
+  expect(mins(await entries(page), 'bluerev-only')).toBe(45);
 });
