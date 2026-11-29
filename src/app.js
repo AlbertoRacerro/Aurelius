@@ -36,6 +36,7 @@ import { renderInbox, renderPersonalItems } from './inbox-view.js';
 import {loadMicro} from './microlearning.js';
 import {renderMicro} from './microlearning-view.js';
 import {uploadSnapshot,syncMeta,pausePrivateCopy} from './private-sync.js';
+import {CHAT_KEY,chatUrl,eveningSummary} from './closing.js';
 
 let defaultIdeas=[];
 fetch('./content/ideas.json').then(r=>r.json()).then(data=>{defaultIdeas=validateCatalog(data);if(ui.tab==='idee')render();scheduleSync();}).catch(()=>{});
@@ -211,6 +212,8 @@ function viewNow() {
     <button class="btn sm" data-act="open-rituals">Apri Rituali e attenzioni</button>
   </div>`);
   out.push(viewCampaigns(t));
+  const closeAt=parseHM(state.settings.habits?.shutdown?.time);
+  if(closeAt!=null&&closeAt<1440&&partsAt(t,tz()).minute>=Math.max(0,closeAt-30))out.push('<a class="card home-inbox" href="#chiusura"><span><b>Chiusura della giornata</b><span class="small mut">Riepilogo, domani e stop al lavoro</span></span><span aria-hidden="true">↗</span></a>');
   // What now.
   out.push(`<h2>Adesso · piano</h2>`);
   if (current) {
@@ -263,11 +266,8 @@ function viewNow() {
   // Daily presence is confirmed explicitly and expires at midnight.
   out.push(renderCareContext(today(), state.settings.carePresence, state.settings.careDays || [],
     loadRelationship(localStorage), esc));
-  const minOfDay = partsAt(t, tz()).minute;
-  if (minOfDay >= 330 && minOfDay <= 510) out.push(`<div class="card soft">
-    <b>Routine mattutina · 06:00–06:20</b>
-    <div class="small">Acqua e luce → igiene → vestirsi → colazione, se prevista → materiale pronto e inizio studio/lezioni.</div>
-  </div>`);
+  const morning=occs.filter(o=>o.act==='routine'&&o.startMin<720);
+  if(morning.length&&t>=morning[0].startMs-20*MIN&&t<=morning.at(-1).endMs+60*MIN)out.push(`<div class="card soft morning-routine"><b>Routine mattutina · ${esc(morning[0].block.start)}–${esc(morning.at(-1).block.end)}</b>${morning.map(o=>`<div class="small">${esc(o.block.start)} · ${esc(o.block.note||actName(o.act))}</div>`).join('')}<div class="small">Acqua e luce · Igiene · Vestirsi · Colazione se prevista · Preparare il materiale.</div></div>`);
 
   // Unsettled focus sessions first, then blocks awaiting accounting.
   for (const s of T.unconfirmedSessions(state)) {
@@ -431,7 +431,7 @@ function viewPlan() {
     for (const o of occs) {
       out.push(`<li><span class="t">${esc(o.block.start)}–${esc(o.block.end)}</span>${sw(o.act)}<span class="grow">${esc(actName(o.act))}
         ${o.block.provisional ? '<span class="tag warn">provv.</span>' : ''}${o.block.note ? `<div class="mut small">${esc(o.block.note)}</div>` : ''}
-        ${o.act === 'routine' ? '<details class="mut small"><summary>Cosa fare (6:00–6:20)</summary>Acqua e luce · Igiene · Vestirsi · Colazione se prevista · Preparare il materiale per lo studio o le lezioni.</details>' : ''}</span></li>`);
+        ${o.act === 'routine' ? `<details class="mut small"><summary>Cosa fare (${esc(o.block.start.replace(/^0/,''))}–${esc(o.block.end.replace(/^0/,''))})</summary>Acqua e luce · Igiene · Vestirsi · Colazione se prevista · Preparare il materiale per lo studio o le lezioni.</details>` : ''}</span></li>`);
     }
     out.push(`</ul>`);
   }
@@ -520,6 +520,12 @@ function viewStats() {
   return out.join('');
 }
 
+// ---------- Evening ----------
+function viewClosing(){
+ const summary=eveningSummary(state,now());let link='';try{link=chatUrl(localStorage.getItem(CHAT_KEY)||'');}catch{}
+ return `<h1>Chiusura della giornata</h1><p class="mut small">Cinque minuti per chiudere. Non serve completare un diario o recuperare arretrati.</p><div class="card soft"><b>Studio registrato: ${dur(summary.minutes)}</b><p class="small">${summary.completed.length} obiettivi di campagna completati oggi · Non è una misura della padronanza.</p></div><div class="card"><label for="closing-text">Riepilogo e traccia per la chat</label><textarea id="closing-text" rows="12" readonly>${esc(summary.text)}</textarea><div class="btns"><button class="btn" data-act="closing-copy">Copia riepilogo</button>${link?`<a class="btn pri" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Apri la chat</a>`:'<a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Apri ChatGPT e scegli la chat</a>'}</div><p class="small mut">Nessun invio automatico. Puoi usare la voce in ChatGPT. Il collegamento alla tua chat si configura in Altro.</p></div><div class="card soft"><b>Per questa sera basta.</b><p>Parcheggia le idee, prepara ciò che serve domani, poi riposo o lettura senza obiettivi.</p><p class="small mut">Aurelius non blocca le altre app e non modifica la sveglia di iOS.</p><a class="btn sm" href="#ora">Torna a oggi</a></div>`;
+}
+
 // ---------- More ----------
 
 function viewMore() {
@@ -548,7 +554,8 @@ function viewMore() {
       <div class="btns" style="margin-top:8px"><button class="btn sm" data-act="adv-save">Salva</button></div></details></div>`);
   out.push(`<h2>Rituali</h2><div class="card soft">
     <p>Riflessioni quotidiane, cura della relazione e preferenze riservate.</p>
-    <button class="btn" data-act="open-rituals">Apri Rituali</button></div>`);
+    <button class="btn" data-act="open-rituals">Apri Rituali</button><a class="btn" href="#chiusura">Chiusura serale</a></div>`);
+  out.push(`<div class="card"><label class="small">Link della chat personale (solo su questo dispositivo)<input type="url" id="closing-chat-url" value="${esc(localStorage.getItem(CHAT_KEY)||'')}" placeholder="https://chatgpt.com/c/…"></label><button class="btn sm" data-act="closing-chat-save">Salva collegamento</button></div>`);
   // Daily reminders. These preferences are local; only the upcoming messages go to the push worker.
   const h = s.habits;
   out.push(`<h2>Promemoria quotidiani</h2><div class="card">
@@ -761,6 +768,8 @@ function sheetCareContext() {
 }
 
 const actions = {
+ 'closing-chat-save'(){try{const url=chatUrl($('#closing-chat-url').value);if(url)localStorage.setItem(CHAT_KEY,url);else localStorage.removeItem(CHAT_KEY);toast('Collegamento salvato su questo dispositivo');}catch(e){toast(e.message,5000);}},
+ async 'closing-copy'(){const input=$('#closing-text');try{await navigator.clipboard.writeText(input.value);toast('Riepilogo copiato');}catch{input.focus();input.select();toast('Seleziona e copia il riepilogo');}},
  'micro-retry'(){refreshMicro(microDate||romeDate());},
  'micro-save'(el){const c=micro?.edition?.cards.find(x=>x.id===el.dataset.id)||(state.microSaved||[]).find(x=>x.id===el.dataset.id);if(!c)return;commit(s=>{s.microSaved||=[];const i=s.microSaved.findIndex(x=>x.id===c.id);if(i>=0)s.microSaved.splice(i,1);else if(s.microSaved.length<2000)s.microSaved.push({...c,date:el.dataset.date});else toast('Archivio delle preferite pieno: esporta un backup.');},{repaint:false});el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));el.textContent=el.getAttribute('aria-pressed')==='true'?'Conservata ✓':'Conserva';},
  'private-sync-now'(){syncSnapshot(true);},
@@ -1289,7 +1298,7 @@ function render() {
         state.settings.carePresence, state.settings.careDays || [], esc, !!editorial?.edition))
     : ui.tab === 'piano' ? viewPlan() : ui.tab === 'todos'
     ? renderTodos(state, ui.todoFilter, today(), { esc, actOptions, sw, actName })
-    : ui.tab === 'stats' ? viewStats() : ui.tab === 'altro' ? viewMore() : viewNow();
+    : ui.tab==='chiusura'?viewClosing(): ui.tab === 'stats' ? viewStats() : ui.tab === 'altro' ? viewMore() : viewNow();
   ui.lastPaint = now();
   syncTaskWakeLock();
 }
@@ -1368,7 +1377,7 @@ function route() {
   if(h==='microlearning'||h.startsWith('microlearning/')){const part=h.split('/')[1];ui.tab='microlearning';microMode=['archive','saved'].includes(part)?part:'feed';const d=/^\d{4}-\d{2}-\d{2}$/.test(part||'')?part:romeDate();if(microDate!==d||!microRequest)refreshMicro(d);}
   if(h.startsWith('article/')){const [,id,date]=h.split('/');if(/^[a-z0-9_-]{1,80}$/.test(id)&&/^\d{4}-\d{2}-\d{2}$/.test(date)){ui.tab='rituali';articleSelection=id;refreshEditorial(date);}}
   if(h==='relationship')ui.tab='rituali';
-  if (['ora', 'piano', 'todos', 'stats', 'altro', 'rituali','idee','spesa','inbox'].includes(h)) ui.tab = h;
+  if (['ora', 'piano', 'todos', 'stats', 'altro', 'rituali','idee','spesa','inbox','chiusura'].includes(h)) ui.tab = h;
   const occId = q.get('occ');
   if (occId) {
     ui.tab = 'ora';
