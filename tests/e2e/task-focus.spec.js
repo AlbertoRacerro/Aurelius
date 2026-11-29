@@ -1,0 +1,30 @@
+import {test,expect} from '@playwright/test';
+const start=new Date('2026-10-19T10:30:00+02:00');
+test('objective timer runs across Pomodoros and reload, completion and time credit are distinct',async({page})=>{
+ await page.clock.install({time:new Date(start.getTime()-60000)});await page.clock.pauseAt(start);
+ await page.goto('./');
+ await page.evaluate(()=>{
+  const s=JSON.parse(localStorage.getItem('aurelius.v2'));
+  s.backlog=[{id:'objective',act:'atp',text:'Theory fixture',done:false,priority:'P1',at:Date.now(),estimatedMinutes:60}];
+  s.settings.focusMinutes=25;s.settings.trackFrom=Date.now();
+  localStorage.setItem('aurelius.v2',JSON.stringify(s));
+ });await page.reload();
+ await page.getByRole('button',{name:'Avvia obiettivo: Theory fixture'}).click();
+ await expect(page.locator('.task-focus')).toBeVisible();await expect(page.locator('#tf-clock')).toHaveText('25:00');
+ await page.clock.fastForward('30:00');await expect(page.locator('#tf-clock')).toHaveText('00:00');
+ expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')).backlog[0].done)).toBe(false);
+ await page.getByRole('button',{name:'Pausa Pomodoro',exact:true}).click();
+ await page.clock.fastForward('05:00');await page.getByRole('button',{name:'Riprendi focus'}).click();
+ await page.clock.fastForward('10:00');await page.getByRole('button',{name:'Pausa lunga'}).click();
+ await page.clock.fastForward('01:00:00');await page.reload();
+ await expect(page.locator('#tf-total')).toHaveText('45:00');
+ await page.getByRole('button',{name:'Riprendi',exact:true}).click();await expect(page.locator('#tf-clock')).toHaveText('15:00');
+ await page.clock.fastForward('10:00');await page.getByRole('button',{name:'Completa obiettivo'}).click();
+ let s=await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')));
+ expect(s.backlog[0].done).toBe(true);expect(s.taskRuns[0].focusMs).toBe(50*60000);expect(s.entries).toEqual([]);
+ await page.locator('[data-run] [data-tf-credit]').fill('40');await page.getByRole('button',{name:'Registra minuti'}).click();
+ s=await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')));
+ expect(s.entries.reduce((a,x)=>a+(x.end-x.start)/60000,0)).toBe(40);
+ expect(s.taskRuns[0].credited).toBe(true);
+ await page.reload();await expect(page.locator('[data-run]')).toHaveCount(0);
+});
