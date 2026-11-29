@@ -86,3 +86,24 @@ test('personal plan import feeds Da fare without duplicating tasks', async ({ pa
   await expect(page.getByText('Piano già importato; nessun duplicato', { exact: true })).toBeVisible();
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')).backlog.length)).toBe(1);
 });
+
+test('Voglio does not pollute home or Devo; moving an old task preserves it across reload',async({page})=>{
+ await bootWithBacklog(page,[{id:'optional',act:'bluerev',text:'Optional fixture',priority:'P1',done:false,at:1}]);
+ await page.getByRole('button',{name:'Sposta in Voglio',exact:true}).click();
+ await expect(page.locator('.todo-item')).toHaveCount(0);
+ await page.getByRole('button',{name:'Voglio',exact:true}).click();
+ await expect(page.locator('.todo-item')).toContainText('Optional fixture');
+ await page.locator('#q-text').fill('Another idea');
+ await page.getByRole('button',{name:'+ Aggiungi a Voglio',exact:true}).click();
+ await expect(page.locator('.todo-item')).toHaveCount(2);
+ await page.locator('#nav [data-tab=ora]').click();
+ await expect(page.locator('.home-checklist')).not.toContainText('Optional fixture');
+ await page.reload();await page.locator('#nav [data-tab=todos]').click();
+ await page.getByRole('button',{name:'Voglio',exact:true}).click();
+ await expect(page.locator('.todo-item')).toHaveCount(2);
+ await page.locator('[data-todo-id=optional]').getByRole('button',{name:'Sposta in Devo',exact:true}).click();
+ await page.getByRole('button',{name:'Devo',exact:true}).click();await expect(page.locator('.todo-item')).toContainText('Optional fixture');
+ const s=await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')));
+ expect(s.backlog[0].id).toBe('optional');expect(s.wants).toHaveLength(1);expect(s.entries).toEqual([]);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
