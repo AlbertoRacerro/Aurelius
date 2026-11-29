@@ -71,9 +71,13 @@ test('generic study block: one tap on the subject', async ({ page }) => {
 test('partial split: ATP 45 + POCI 30 + pausa 15, rest unaccounted', async ({ page }) => {
   await boot(page, T('13:20'));
   const card = page.locator('.card.alert', { hasText: '10:15–13:15' });
-  await card.getByRole('button', { name: 'Altro' }).click();
+  await card.getByRole('button', { name: 'Altro',exact:true }).click();
   const sheet = page.locator('#sheet');
-  await sheet.getByRole('button', { name: '+ ATP' }).click();
+  await expect(sheet.getByRole('button',{name:'+ ATP',exact:true})).toHaveCount(0);
+  await expect(sheet.getByRole('button',{name:'+ PSE B',exact:true})).toBeVisible();
+  await sheet.getByRole('button',{name:'Annulla'}).click();
+  // ATP is now a direct all-block choice on generic study blocks; use In parte to split.
+  await card.getByRole('button',{name:'In parte',exact:true}).click();
   await sheet.locator('.alloc').nth(0).locator('input').fill('45');
   await sheet.getByRole('button', { name: '+ POCI' }).click();
   await sheet.locator('.alloc').nth(1).locator('input').fill('30');
@@ -102,7 +106,7 @@ test('timer: start, pause, reload, resume, completes at planned length, confirm'
   await expect(page.locator('#tclock')).toHaveText('25:00');
   await page.clock.fastForward('10:00');
   await expect(page.locator('#tclock')).toHaveText('15:00');
-  await page.getByRole('button', { name: 'Pausa', exact: true }).click();
+  await page.locator('.timer').getByRole('button', { name: 'Pausa', exact: true }).click();
   await page.clock.fastForward('05:00');
   await page.reload();
   await expect(page.locator('#tclock')).toHaveText('15:00');
@@ -197,7 +201,9 @@ test('summer data is adopted as history and left untouched', async ({ page }) =>
 test('statistics: study vs plan, unaccounted is not wasted', async ({ page }) => {
   await boot(page, T('13:20'));
   await page.locator('.card.alert', { hasText: 'Lezione ATP' }).getByRole('button', { name: /Sì, tutto/ }).click();
-  await page.locator('.card.alert', { hasText: '10:15–13:15' }).getByRole('button', { name: 'CPPOM / Plants' }).click();
+  await page.locator('.card.alert', { hasText: '10:15–13:15' }).getByRole('button', { name: 'Altro',exact:true }).click();
+  await page.locator('#sheet').getByRole('button', { name: '+ CPPOM / Plants',exact:true }).click();
+  await page.locator('#sheet').getByRole('button', { name: 'Salva' }).click();
   await page.click('#nav [data-tab=altro]');
   await page.click('[data-act=open-stats]');
   await expect(page.locator('.kpi', { hasText: 'studio registrato' })).toContainText('3,0 h');
@@ -229,8 +235,10 @@ test('split editor: suggested remaining minutes can always be saved (no rounding
   await page.locator('[data-session]').getByRole('button', { name: 'Sì, giusto' }).click();
   await page.clock.fastForward('03:00:00');
   await page.reload();
-  await page.locator('.card.alert', { hasText: '10:15–13:15' }).getByRole('button', { name: 'Altro' }).click();
-  await page.locator('#sheet').getByRole('button', { name: '+ POCI' }).click();
+  await page.locator('.card.alert', { hasText: '10:15–13:15' }).getByRole('button', { name: 'In parte',exact:true }).click();
+  await page.locator('#sheet .alloc select').selectOption('poci');
+  const available=await page.locator('#sheet .alloc input').getAttribute('max');
+  await page.locator('#sheet .alloc input').fill(available);
   await page.locator('#sheet').getByRole('button', { name: 'Salva' }).click();
   await expect(page.locator('#sheet')).toBeHidden();
   const es = await entries(page);
@@ -243,4 +251,28 @@ test('a block in progress cannot be closed early', async ({ page }) => {
   await page.locator('.day button', { hasText: '10:15–13:15' }).click();
   await expect(page.locator('#sheet')).toContainText('potrai registrarlo allora');
   await expect(page.locator('#sheet').getByRole('button', { name: 'Sì, tutto' })).toHaveCount(0);
+});
+
+
+test('quick accounting shortcut prefills project time without changing the ledger until save', async ({ page }) => {
+  await boot(page, T('13:20'));
+  const card = page.locator('.card.alert', { hasText: '10:15–13:15' });
+  const button = card.locator('[data-act="acc-quick"][data-subj="bluerev-only"]');
+  await expect(button).toBeVisible();
+  const before = await entries(page);
+  await button.click();
+  const sheet = page.locator('#sheet');
+  await expect(sheet.locator('.alloc select')).toHaveValue('bluerev-only');
+  await expect(sheet.locator('.alloc input')).toHaveValue('180');
+  expect(await entries(page)).toEqual(before);
+  await sheet.getByRole('button', { name: 'Annulla' }).click();
+  expect(await entries(page)).toEqual(before);
+  await button.click();
+  await sheet.locator('.alloc input').fill('45');
+  await sheet.getByRole('button', { name: 'Salva' }).click();
+  await expect(card).toHaveCount(0);
+  expect(mins(await entries(page), 'bluerev-only')).toBe(45);
+  expect(mins(await entries(page), 'atp')).toBe(0);
+  await page.reload();
+  expect(mins(await entries(page), 'bluerev-only')).toBe(45);
 });

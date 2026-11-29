@@ -27,6 +27,15 @@ export const DEFAULT_ACTIVITIES = [
   { id: 'vita', name: 'Vita / amici', kind: 'life', study: false, color: '#C08A3E' },
   { id: 'spostamento', name: 'Spostamento', kind: 'other', study: false, color: '#9C9C9C' },
   { id: 'altro', name: 'Altro', kind: 'other', study: false, color: '#9C9C9C' },
+  // Separate new accounting from historical combined categories. Existing IDs and entries are unchanged.
+  { id: 'pausa-breve', name: 'Pausa', kind: 'break', study: false, color: '#A39E8F' },
+  { id: 'pasto', name: 'Pasto', kind: 'break', study: false, color: '#C08A3E' },
+  { id: 'bluerev-only', name: 'BlueRev', kind: 'project', study: false, color: '#2E6F78' },
+  { id: 'jarvis', name: 'JarvisOS', kind: 'project', study: false, color: '#396A82' },
+  { id: 'casa', name: 'Casa', kind: 'life', study: false, color: '#A58D69' },
+  { id: 'notizie', name: 'Notizie / social', kind: 'other', study: false, color: '#818B96' },
+  { id: 'ccre', name: 'CCRE', kind: 'study', study: true, color: '#765F43' },
+  { id: 'apc', name: 'APC', kind: 'study', study: true, color: '#626B91' },
 ];
 
 export const STUDY_SUBJECTS = ['atp', 'poci', 'cppom', 'pseb'];
