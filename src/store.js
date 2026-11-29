@@ -3,6 +3,7 @@
 // under 'aurelius.v1.snapshot', and stores its own state under 'aurelius.v2'. The legacy page in /legacy/
 // keeps working on the original key.
 
+import {validCampaignState} from './campaign.js';
 import {validTaskFocus,validTaskRuns} from './task-focus.js';
 import { validateNote, validateResult } from './inbox-contract.js';
 import { validateCatalog } from './ideas.js';
@@ -20,6 +21,7 @@ const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 /** Structural check before trusting stored or imported state: wrong shapes are treated as corruption. */
 export function sane(s) {
   if (!isObj(s) || !Array.isArray(s.entries)) return false;
+  if(!validCampaignState(s))return false;
   if(!validTaskFocus(s.taskFocus)||!validTaskRuns(s.taskRuns)||(s.timer&&s.taskFocus))return false;
   if ('personalInbox' in s) {
     const box=s.personalInbox;
