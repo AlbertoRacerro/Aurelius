@@ -130,6 +130,7 @@ export function emptyState() {
     taskFocus: null,      // independent objective timer, never inferred study time
     taskRuns: [],        // completed/paused objective attempts, separate from the ledger
     timer: null,         // { act, plannedMin, startedAt, segments:[{s,e}], pausedAt?, occ? }
+    campaigns: [],      // private campaign metadata, never public editorial content
     backlog: [],         // { id, act, text, done, at }
     importedPlans: [],   // IDs of local private plan patches applied; prevent duplicate imports
     targets: JSON.parse(JSON.stringify(DEFAULT_TARGETS)),
