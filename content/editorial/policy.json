@@ -552,12 +552,13 @@
     "Fonte e natura dell’adattamento brevemente in basis; niente metacommenti ripetuti nel corpo, scene inventate attribuite all’autore o pagine sostitutive di opere protette.",
     "Pensiero mattutino e Biblioteca: immersione comprensibile. Sciogliere passaggi enigmatici con parafrasi naturali e conseguenze concrete; morale chiara alla fine. Attribuire in basis i chiarimenti editoriali, senza presentarli come parole dell’autore. Niente commento scolastico o disclaimer ripetuti.",
     "Radar: appunti tecnici da scorrere e salvare in screenshot. Indicativamente 12–18 schede da 45–90 parole, senza quote rigide o riempitivi; titolo con nome/versione, chi/data/novità, 2–4 bullets con tecnica, distribuzione/costi, benchmark/requisiti e uso pertinente. Linguaggio tecnico corretto, niente tutorial introduttivi. Obiettivo 600–1400 parole, intervallo ammesso 500–2000; meno materiale verificato: reduced motivato.",
-    "Radar: AI e software, politica italiana/europea, economia e geopolitica, industria/energia ed eventi locali trascurati ma rilevanti e verificabili. Selezione per conseguenze concrete, non curiosità da engagement o affinità ideologica del lettore.",
+    "Radar: priorità indicativa 80–90% AI/software, open-weight locale, inferenza/offload/quantizzazione, agenti, tool use, memoria, hardware, AI scientifica e industriale; politica/economia/geopolitica solo per sviluppi materiali verificati. Nessun riempitivo.",
     "Anti-ripetizione: controllare fino a 30 giorni di edizioni e riserve per entità+evento/versione. Riprendere temi già trattati solo con un delta sostanziale, subito se importante; eventuale ritorno dopo 2–3 settimane solo con sviluppi utili. Cambiare titolo o fonte non crea una notizia nuova.",
     "Dati hardware: parametri totali/attivi distinti, file quantizzato diverso da memoria runtime e cache; fit, offload e velocità soltanto se documentabili. Progetti/fork/versioni citati come esempi sono piste da verificare, non fatti acquisiti.",
     "Pensiero: riferimento stilistico approvato il 21 ottobre: Tenere le redini non basta, con immersione, parafrasi comprensibili e morale motivata.",
-    "Radar: ricercare sempre anche politica italiana/europea e geopolitica, economia ed energia; ampliare il numero di notizie, non la verbosità delle schede. Nessuna quota rigida se manca materiale verificato.",
-    "Prima di usare ratings.json applicare feedback_baseline: giudizi storici esclusi, nuovi voti associati solo all’esatta versione valutata."
+    "Radar: consultare anche il feed urgente per deduplicare; riprendere una notizia soltanto con contesto o delta materiale. Nessuna quota rigida se manca materiale verificato.",
+    "Prima di usare ratings.json applicare feedback_baseline: giudizi storici esclusi, nuovi voti associati solo all’esatta versione valutata.",
+    "Aggiornamento 29 novembre: filosofia moderna e naturale, significato concreto prima della retorica, responsabilità senza colpa, rispetto del riposo e degli affetti; distinguere adattamento da citazione."
   ],
   "feedback_baseline": {
     "schema": 1,

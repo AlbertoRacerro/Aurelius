@@ -107,10 +107,17 @@ test('a timer inside a block is not double counted when the block is confirmed',
   T.stop(s, at(MON, 11, 0));
   assert.equal(L.availableMinutes(s, occ, at(MON, 12, 15)), 75);
   L.confirmAll(s, occ, at(MON, 12, 15), 'atp');
+  const pending = summarize(s, MON, MON, at(MON, 12, 20));
+  assert.equal(pending.actualBy.poci, undefined);
+  assert.equal(pending.actualBy.atp, 75);
+  assert.equal(pending.actualStudy, 75);
+  assert.equal(pending.pendingStudy, 45);
+  T.settleSession(s, s.entries.find(e => e.unconfirmed).session);
   const sum = summarize(s, MON, MON, at(MON, 12, 20));
   assert.equal(sum.actualBy.poci, 45);
   assert.equal(sum.actualBy.atp, 75);
   assert.equal(sum.actualStudy, 120);
+  assert.equal(sum.pendingStudy, 0);
 });
 
 test('partial split allocates minutes, leaves the rest unaccounted, rejects over-allocation', () => {
@@ -355,4 +362,12 @@ test('activity additions preserve historical combined IDs, minutes and custom na
  const result=summarize(migrated,MON,MON,at(MON,14));
  assert.equal(result.actualBy.pausa,15);assert.equal(result.actualBy.bluerev,60);
  assert.equal(result.actualBy.jarvis,undefined);assert.equal(result.actualBy.pasto,undefined);
+});
+
+
+test('pending timer is not confirmed study and cannot shadow an older confirmed entry',()=>{
+ const s=plain();s.entries.push({id:'a',start:at(MON,9),end:at(MON,9,10),act:'poci',src:'manual',at:1});
+ T.start(s,'atp',25,at(MON,9));const r=T.stop(s,at(MON,9,25));
+ const pending=summarize(s,MON,MON,at(MON,10));assert.equal(pending.actualStudy,10);assert.equal(pending.actualBy.poci,10);assert.equal(pending.pendingStudy,15);
+ T.settleSession(s,r[0].session);const done=summarize(s,MON,MON,at(MON,10));assert.equal(done.actualStudy,25);assert.equal(done.pendingStudy,0);
 });
