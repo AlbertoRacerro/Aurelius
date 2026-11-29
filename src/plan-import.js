@@ -1,7 +1,7 @@
 // A personal plan patch is imported locally, not stored in the public GitHub repository.
 // Apply it atomically: never overwrite ledger entries, user-edited blocks, or an already-imported plan.
 import { dayPlan, validateBlocks, occurrences, occurrencesBetween } from './schedule.js';
-import {addDays,partsAt,parseHM} from './time.js';
+import {addDays,partsAt,parseHM,instantOf} from './time.js';
 import {validateCampaign,validateObjective,validateCampaignState,replanCampaigns} from './campaign.js';
 
 const ID = /^[A-Za-z0-9_-]{1,80}$/;
@@ -77,7 +77,7 @@ const array=(x,max)=>Array.isArray(x)&&x.length<=max;
 const only=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>keys.includes(k));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 function applyCampaignPatch(current,plan,now){
- assert(only(plan,['format','version','id','campaigns','objectives','moves','days'])&&plan.format==='aurelius-plan-patch'&&ID.test(plan.id||''),'Formato piano non valido');
+ assert(only(plan,['format','version','id','campaigns','objectives','moves','days'])&&plan.format==='aurelius-plan-patch'&&typeof plan.id==='string'&&ID.test(plan.id),'Formato piano non valido');
  assert(Number.isSafeInteger(now)&&now>0,'Orario non valido');
  const applied=current.importedPlans||[];
  if(applied.includes(plan.id))return {state:current,alreadyApplied:true};
@@ -104,7 +104,7 @@ function applyCampaignPatch(current,plan,now){
   next.backlog.push({...t,priority:'P1',done:false,at:now});backlogAdded++;
  }
  for(const m of moves){
-  assert(only(m,['id','expectedScheduledDate','scheduledDate','lockedDate'])&&ID.test(m.id||'')&&typeof m.lockedDate==='boolean'&&(m.scheduledDate===null||exactDate(m.scheduledDate)),'Rinvio non valido');
+  assert(only(m,['id','expectedScheduledDate','scheduledDate','lockedDate'])&&typeof m.id==='string'&&ID.test(m.id)&&typeof m.lockedDate==='boolean'&&(m.scheduledDate===null||exactDate(m.scheduledDate)),'Rinvio non valido');
   const t=next.backlog.find(x=>x.id===m.id&&x.campaignId);
   assert(t&&!t.done&&next.taskFocus?.taskId!==t.id&&!seenTasks.has(t.id)&&m.expectedScheduledDate===t.scheduledDate,'Obiettivo già completato, in corso o cambiato');
   const c=next.campaigns.find(x=>x.id===t.campaignId);
@@ -118,9 +118,11 @@ function applyCampaignPatch(current,plan,now){
   assert(same(old,change.expectedBlocks),'Conflitto: giornata cambiata; ricarica il piano');
   const ids=new Set();
   for(const b of change.blocks){
-   assert(only(b,['id','start','end','act','note','provisional','source','context','fixed'])&&ID.test(b.id||'')&&!ids.has(b.id)&&HM.test(b.start||'')&&HM.test(b.end||'')&&known.has(b.act)&&(!b.note||typeof b.note==='string'&&b.note.length<=300)&&(!b.source||typeof b.source==='string'&&b.source.length<=80)&&(!b.context||b.context==='shopping')&&(b.fixed===undefined||typeof b.fixed==='boolean')&&(b.provisional===undefined||typeof b.provisional==='boolean'),'Blocco non valido');
+   assert(only(b,['id','start','end','act','note','provisional','source','context','fixed'])&&typeof b.id==='string'&&ID.test(b.id)&&!ids.has(b.id)&&HM.test(b.start||'')&&HM.test(b.end||'')&&known.has(b.act)&&(b.note===undefined||typeof b.note==='string'&&b.note.length<=300)&&(b.source===undefined||typeof b.source==='string'&&b.source.length<=80)&&(b.context===undefined||b.context===''||b.context==='shopping')&&(b.fixed===undefined||typeof b.fixed==='boolean')&&(b.provisional===undefined||typeof b.provisional==='boolean'),'Blocco non valido');
    ids.add(b.id);
-   assert(parseHM(b.end)>parseHM(b.start)||old.some(x=>same(x,b)),'Nuovi blocchi a cavallo di mezzanotte non consentiti');
+   const unchanged=old.some(x=>same(x,b));
+   assert(parseHM(b.end)>parseHM(b.start)||unchanged,'Nuovi blocchi a cavallo di mezzanotte non consentiti');
+   assert(unchanged||instantOf(change.date,parseHM(b.start),next.settings.tz)>now,'Non si possono aggiungere blocchi nel passato');
   }
   for(const o of occurrences(next,change.date)){
    const recorded=next.accounts?.[o.id]||next.entries.some(e=>e.occ===o.id);
@@ -129,7 +131,7 @@ function applyCampaignPatch(current,plan,now){
   const normalized=validateBlocks(change.blocks);assert(normalized.errors.length===0,'Sovrapposizione: '+normalized.errors.join('; '));
   next.dateOverrides[change.date]=normalized.blocks;
   const near=occurrencesBetween(next,addDays(change.date,-1),addDays(change.date,1)).sort((a,b)=>a.startMs-b.startMs);
-  for(let i=1;i<near.length;i++){const a=near[i-1],b=near[i];if(a.date===change.date||b.date===change.date)assert(a.endMs<=b.startMs,'Sovrapposizione con blocco a cavallo di mezzanotte');}
+  for(const a of near.filter(o=>o.date===change.date))for(const b of near)if(a!==b)assert(a.endMs<=b.startMs||b.endMs<=a.startMs,'Sovrapposizione con blocco a cavallo di mezzanotte');
  }
  validateCampaignState(next);
  replanCampaigns(next,now);
