@@ -1,4 +1,6 @@
 import {validateSnapshot,planningContext,digest,validateSuggestions,eligibleSuggestion,MAX_SNAPSHOT_BYTES} from '../../src/private-sync-contract.js';
+import {validateRemotePlan,checkRemoteBase,applyRemotePlan} from '../../src/remote-plan-contract.js';
+import {CLIENT_ID} from '../../src/private-sync-contract.js';
 import {partsAt,instantOf,addDays} from '../../src/time.js';
 import {b64uEncode} from './webpush.js';
 const TARGET='AlbertoRacerro/-Aurelius-Personal';
@@ -11,7 +13,7 @@ export async function privateGitHub(env,fetchImpl=fetch){
  const request=async(path,init={})=>{const r=await fetchImpl(base+path,{...init,headers:{authorization:'Bearer '+env.GITHUB_PERSONAL_TOKEN,accept:'application/vnd.github+json','content-type':'application/json','user-agent':'Aurelius-Private'},redirect:'manual',signal:AbortSignal.timeout(10000)});if(r.status>=300&&r.status<400){await r.body?.cancel();throw Error('redirect rejected');}const text=await r.text();if(text.length>1800000)throw Error('response limit');return {status:r.status,ok:r.ok,data:r.ok?JSON.parse(text):null};};
  const meta=await request('');if(!meta.ok||meta.data.private!==true)throw Error('private repository unavailable');return request;
 }
-async function readBody(req){const reader=req.body?.getReader();if(!reader)throw Error();let size=0,chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX_SNAPSHOT_BYTES+2000)throw Error();chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}const bytes=new Uint8Array(size);let n=0;for(const c of chunks){bytes.set(c,n);n+=c.length;}return JSON.parse(new TextDecoder().decode(bytes));}
+async function readBody(req,limit=MAX_SNAPSHOT_BYTES+2000){const reader=req.body?.getReader();if(!reader)throw Error();let size=0,chunks=[];try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>limit)throw Error();chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}const bytes=new Uint8Array(size);let n=0;for(const c of chunks){bytes.set(c,n);n+=c.length;}return JSON.parse(new TextDecoder().decode(bytes));}
 export async function snapshotRequest(req,env,fetchImpl=fetch,now=Date.now()){
  if(!/^[A-Za-z0-9_-]{32,128}$/.test(env.PERSONAL_TOKEN||'')||env.PERSONAL_REPO!==TARGET||!env.GITHUB_PERSONAL_TOKEN)return {status:503,body:{error:'Copia privata non ancora configurata'}};
  if(!equal(req.headers.get('authorization')||'','Bearer '+env.PERSONAL_TOKEN))return {status:401,body:{error:'Codice personale non valido'}};
@@ -86,4 +88,40 @@ export async function pausePrivate(req,env,now=Date.now()){
   await env.DB.prepare("UPDATE private_clients SET context_hash='disabled',device='',revision=MAX(revision+1,?) WHERE client=?").bind(now+1,body.client_id).run();
   return {status:200,body:{paused:true}};
  }catch{return {status:503,body:{error:'Sospensione remota non confermata; riprova con rete disponibile'}};}
+}
+
+/** Read-only delivery. Requires both personal credentials and the push device bound to the latest copy. */
+export async function remotePlanRequest(req,env,fetchImpl=fetch,now=Date.now()){
+ const result=(status,body)=>({status,body});
+ if(!/^[A-Za-z0-9_-]{32,128}$/.test(env.PERSONAL_TOKEN||'')||env.PERSONAL_REPO!==TARGET||!env.GITHUB_PERSONAL_TOKEN)return result(503,{error:'Piani remoti non configurati'});
+ if(!equal(req.headers.get('authorization')||'','Bearer '+env.PERSONAL_TOKEN))return result(401,{error:'Codice personale non valido'});
+ if(req.method!=='POST')return result(405,{error:'Metodo non valido'});
+ let body;
+ try{
+  body=await readBody(req,2048);
+  if(!body||Object.keys(body).some(k=>!['client_id','device_token'].includes(k))||typeof body.client_id!=='string'||!CLIENT_ID.test(body.client_id)||typeof body.device_token!=='string'||!/^[A-Za-z0-9_-]{20,100}$/.test(body.device_token))throw Error();
+ }catch{return result(400,{error:'Dispositivo non valido'});}
+ try{
+  const bucket=Math.floor(now/60000),count=await env.DB.prepare('INSERT INTO personal_limits(bucket,count) VALUES (?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1 RETURNING count').bind(bucket).first();
+  if(count.count>30)return result(429,{error:'Riprova fra un minuto'});
+  const hash=b64uEncode(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body.device_token))));
+  const dev=await env.DB.prepare('SELECT id FROM devices WHERE token_hash=?').bind(hash).first();
+  const client=await env.DB.prepare('SELECT * FROM private_clients WHERE client=?').bind(body.client_id).first();
+  if(!dev||!client||client.device!==dev.id||client.context_hash==='disabled')return result(403,{error:'Dispositivo non collegato alla copia privata'});
+  const gh=await privateGitHub(env,fetchImpl);
+  const remote=await gh('/contents/planning/updates/'+body.client_id+'.json?ref=main');
+  if(remote.status===404)return result(200,{status:'none'});
+  if(!remote.ok)throw Error();
+  const doc=decode(remote.data);
+  const source=await gh('/contents/state/'+body.client_id+'.json?ref=main');
+  if(!source.ok)throw Error();
+  const base=validateSnapshot(decode(source.data),now);
+  if(source.data.sha!==client.sha||base.client_id!==body.client_id||base.revision!==client.revision||base.context_hash!==client.context_hash)return result(200,{status:'stale'});
+  const context=planningContext(base.state,base.captured_at);
+  if(await digest(context)!==base.context_hash||await digest({state:base.state,preferences:base.preferences,context,notifications_enabled:base.notifications_enabled})!==base.data_hash)return result(200,{status:'stale'});
+  if(base.state.settings.remotePlans!==true||base.state.settings.privateSync===false)return result(200,{status:'none'});
+  if(typeof doc?.update_id==='string'&&(base.state.importedPlans||[]).includes(doc.update_id))return result(200,{status:'none'});
+  try{validateRemotePlan(doc,now);checkRemoteBase(doc,base);applyRemotePlan(base.state,doc,now);}catch{return result(200,{status:'stale'});}
+  return result(200,{status:'ready',update:doc});
+ }catch{return result(503,{error:'Piano remoto non verificabile; dati locali intatti'});}
 }
