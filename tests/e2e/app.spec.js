@@ -244,3 +244,27 @@ test('a block in progress cannot be closed early', async ({ page }) => {
   await expect(page.locator('#sheet')).toContainText('potrai registrarlo allora');
   await expect(page.locator('#sheet').getByRole('button', { name: 'Sì, tutto' })).toHaveCount(0);
 });
+
+
+test('quick accounting shortcut prefills project time without changing the ledger until save', async ({ page }) => {
+  await boot(page, T('13:20'));
+  const card = page.locator('.card.alert', { hasText: '10:15–13:15' });
+  const button = card.locator('[data-act="acc-quick"][data-subj="bluerev"]');
+  await expect(button).toBeVisible();
+  const before = await entries(page);
+  await button.click();
+  const sheet = page.locator('#sheet');
+  await expect(sheet.locator('.alloc select')).toHaveValue('bluerev');
+  await expect(sheet.locator('.alloc input')).toHaveValue('180');
+  expect(await entries(page)).toEqual(before);
+  await sheet.getByRole('button', { name: 'Annulla' }).click();
+  expect(await entries(page)).toEqual(before);
+  await button.click();
+  await sheet.locator('.alloc input').fill('45');
+  await sheet.getByRole('button', { name: 'Salva' }).click();
+  await expect(card).toHaveCount(0);
+  expect(mins(await entries(page), 'bluerev')).toBe(45);
+  expect(mins(await entries(page), 'atp')).toBe(0);
+  await page.reload();
+  expect(mins(await entries(page), 'bluerev')).toBe(45);
+});
