@@ -1210,7 +1210,13 @@ function tick() {
 
 document.addEventListener('click', (ev) => {
   const tab = ev.target.closest('#nav button');
-  if (tab) { ui.tab = tab.dataset.tab; location.hash = ui.tab; render(); window.scrollTo(0, 0); return; }
+  if (tab) {
+    // One render per navigation: changing the hash already dispatches the route handler.
+    // Do not replace file inputs or other controls a second time after navigation.
+    if (location.hash === '#' + tab.dataset.tab) { ui.tab = tab.dataset.tab; render(); window.scrollTo(0, 0); }
+    else location.hash = tab.dataset.tab;
+    return;
+  }
   if (ev.target.id === 'sheet') { closeSheet(); return; }
   const el = ev.target.closest('[data-act]');
   if (!el || el.tagName === 'INPUT') return;
