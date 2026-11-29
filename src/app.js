@@ -221,8 +221,8 @@ function viewNow() {
       <div class="when">${next ? `Prossimo blocco tra ${until(next.startMs - t)}` : 'Nessun blocco nei prossimi giorni'}</div></div>`);
   }
   const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>!x.done&&(!x.due||x.due<=today())||x.done&&partsAt(x.completedAt||0,tz()).date===today());
-  // Keep the existing priority order within each group; today's study work precedes other open tasks.
-  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study));
+  // Explicitly urgent tasks remain first; otherwise foreground today's study without changing stored priority.
+  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study));
   out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<label class="todo-item${x.done?' is-done':''}"><span class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}</span></span></label>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
   if (next) {
     const nd = partsAt(next.startMs, tz()).date;
