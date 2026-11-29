@@ -8,7 +8,7 @@ import { uid } from './ledger.js';
 const MIN = 60000;
 
 export function start(state, act, plannedMin, now, occ = null) {
-  if (state.timer) throw new Error('C\'è già un timer in corso');
+  if (state.timer || state.taskFocus) throw new Error('C\'è già un timer in corso');
   state.timer = { id: uid('t'), act, plannedMin, startedAt: now, segments: [], since: now, occ };
   return state.timer;
 }
