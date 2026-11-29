@@ -17,3 +17,8 @@ test('chat URL rejects shares, lookalikes, credentials and arbitrary origins',()
 test('shutdown reminder opens evening route without changing configured time',()=>{
  const s=emptyState(),items=reminderItems(s,at,'https://example.test/');const r=items.find(x=>x.title==='Chiudi il lavoro');assert.equal(r.url,'https://example.test/#chiusura');assert.equal(r.at,Date.parse('2026-10-19T21:45:00+02:00'));
 });
+
+test('pending overlapping timer never hides confirmed study in evening summary',()=>{
+ const s=emptyState();s.entries=[{id:'confirmed',act:'atp',start:at-3600000,end:at,at:1},{id:'pending',act:'poci',start:at-1800000,end:at,at:2,unconfirmed:true}];
+ assert.equal(eveningSummary(s,at).minutes,60);
+});

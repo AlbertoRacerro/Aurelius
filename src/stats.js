@@ -32,7 +32,12 @@ export function summarize(state, fromDate, toDate, now) {
   // The previous day is included for blocks that run past midnight into the range.
   const occs = occurrencesBetween(state, addDays(fromDate, -1), toDate).filter((o) => o.startMs < to && o.endMs > from);
   const clip = (o) => ({ s: Math.max(o.startMs, from), e: Math.min(o.endMs, to) });
-  const segs = effective(state, from, Math.min(to, Math.max(now, from)));
+  const cutoff = Math.min(to, Math.max(now, from));
+  // Pending timer measurements must never shadow confirmed intervals in study statistics.
+  const segs = effective({...state,entries:state.entries.filter(e=>!e.unconfirmed)}, from, cutoff);
+  const pendingSegs=effective({...state,entries:state.entries.filter(e=>e.unconfirmed)},from,cutoff);
+  const coveredConfirmed=segs.map(e=>({s:e.s,e:e.e}));
+  const pendingStudy=pendingSegs.filter(e=>A[e.act]?.study).reduce((n,e)=>n+gaps(coveredConfirmed,e.s,e.e).reduce((m,g)=>m+(g.e-g.s)/MIN,0),0);
 
   const plannedBy = {}, actualBy = {}, daily = {};
   let plannedStudy = 0, actualStudy = 0, breaks = 0, plannedEnded = 0;
@@ -57,7 +62,7 @@ export function summarize(state, fromDate, toDate, now) {
   // Time before tracking started is neither recorded nor "unaccounted".
   const since = state.settings.trackFrom || 0;
   const endedWindows = union(occs.map(clip).map((c) => ({ s: Math.max(c.s, since), e: Math.min(c.e, now) })));
-  const covered = segs.map((x) => ({ s: x.s, e: x.e }));
+  const covered = [...segs,...pendingSegs].map((x) => ({ s: x.s, e: x.e }));
   let unaccounted = 0;
   for (const w of endedWindows) unaccounted += gaps(covered, w.s, w.e).reduce((n, g) => n + (g.e - g.s), 0) / MIN;
 
@@ -65,7 +70,7 @@ export function summarize(state, fromDate, toDate, now) {
   // Same rule as the Now screen: ended, not accounted, and not already covered by other entries.
   const pendingCount = pending(state, occs.filter((o) => o.endMs <= to), now).length;
   return { fromDate, toDate, plannedBy, actualBy, plannedStudy, actualStudy, breaks, unaccounted, plannedEnded,
-    daily, gymSessions: gymDays.size, pendingCount };
+    daily, gymSessions: gymDays.size, pendingCount, pendingStudy };
 }
 
 export function weekSummary(state, date, now) {
@@ -93,7 +98,8 @@ export function weeklyReview(state, date, now) {
     .map(([id, p]) => ({ id, name: A[id]?.name || id, planned: p, actual: w.actualBy[id] || 0 }))
     .filter((x) => x.actual < x.planned);
   const backlogOpen = state.backlog.filter((x) => !x.done);
-  return { ...w, target: targetStatus(state, w.actualStudy), subjects, behind, backlogOpen,
+  const weekComplete=now>=instantOf(addDays(w.toDate,1),0,state.settings.tz);
+  return { ...w, target: targetStatus(state, w.actualStudy), subjects, behind:weekComplete?behind:[], weekComplete, backlogOpen,
     gymTarget: state.targets.gymPerWeek };
 }
 

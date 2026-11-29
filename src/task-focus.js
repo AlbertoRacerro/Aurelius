@@ -6,10 +6,11 @@ const MIN=60000, MAX_RUN=6*60*MIN;
 const phases=['focus','break','paused'];
 const num=x=>Number.isSafeInteger(x)&&x>=0;
 const duration=x=>Number.isInteger(x)&&x>=1&&x<=120;
+const estimate=x=>x===undefined||(x&&Number.isInteger(x.minutes)&&x.minutes>=1&&x.minutes<=720&&id(x.campaignId)&&['coverage','recall','application','exam-ready'].includes(x.stage));
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x);
 export function validTaskFocus(t){
  if(t===null||t===undefined)return true;
- return !!t&&id(t.id)&&id(t.taskId)&&id(t.act)&&num(t.startedAt)&&num(t.phaseAt)&&t.phaseAt>=t.startedAt&&phases.includes(t.phase)&&duration(t.focusMin)&&duration(t.breakMin)&&num(t.phaseProgressMs)&&['focus','break'].includes(t.resumePhase)&&Array.isArray(t.segments)&&t.segments.length<=500&&t.segments.every((x,i)=>x&&['focus','break'].includes(x.kind)&&num(x.s)&&num(x.e)&&x.s>=t.startedAt&&x.e>x.s&&x.e<=t.phaseAt&&(!i||x.s>=t.segments[i-1].e));
+ return !!t&&id(t.id)&&id(t.taskId)&&id(t.act)&&num(t.startedAt)&&num(t.phaseAt)&&t.phaseAt>=t.startedAt&&phases.includes(t.phase)&&duration(t.focusMin)&&duration(t.breakMin)&&estimate(t.estimateAtStart)&&num(t.phaseProgressMs)&&['focus','break'].includes(t.resumePhase)&&Array.isArray(t.segments)&&t.segments.length<=500&&t.segments.every((x,i)=>x&&['focus','break'].includes(x.kind)&&num(x.s)&&num(x.e)&&x.s>=t.startedAt&&x.e>x.s&&x.e<=t.phaseAt&&(!i||x.s>=t.segments[i-1].e));
 }
 export function stale(t,now,tz='Europe/Rome'){
  return !num(now)||now<t.phaseAt||(t.phase!=='paused'&&(now-t.phaseAt>MAX_RUN||partsAt(now,tz).date!==partsAt(t.phaseAt,tz).date));
@@ -26,6 +27,8 @@ export function startTask(state,taskId,now,{focusMin=25,breakMin=5}={}){
  if(!task||task.done||!id(task.id)||!id(task.act)||!state.activities.some(a=>a.id===task.act))throw Error('Obiettivo non disponibile');
  if(!num(now)||!duration(focusMin)||!duration(breakMin))throw Error('Durata non valida');
  state.taskFocus={id:uid('tf'),taskId:task.id,act:task.act,startedAt:now,phase:'focus',phaseAt:now,focusMin,breakMin,phaseProgressMs:0,resumePhase:'focus',segments:[]};
+ const baseline={minutes:task.estimatedMinutes,campaignId:task.campaignId,stage:task.stage};
+ if(estimate(baseline))state.taskFocus.estimateAtStart=baseline;
  return state.taskFocus;
 }
 function closePhase(t,at){
@@ -60,6 +63,7 @@ export function finishTask(state,now,{complete=false,confirmedEnd=null}={}){
  const copy=structuredClone(t);closePhase(copy,end);
  const times=clocks({...copy,phase:'paused'},end);
  const run={id:t.id,taskId:t.taskId,act:t.act,startedAt:t.startedAt,endedAt:end,segments:copy.segments,...times,completed:!!complete,credited:false};
+ if(t.estimateAtStart)run.estimateAtStart=structuredClone(t.estimateAtStart);
  state.taskRuns||=[];
  if(state.taskRuns.length>=2000)throw Error('Archivio timer pieno: esporta un backup');
  if(state.taskRuns.some(x=>x.id===run.id))throw Error('Sessione già salvata');
@@ -89,7 +93,7 @@ export function validTaskRuns(runs){
  if(!Array.isArray(runs)||runs.length>2000)return false;
  const seen=new Set();
  return runs.every(r=>{
-  if(!r||!id(r.id)||seen.has(r.id)||!id(r.taskId)||!id(r.act)||!num(r.startedAt)||!num(r.endedAt)||r.endedAt<r.startedAt||typeof r.completed!=='boolean'||typeof r.credited!=='boolean'||!Array.isArray(r.segments)||r.segments.length>500)return false;
+  if(!r||!id(r.id)||seen.has(r.id)||!id(r.taskId)||!id(r.act)||!num(r.startedAt)||!num(r.endedAt)||r.endedAt<r.startedAt||typeof r.completed!=='boolean'||typeof r.credited!=='boolean'||!estimate(r.estimateAtStart)||!Array.isArray(r.segments)||r.segments.length>500)return false;
   seen.add(r.id);
   if(!r.segments.every((x,i)=>x&&['focus','break'].includes(x.kind)&&num(x.s)&&num(x.e)&&x.s>=r.startedAt&&x.e>x.s&&x.e<=r.endedAt&&(!i||x.s>=r.segments[i-1].e)))return false;
   const times=clocks({segments:r.segments,phase:'paused'},r.endedAt);
