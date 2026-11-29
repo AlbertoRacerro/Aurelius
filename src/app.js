@@ -267,7 +267,7 @@ function viewNow() {
   out.push(renderCareContext(today(), state.settings.carePresence, state.settings.careDays || [],
     loadRelationship(localStorage), esc));
   const morning=occs.filter(o=>o.act==='routine'&&o.startMin<720);
-  if(morning.length&&t>=morning[0].startMs-20*MIN&&t<=morning.at(-1).endMs+60*MIN)out.push(`<div class="card soft morning-routine"><b>Routine mattutina · ${esc(morning[0].block.start)}–${esc(morning.at(-1).block.end)}</b>${morning.map(o=>`<div class="small">${esc(o.block.start)} · ${esc(o.block.note||actName(o.act))}</div>`).join('')}</div>`);
+  if(morning.length&&t>=morning[0].startMs-20*MIN&&t<=morning.at(-1).endMs+60*MIN)out.push(`<div class="card soft morning-routine"><b>Routine mattutina · ${esc(morning[0].block.start)}–${esc(morning.at(-1).block.end)}</b>${morning.map(o=>`<div class="small">${esc(o.block.start)} · ${esc(o.block.note||actName(o.act))}</div>`).join('')}<div class="small">Acqua e luce · Igiene · Vestirsi · Colazione se prevista · Preparare il materiale.</div></div>`);
 
   // Unsettled focus sessions first, then blocks awaiting accounting.
   for (const s of T.unconfirmedSessions(state)) {
@@ -431,7 +431,7 @@ function viewPlan() {
     for (const o of occs) {
       out.push(`<li><span class="t">${esc(o.block.start)}–${esc(o.block.end)}</span>${sw(o.act)}<span class="grow">${esc(actName(o.act))}
         ${o.block.provisional ? '<span class="tag warn">provv.</span>' : ''}${o.block.note ? `<div class="mut small">${esc(o.block.note)}</div>` : ''}
-        ${o.act === 'routine' ? '<details class="mut small"><summary>Cosa fare (6:00–6:20)</summary>Acqua e luce · Igiene · Vestirsi · Colazione se prevista · Preparare il materiale per lo studio o le lezioni.</details>' : ''}</span></li>`);
+        ${o.act === 'routine' ? `<details class="mut small"><summary>Cosa fare (${esc(o.block.start.replace(/^0/,''))}–${esc(o.block.end.replace(/^0/,''))})</summary>Acqua e luce · Igiene · Vestirsi · Colazione se prevista · Preparare il materiale per lo studio o le lezioni.</details>` : ''}</span></li>`);
     }
     out.push(`</ul>`);
   }
