@@ -257,3 +257,5 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .task-focus input{background:#191919;color:#fff;border:1px solid #555}
 .home-checklist .todo-item{display:flex;align-items:center;gap:8px}
 .home-checklist .todo-main{flex:1;min-width:0}
+
+.todo-full .todo-item{flex-direction:column;align-items:stretch}.todo-full .todo-main{width:100%}.todo-full .btns{flex-wrap:wrap;justify-content:flex-end}.todo-full .todo-text{overflow-wrap:anywhere}
