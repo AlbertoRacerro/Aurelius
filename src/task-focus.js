@@ -8,7 +8,7 @@ const duration=x=>Number.isInteger(x)&&x>=1&&x<=120;
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x);
 export function validTaskFocus(t){
  if(t===null||t===undefined)return true;
- return !!t&&id(t.id)&&id(t.taskId)&&id(t.act)&&num(t.startedAt)&&num(t.phaseAt)&&t.phaseAt>=t.startedAt&&phases.includes(t.phase)&&duration(t.focusMin)&&duration(t.breakMin)&&Array.isArray(t.segments)&&t.segments.length<=500&&t.segments.every((x,i)=>x&&['focus','break'].includes(x.kind)&&num(x.s)&&num(x.e)&&x.s>=t.startedAt&&x.e>x.s&&x.e<=t.phaseAt&&(!i||x.s>=t.segments[i-1].e));
+ return !!t&&id(t.id)&&id(t.taskId)&&id(t.act)&&num(t.startedAt)&&num(t.phaseAt)&&t.phaseAt>=t.startedAt&&phases.includes(t.phase)&&duration(t.focusMin)&&duration(t.breakMin)&&num(t.phaseProgressMs)&&['focus','break'].includes(t.resumePhase)&&Array.isArray(t.segments)&&t.segments.length<=500&&t.segments.every((x,i)=>x&&['focus','break'].includes(x.kind)&&num(x.s)&&num(x.e)&&x.s>=t.startedAt&&x.e>x.s&&x.e<=t.phaseAt&&(!i||x.s>=t.segments[i-1].e));
 }
 export function stale(t,now,tz='Europe/Rome'){
  return !num(now)||now<t.phaseAt||(t.phase!=='paused'&&(now-t.phaseAt>MAX_RUN||partsAt(now,tz).date!==partsAt(t.phaseAt,tz).date));
@@ -17,14 +17,14 @@ export function clocks(t,now){
  const segments=t.segments.slice();
  if(t.phase!=='paused'&&now>t.phaseAt)segments.push({kind:t.phase,s:t.phaseAt,e:now});
  const sum=kind=>segments.filter(x=>x.kind===kind).reduce((a,x)=>a+x.e-x.s,0);
- return {focusMs:sum('focus'),breakMs:sum('break'),elapsedMs:sum('focus')+sum('break'),leftMs:t.phase==='paused'?0:Math.max(0,(t.phase==='focus'?t.focusMin:t.breakMin)*MIN-Math.max(0,now-t.phaseAt))};
+ return {focusMs:sum('focus'),breakMs:sum('break'),elapsedMs:sum('focus')+sum('break'),leftMs:t.phase==='paused'?0:Math.max(0,(t.phase==='focus'?t.focusMin:t.breakMin)*MIN-t.phaseProgressMs-Math.max(0,now-t.phaseAt))};
 }
 export function startTask(state,taskId,now,{focusMin=25,breakMin=5}={}){
  if(state.timer||state.taskFocus)throw Error('C’è già un timer in corso');
  const task=state.backlog.find(x=>x.id===taskId&&!x.done);
  if(!task||!id(task.id)||!id(task.act)||!state.activities.some(a=>a.id===task.act))throw Error('Obiettivo non disponibile');
  if(!num(now)||!duration(focusMin)||!duration(breakMin))throw Error('Durata non valida');
- state.taskFocus={id:uid('tf'),taskId:task.id,act:task.act,startedAt:now,phase:'focus',phaseAt:now,focusMin,breakMin,segments:[]};
+ state.taskFocus={id:uid('tf'),taskId:task.id,act:task.act,startedAt:now,phase:'focus',phaseAt:now,focusMin,breakMin,phaseProgressMs:0,resumePhase:'focus',segments:[]};
  return state.taskFocus;
 }
 function closePhase(t,at){
@@ -39,7 +39,11 @@ export function changePhase(state,phase,now){
  if(!t||!phases.includes(phase)||!num(now))throw Error('Timer non valido');
  if(t.phase===phase)return;
  if(stale(t,now,state.settings.tz))throw Error('Timer da recuperare prima di proseguire');
- closePhase(t,now);t.phase=phase;t.phaseAt=now;
+ const previous=t.phase;
+ closePhase(t,now);
+ if(phase==='paused'){t.phaseProgressMs+=now-t.phaseAt;t.resumePhase=previous;}
+ else if(previous!=='paused'||phase!==t.resumePhase){t.phaseProgressMs=0;t.resumePhase=phase;}
+ t.phase=phase;t.phaseAt=now;
 }
 // A forgotten running phase is never recorded automatically: discard it or finish it at a confirmed instant.
 export function finishTask(state,now,{complete=false,confirmedEnd=null}={}){
