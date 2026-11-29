@@ -11,7 +11,7 @@ export function chatUrl(value){
 export function eveningSummary(state,now=Date.now()){
  const tz=state.settings.tz,date=partsAt(now,tz).date,start=instantOf(date,0,tz);
  const subjects=new Set(state.activities.filter(a=>a.study===true).map(a=>a.id));
- const minutes=effective(state,start,now).filter(e=>subjects.has(e.act)&&!e.entry?.unconfirmed).reduce((sum,e)=>sum+(e.e-e.s)/60000,0);
+ const minutes=effective({...state,entries:state.entries.filter(e=>!e.unconfirmed)},start,now).filter(e=>subjects.has(e.act)).reduce((sum,e)=>sum+(e.e-e.s)/60000,0);
  const tasks=(state.backlog||[]).filter(t=>t.campaignId&&(state.campaigns||[]).some(c=>c.id===t.campaignId&&c.active));
  const completed=tasks.filter(t=>t.done&&Number.isFinite(t.completedAt)&&t.completedAt>=start&&t.completedAt<=now);
  const next=tasks.filter(t=>!t.done&&t.scheduledDate&&t.scheduledDate<=addDays(date,1)).slice(0,8);
