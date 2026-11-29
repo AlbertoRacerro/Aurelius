@@ -3,6 +3,7 @@ import {PERSONAL_AUTH} from './inbox.js';
 export const PRIVATE_META='aurelius.private.sync.v1';
 const prefs=['aurelius.reader.v1','aurelius.feedback.local.v1'];
 export function syncMeta(storage){let m;try{m=JSON.parse(storage.getItem(PRIVATE_META)||'null');}catch{}if(!m?.client_id){m={client_id:crypto.randomUUID(),revision:0};storage.setItem(PRIVATE_META,JSON.stringify(m));}return m;}
+export function rotatePrivateClient(storage){const meta={client_id:crypto.randomUUID(),revision:0};storage.setItem(PRIVATE_META,JSON.stringify(meta));return meta;}
 export async function makeSnapshot(state,storage,now=Date.now()){
  const meta=syncMeta(storage),clean=stripCredentials(state),preferences={};
  for(const k of prefs){const raw=storage.getItem(k);if(raw){try{preferences[k]=stripCredentials(JSON.parse(raw));}catch{}}}
@@ -20,9 +21,9 @@ export async function uploadSnapshot(state,storage,api,{force=false,fetchImpl=fe
  if(data.received!==true||data.context_hash!==prepared.context_hash||data.revision!==prepared.snapshot.revision)throw Error('Conferma copia privata non valida');
  const next={client_id:meta.client_id,revision:data.revision,data_hash:prepared.data_hash,synced_at:now,context_hash:data.context_hash};storage.setItem(PRIVATE_META,JSON.stringify(next));return next;
 }
-export async function pausePrivateCopy(storage,api,fetchImpl=fetch){
+export async function pausePrivateCopy(storage,api,fetchImpl=fetch,deviceToken=''){
  const token=storage.getItem(PERSONAL_AUTH);if(!token)return;
- const r=await fetchImpl(api+'/v1/personal/pause',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(25000),body:JSON.stringify({client_id:syncMeta(storage).client_id})});
+ const r=await fetchImpl(api+'/v1/personal/pause',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(25000),body:JSON.stringify({client_id:syncMeta(storage).client_id,device_token:deviceToken})});
  if(!r.ok)throw Error('Sospensione remota non confermata; riprova con rete disponibile');
  const body=await r.json();if(body.paused!==true)throw Error('Sospensione non confermata');
 }
