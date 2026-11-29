@@ -106,7 +106,7 @@ test('timer: start, pause, reload, resume, completes at planned length, confirm'
   await expect(page.locator('#tclock')).toHaveText('25:00');
   await page.clock.fastForward('10:00');
   await expect(page.locator('#tclock')).toHaveText('15:00');
-  await page.getByRole('button', { name: 'Pausa', exact: true }).click();
+  await page.locator('.timer').getByRole('button', { name: 'Pausa', exact: true }).click();
   await page.clock.fastForward('05:00');
   await page.reload();
   await expect(page.locator('#tclock')).toHaveText('15:00');
@@ -201,7 +201,9 @@ test('summer data is adopted as history and left untouched', async ({ page }) =>
 test('statistics: study vs plan, unaccounted is not wasted', async ({ page }) => {
   await boot(page, T('13:20'));
   await page.locator('.card.alert', { hasText: 'Lezione ATP' }).getByRole('button', { name: /Sì, tutto/ }).click();
-  await page.locator('.card.alert', { hasText: '10:15–13:15' }).getByRole('button', { name: 'CPPOM / Plants' }).click();
+  await page.locator('.card.alert', { hasText: '10:15–13:15' }).getByRole('button', { name: 'Altro',exact:true }).click();
+  await page.locator('#sheet').getByRole('button', { name: '+ CPPOM / Plants',exact:true }).click();
+  await page.locator('#sheet').getByRole('button', { name: 'Salva' }).click();
   await page.click('#nav [data-tab=altro]');
   await page.click('[data-act=open-stats]');
   await expect(page.locator('.kpi', { hasText: 'studio registrato' })).toContainText('3,0 h');
@@ -233,8 +235,10 @@ test('split editor: suggested remaining minutes can always be saved (no rounding
   await page.locator('[data-session]').getByRole('button', { name: 'Sì, giusto' }).click();
   await page.clock.fastForward('03:00:00');
   await page.reload();
-  await page.locator('.card.alert', { hasText: '10:15–13:15' }).getByRole('button', { name: 'Altro' }).click();
-  await page.locator('#sheet').getByRole('button', { name: '+ POCI' }).click();
+  await page.locator('.card.alert', { hasText: '10:15–13:15' }).getByRole('button', { name: 'In parte',exact:true }).click();
+  await page.locator('#sheet .alloc select').selectOption('poci');
+  const available=await page.locator('#sheet .alloc input').getAttribute('max');
+  await page.locator('#sheet .alloc input').fill(available);
   await page.locator('#sheet').getByRole('button', { name: 'Salva' }).click();
   await expect(page.locator('#sheet')).toBeHidden();
   const es = await entries(page);
