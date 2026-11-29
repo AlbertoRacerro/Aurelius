@@ -36,7 +36,7 @@ test('client verifies full local base and refuses concurrent changes while waiti
  storage.setItem(KEY,JSON.stringify({...state,backlog:[{id:'local'}]}));assert.equal(r.unchanged(),false);
  storage.setItem(KEY,JSON.stringify(state));
  const stale=await receiveRemotePlan(state,storage,'https://worker.test',{now,clock,fetchImpl:async()=>{storage.setItem(KEY,'changed');return Response.json({status:'ready',update:doc});}});assert.equal(stale.status,'stale');
- storage.setItem(KEY,JSON.stringify(state));state.wants.push({id:'local',text:'Local',act:'vita',done:false});
+ storage.setItem(KEY,JSON.stringify(state));state.wants.push({id:'local',text:'Local',act:'vita',done:false,intent:'want'});
  const changed=await receiveRemotePlan(state,storage,'https://worker.test',{now,clock,fetchImpl});assert.equal(changed.status,'stale');
 });
 test('wrong destination, revision, digest or capture time is rejected',async()=>{
