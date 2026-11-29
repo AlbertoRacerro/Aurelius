@@ -107,10 +107,17 @@ test('a timer inside a block is not double counted when the block is confirmed',
   T.stop(s, at(MON, 11, 0));
   assert.equal(L.availableMinutes(s, occ, at(MON, 12, 15)), 75);
   L.confirmAll(s, occ, at(MON, 12, 15), 'atp');
+  const pending = summarize(s, MON, MON, at(MON, 12, 20));
+  assert.equal(pending.actualBy.poci, undefined);
+  assert.equal(pending.actualBy.atp, 75);
+  assert.equal(pending.actualStudy, 75);
+  assert.equal(pending.pendingStudy, 45);
+  T.settleSession(s, s.entries.find(e => e.unconfirmed).session);
   const sum = summarize(s, MON, MON, at(MON, 12, 20));
   assert.equal(sum.actualBy.poci, 45);
   assert.equal(sum.actualBy.atp, 75);
   assert.equal(sum.actualStudy, 120);
+  assert.equal(sum.pendingStudy, 0);
 });
 
 test('partial split allocates minutes, leaves the rest unaccounted, rejects over-allocation', () => {
