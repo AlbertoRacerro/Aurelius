@@ -599,6 +599,7 @@ function viewMore() {
     <input type="file" id="f-restore" accept=".json,application/json,text/plain" hidden>
     <input type="file" id="f-plan" accept=".json,application/json" hidden>
     <p class="mut small">Il ripristino accetta anche i backup dell'app estiva. Lo storico dell'estate non viene mai cancellato.${localStorage.getItem(LEGACY_KEY) ? ' I dati estivi originali sono ancora intatti.' : ''}</p></div>`);
+  out.push(privateControls());
   out.push(`<p class="mut small" style="text-align:center">Aurelius ${APP_VERSION} · <a href="legacy/estate-2026.html">app estate 2026</a></p>`);
   return out.join('');
 }
@@ -795,8 +796,12 @@ const actions = {
  async 'private-new-client'(){
   if(snapshotBusy||remoteBusy||personalBusy){toast('Sincronizzazione in corso, riprova');return;}
   if(!confirm('Creare una nuova identità di copia privata? Le copie precedenti restano archiviate. Dovrai riabilitare gli aggiornamenti da chat.'))return;
-  try{await pausePrivateCopy(localStorage,PUSH_API,fetch,state.settings.push?.token||'');}catch{if(!confirm('La copia precedente non può essere sospesa da questo dispositivo. Continuare con una nuova identità?'))return;}
-  personalEpoch++;rotatePrivateClient(localStorage);commit(s=>{s.settings.remotePlans=false;});syncSnapshot(true);
+  const epoch=personalEpoch;remoteBusy=true;
+  try{
+   try{await pausePrivateCopy(localStorage,PUSH_API,fetch,state.settings.push?.token||'');}catch{if(!confirm('La copia precedente non può essere sospesa da questo dispositivo. Continuare con una nuova identità?'))return;}
+   if(epoch!==personalEpoch)return;
+   personalEpoch++;rotatePrivateClient(localStorage);commit(s=>{s.settings.remotePlans=false;});
+  }finally{remoteBusy=false;scheduleSnapshot();}
  },
  async 'private-sync-toggle'(el){commit(s=>{s.settings.privateSync=el.checked;},{repaint:false});if(el.checked)syncSnapshot(true);else {try{await pausePrivateCopy(localStorage,PUSH_API,fetch,state.settings.push?.token||'');privateStatus='Copia automatica e suggerimenti remoti sospesi; copie già salvate conservate';}catch(e){privateStatus=e.message;}const status=$('#private-sync-status');if(status)status.textContent=privateStatus;}},
  'ai-suggestions-toggle'(el){commit(s=>{s.settings.aiSuggestions=el.checked;},{repaint:false});syncSnapshot(true);},
