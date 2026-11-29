@@ -63,7 +63,7 @@ export function moveTask(state,id,destination){
 }
 export function validWants(state){
  if(state.wants===undefined)return true;
- if(!Array.isArray(state.wants)||state.wants.length>2000)return false;
+ if(!Array.isArray(state.wants)||state.wants.length>2000||!Array.isArray(state.backlog||[]))return false;
  const seen=new Set((state.backlog||[]).map(t=>t?.id));
  return state.wants.every(t=>{if(!t||typeof t.id!=='string'||!t.id||seen.has(t.id)||typeof t.text!=='string'||!t.text.trim()||t.text.length>300||typeof t.act!=='string'||typeof t.done!=='boolean'||t.campaignId||t.intent!=='want'||(t.importance!==undefined&&t.importance!==null&&!validImportance(t.importance)))return false;seen.add(t.id);return true;});
 }
