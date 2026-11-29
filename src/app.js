@@ -16,7 +16,7 @@ import { remainingWindow, replanRemaining } from './replan.js';
 import { applyReaderPreferences, saveReaderPreferences } from './reader.js';
 import { renderHomeCycle } from './care-view.js';
 import { orderedTasks } from './todos.js';
-import { PRIORITIES, normalizeTaskInput } from './todos.js';
+import { PRIORITIES, normalizeTaskInput, findTask, moveTask, taskImportance, validImportance } from './todos.js';
 import { renderTodos } from './todo-view.js';
 import { reflectionForDate } from './reflections.js';
 import { loadRelationship, saveRelationship, deleteRelationship, GESTURES } from './relationship.js';
@@ -228,7 +228,7 @@ function viewNow() {
   }
   const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>x.done?partsAt(x.completedAt||0,tz()).date===today():x.campaignId?!!x.scheduledDate&&x.scheduledDate<=today():!x.due||x.due<=today());
   // Explicitly urgent tasks remain first; otherwise foreground today's study without changing stored priority.
-  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study)||(a.campaignId&&a.campaignId===b.campaignId?Number(a.planOrder??0)-Number(b.planOrder??0):0));
+  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||((validImportance(a.importance)||validImportance(b.importance))?taskImportance(b)-taskImportance(a):0)||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study)||(a.campaignId&&a.campaignId===b.campaignId?Number(a.planOrder??0)-Number(b.planOrder??0):0));
   out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<div class="todo-item${x.done?' is-done':''}"><label class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}${Number.isFinite(x.estimatedMinutes)?`<span class="mut small"> · ${dur(x.estimatedMinutes)} stimati</span>`:''}</span></label>${!x.done?`<button class="btn sm" data-act="tf-start" data-id="${esc(x.id)}" aria-label="Avvia obiettivo: ${esc(x.text)}"${state.timer?' disabled':''}>▶</button>`:''}</div>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
   if (next) {
     const nd = partsAt(next.startMs, tz()).date;
@@ -334,7 +334,7 @@ function replanIfNeeded(force=false){
  try{const next=load(localStorage).state;if(replanCampaigns(next,now())){save(localStorage,next);state=next;scheduleSnapshot();scheduleSync();}}catch(err){toast('Piano conservato: '+err.message,6000);}
 }
 function viewTaskFocus(t){
- const f=state.taskFocus, task=state.backlog.find(x=>x.id===f.taskId), stale=F.stale(f,t,tz());
+ const f=state.taskFocus, task=findTask(state,f.taskId), stale=F.stale(f,t,tz());
  const c=F.clocks(f,stale?f.phaseAt:t), label=f.phase==='focus'?'Focus':f.phase==='break'?'Pausa Pomodoro':'In pausa';
  const nextPhase=f.phase==='paused'?f.resumePhase:f.phase==='focus'?'break':'focus';
  return `<section class="task-focus card" aria-label="Timer obiettivo">
@@ -354,7 +354,7 @@ function viewTaskFocus(t){
 function viewRecentTaskRuns(){
  const runs=(state.taskRuns||[]).filter(r=>!r.credited&&r.focusMs>=60000).slice(-3).reverse();
  return runs.map(r=>{
-  const task=state.backlog.find(x=>x.id===r.taskId);
+  const task=findTask(state,r.taskId);
   return `<div class="card soft" data-run="${esc(r.id)}"><b>${esc(task?.text||actName(r.act))}</b><p class="small">Tempo misurato ${dur(r.elapsedMs/MIN)} · focus ${dur(r.focusMs/MIN)} · ${r.completed?'completato':'da riprendere'}. Conferma solo il tempo realmente dedicato.</p>
    <label class="small">Minuti effettivi<input type="number" min="0" max="${Math.floor(r.focusMs/MIN)}" step="1" value="${Math.floor(r.focusMs/MIN)}" data-tf-credit></label>
    <div class="btns"><button class="btn" data-act="tf-credit">Registra minuti</button><button class="btn ghost" data-act="tf-skip-credit">Non registrare ore</button></div></div>`;
@@ -679,17 +679,18 @@ function sheetPending() {
 }
 
 function sheetBacklog(s) {
-  const item = s.id ? state.backlog.find((x) => x.id === s.id) : null;
+  const item = s.id ? findTask(state,s.id) : null;
+  const want=item?item.intent==='want':ui.todoFilter==='want';
   if (s.id && !item) return `<p>Attività non trovata.</p><button class="btn" data-act="close">Chiudi</button>`;
   const priority = item?.priority || 'P1';
   return `<h3>${item ? 'Modifica attività' : 'Nuova attività'}</h3>
-    <label class="small" for="b-text">Cosa devi fare?
+    <label class="small" for="b-text">${want?'Cosa ti piacerebbe fare?':'Cosa devi fare?'}
       <textarea id="b-text" rows="3" maxlength="300" placeholder="Descrivi l'attività">${esc(item?.text || '')}</textarea></label>
-    <label class="small" for="b-priority">Priorità
+    ${want?`<input type="hidden" id="b-priority" value="${esc(priority)}"><input type="hidden" id="b-importance" value="${esc(item?.importance??'')}">`:`<label class="small" for="b-priority">Urgenza
       <select id="b-priority">${PRIORITIES.map((p) =>
-        `<option value="${p.id}"${priority === p.id ? ' selected' : ''}>${p.id} · ${p.label}</option>`).join('')}</select></label>
+        `<option value="${p.id}"${priority === p.id ? ' selected' : ''}>${p.id} · ${p.label}</option>`).join('')}</select></label><label class="small" for="b-importance">Priorità 1–10 (facoltativa)<input id="b-importance" type="number" min="1" max="10" step="0.5" value="${esc(item?.importance??'')}"></label>`}
     <label class="small" for="b-act">Categoria<select id="b-act">${actOptions(item?.act || 'vita', { studyFirst: false })}</select></label>
-    <label class="small" for="b-due">Scadenza (facoltativa)<input type="date" id="b-due" value="${esc(item?.due || '')}"></label>
+    ${want?`<input type="hidden" id="b-due" value="${esc(item?.due||'')}">`:`<label class="small" for="b-due">Scadenza (facoltativa)<input type="date" id="b-due" value="${esc(item?.due || '')}"></label>`}
     <div class="btns" style="margin-top:12px">
       <button class="btn pri" data-act="bl-save">${item ? 'Salva modifiche' : 'Aggiungi'}</button>
       ${item ? `<button class="btn bad" data-act="bl-del" data-id="${esc(item.id)}">Elimina</button>` : ''}
@@ -871,7 +872,7 @@ const actions = {
   close() { closeSheet(); },
 
   // objective timer
-  'tf-start'(el){unlockAudio();taskMutation(s=>F.startTask(s,el.dataset.id,now(),{focusMin:s.settings.focusMinutes||25,breakMin:5}));},
+  'tf-start'(el){unlockAudio();if(taskMutation(s=>F.startTask(s,el.dataset.id,now(),{focusMin:s.settings.focusMinutes||25,breakMin:5}))){ui.tab='ora';if(location.hash!=='#ora')location.hash='ora';else render();}},
   'tf-phase'(el){unlockAudio();taskMutation(s=>F.changePhase(s,el.dataset.phase,now()));},
   'tf-finish'(el){if(taskMutation(s=>F.finishTask(s,now(),{complete:el.dataset.complete==='1'}))){replanIfNeeded(true);render();}},
   'campaign-replan'(){replanIfNeeded(true);render();},
@@ -988,17 +989,17 @@ const actions = {
   'stats-week'(el) { ui.statsDate = addDays(ui.statsDate || today(), Number(el.dataset.d)); render(); },
   'goto-todos'() { ui.tab = 'todos'; location.hash = 'todos'; render(); },
   'todo-filter'(el) {
-    if (['open', 'done', 'all'].includes(el.dataset.filter)) ui.todoFilter = el.dataset.filter;
+    if (['open', 'done', 'all','want'].includes(el.dataset.filter)) ui.todoFilter = el.dataset.filter;
     render();
   },
   'bl-quick-add'() {
     try {
       const input = normalizeTaskInput({
         text: $('#q-text').value, priority: $('#q-priority').value,
-        act: $('#q-act').value, due: $('#q-due').value,
+        act: $('#q-act').value, due: $('#q-due').value, importance:$('#q-importance').value,intent:ui.todoFilter==='want'?'want':'must',
       }, state.activities);
-      commit((st) => st.backlog.push({ id: L.uid('k'), ...input, done: false, at: Date.now() }));
-      ui.todoFilter = 'open';
+      ui.todoFilter=input.intent==='want'?'want':'open';
+      commit((st) => {const target=input.intent==='want'?(st.wants||=[]):st.backlog;target.push({ id: L.uid('k'), ...input, done: false, at: Date.now() });},{resync:true});
       toast('Attività aggiunta alla checklist');
     } catch (err) { toast(err.message, 5000); }
   },
@@ -1008,15 +1009,15 @@ const actions = {
     try {
       const input = normalizeTaskInput({
         text: $('#b-text').value, priority: $('#b-priority').value,
-        act: $('#b-act').value, due: $('#b-due').value,
+        act: $('#b-act').value, due: $('#b-due').value,importance:$('#b-importance').value,intent:(ui.sheet?.id?findTask(state,ui.sheet.id)?.intent==='want':ui.todoFilter==='want')?'want':'must',
       }, state.activities);
       const id = ui.sheet?.id;
-      if (id && !state.backlog.some((x) => x.id === id)) throw new Error('Attività non trovata');
-      const existing=state.backlog.find(x=>x.id===id);
+      if (id && !findTask(state,id)) throw new Error('Attività non trovata');
+      const existing=findTask(state,id);
       if(existing?.campaignId&&(input.act!==existing.act||input.due!==existing.due))throw Error('Modifica materia o scadenza tramite piano di campagna');
       commit((st) => {
-        if (id) Object.assign(st.backlog.find((x) => x.id === id), input);
-        else st.backlog.push({ id: L.uid('k'), ...input, done: false, at: Date.now() });
+        if (id) Object.assign(findTask(st,id), input);
+        else (input.intent==='want'?(st.wants||=[]):st.backlog).push({ id: L.uid('k'), ...input, done: false, at: Date.now() });
       }, { resync: true });
       closeSheet();
       toast(id ? 'Attività aggiornata' : 'Attività aggiunta');
@@ -1024,17 +1025,18 @@ const actions = {
   },
   'bl-toggle'(el) {
     commit((st) => {
-      const x = st.backlog.find((b) => b.id === el.dataset.id);
+      const x = findTask(st,el.dataset.id);
       if (x) { x.done = el.checked; x.completedAt = x.done ? Date.now() : null; }
     }, { resync: true });
     if(state.campaigns?.some(c=>c.active&&c.autoPlan)){replanIfNeeded(true);render();}
   },
+  'bl-move'(el){const id=el.dataset.id,dest=el.dataset.dest,t=findTask(state,id);if(!t)return;if(dest==='want'&&(t.due||t.remindAt)&&!confirm('Spostare in Voglio? Scadenza e promemoria verranno sospesi, non cancellati.'))return;if(taskMutation(s=>moveTask(s,id,dest)))toast(dest==='want'?'Spostato in Voglio':'Spostato in Devo');},
   'bl-del'(el) {
     const id = el.dataset.id;
     if(state.taskFocus?.taskId===id){toast('Termina prima il timer di questa attività');return;}
     if(state.backlog.find(x=>x.id===id)?.campaignId){toast('Obiettivo di campagna: conserva lo storico e modifica il piano tramite importazione');return;}
-    if (!state.backlog.some((x) => x.id === id) || !confirm('Eliminare definitivamente questa attività?')) return;
-    commit((st) => { st.backlog = st.backlog.filter((x) => x.id !== id); }, { resync: true });
+    if (!findTask(state,id) || !confirm('Eliminare definitivamente questa attività?')) return;
+    commit((st) => { st.backlog = st.backlog.filter((x) => x.id !== id);st.wants=(st.wants||[]).filter(x=>x.id!==id); }, { resync: true });
     if (ui.sheet?.id === id) closeSheet();
     toast('Attività eliminata');
   },
