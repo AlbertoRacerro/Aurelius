@@ -340,3 +340,19 @@ test('a stored state without an entries list is treated as damaged', () => {
   const storage = memStorage({ 'aurelius.v2': JSON.stringify(noEntries), 'aurelius.v2.prev': JSON.stringify(good) });
   assert.equal(S.load(storage).state.entries.length, 1);
 });
+
+test('activity additions preserve historical combined IDs, minutes and custom names',()=>{
+ const s=plain();
+ s.activities=s.activities.filter(a=>!['pausa-breve','pasto','bluerev-only','jarvis','casa','notizie','ccre','apc'].includes(a.id));
+ s.entries.push({id:'old-pause',act:'pausa',start:at(MON,10),end:at(MON,10,15),at:1},{id:'old-project',act:'bluerev',start:at(MON,12),end:at(MON,13),at:2});
+ s.activities.find(a=>a.id==='bluerev').name='Legacy project';
+ const before=JSON.stringify(s.entries);
+ const migrated=S.migrate(structuredClone(s));
+ assert.equal(JSON.stringify(migrated.entries),before);
+ assert.equal(migrated.activities.find(a=>a.id==='bluerev').name,'Legacy project');
+ for(const id of ['pausa-breve','pasto','bluerev-only','jarvis','casa','notizie','ccre','apc'])assert.equal(migrated.activities.filter(a=>a.id===id).length,1);
+ assert.deepEqual(S.migrate(structuredClone(migrated)),migrated);
+ const result=summarize(migrated,MON,MON,at(MON,14));
+ assert.equal(result.actualBy.pausa,15);assert.equal(result.actualBy.bluerev,60);
+ assert.equal(result.actualBy.jarvis,undefined);assert.equal(result.actualBy.pasto,undefined);
+});
