@@ -13,13 +13,16 @@ export async function makeSnapshot(state,storage,now=Date.now()){
 }
 export async function uploadSnapshot(state,storage,api,{force=false,fetchImpl=fetch,now=Date.now()}={}){
  const token=storage.getItem(PERSONAL_AUTH);if(!token||state.settings.privateSync===false)return null;
- const prepared=await makeSnapshot(state,storage,now),meta=syncMeta(storage);
+ const meta=syncMeta(storage),rawMeta=storage.getItem(PRIVATE_META);
+ const prepared=await makeSnapshot(state,storage,now);
+ if(storage.getItem(PRIVATE_META)!==rawMeta||storage.getItem(PERSONAL_AUTH)!==token)throw Error('Identità cambiata durante sincronizzazione');
  if(!force&&prepared.data_hash===meta.data_hash&&now-(meta.synced_at||0)<6*3600000)return meta;
  const r=await fetchImpl(api+'/v1/personal/snapshot',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(25000),body:JSON.stringify({...prepared,device_token:state.settings.push?.token||''})});
  const raw=await r.text();if(raw.length>3000)throw Error('Risposta sincronizzazione non valida');let data;try{data=JSON.parse(raw);}catch{throw Error('Aggiorna il Worker per attivare la copia privata');}
  if(!r.ok)throw Error(data.error||'Copia privata non inviata');
  if(data.received!==true||data.context_hash!==prepared.context_hash||data.revision!==prepared.snapshot.revision)throw Error('Conferma copia privata non valida');
- const next={client_id:meta.client_id,revision:data.revision,data_hash:prepared.data_hash,synced_at:now,context_hash:data.context_hash};storage.setItem(PRIVATE_META,JSON.stringify(next));return next;
+ if(storage.getItem(PRIVATE_META)!==rawMeta||storage.getItem(PERSONAL_AUTH)!==token)throw Error('Conferma obsoleta: identità locale cambiata');
+ const next={client_id:prepared.snapshot.client_id,revision:data.revision,data_hash:prepared.data_hash,synced_at:now,context_hash:data.context_hash};storage.setItem(PRIVATE_META,JSON.stringify(next));return next;
 }
 export async function pausePrivateCopy(storage,api,fetchImpl=fetch,deviceToken=''){
  const token=storage.getItem(PERSONAL_AUTH);if(!token)return;
