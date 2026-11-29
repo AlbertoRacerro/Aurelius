@@ -198,8 +198,15 @@ function viewNow() {
   const { current, next } = nowAndNext(state, t);
   const out = [];
   out.push(`<h1>${esc(longDate(today()))} · ${timeOf(t)}</h1>`);
+  const dailyThought = reflectionForDate(today());
+  out.push(`<div class="card soft ritual-preview">
+    <div class="mut small"><b>Riflessione di oggi · ${esc(dailyThought.title)}</b></div>
+    <p>${esc(dailyThought.thought)}</p>
+    <p class="mut small">${esc(dailyThought.source || '')}</p>
+    <button class="btn sm" data-act="open-rituals">Apri Rituali e attenzioni</button>
+  </div>`);
   // What now.
-  out.push(`<h2>Adesso</h2>`);
+  out.push(`<h2>Adesso · piano</h2>`);
   if (current) {
     const total = current.endMs - current.startMs, done = t - current.startMs;
     const note = current.block.note ? `<div class="mut small" style="margin-top:6px">${esc(current.block.note)}</div>` : '';
@@ -213,6 +220,10 @@ function viewNow() {
     out.push(`<div class="card now"><div class="what" style="font-size:24px">Niente in programma</div>
       <div class="when">${next ? `Prossimo blocco tra ${until(next.startMs - t)}` : 'Nessun blocco nei prossimi giorni'}</div></div>`);
   }
+  const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>!x.done&&(!x.due||x.due<=today())||x.done&&partsAt(x.completedAt||0,tz()).date===today());
+  // Explicitly urgent tasks remain first; otherwise foreground today's study without changing stored priority.
+  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study));
+  out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<label class="todo-item${x.done?' is-done':''}"><span class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}</span></span></label>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
   if (next) {
     const nd = partsAt(next.startMs, tz()).date;
     out.push(`<div class="card soft next">${sw(next.act)}<span class="grow"><b>Dopo:</b> ${esc(actName(next.act))}</span>
@@ -222,8 +233,7 @@ function viewNow() {
   out.push(renderHomeCycle(today(), loadRelationship(localStorage), esc));
   const waitingNotes=(state.personalInbox?.notes||[]).filter(x=>x.status!=='applied').length;
   out.push(`<a class="card home-inbox" href="#inbox"><span><b>Appunti</b><span class="small mut">${waitingNotes ? `${waitingNotes} da organizzare` : 'Scrivi un pensiero o qualcosa da fare'}</span></span><span aria-hidden="true">↗</span></a>`);
-  const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>!x.done&&(!x.due||x.due<=today())||x.done&&partsAt(x.completedAt||0,tz()).date===today());
-  out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<label class="todo-item${x.done?' is-done':''}"><span class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}</span></span></label>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
+
 
 
   // Today.
@@ -241,12 +251,7 @@ function viewNow() {
     out.push(`</ul>`);
   }
   out.push(viewTimer(current));
-  const dailyThought = reflectionForDate(today());
-  out.push(`<div class="card soft ritual-preview">
-    <div class="mut small"><b>Riflessione di oggi · ${esc(dailyThought.title)}</b></div>
-    <p>${esc(dailyThought.thought)}</p>
-    <button class="btn sm" data-act="open-rituals">Apri Rituali e attenzioni</button>
-  </div>`);
+
 
   // Daily presence is confirmed explicitly and expires at midnight.
   out.push(renderCareContext(today(), state.settings.carePresence, state.settings.careDays || [],
@@ -266,13 +271,14 @@ function viewNow() {
       <button class="btn" data-act="session-edit">Correggi</button></div></div>`);
   }
   const pend = pendingList();
-  if (pend.length) {
-    out.push(`<h2>Da registrare (${pend.length})</h2>`);
-    for (const o of pend.slice(0, 3)) out.push(accountCard(o));
-    if (pend.length > 3) {
-      out.push(`<div class="btns" style="margin-bottom:10px"><button class="btn sm ghost" data-act="pending-all">Vedi tutti (${pend.length})</button>
-        <button class="btn sm ghost" data-act="pending-unknown">Segna i più vecchi come “non so”</button></div>`);
-    }
+  const todayPending = pend.filter(o => partsAt(o.endMs, tz()).date === today());
+  const olderPending = pend.length - todayPending.length;
+  if (todayPending.length) {
+    out.push(`<h2>Da registrare oggi (${todayPending.length})</h2>`);
+    for (const o of todayPending.slice(0, 3)) out.push(accountCard(o));
+  }
+  if (olderPending || todayPending.length > 3) {
+    out.push(`<div class="card soft small"><p>${olderPending ? `${olderPending} blocchi precedenti da registrare, solo se vuoi. Puoi proseguire da oggi.` : 'Altri blocchi di oggi.'}</p><div class="btns"><button class="btn sm ghost" data-act="pending-all">Vedi tutti (${pend.length})</button>${olderPending ? '<button class="btn sm ghost" data-act="pending-unknown">Lascia i giorni precedenti non registrati</button>' : ''}</div></div>`);
   }
 
   out.push(`<div class="btns"><button class="btn ghost" data-act="manual">+ Registra altro tempo</button></div>`);
@@ -727,7 +733,7 @@ const actions = {
   'pending-all'() { openSheet({ type: 'pending' }); },
   'pending-unknown'() {
     const pend = pendingList();
-    commit((s) => { for (const o of pend.slice(3)) L.dismiss(s, o); });
+    commit((s) => { for (const o of pend.filter(o => partsAt(o.endMs, tz()).date !== today())) L.dismiss(s, o); });
   },
   step(el) {
     updateRemain();
@@ -1156,7 +1162,7 @@ function render() {
   for (const b of document.querySelectorAll('#nav button')) {
     b.classList.toggle('on', b.dataset.tab === ui.tab);
     if (b.dataset.tab === 'ora') {
-      const n = pendingList().length + T.unconfirmedSessions(state).length;
+      const n = pendingList().filter(o => partsAt(o.endMs, tz()).date === today()).length + T.unconfirmedSessions(state).length;
       b.innerHTML = `Ora${n ? `<span class="dot">${n}</span>` : ''}`;
     }
   }
@@ -1204,7 +1210,13 @@ function tick() {
 
 document.addEventListener('click', (ev) => {
   const tab = ev.target.closest('#nav button');
-  if (tab) { ui.tab = tab.dataset.tab; location.hash = ui.tab; render(); window.scrollTo(0, 0); return; }
+  if (tab) {
+    // One render per navigation: changing the hash already dispatches the route handler.
+    // Do not replace file inputs or other controls a second time after navigation.
+    if (location.hash === '#' + tab.dataset.tab) { ui.tab = tab.dataset.tab; render(); window.scrollTo(0, 0); }
+    else location.hash = tab.dataset.tab;
+    return;
+  }
   if (ev.target.id === 'sheet') { closeSheet(); return; }
   const el = ev.target.closest('[data-act]');
   if (!el || el.tagName === 'INPUT') return;
