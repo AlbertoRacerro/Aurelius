@@ -8,6 +8,7 @@ import { dayPlan, occurrences, occurrencesBetween, nowAndNext, findOccurrence, v
 import * as L from './ledger.js';
 import * as T from './timer.js';
 import * as F from './task-focus.js';
+import {campaignProgress,planCampaign,replanCampaigns,validateCampaignState} from './campaign.js';
 import { actById, weeklyReview, legacyHistory } from './stats.js';
 import { reminderItems } from './reminders.js';
 import { applyPlanPatch } from './plan-import.js';
@@ -207,6 +208,7 @@ function viewNow() {
     <p class="mut small">${esc(dailyThought.source || '')}</p>
     <button class="btn sm" data-act="open-rituals">Apri Rituali e attenzioni</button>
   </div>`);
+  out.push(viewCampaigns(t));
   // What now.
   out.push(`<h2>Adesso · piano</h2>`);
   if (current) {
@@ -222,9 +224,9 @@ function viewNow() {
     out.push(`<div class="card now"><div class="what" style="font-size:24px">Niente in programma</div>
       <div class="when">${next ? `Prossimo blocco tra ${until(next.startMs - t)}` : 'Nessun blocco nei prossimi giorni'}</div></div>`);
   }
-  const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>!x.done&&(!x.due||x.due<=today())||x.done&&partsAt(x.completedAt||0,tz()).date===today());
+  const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>x.done?partsAt(x.completedAt||0,tz()).date===today():x.campaignId?!!x.scheduledDate&&x.scheduledDate<=today():!x.due||x.due<=today());
   // Explicitly urgent tasks remain first; otherwise foreground today's study without changing stored priority.
-  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study));
+  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study)||(a.campaignId&&a.campaignId===b.campaignId?Number(a.planOrder??0)-Number(b.planOrder??0):0));
   out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<div class="todo-item${x.done?' is-done':''}"><label class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}${Number.isFinite(x.estimatedMinutes)?`<span class="mut small"> · ${dur(x.estimatedMinutes)} stimati</span>`:''}</span></label>${!x.done?`<button class="btn sm" data-act="tf-start" data-id="${esc(x.id)}" aria-label="Avvia obiettivo: ${esc(x.text)}"${state.timer?' disabled':''}>▶</button>`:''}</div>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
   if (next) {
     const nd = partsAt(next.startMs, tz()).date;
@@ -305,6 +307,28 @@ function accountCard(o) {
 }
 
 
+function viewCampaigns(nowMs){
+ const active=(state.campaigns||[]).filter(c=>c.active);
+ return active.map(c=>{
+  const p=campaignProgress(state,c.id);let diagnostic='';
+  if(c.autoPlan&&!state.taskFocus&&!state.timer){
+   try{const r=planCampaign(state,c.id,nowMs);if(r.unplanned.length)diagnostic=`<p class="small">Da ripianificare: ${r.unplanned.length} segnalazioni di capacità o dipendenze. ${dur(r.unplanned.reduce((n,x)=>n+x.minutes,0))} stimati coinvolti. <a href="#todos">Vedi gli obiettivi</a></p>`;}catch(err){diagnostic=`<p class="small">Piano non verificabile: ${esc(err.message)}</p>`;}
+  }
+  return `<section class="card campaign-home"><div class="mut small">Missione attuale</div><h2>${esc(c.title)}</h2>${c.why?`<p>${esc(c.why)}</p>`:''}
+    <p class="small">Obiettivi completati: <b>${p.done}/${p.total}</b> · Prima passata: ${p.covered}/${p.coverage}. Non è un voto di preparazione.</p>
+    <ul class="small">${c.milestones.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(m=>`<li>${esc(m.label)} · ${esc(longDate(m.date))}</li>`).join('')}</ul>
+    ${diagnostic}${p.unplanned?`<p class="small">${p.unplanned} obiettivi senza giornata assegnata.</p>`:''}
+    ${c.autoPlan?`<button class="btn sm" data-act="campaign-replan">Ripianifica adesso</button>`:''}</section>`;
+ }).join('');
+}
+let lastCampaignDay='';
+function replanIfNeeded(force=false){
+ const d=today();if(!force&&d===lastCampaignDay)return;
+ if(state.taskFocus||state.timer)return;
+ lastCampaignDay=d;
+ if(!(state.campaigns||[]).some(c=>c.active&&c.autoPlan))return;
+ try{const next=load(localStorage).state;if(replanCampaigns(next,now())){save(localStorage,next);state=next;scheduleSnapshot();scheduleSync();}}catch(err){toast('Piano conservato: '+err.message,6000);}
+}
 function viewTaskFocus(t){
  const f=state.taskFocus, task=state.backlog.find(x=>x.id===f.taskId), stale=F.stale(f,t,tz());
  const c=F.clocks(f,stale?f.phaseAt:t), label=f.phase==='focus'?'Focus':f.phase==='break'?'Pausa Pomodoro':'In pausa';
@@ -837,7 +861,8 @@ const actions = {
   // objective timer
   'tf-start'(el){unlockAudio();taskMutation(s=>F.startTask(s,el.dataset.id,now(),{focusMin:s.settings.focusMinutes||25,breakMin:5}));},
   'tf-phase'(el){unlockAudio();taskMutation(s=>F.changePhase(s,el.dataset.phase,now()));},
-  'tf-finish'(el){taskMutation(s=>F.finishTask(s,now(),{complete:el.dataset.complete==='1'}));},
+  'tf-finish'(el){if(taskMutation(s=>F.finishTask(s,now(),{complete:el.dataset.complete==='1'}))){replanIfNeeded(true);render();}},
+  'campaign-replan'(){replanIfNeeded(true);render();},
   'tf-recover'(){const d=$('#tf-recover-date').value,m=parseHM($('#tf-recover-time').value);if(!d||m==null){toast('Indica una fine valida');return;}taskMutation(s=>F.finishTask(s,now(),{confirmedEnd:instantOf(d,m,tz())}));},
   'tf-recover-start'(){taskMutation(s=>F.finishTask(s,now(),{confirmedEnd:s.taskFocus.phaseAt}));},
   'tf-discard'(){if(confirm('Annullare il timer senza registrare questa sessione?'))taskMutation(s=>{s.taskFocus=null;});},
@@ -975,6 +1000,8 @@ const actions = {
       }, state.activities);
       const id = ui.sheet?.id;
       if (id && !state.backlog.some((x) => x.id === id)) throw new Error('Attività non trovata');
+      const existing=state.backlog.find(x=>x.id===id);
+      if(existing?.campaignId&&(input.act!==existing.act||input.due!==existing.due))throw Error('Modifica materia o scadenza tramite piano di campagna');
       commit((st) => {
         if (id) Object.assign(st.backlog.find((x) => x.id === id), input);
         else st.backlog.push({ id: L.uid('k'), ...input, done: false, at: Date.now() });
@@ -988,10 +1015,12 @@ const actions = {
       const x = st.backlog.find((b) => b.id === el.dataset.id);
       if (x) { x.done = el.checked; x.completedAt = x.done ? Date.now() : null; }
     }, { resync: true });
+    if(state.campaigns?.some(c=>c.active&&c.autoPlan)){replanIfNeeded(true);render();}
   },
   'bl-del'(el) {
     const id = el.dataset.id;
     if(state.taskFocus?.taskId===id){toast('Termina prima il timer di questa attività');return;}
+    if(state.backlog.find(x=>x.id===id)?.campaignId){toast('Obiettivo di campagna: conserva lo storico e modifica il piano tramite importazione');return;}
     if (!state.backlog.some((x) => x.id === id) || !confirm('Eliminare definitivamente questa attività?')) return;
     commit((st) => { st.backlog = st.backlog.filter((x) => x.id !== id); }, { resync: true });
     if (ui.sheet?.id === id) closeSheet();
@@ -1149,10 +1178,13 @@ async function onPlanFile(file) {
   try {
     if (file.size > 100_000) throw new Error('File del piano troppo grande');
     const plan = JSON.parse(await file.text());
-    const result = applyPlanPatch(state, plan);
+    const result = applyPlanPatch(load(localStorage).state, plan, now());
     if (result.alreadyApplied) { toast('Piano già importato; nessun duplicato'); return; }
-    if (!confirm(`Importare ${result.backlogAdded} attività e aggiornare ${result.daysEdited} giornate? Il registro delle ore già svolte resterà intatto. I dati rimarranno su questo dispositivo.`)) return;
-    commit((st) => Object.assign(st, result.state), { resync: true });
+    if (!confirm(`Importare ${result.backlogAdded} attività e aggiornare ${result.daysEdited} giornate${result.campaignsAdded?` e ${result.campaignsAdded} campagne`:''}? Il registro delle ore già svolte resterà intatto. I dati rimarranno su questo dispositivo.`)) return;
+    // Re-read after the confirmation; a concurrent edit must not be overwritten.
+    const fresh=applyPlanPatch(load(localStorage).state,plan,now());
+    if(fresh.alreadyApplied){toast('Piano già importato; nessun duplicato');return;}
+    save(localStorage,fresh.state);state=fresh.state;scheduleSnapshot();scheduleSync();render();
     toast('Piano personale importato');
   } catch (err) { toast(`Importazione non riuscita: ${err.message}`, 7000); }
 }
@@ -1259,6 +1291,7 @@ function settleTimer() {
 function tick() {
   const t = now();
   updateTaskClock(t);
+  if(today()!==lastCampaignDay){replanIfNeeded();}
   if(!articleSelection&&editorialDate!==romeDate(t))refreshEditorial();
   let repaint = false;
   if (settleTimer()) { chime(); toast('Focus completato: conferma la sessione'); repaint = true; }
@@ -1306,7 +1339,7 @@ document.addEventListener('change', (ev) => {
 document.addEventListener('input', (ev) => { if (ev.target.closest('#rows')) updateRemain(); if(ev.target.id==='inbox-text'){inboxDraft=ev.target.value;try{sessionStorage.setItem('aurelius.inbox.draft',inboxDraft);}catch{/* editor remains usable */}} });
 document.addEventListener('visibilitychange', () => {
   syncTaskWakeLock();
-  if (document.visibilityState === 'visible') {if(ui.tab==='microlearning')refreshMicro(/^#microlearning\/\d/.test(location.hash)?microDate:romeDate());syncPersonal();settleTimer();render();syncNow(false);syncFeedback(localStorage,P.apiBase(state));if(!articleSelection&&editorialDate!==romeDate())refreshEditorial();}
+  if (document.visibilityState === 'visible') {replanIfNeeded();if(ui.tab==='microlearning')refreshMicro(/^#microlearning\/\d/.test(location.hash)?microDate:romeDate());syncPersonal();settleTimer();render();syncNow(false);syncFeedback(localStorage,P.apiBase(state));if(!articleSelection&&editorialDate!==romeDate())refreshEditorial();}
 });
 window.addEventListener('hashchange',()=>{route();render();window.scrollTo(0,0);});
 window.addEventListener('online',()=>{syncPersonal();refreshEditorial(articleSelection?editorialDate:romeDate());syncFeedback(localStorage,P.apiBase(state));});
@@ -1343,6 +1376,7 @@ settleTimer();
 route();
 render();
 if (notice) toast(notice, 6000);
+replanIfNeeded();render();
 setInterval(tick, 1000);
 syncNow(false);
 if(!editorialRequest)refreshEditorial();
