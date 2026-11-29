@@ -112,10 +112,11 @@ function applyCampaignPatch(current,plan,now){
   seenTasks.add(t.id);t.scheduledDate=m.scheduledDate;t.lockedDate=m.lockedDate;
  }
  for(const change of days){
-  assert(only(change,['date','expectedBlocks','blocks'])&&exactDate(change.date)&&change.date>=today&&change.date<=addDays(today,90)&&!seenDays.has(change.date)&&array(change.blocks,100)&&array(change.expectedBlocks,100),'Modifica giornaliera non valida');
+  assert(only(change,['date','expectedBlocks','replaceProvisional','blocks'])&&exactDate(change.date)&&change.date>=today&&change.date<=addDays(today,90)&&!seenDays.has(change.date)&&array(change.blocks,100)&&(array(change.expectedBlocks,100)||(change.expectedBlocks===null&&change.replaceProvisional===true)),'Modifica giornaliera non valida');
   seenDays.add(change.date);
-  const old=dayPlan(next,change.date).blocks;
-  assert(same(old,change.expectedBlocks),'Conflitto: giornata cambiata; ricarica il piano');
+  const resolved=dayPlan(next,change.date),old=resolved.blocks;
+  if(change.expectedBlocks===null){assert(change.date>today&&resolved.source==='template'&&old.every(b=>b.provisional===true&&!b.fixed),'Si possono sostituire senza confronto solo modelli provvisori futuri, non giornate modificate');}
+  else assert(same(old,change.expectedBlocks),'Conflitto: giornata cambiata; ricarica il piano');
   const ids=new Set();
   for(const b of change.blocks){
    assert(only(b,['id','start','end','act','note','provisional','source','context','fixed'])&&typeof b.id==='string'&&ID.test(b.id)&&!ids.has(b.id)&&HM.test(b.start||'')&&HM.test(b.end||'')&&known.has(b.act)&&(b.note===undefined||typeof b.note==='string'&&b.note.length<=300)&&(b.source===undefined||typeof b.source==='string'&&b.source.length<=80)&&(b.context===undefined||b.context===''||b.context==='shopping')&&(b.fixed===undefined||typeof b.fixed==='boolean')&&(b.provisional===undefined||typeof b.provisional==='boolean'),'Blocco non valido');
