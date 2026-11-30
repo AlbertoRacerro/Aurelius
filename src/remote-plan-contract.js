@@ -2,9 +2,9 @@
 import {CLIENT_ID} from './private-sync-contract.js';
 import {applyPlanPatch} from './plan-import.js';
 import {findTask,moveTask,normalizeTaskInput,taskPriority,validImportance,validWants} from './todos.js';
-import {validateObjective,validateCampaignState} from './campaign.js';
+import {validateObjective,validateCampaignState,replanCampaigns} from './campaign.js';
 import {partsAt,parseHM,instantOf} from './time.js';
-import {dayPlan,occurrences,findOccurrence} from './schedule.js';
+import {dayPlan,occurrences,findOccurrence,changeWeeklyTemplate} from './schedule.js';
 import {accountingProjection,recordDeclared,reopen,reopenDeclaredEntry} from './ledger.js';
 import {makePlanUndo} from './remote-plan-undo.js';
 const HASH=/^[a-f0-9]{64}$/,ID=/^[A-Za-z0-9_-]{1,80}$/;
@@ -16,7 +16,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export const MAX_REMOTE_PLAN_BYTES=90000;
 export function validateRemotePlan(doc,now=Date.now()){
  const durable=doc?.schema>=3;
- assert(only(doc,['schema','update_id','target_client_id','base_revision','base_data_hash','base_captured_at','generated_at','expires_at','plan','task_changes','operations'])&&[1,2,3,4].includes(doc.schema)&&ident(doc.update_id)&&typeof doc.target_client_id==='string'&&CLIENT_ID.test(doc.target_client_id)&&Number.isSafeInteger(doc.base_revision)&&doc.base_revision>=1&&typeof doc.base_data_hash==='string'&&HASH.test(doc.base_data_hash)&&[doc.base_captured_at,doc.generated_at].every(x=>Number.isSafeInteger(x)&&x>0)&&doc.base_captured_at<=doc.generated_at&&doc.generated_at<=now+300000&&(durable?doc.expires_at===null:Number.isSafeInteger(doc.expires_at)&&doc.base_captured_at>=now-86400000&&doc.expires_at>now&&doc.expires_at>doc.generated_at&&doc.expires_at<=doc.generated_at+86400000),'Aggiornamento remoto non valido o scaduto');
+ assert(only(doc,['schema','update_id','target_client_id','base_revision','base_data_hash','base_captured_at','generated_at','expires_at','plan','task_changes','operations'])&&[1,2,3,4,5].includes(doc.schema)&&ident(doc.update_id)&&typeof doc.target_client_id==='string'&&CLIENT_ID.test(doc.target_client_id)&&Number.isSafeInteger(doc.base_revision)&&doc.base_revision>=1&&typeof doc.base_data_hash==='string'&&HASH.test(doc.base_data_hash)&&[doc.base_captured_at,doc.generated_at].every(x=>Number.isSafeInteger(x)&&x>0)&&doc.base_captured_at<=doc.generated_at&&doc.generated_at<=now+300000&&(durable?doc.expires_at===null:Number.isSafeInteger(doc.expires_at)&&doc.base_captured_at>=now-86400000&&doc.expires_at>now&&doc.expires_at>doc.generated_at&&doc.expires_at<=doc.generated_at+86400000),'Aggiornamento remoto non valido o scaduto');
  const p=doc.plan;
  assert(only(p,doc.schema===1?['format','version','id','objectives']:['format','version','id','objectives','campaigns','moves','days'])&&p.format==='aurelius-plan-patch'&&p.version===2&&p.id===doc.update_id,'Operazioni remote non consentite');
  for(const [key,max] of [['objectives',100],['campaigns',20],['moves',100],['days',90]])if(p[key]!==undefined)assert(arr(p[key],max),'Dimensione piano non valida');
@@ -24,7 +24,8 @@ export function validateRemotePlan(doc,now=Date.now()){
  assert(arr(tc,100)&&(doc.schema>=2||tc.length===0),'Operazioni attività non consentite');
  if(doc.schema===1)assert(p.objectives?.length&&p.objectives.every(t=>t&&t.lockedDate===false&&t.scheduledDate===null),'Operazioni remote non consentite');
  const ops=doc.operations===undefined?[]:doc.operations;
- assert(arr(ops,50)&&(doc.schema===4||ops.length===0)&&(!ops.length||doc.update_id.length<=60),'Operazioni adapter non valide');
+ assert(arr(ops,50)&&(doc.schema>=4||ops.length===0)&&(!ops.length||doc.update_id.length<=60),'Operazioni adapter non valide');
+ assert(ops.filter(o=>o?.kind==='planning.template').length<2&&(doc.schema===5||!ops.some(o=>o?.kind==='planning.template')),'Modifica permanente non consentita');
  assert(tc.length||ops.length||['objectives','campaigns','moves','days'].some(k=>p[k]?.length),'Piano vuoto');
  assert(new TextEncoder().encode(JSON.stringify(doc)).length<=MAX_REMOTE_PLAN_BYTES,'Aggiornamento remoto troppo grande');
  return doc;
@@ -160,17 +161,24 @@ export function applyRemotePlan(state,doc,now=Date.now()){
  }
  const {plan,skippedDates}=doc.schema>=3?durablePlan(state,doc.plan,now):{plan:doc.plan,skippedDates:[]};
  const prepared=structuredClone(state),ops=doc.operations||[];
- applyOperations(prepared,ops,now,doc.update_id);
+ const templateOp=ops.find(o=>o?.kind==='planning.template');
+ applyOperations(prepared,ops.filter(o=>o!==templateOp),now,doc.update_id);
  const tasks=applyTaskChanges(prepared,doc.task_changes||[],plan,now,doc.schema);
  const useful=(doc.task_changes||[]).length||['objectives','campaigns','moves','days'].some(k=>plan[k]?.length);
  const result=doc.schema>=3&&!useful?{state:prepared,alreadyApplied:false,backlogAdded:0,daysEdited:0,campaignsAdded:0}:applyPlanPatch(prepared,plan,now);
  const next=result.state;
+ let templateFrom=null;
+ if(templateOp){
+  assert(only(templateOp,['kind','changes']),'Operazione modello non valida');
+  templateFrom=changeWeeklyTemplate(next,templateOp.changes,now);
+  assert(templateFrom,'Modello già invariato');replanCampaigns(next,now);validateCampaignState(next);
+ }
  if(doc.schema>=3&&!useful)next.importedPlans=[...(state.importedPlans||[]),doc.update_id];
  let changed=true;
  if(doc.schema>=2){
   const undo=ops.length?null:makePlanUndo(state,next,doc.update_id,now);changed=ops.length>0||!!undo;
   if(doc.schema===2||undo||ops.length)next.remotePlanUndo=undo;
  }
- if(doc.schema>=3)next.remotePlanReceipt={update_id:doc.update_id,received_at:now,changed,skipped_dates:skippedDates,...(doc.schema===4?{operations_applied:ops.length}:{})};
+ if(doc.schema>=3)next.remotePlanReceipt={update_id:doc.update_id,received_at:now,changed,skipped_dates:skippedDates,...(doc.schema>=4?{operations_applied:ops.length}:{}),...(templateFrom?{template_effective_from:templateFrom}:{})};
  return {...result,backlogAdded:result.backlogAdded+tasks.added,tasksEdited:tasks.edited,changed,skippedDates,operationsApplied:ops.length};
 }

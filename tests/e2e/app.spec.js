@@ -180,6 +180,8 @@ test('plan edits: single date, single week, template, reset', async ({ page }) =
   await sheet.getByRole('button', { name: 'Salva' }).click();
   const s = await page.evaluate(() => JSON.parse(localStorage.getItem('aurelius.v2')));
   expect(s.template[4][1].act).toBe('lezione');
+  expect(s.templateHistory[0].until).toBe('2026-10-20');
+  expect(s.templateHistory[0].days[4][1].act).not.toBe('lezione');
   expect(s.dateOverrides['2026-10-21'][0].act).toBe('palestra');
   expect(s.weekOverrides['2026-W44'][3].at(-1).act).toBe('review');
   // Reset the Thursday override.

@@ -4,7 +4,7 @@
 import { load, save, exportBackup, importBackup, LEGACY_KEY } from './store.js';
 import { SOURCE_ISSUES, STUDY_SUBJECTS } from './model.js';
 import { addDays, dur, hm, isoWeek, longDate, parseHM, partsAt, weekStart, GIORNI_BREVI, instantOf, weekday } from './time.js';
-import { dayPlan, occurrences, occurrencesBetween, nowAndNext, findOccurrence, validateBlocks } from './schedule.js';
+import { dayPlan, occurrences, occurrencesBetween, nowAndNext, findOccurrence, validateBlocks, changeWeeklyTemplate } from './schedule.js';
 import * as L from './ledger.js';
 import * as T from './timer.js';
 import * as F from './task-focus.js';
@@ -733,7 +733,7 @@ function sheetEdit(s) {
   const wd = weekday(s.date);
   return `<h3>Modifica ${esc(longDate(s.date))}</h3>
     <div class="small mut" style="margin-top:6px">Applica a</div>
-    <label class="opt"><input type="radio" name="scope" value="template"${s.scope === 'template' ? ' checked' : ''}> Ogni ${esc(['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'][wd])} (modello)</label>
+    <label class="opt"><input type="radio" name="scope" value="template"${s.scope === 'template' ? ' checked' : ''}> Ogni ${esc(['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'][wd])} (modello, da domani)</label>
     <label class="opt"><input type="radio" name="scope" value="week"${s.scope === 'week' ? ' checked' : ''}> Solo questa settimana</label>
     <label class="opt"><input type="radio" name="scope" value="date"${s.scope === 'date' ? ' checked' : ''}> Solo questa data</label>
     <div id="erows">${s.rows.map((r, i) => `<div class="erow" data-i="${i}">
@@ -1066,11 +1066,17 @@ const actions = {
     if (errors.length) { s.errors = errors; renderSheet(); return; }
     const clean = blocks.map((b) => ({ id: b.id || L.uid('b'), start: b.start, end: b.end, act: b.act, note: b.note || '', provisional: false, ...(b.context?{context:b.context}:{}) }));
     const wd = weekday(s.date);
+    if(s.scope==='template'){
+      try{
+        const next=load(localStorage).state;
+        const changes=[{weekday:wd,expectedBlocks:next.template[wd]||[],blocks:clean},...(s.copy||[]).map(d=>({weekday:d,expectedBlocks:next.template[d]||[],blocks:clean.map(b=>({...b,id:L.uid('b')}))}))];
+        const from=changeWeeklyTemplate(next,changes,now(),{protectFixed:false});
+        if(from){next.remotePlanUndo=null;replanCampaigns(next,now());save(localStorage,next);state=next;scheduleSnapshot();scheduleSync();}
+        closeSheet();render();toast(from?'Modello aggiornato da '+longDate(from):'Modello invariato');return;
+      }catch(e){s.errors=[e.message];renderSheet();return;}
+    }
     commit((st) => {
-      if (s.scope === 'template') {
-        st.template[wd] = clean;
-        for (const d of s.copy || []) st.template[d] = clean.map((b) => ({ ...b, id: L.uid('b') }));
-      } else if (s.scope === 'week') {
+      if (s.scope === 'week') {
         const k = isoWeek(s.date);
         st.weekOverrides[k] = { ...(st.weekOverrides[k] || {}), [wd]: clean };
       } else {

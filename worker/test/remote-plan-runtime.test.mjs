@@ -52,6 +52,10 @@ test('runtime authenticates device and delivers only private, unchanged, opted-i
   assert.deepEqual(await (await post('plan',req)).json(),{status:'ready',update:durable});
   const v4={...durable,schema:4,plan:{format:'aurelius-plan-patch',version:2,id:durable.update_id},operations:[{kind:'accounting.record',occ_id:null,expected:null,segments:[{act:'atp',start:now-7200000,end:now-3600000}]}]};setDoc(v4);
   assert.deepEqual(await (await post('plan',req)).json(),{status:'ready',update:v4});
+  const v5={...v4,schema:5,operations:[{kind:'planning.template',changes:[{weekday:0,expectedBlocks:state.template[0],blocks:[{id:'new-week',start:'08:00',end:'09:00',act:'atp'}]}]}]};setDoc(v5);
+  assert.deepEqual(await (await post('plan',req)).json(),{status:'ready',update:v5});
+  const cap4={...oldBase,plan_protocol:4};files.set(statePath,{content:Buffer.from(JSON.stringify(cap4)).toString('base64'),sha:'old-sha'});assert.deepEqual(await (await post('plan',req)).json(),{status:'none'});
+  files.set(statePath,{content:Buffer.from(JSON.stringify(oldBase)).toString('base64'),sha:'old-sha'});setDoc(v4);
   const cap3={...oldBase,plan_protocol:3};files.set(statePath,{content:Buffer.from(JSON.stringify(cap3)).toString('base64'),sha:'old-sha'});assert.deepEqual(await (await post('plan',req)).json(),{status:'none'});
   files.set(statePath,{content:Buffer.from(JSON.stringify(oldBase)).toString('base64'),sha:'old-sha'});
   const noCapability={...oldBase};delete noCapability.plan_protocol;files.set(statePath,{content:Buffer.from(JSON.stringify(noCapability)).toString('base64'),sha:'old-sha'});assert.deepEqual(await (await post('plan',req)).json(),{status:'none'});
