@@ -103,3 +103,30 @@ test('V3 late current-day edit is not backdated; independent future day and expl
  const bad=structuredClone(p);bad.task_changes[0].changes.completedAt=at+3000;assert.throws(()=>applyRemotePlan(state,bad,at+2000));
  const protectedState=structuredClone(state);protectedState.dateOverrides[today][0].fixed=true;const protectedDoc=structuredClone(p);protectedDoc.plan.days[0].expectedBlocks=protectedState.dateOverrides[today];assert.throws(()=>applyRemotePlan(protectedState,protectedDoc,at+2000),/fisso/);
 });
+
+test('V4 declares conservative past time, preserves timers, reopens explicitly and rejects overlapping writes',async()=>{
+ const {state,doc}=await fixture(),now=at+2000;
+ state.template=Object.fromEntries(Array.from({length:7},(_,i)=>[i,[]]));state.campaigns=[];
+ state.dateOverrides['2026-10-19']=[{id:'slot',start:'08:00',end:'10:00',act:'atp'}];
+ const {findOccurrence}=await import('../../src/schedule.js'),{accountingProjection,pending,effective}=await import('../../src/ledger.js');
+ const occ=findOccurrence(state,'2026-10-19~08:00~slot');
+ state.settings.trackFrom=occ.startMs;state.entries=[{id:'timer',act:'atp',start:occ.startMs,end:occ.startMs+30*60000,src:'timer',at:1,session:'t'}];
+ const p={...doc,schema:4,expires_at:null,plan:{format:'aurelius-plan-patch',version:2,id:doc.update_id},operations:[{kind:'accounting.record',occ_id:occ.id,expected:accountingProjection(state,occ),allocations:[{act:'atp',minutes:30,maxMinutes:60}],close:true}]};
+ const before=JSON.stringify(state),r=applyRemotePlan(state,p,now);
+ assert.equal(JSON.stringify(state),before);assert.equal(r.operationsApplied,1);assert.equal(r.state.entries.length,2);assert.equal(r.state.entries[0].id,'timer');
+ const e=r.state.entries[1];assert.equal(e.end-e.start,30*60000);assert.deepEqual(e.declaredRange,{min:30,max:60});assert.equal(e.approx,true);
+ assert.equal(r.state.accounts[occ.id].unknownRemainder,true);assert.equal(pending(r.state,[occ],now).length,0);assert.equal(effective(r.state).reduce((n,x)=>n+x.e-x.s,0),60*60000);assert.equal(applyRemotePlan(r.state,p,now).alreadyApplied,true);assert.equal(sane(r.state),true);
+ const id='reopen-fixture',reopenDoc={...p,update_id:id,plan:{...p.plan,id},operations:[{kind:'accounting.reopen',occ_id:occ.id,expected:accountingProjection(r.state,occ)}]};
+ const back=applyRemotePlan(r.state,reopenDoc,now+1).state;assert.deepEqual(back.entries,state.entries);assert.equal(back.accounts[occ.id],undefined);assert.equal(pending(back,[occ],now+1).length,1);assert.equal(back.accountingCorrections.length,1);
+ const bad=structuredClone(p);bad.operations[0].allocations=[];bad.operations[0].segments=[{act:'atp',start:occ.startMs,end:occ.startMs+60000}];assert.throws(()=>applyRemotePlan(state,bad,now),/sovrapposto/);assert.equal(JSON.stringify(state),before);
+ const past={...p,update_id:'past-fixture',plan:{...p.plan,id:'past-fixture'},operations:[{kind:'accounting.record',occ_id:null,expected:null,segments:[{act:'atp',start:occ.endMs-60000,end:occ.endMs}]}]};assert.throws(()=>applyRemotePlan(r.state,past,now),/contabilizzato/);
+});
+test('V4 combines declaration, habit and completion and rejects future time, arbitrary settings and stale corrections atomically',async()=>{
+ const {state,doc}=await fixture(),now=at+2000;state.campaigns=[];state.backlog=[{id:'duty',text:'Task',act:'atp',priority:'P1',done:false,at:1}];
+ const p={...doc,schema:4,expires_at:null,plan:{format:'aurelius-plan-patch',version:2,id:doc.update_id},task_changes:[{id:'duty',expected:taskProjection(state,state.backlog[0]),changes:{done:true,completedAt:at+1000}}],operations:[{kind:'accounting.record',occ_id:null,expected:null,segments:[{act:'vita',start:at-120*60000,end:at-90*60000}]},{kind:'preferences.habit',habit:'shutdown',expected:state.settings.habits.shutdown,value:{enabled:true,time:'21:30'}}]};
+ const before=JSON.stringify(state),r=applyRemotePlan(state,p,now);
+ assert.equal(r.state.backlog[0].done,true);assert.equal(r.state.entries.length,2);assert.equal(r.state.settings.habits.shutdown.time,'21:30');assert.equal(r.state.remotePlanUndo,null);assert.equal(sane(r.state),true);
+ for(const change of [x=>x.operations[1].habit='push',x=>x.operations[0].segments[0].end=now+1,x=>x.operations[1].expected={enabled:false,time:'21:45'}]){const bad=structuredClone(p);change(bad);assert.throws(()=>applyRemotePlan(state,bad,now));assert.equal(JSON.stringify(state),before);}
+ const fix={...p,update_id:'fix-entry',plan:{...p.plan,id:'fix-entry'},task_changes:[],operations:[{kind:'accounting.reopen_entry',expected:r.state.entries[1]}]};assert.equal(applyRemotePlan(r.state,fix,now+1).state.entries.length,1);
+ fix.operations[0].expected={...fix.operations[0].expected,act:'atp'};assert.throws(()=>applyRemotePlan(r.state,fix,now+1));
+});

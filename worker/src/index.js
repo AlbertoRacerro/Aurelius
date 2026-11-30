@@ -234,7 +234,7 @@ export default {
     }
     try {
       if (req.method === 'GET' && pathname === '/v1/vapid') return json(req, env, 200, { key: vapid(env).publicKey });
-      if (req.method === 'GET' && pathname === '/v1/health') return json(req, env, 200, { ok: true, personal_plan_protocol: 3 });
+      if (req.method === 'GET' && pathname === '/v1/health') return json(req, env, 200, { ok: true, personal_plan_protocol: 4 });
       if (req.method === 'PUT' && pathname === '/v1/feedback') {const r=await feedback(req,env);return json(req,env,r.status,r.body);}
       if (req.method === 'POST' && pathname === '/v1/register') return json(req, env, 200, await register(req, env));
       if (req.method === 'PUT' && pathname === '/v1/schedule') return json(req, env, 200, await schedule(req, env, await authDevice(req, env)));
