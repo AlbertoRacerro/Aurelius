@@ -263,3 +263,5 @@ button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid v
 .radar-card{margin-top:18px}.radar-card h2{margin-top:0}.radar-card p{overflow-wrap:anywhere}.radar-details summary{cursor:pointer;padding:8px 0}.radar-item{padding:12px 0;border-top:1px solid var(--line,#ccc)}.radar-item h3{margin:0 0 6px;font-size:1.05rem;overflow-wrap:anywhere}.radar-item a{overflow-wrap:anywhere}
 
 .remote-home[data-state=applied]{color:var(--good,#78ad91);}
+
+.settings-group{padding:0;margin:12px 0;overflow:hidden}.settings-group>summary{cursor:pointer;list-style:none;padding:16px;font-weight:600;display:flex;align-items:center;justify-content:space-between}.settings-group>summary::-webkit-details-marker{display:none}.settings-group>summary:after{content:'+';color:var(--mut);font-weight:400;font-size:1.2rem}.settings-group[open]>summary:after{content:'−'}.settings-body{padding:0 12px 12px}.settings-body>.card{margin:8px 0}.campaign-capacity{border-top:1px solid var(--line,#444);margin-top:12px;padding-top:8px}.campaign-capacity .bar{margin:5px 0 12px}.home-checklist .todo-item.is-done{opacity:.68}

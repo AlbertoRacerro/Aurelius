@@ -11,6 +11,7 @@ test('opt-in remote calendar and tasks update through acknowledged snapshot, wit
   s.settings.push={api:'https://push.test',token:'synthetic-device-token-1234567890',device:'fixture-device',at:1};
   localStorage.setItem('aurelius.v2',JSON.stringify(s));localStorage.setItem('aurelius.personal.auth.v1','x'.repeat(32));
  });await page.reload();
+ await page.locator('[data-more-section=chat] > summary').click();
  await expect(page.locator('[data-act=remote-plan-toggle]')).not.toBeChecked();
  await expect.poll(()=>base?.snapshot.revision).toBeTruthy();
  await page.locator('[data-act=remote-plan-toggle]').check();

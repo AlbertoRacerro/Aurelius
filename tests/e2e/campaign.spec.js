@@ -9,7 +9,7 @@ test('private campaign file creates visible mission and schedules objective, the
  days:[{date:'2026-10-19',expectedBlocks:[],blocks:[{id:'slot1',start:'09:00',end:'11:00',act:'atp'}]},{date:'2026-10-20',expectedBlocks:[],blocks:[{id:'slot2',start:'09:00',end:'11:00',act:'atp'}]}]};
  await page.locator('#nav [data-tab=altro]').click();page.once('dialog',d=>d.accept());await page.locator('#f-plan').setInputFiles({name:'plan.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(p))});
  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')).backlog[0]?.scheduledDate)).toBe('2026-10-19');
- await page.locator('#nav [data-tab=ora]').click();await expect(page.locator('.campaign-home')).toContainText('Exam fixture');
+ await page.locator('#nav [data-tab=ora]').click();await expect(page.locator('.campaign-home')).toContainText('Exam fixture');await expect(page.locator('.campaign-capacity')).toContainText('Margine teorico: 3h');
  await expect(page.locator('.home-checklist')).toContainText('Theory fixture');
  await expect(page.getByRole('button',{name:'Avvia obiettivo: Theory fixture'})).toBeVisible();
  await page.clock.fastForward(24*60*60*1000);await page.reload();
