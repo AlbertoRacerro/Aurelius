@@ -1,8 +1,60 @@
 {
   "schema": 1,
-  "status": "never",
-  "last_attempt_at": null,
-  "last_success_at": null,
-  "new_ids": [],
-  "items": []
+  "status": "ok",
+  "last_attempt_at": "2026-11-30T02:37:50Z",
+  "last_success_at": "2026-11-30T02:37:50Z",
+  "new_ids": [
+    "opencode-v2-4-3-codemode-agent-schema",
+    "hermes-canary-20261129-loop-cas"
+  ],
+  "items": [
+    {
+      "id": "opencode-v2-4-3-codemode-agent-schema",
+      "title": "OpenCode 2.4.3: output strutturati e correzioni del runtime agentico",
+      "event_date": "2026-11-29",
+      "observed_at": "2026-11-30T02:37:50Z",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La release introduce chiamate agent() e llm() in Code Mode con schema JSON opzionale, dietro flag codemode_agents. Corregge inoltre la risoluzione della directory di lavoro in run/mini e diversi problemi di output ed errori dei tool.",
+      "why": "Utile per worker CLI isolati e orchestrazione con validazione deterministica; la directory effettiva evita divergenze fra PWD e filesystem.",
+      "limits": "Funzionalità sperimentale; nessuna prova indipendente di conformità semantica o affidabilità con piccoli modelli locali. Non implica miglioramenti di velocità.",
+      "test": "Confrontare 2.4.2 e 2.4.3 su 20 task in worktree isolati, con PWD volutamente errata e endpoint locale; misurare schema, correttezza semantica, errori tool e scritture fuori directory.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.3 — release ufficiale",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+          "kind": "primary"
+        },
+        {
+          "title": "PR Code Mode agent e llm",
+          "url": "https://github.com/anomalyco/opencode/pull/66278",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-canary-20261129-loop-cas",
+      "title": "Hermes Agent: acquisizione atomica dei tick dei loop",
+      "event_date": "2026-11-29",
+      "observed_at": "2026-11-30T02:37:50Z",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La canary v0.23.5 del 29 novembre modifica la gestione dei tick in coda: un loop fermato o sostituito scarta il tick e l'acquisizione avviene mediante una singola scrittura compare-and-set.",
+      "why": "Riduce una classe di race condition che può provocare esecuzioni obsolete o duplicate negli orchestratori persistenti, senza richiedere più VRAM.",
+      "limits": "Pre-release, non benchmark indipendente; il fix non dimostra l'esecuzione exactly-once di tutti gli strumenti, né sicurezza dopo un crash.",
+      "test": "Avviare due worker concorrenti, fermare o sostituire il loop mentre un tick è in coda e verificare zero esecuzioni obsolete, massimo una acquisizione per tick e log coerenti.",
+      "sources": [
+        {
+          "title": "Hermes Agent — canary del 29 novembre",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261129T161541Z-v0.23.5",
+          "kind": "primary"
+        },
+        {
+          "title": "Commit fix loop e compare-and-set",
+          "url": "https://github.com/NousResearch/hermes-agent/commit/e07b5baf3f4dba3069ad1bcae91c0a2f921361a6",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
 }
