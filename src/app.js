@@ -261,6 +261,27 @@ const STATUS_LABEL = { all: ['✓ fatto', 'ok'], partial: ['◐ in parte', 'part
 
 // ---------- Now ----------
 
+function homeDailyTasks(){
+  const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>x.done?partsAt(x.completedAt||0,tz()).date===today():x.campaignId?!!x.scheduledDate&&x.scheduledDate<=today():!x.due||x.due<=today());
+  // Explicitly urgent tasks remain first; otherwise foreground today's study without changing stored priority.
+  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||((validImportance(a.importance)||validImportance(b.importance))?taskImportance(b)-taskImportance(a):0)||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study)||(a.campaignId&&a.campaignId===b.campaignId?Number(a.planOrder??0)-Number(b.planOrder??0):0));
+  return dailyTasks;
+}
+function hasStudyAdvice(task){
+  return !!(task?.campaignId&&A()[task.act]?.study&&typeof task.criterion==='string'&&task.criterion.trim());
+}
+function studyAdviceParts(criterion){
+  const prefix='Consigli: ', separator='\nCompleta quando: ';
+  if(criterion.startsWith(prefix)){
+    const pos=criterion.indexOf(separator,prefix.length);
+    if(pos>prefix.length&&criterion.slice(pos+separator.length).trim())return {advice:criterion.slice(prefix.length,pos).trim(),criterion:criterion.slice(pos+separator.length).trim()};
+  }
+  return {advice:'',criterion};
+}
+function studyAdviceButton(taskId=''){
+  return `<button class="btn sm" data-act="study-advice" data-id="${esc(taskId)}">Consigli di studio</button>`;
+}
+
 function viewNow() {
   const t = now();
   if(state.taskFocus)return viewTaskFocus(t);
@@ -293,9 +314,8 @@ function viewNow() {
     out.push(`<div class="card now"><div class="what" style="font-size:24px">Niente in programma</div>
       <div class="when">${next ? `Prossimo blocco tra ${until(next.startMs - t)}` : 'Nessun blocco nei prossimi giorni'}</div></div>`);
   }
-  const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>x.done?partsAt(x.completedAt||0,tz()).date===today():x.campaignId?!!x.scheduledDate&&x.scheduledDate<=today():!x.due||x.due<=today());
-  // Explicitly urgent tasks remain first; otherwise foreground today's study without changing stored priority.
-  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||((validImportance(a.importance)||validImportance(b.importance))?taskImportance(b)-taskImportance(a):0)||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study)||(a.campaignId&&a.campaignId===b.campaignId?Number(a.planOrder??0)-Number(b.planOrder??0):0));
+  const dailyTasks=homeDailyTasks();
+  if(dailyTasks.some(hasStudyAdvice))out.push(`<div class="row">${studyAdviceButton()}</div>`);
   out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<div class="todo-item${x.done?' is-done':''}"><label class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}${Number.isFinite(x.estimatedMinutes)?`<span class="mut small"> · ${dur(x.estimatedMinutes)} stimati</span>`:''}</span></label>${!x.done?`<button class="btn sm" data-act="tf-start" data-id="${esc(x.id)}" aria-label="Avvia obiettivo: ${esc(x.text)}"${state.timer?' disabled':''}>▶</button>`:''}</div>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
   if (next) {
     const nd = partsAt(next.startMs, tz()).date;
@@ -413,7 +433,8 @@ function viewTaskFocus(t){
   <p>Tempo dell'obiettivo (pause brevi incluse): <b id="tf-total">${clock(c.elapsedMs)}</b></p>
   <p class="small">Focus misurato: <span id="tf-net">${clock(c.focusMs)}</span> · da confermare, non ore di studio certe.</p>
   ${Number.isFinite(task?.estimatedMinutes)?`<p class="small">Stima: ${dur(task.estimatedMinutes)}${Number.isFinite(task.estimateMin)&&Number.isFinite(task.estimateMax)?` (range ${dur(task.estimateMin)}–${dur(task.estimateMax)})`:''}</p>`:''}
-  ${task?.criterion?`<p class="small">Completa quando: ${esc(task.criterion)}</p>`:''}
+  ${task?.criterion?`<p class="small">Completa quando: ${esc(studyAdviceParts(task.criterion).criterion)}</p>`:''}
+   ${hasStudyAdvice(task)?studyAdviceButton(task.id):''}
   ${stale?`<p>Il timer è rimasto aperto oltre il limite di sicurezza. L’ultima fase non verrà attribuita automaticamente.</p>
    <label>Fine fase (ora Europe/Rome)<input type="date" id="tf-recover-date" value="${esc(partsAt(f.phaseAt,tz()).date)}"><input type="time" id="tf-recover-time" value="${esc(timeOf(f.phaseAt))}"></label>
    <div class="btns"><button class="btn" data-act="tf-recover">Salva e interrompi</button><button class="btn" data-act="tf-recover-start">Escludi ultima fase</button></div>`:
@@ -691,7 +712,18 @@ function renderSheet() {
   else if (s.type === 'pending') body = sheetPending();
   else if (s.type === 'backlog') body = sheetBacklog(s);
   else if (s.type === 'care-context') body = sheetCareContext();
+  else if (s.type === 'study-advice') body = sheetStudyAdvice(s);
   el.innerHTML = `<div class="panel" role="dialog" aria-modal="true">${body}</div>`;
+}
+
+function sheetStudyAdvice(s){
+  const tasks=(s.taskId?[findTask(state,s.taskId)]:homeDailyTasks()).filter(hasStudyAdvice);
+  return `<h3>Consigli di studio</h3><p class="small mut">Obiettivi e indicazioni per lo studio. Il completamento resta una tua scelta.</p>
+    ${tasks.length?tasks.map(task=>{
+      const parts=studyAdviceParts(task.criterion);
+      return `<section class="card soft"><h3>${esc(task.text)}</h3>${task.done?'<p class="small mut">Completato</p>':''}${parts.advice?`<p><b>Consigli</b> · ${esc(parts.advice)}</p>`:''}<p><b>Completa quando</b> · ${esc(parts.criterion)}</p></section>`;
+    }).join(''):'<p class="small mut">Nessun consiglio disponibile per questi obiettivi.</p>'}
+    <button class="btn" data-act="close">Chiudi</button>`;
 }
 
 function sheetSplit(s) {
@@ -853,6 +885,7 @@ function sheetCareContext() {
 }
 
 const actions = {
+  'study-advice'(el){openSheet({type:'study-advice',taskId:el.dataset.id||''});},
  'closing-chat-save'(){try{const url=chatUrl($('#closing-chat-url').value);if(url)localStorage.setItem(CHAT_KEY,url);else localStorage.removeItem(CHAT_KEY);toast('Collegamento salvato su questo dispositivo');}catch(e){toast(e.message,5000);}},
  async 'closing-copy'(){const input=$('#closing-text');try{await navigator.clipboard.writeText(input.value);toast('Riepilogo copiato');}catch{input.focus();input.select();toast('Seleziona e copia il riepilogo');}},
  'micro-retry'(){refreshMicro(microDate||romeDate());},
