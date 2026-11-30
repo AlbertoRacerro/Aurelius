@@ -123,7 +123,7 @@ async function syncRemotePlan(force=false){
    save(localStorage,r.state);state=r.state;
    if(r.changed){remoteAppliedAt=now();try{localStorage.setItem(REMOTE_APPLIED_KEY,String(remoteAppliedAt));}catch{/* plan already saved */}}
    remotePhase=r.skippedDates.length||!r.changed?'partial':'applied';
-   remoteStatus=(r.changed?'Piano applicato · '+r.count+' nuove attività, '+r.edited+' modificate, '+r.days+' giornate':'Piano ricevuto · nessuna modifica utile')+(r.skippedDates.length?' · '+r.skippedDates.length+' giornate non più applicabili':'');
+   remoteStatus=(r.changed?'Piano applicato · '+r.count+' nuove attività, '+r.edited+' modificate, '+r.days+' giornate':'Piano ricevuto · nessuna modifica utile')+(r.operationsApplied?' · '+r.operationsApplied+' operazioni':'')+(r.skippedDates.length?' · '+r.skippedDates.length+' giornate non più applicabili':'');
    scheduleSnapshot();scheduleSync();render();toast(remotePhase==='partial'?remoteStatus:'Piano personale aggiornato');
   }else{remotePhase=r.status;remoteStatus=({none:'Nessun nuovo piano',stale:'Copia cambiata o piano non più valido', 'not-connected':'Collega archivio e notifiche', 'no-copy':'In attesa della copia privata',disabled:'Aggiornamenti sospesi'})[r.status]||'Piano non verificabile';}
  }catch(e){remotePhase='error';remoteStatus=e.message;}finally{remoteBusy=false;paintPrivateStatus();if(snapshotAgain){snapshotAgain=false;scheduleSnapshot();}}
@@ -581,7 +581,7 @@ function viewStats() {
   const es = state.entries.filter((x) => x.end > from && x.start < to).sort((a, b) => b.start - a.start);
   out.push(`<h2>Registro (${es.length})</h2><div class="card">${es.length ? '' : '<div class="mut small">Niente registrato in questa settimana.</div>'}<ul class="day">${es.slice(0, 80).map((x) => {
     const dd = partsAt(x.start, tz()).date;
-    return `<li><span class="t">${GIORNI_BREVI[weekday(dd)]} ${timeOf(x.start)}–${timeOf(x.end)}</span>${sw(x.act)}<span class="grow">${esc(actName(x.act))}
+    return `<li><span class="t">${GIORNI_BREVI[weekday(dd)]} ${x.approx?'≈ ':''}${timeOf(x.start)}–${timeOf(x.end)}</span>${sw(x.act)}<span class="grow">${esc(actName(x.act))}
       <span class="mut small">${{ confirm: 'confermato', split: 'diviso', timer: 'timer', manual: 'manuale' }[x.src] || ''}${x.unconfirmed ? ' · da confermare' : ''}</span></span>
       <button class="x" data-act="entry-del" data-id="${esc(x.id)}" aria-label="Elimina">×</button></li>`;
   }).join('')}</ul><button class="btn sm" data-act="manual" style="margin-top:6px">+ Registra tempo</button></div>`);
@@ -720,7 +720,7 @@ function sheetOcc(s) {
   const acc = state.accounts[occ.id];
   const mine = state.entries.filter((x) => x.start < occ.endMs && x.end > occ.startMs);
   return `<h3>${esc(actName(occ.act))}</h3><div class="mut small">${esc(longDate(occ.date))} · ${esc(occ.block.start)}–${esc(occ.block.end)}${occ.block.note ? ' · ' + esc(occ.block.note) : ''}</div>
-    ${mine.length ? `<ul class="day card" style="margin-top:10px">${mine.map((x) => `<li><span class="t">${timeOf(x.start)}–${timeOf(x.end)}</span>${sw(x.act)}<span class="grow">${esc(actName(x.act))}</span><span class="mut small">${dur((x.end - x.start) / MIN)}</span></li>`).join('')}</ul>` : '<p class="mut small">Nessun tempo registrato in questo blocco.</p>'}
+    ${mine.length ? `<ul class="day card" style="margin-top:10px">${mine.map((x) => `<li><span class="t">${x.approx?'≈ ':''}${timeOf(x.start)}–${timeOf(x.end)}</span>${sw(x.act)}<span class="grow">${esc(actName(x.act))}</span><span class="mut small">${dur((x.end - x.start) / MIN)}</span></li>`).join('')}</ul>` : '<p class="mut small">Nessun tempo registrato in questo blocco.</p>'}
     ${acc ? `<p class="small">Registrato come <b>${esc(STATUS_LABEL[acc.status]?.[0] || acc.status)}</b>.</p>` : ''}
     ${!L.accountable(occ, now()) ? `<p class="mut small">Il blocco finisce alle ${esc(occ.block.end)}: potrai registrarlo allora (per altro tempo usa “Registra altro tempo”).</p>` : ''}
     <div class="btns" style="margin-top:10px">${!L.accountable(occ, now()) ? '<button class="btn pri" data-act="replan-open">Modifica il tempo rimanente</button>' : `${acc ? '<button class="btn" data-act="acc-reopen">Annulla registrazione</button>' : ''}

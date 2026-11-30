@@ -4,7 +4,8 @@ import {applyPlanPatch} from './plan-import.js';
 import {findTask,moveTask,normalizeTaskInput,taskPriority,validImportance,validWants} from './todos.js';
 import {validateObjective,validateCampaignState} from './campaign.js';
 import {partsAt,parseHM,instantOf} from './time.js';
-import {dayPlan,occurrences} from './schedule.js';
+import {dayPlan,occurrences,findOccurrence} from './schedule.js';
+import {accountingProjection,recordDeclared,reopen,reopenDeclaredEntry} from './ledger.js';
 import {makePlanUndo} from './remote-plan-undo.js';
 const HASH=/^[a-f0-9]{64}$/,ID=/^[A-Za-z0-9_-]{1,80}$/;
 const only=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(k=>keys.includes(k));
@@ -14,21 +15,23 @@ const assert=(ok,msg)=>{if(!ok)throw Error(msg);};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export const MAX_REMOTE_PLAN_BYTES=90000;
 export function validateRemotePlan(doc,now=Date.now()){
- const durable=doc?.schema===3;
- assert(only(doc,['schema','update_id','target_client_id','base_revision','base_data_hash','base_captured_at','generated_at','expires_at','plan','task_changes'])&&[1,2,3].includes(doc.schema)&&ident(doc.update_id)&&typeof doc.target_client_id==='string'&&CLIENT_ID.test(doc.target_client_id)&&Number.isSafeInteger(doc.base_revision)&&doc.base_revision>=1&&typeof doc.base_data_hash==='string'&&HASH.test(doc.base_data_hash)&&[doc.base_captured_at,doc.generated_at].every(x=>Number.isSafeInteger(x)&&x>0)&&doc.base_captured_at<=doc.generated_at&&doc.generated_at<=now+300000&&(durable?doc.expires_at===null:Number.isSafeInteger(doc.expires_at)&&doc.base_captured_at>=now-86400000&&doc.expires_at>now&&doc.expires_at>doc.generated_at&&doc.expires_at<=doc.generated_at+86400000),'Aggiornamento remoto non valido o scaduto');
+ const durable=doc?.schema>=3;
+ assert(only(doc,['schema','update_id','target_client_id','base_revision','base_data_hash','base_captured_at','generated_at','expires_at','plan','task_changes','operations'])&&[1,2,3,4].includes(doc.schema)&&ident(doc.update_id)&&typeof doc.target_client_id==='string'&&CLIENT_ID.test(doc.target_client_id)&&Number.isSafeInteger(doc.base_revision)&&doc.base_revision>=1&&typeof doc.base_data_hash==='string'&&HASH.test(doc.base_data_hash)&&[doc.base_captured_at,doc.generated_at].every(x=>Number.isSafeInteger(x)&&x>0)&&doc.base_captured_at<=doc.generated_at&&doc.generated_at<=now+300000&&(durable?doc.expires_at===null:Number.isSafeInteger(doc.expires_at)&&doc.base_captured_at>=now-86400000&&doc.expires_at>now&&doc.expires_at>doc.generated_at&&doc.expires_at<=doc.generated_at+86400000),'Aggiornamento remoto non valido o scaduto');
  const p=doc.plan;
  assert(only(p,doc.schema===1?['format','version','id','objectives']:['format','version','id','objectives','campaigns','moves','days'])&&p.format==='aurelius-plan-patch'&&p.version===2&&p.id===doc.update_id,'Operazioni remote non consentite');
  for(const [key,max] of [['objectives',100],['campaigns',20],['moves',100],['days',90]])if(p[key]!==undefined)assert(arr(p[key],max),'Dimensione piano non valida');
  const tc=doc.task_changes===undefined?[]:doc.task_changes;
  assert(arr(tc,100)&&(doc.schema>=2||tc.length===0),'Operazioni attività non consentite');
  if(doc.schema===1)assert(p.objectives?.length&&p.objectives.every(t=>t&&t.lockedDate===false&&t.scheduledDate===null),'Operazioni remote non consentite');
- assert(tc.length||['objectives','campaigns','moves','days'].some(k=>p[k]?.length),'Piano vuoto');
+ const ops=doc.operations===undefined?[]:doc.operations;
+ assert(arr(ops,50)&&(doc.schema===4||ops.length===0)&&(!ops.length||doc.update_id.length<=60),'Operazioni adapter non valide');
+ assert(tc.length||ops.length||['objectives','campaigns','moves','days'].some(k=>p[k]?.length),'Piano vuoto');
  assert(new TextEncoder().encode(JSON.stringify(doc)).length<=MAX_REMOTE_PLAN_BYTES,'Aggiornamento remoto troppo grande');
  return doc;
 }
 export function checkRemoteBase(doc,{client_id,revision,data_hash,captured_at}){
  const exact=doc.base_revision===revision&&doc.base_data_hash===data_hash&&doc.base_captured_at===captured_at;
- const advanced=doc.schema===3&&Number.isSafeInteger(revision)&&Number.isSafeInteger(captured_at)&&revision>doc.base_revision&&captured_at>=doc.base_captured_at;
+ const advanced=doc.schema>=3&&Number.isSafeInteger(revision)&&Number.isSafeInteger(captured_at)&&revision>doc.base_revision&&captured_at>=doc.base_captured_at;
  if(doc.target_client_id!==client_id||(!exact&&!advanced))throw Error('Copia privata cambiata: rigenera il piano');
 }
 // The writer uses this exact projection for expected values; private note text and timer history are not accepted as commands.
@@ -57,7 +60,7 @@ function applyTaskChanges(s,changes,plan,now,schema){
    (v.intent==='want'?(s.wants||=[]):s.backlog).push({id:op.id,...v,done:false,at:now});added++;continue;
   }
   assert(!old.done&&s.taskFocus?.taskId!==old.id&&equalProjection(op.expected,taskProjection(s,old)),'Attività completata, in corso o cambiata');
-  if(schema===3&&Object.hasOwn(c,'done')){
+  if(schema>=3&&Object.hasOwn(c,'done')){
    assert(only(c,['done','completedAt'])&&c.done===true&&Number.isSafeInteger(c.completedAt)&&c.completedAt>0&&c.completedAt<=now&&c.completedAt>=(old.at||0),'Completamento non valido');
    old.done=true;old.completedAt=c.completedAt;edited++;continue;
   }
@@ -111,6 +114,41 @@ function durablePlan(state,source,now){
  });
  return {plan,skippedDates};
 }
+
+const HM=/^([01][0-9]|2[0-3]):[0-5][0-9]$/;
+function validHabit(k,v){
+ if(!v||typeof v.enabled!=='boolean')return false;
+ if(k==='water')return only(v,['enabled','from','to','everyMinutes'])&&typeof v.from==='string'&&typeof v.to==='string'&&HM.test(v.from)&&HM.test(v.to)&&v.from<=v.to&&v.everyMinutes===120;
+ if(k==='ideas')return only(v,['enabled']);
+ return ['bottle','shutdown','bedtime','quote','care','personalPause'].includes(k)&&only(v,['enabled','time'])&&typeof v.time==='string'&&HM.test(v.time);
+}
+function applyOperations(s,ops,now,id){
+ let seq=0;const makeId=()=> 'agent-'+id+'-'+(++seq);
+ for(const op of ops){
+  assert(op&&typeof op.kind==='string','Operazione non valida');
+  if(op.kind==='accounting.record'||op.kind==='accounting.reopen'){
+   const rec=op.kind==='accounting.record';
+   assert(only(op,rec?['kind','occ_id','expected','segments','allocations','close']:['kind','occ_id','expected']),'Consuntivo non valido');
+   if(rec&&op.occ_id===null){assert(op.expected===null,'Precondizione non valida');recordDeclared(s,null,op,now,makeId);continue;}
+   assert(typeof op.occ_id==='string'&&op.occ_id.length<=160&&exactDate(op.occ_id.split('~')[0]),'Blocco non valido');
+   const occ=findOccurrence(s,op.occ_id);
+   assert(occ&&occ.endMs<=now&&same(op.expected,accountingProjection(s,occ)),'Blocco non concluso o consuntivo cambiato');
+   if(rec)recordDeclared(s,occ,op,now,makeId);
+   else{
+    const linked=s.entries.filter(x=>x.occ===occ.id||(x.src==='chat'&&x.remoteOcc===occ.id));
+    assert((s.accounts[occ.id]||linked.length)&&linked.every(e=>['confirm','split','manual','chat'].includes(e.src)&&!e.session&&!e.unconfirmed),'Registrazione protetta o già aperta');
+    s.accountingCorrections=[...(s.accountingCorrections||[]),{occ:occ.id,entryIds:linked.map(e=>e.id),at:now}].slice(-200);
+    reopen(s,occ.id);
+   }
+  }else if(op.kind==='accounting.reopen_entry'){
+   assert(only(op,['kind','expected']),'Correzione non valida');reopenDeclaredEntry(s,op.expected);
+   s.accountingCorrections=[...(s.accountingCorrections||[]),{occ:null,entryIds:[op.expected.id],at:now}].slice(-200);
+  }else if(op.kind==='preferences.habit'){
+   assert(only(op,['kind','habit','expected','value'])&&validHabit(op.habit,op.value)&&same(s.settings.habits[op.habit],op.expected)&&!same(op.expected,op.value),'Rituale non valido o cambiato');
+   s.settings.habits[op.habit]=structuredClone(op.value);
+  }else throw Error('Operazione adapter non supportata');
+ }
+}
 export function applyRemotePlan(state,doc,now=Date.now()){
  validateRemotePlan(doc,now);
  assert(state.settings?.remotePlans===true&&state.settings.privateSync!==false,'Aggiornamenti remoti non abilitati');
@@ -120,18 +158,19 @@ export function applyRemotePlan(state,doc,now=Date.now()){
   const c=(state.campaigns||[]).find(x=>x.id===t.campaignId);
   assert(c&&c.active&&c.autoPlan&&t.act===c.act&&t.due<=c.planThrough,'Obiettivo fuori dalla campagna attiva');
  }
- const {plan,skippedDates}=doc.schema===3?durablePlan(state,doc.plan,now):{plan:doc.plan,skippedDates:[]};
- const prepared=structuredClone(state);
+ const {plan,skippedDates}=doc.schema>=3?durablePlan(state,doc.plan,now):{plan:doc.plan,skippedDates:[]};
+ const prepared=structuredClone(state),ops=doc.operations||[];
+ applyOperations(prepared,ops,now,doc.update_id);
  const tasks=applyTaskChanges(prepared,doc.task_changes||[],plan,now,doc.schema);
  const useful=(doc.task_changes||[]).length||['objectives','campaigns','moves','days'].some(k=>plan[k]?.length);
- const result=doc.schema===3&&!useful?{state:prepared,alreadyApplied:false,backlogAdded:0,daysEdited:0,campaignsAdded:0}:applyPlanPatch(prepared,plan,now);
+ const result=doc.schema>=3&&!useful?{state:prepared,alreadyApplied:false,backlogAdded:0,daysEdited:0,campaignsAdded:0}:applyPlanPatch(prepared,plan,now);
  const next=result.state;
- if(doc.schema===3&&!useful)next.importedPlans=[...(state.importedPlans||[]),doc.update_id];
+ if(doc.schema>=3&&!useful)next.importedPlans=[...(state.importedPlans||[]),doc.update_id];
  let changed=true;
  if(doc.schema>=2){
-  const undo=makePlanUndo(state,next,doc.update_id,now);changed=!!undo;
-  if(doc.schema===2||undo)next.remotePlanUndo=undo;
+  const undo=ops.length?null:makePlanUndo(state,next,doc.update_id,now);changed=ops.length>0||!!undo;
+  if(doc.schema===2||undo||ops.length)next.remotePlanUndo=undo;
  }
- if(doc.schema===3)next.remotePlanReceipt={update_id:doc.update_id,received_at:now,changed,skipped_dates:skippedDates};
- return {...result,backlogAdded:result.backlogAdded+tasks.added,tasksEdited:tasks.edited,changed,skippedDates};
+ if(doc.schema>=3)next.remotePlanReceipt={update_id:doc.update_id,received_at:now,changed,skipped_dates:skippedDates,...(doc.schema===4?{operations_applied:ops.length}:{})};
+ return {...result,backlogAdded:result.backlogAdded+tasks.added,tasksEdited:tasks.edited,changed,skippedDates,operationsApplied:ops.length};
 }

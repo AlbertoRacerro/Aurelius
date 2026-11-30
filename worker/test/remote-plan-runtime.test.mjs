@@ -50,6 +50,10 @@ test('runtime authenticates device and delivers only private, unchanged, opted-i
   await db.prepare('UPDATE private_clients SET revision=?,context_hash=?,captured=?,sha=? WHERE client=?').bind(oldBase.revision,oldBase.context_hash,oldBase.captured_at,'old-sha',client).run();
   const durable={...doc,schema:3,base_revision:oldBase.revision,base_captured_at:oldBase.captured_at,base_data_hash:oldBase.data_hash,generated_at:oldBase.captured_at,expires_at:null};setDoc(durable);
   assert.deepEqual(await (await post('plan',req)).json(),{status:'ready',update:durable});
+  const v4={...durable,schema:4,plan:{format:'aurelius-plan-patch',version:2,id:durable.update_id},operations:[{kind:'accounting.record',occ_id:null,expected:null,segments:[{act:'atp',start:now-7200000,end:now-3600000}]}]};setDoc(v4);
+  assert.deepEqual(await (await post('plan',req)).json(),{status:'ready',update:v4});
+  const cap3={...oldBase,plan_protocol:3};files.set(statePath,{content:Buffer.from(JSON.stringify(cap3)).toString('base64'),sha:'old-sha'});assert.deepEqual(await (await post('plan',req)).json(),{status:'none'});
+  files.set(statePath,{content:Buffer.from(JSON.stringify(oldBase)).toString('base64'),sha:'old-sha'});
   const noCapability={...oldBase};delete noCapability.plan_protocol;files.set(statePath,{content:Buffer.from(JSON.stringify(noCapability)).toString('base64'),sha:'old-sha'});assert.deepEqual(await (await post('plan',req)).json(),{status:'none'});
   files.set(statePath,{content:Buffer.from(JSON.stringify(oldBase)).toString('base64'),sha:'old-sha'});
   isPrivate=false;assert.equal((await post('plan',req)).status,503);isPrivate=true;
