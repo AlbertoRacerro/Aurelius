@@ -8,7 +8,7 @@ import { dayPlan, occurrences, occurrencesBetween, nowAndNext, findOccurrence, v
 import * as L from './ledger.js';
 import * as T from './timer.js';
 import * as F from './task-focus.js';
-import {campaignProgress,planCampaign,replanCampaigns,validateCampaignState} from './campaign.js';
+import {campaignProgress,campaignCapacity,planCampaign,replanCampaigns,validateCampaignState} from './campaign.js';
 import { actById, weeklyReview, legacyHistory } from './stats.js';
 import {estimateReview} from './estimate-review.js';
 import { reminderItems } from './reminders.js';
@@ -71,7 +71,7 @@ applyReaderPreferences(localStorage);
 let { state, notice } = load(localStorage);
 // First run: persist at once so the adoption of summer data and trackFrom are fixed from now on.
 if (!localStorage.getItem('aurelius.v2')) save(localStorage, state);
-const ui = { tab: 'ora', sheet: null, planDate: null, statsDate: null, todoFilter: 'open', lastPaint: 0, lastEnded: null };
+const ui = { tab: 'ora', sheet: null, planDate: null, statsDate: null, todoFilter: 'open', lastPaint: 0, lastEnded: null, moreOpen: new Set() };
 
 let micro=null, microDate=null, microMode='feed', microRequest=0;
 async function refreshMicro(date=romeDate()) {
@@ -379,14 +379,19 @@ function accountCard(o) {
 function viewCampaigns(nowMs){
  const active=(state.campaigns||[]).filter(c=>c.active);
  return active.map(c=>{
-  const p=campaignProgress(state,c.id);let diagnostic='';
-  if(c.autoPlan&&!state.taskFocus&&!state.timer){
-   try{const r=planCampaign(state,c.id,nowMs);if(r.unplanned.length)diagnostic=`<p class="small">Da ripianificare: ${r.unplanned.length} segnalazioni di capacità o dipendenze. ${dur(r.unplanned.reduce((n,x)=>n+x.minutes,0))} stimati coinvolti. <a href="#todos">Vedi gli obiettivi</a></p>`;}catch(err){diagnostic=`<p class="small">Piano non verificabile: ${esc(err.message)}</p>`;}
+  const p=campaignProgress(state,c.id);let diagnostic='',capacityView='';
+  if(!state.taskFocus&&!state.timer){
+   try{
+    const capacity=campaignCapacity(state,c,nowMs),available=Object.values(capacity).reduce((a,b)=>a+b,0);
+    const open=state.backlog.filter(t=>t.campaignId===c.id&&!t.done),required=open.reduce((n,t)=>n+t.estimatedMinutes,0),scale=Math.max(1,available,required);
+    capacityView=`<div class="campaign-capacity"><p class="small mut">Capacità confermata fino al ${esc(longDate(c.planThrough))}</p><div class="row small"><span class="grow">Tempo pianificato disponibile</span><b>${dur(available)}</b></div><div class="bar"><i style="width:${100*available/scale}%"></i></div>${open.length?`<div class="row small"><span class="grow">Stima obiettivi aperti</span><b>${dur(required)}</b></div><div class="bar"><i style="width:${100*required/scale}%"></i></div><p class="small ${available<required?'err':'mut'}">${available<required?'Deficit stimato: '+dur(required-available):'Margine teorico: '+dur(available-required)}. Non sono ore già svolte; stime da rivedere dopo progressi parziali.</p>`:p.total?'<p class="small">Nessun obiettivo aperto.</p>':'<p class="small mut">Definisci prima gli obiettivi per stimare il lavoro residuo.</p>'}</div>`;
+    if(c.autoPlan){const r=planCampaign(state,c.id,nowMs,capacity);if(r.unplanned.length)diagnostic=`<p class="small">Da ripianificare: ${r.unplanned.length} segnalazioni di capacità o dipendenze. ${dur(r.unplanned.reduce((n,x)=>n+x.minutes,0))} stimati coinvolti. <a href="#todos">Vedi gli obiettivi</a></p>`;}
+   }catch(err){diagnostic=`<p class="small">Piano non verificabile: ${esc(err.message)}</p>`;}
   }
   return `<section class="card campaign-home"><div class="mut small">Missione attuale</div><h2>${esc(c.title)}</h2>${c.why?`<p>${esc(c.why)}</p>`:''}
     <p class="small">Obiettivi completati: <b>${p.done}/${p.total}</b> · Prima passata: ${p.covered}/${p.coverage}. Non è un voto di preparazione.</p>
     <ul class="small">${c.milestones.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(m=>`<li>${esc(m.label)} · ${esc(longDate(m.date))}</li>`).join('')}</ul>
-    ${diagnostic}${p.unplanned?`<p class="small">${p.unplanned} obiettivi senza giornata assegnata.</p>`:''}
+    ${capacityView}${diagnostic}${p.unplanned?`<p class="small">${p.unplanned} obiettivi senza giornata assegnata.</p>`:''}
     ${c.autoPlan?`<button class="btn sm" data-act="campaign-replan">Ripianifica adesso</button>`:''}</section>`;
  }).join('');
 }
@@ -597,6 +602,9 @@ function viewClosing(){
 
 // ---------- More ----------
 
+function moreSection(id,label,content){
+ return content?`<details class="settings-group card" data-more-section="${esc(id)}"${ui.moreOpen.has(id)?' open':''}><summary>${esc(label)}</summary><div class="settings-body">${content}</div></details>`:'';
+}
 function viewMore() {
   const s = state.settings;
   const sup = P.support();
@@ -654,7 +662,14 @@ function viewMore() {
     <p class="mut small">Il ripristino accetta anche i backup dell'app estiva. Lo storico dell'estate non viene mai cancellato.${localStorage.getItem(LEGACY_KEY) ? ' I dati estivi originali sono ancora intatti.' : ''}</p></div>`);
   out.push(privateControls());
   out.push(`<p class="mut small" style="text-align:center">Aurelius ${APP_VERSION} · <a href="legacy/estate-2026.html">app estate 2026</a></p>`);
-  return out.join('');
+  const [heading,notifications,rituals,chat,habits,focus,data,privateInfo,footer]=out;
+  return [heading,
+    moreSection('notifications','Notifiche',notifications.replace(/^<h2>Notifiche<\/h2>/,'')),
+    moreSection('rituals','Rituali e routine',rituals.replace(/^<h2>Rituali<\/h2>/,'')+habits.replace(/^<h2>Promemoria quotidiani<\/h2>/,'')),
+    moreSection('focus','Focus',focus.replace(/^<h2>Focus<\/h2>/,'')),
+    moreSection('chat','ChatGPT e memoria',chat+(privateInfo||'<p class="small mut">Collega il tuo archivio privato da Appunti e liste.</p><a class="btn" href="#inbox">Apri Appunti</a>')),
+    moreSection('data','Dati e privacy',data.replace(/^<h2>Dati<\/h2>/,'')),
+    footer].join('');
 }
 
 // ---------- Sheets ----------
@@ -1375,6 +1390,7 @@ function render() {
     }
   }
   const main = $('#main');
+  if(main.querySelector('[data-more-section]'))ui.moreOpen=new Set([...main.querySelectorAll('[data-more-section][open]')].map(e=>e.dataset.moreSection));
   document.documentElement.classList.toggle('micro-reading',ui.tab==='microlearning');
   document.documentElement.classList.toggle('reading',ui.tab==='rituali'&&!!articleSelection);
   main.innerHTML = ui.tab==='microlearning'?renderMicro(micro,esc,state.microSaved||[],microMode):ui.tab==='inbox'?renderInbox(state,esc,!!localStorage.getItem(PERSONAL_AUTH),inboxStatus,inboxDraft)+privateControls():ui.tab==='idee'?renderIdeas(ideas(),today(),!!state.settings.habits.ideas?.enabled,esc)+renderPersonalItems(state,esc,'idea'):ui.tab==='spesa'?renderShopping(state.shopping||[],esc):ui.tab === 'rituali'

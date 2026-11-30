@@ -216,6 +216,7 @@ test('backup export and restore round trip', async ({ page }) => {
   await boot(page, T('10:20'));
   await page.locator('.card.alert', { hasText: 'Lezione ATP' }).getByRole('button', { name: /Sì, tutto/ }).click();
   await page.click('#nav [data-tab=altro]');
+  await page.locator('[data-more-section=data] > summary').click();
   const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Esporta backup' }).click()]);
   const path = await dl.path();
   await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('aurelius.v2')); s.entries = []; localStorage.setItem('aurelius.v2', JSON.stringify(s)); });
@@ -275,4 +276,16 @@ test('quick accounting shortcut prefills project time without changing the ledge
   expect(mins(await entries(page), 'atp')).toBe(0);
   await page.reload();
   expect(mins(await entries(page), 'bluerev-only')).toBe(45);
+});
+
+test('settings use collapsed categories and preserve the opened group across render',async({page})=>{
+ await boot(page,T('10:30'));await page.locator('#nav [data-tab=altro]').click();
+ await expect(page.locator('[data-more-section]')).toHaveCount(5);
+ await expect(page.locator('[data-more-section][open]')).toHaveCount(0);
+ await page.locator('[data-more-section=focus] > summary').click();
+ await page.locator('[data-more-section=focus] [data-act=focus-default]').first().click();
+ await expect(page.locator('[data-more-section=focus]')).toHaveAttribute('open','');
+ await page.locator('[data-more-section=focus] > summary').click();
+ await expect(page.locator('[data-more-section=focus][open]')).toHaveCount(0);
+ await page.locator('[data-more-section=rituals] > summary').click();await expect(page.locator('#h-water-on')).toBeVisible();
 });
