@@ -90,28 +90,61 @@ async function refreshRadar(){
  finally{radarBusy=false;paintRadar();}
 }
 let snapshotBusy=false,snapshotAgain=false,snapshotTimer=null,privateStatus='';
-let remoteBusy=false,remoteLast=0,remoteStatus='';
+let remoteBusy=false,remoteLast=0,remoteStatus='',remotePhase='',privateCycle=null,privateAgain=false;
+const REMOTE_APPLIED_KEY='aurelius.remote.applied-at.v1';
+let remoteAppliedAt=Number(localStorage.getItem(REMOTE_APPLIED_KEY))||state.remotePlanUndo?.appliedAt||0;
+function remoteHomeText(){
+ if(!navigator.onLine)return 'Offline · ultimo piano disponibile';
+ if(remoteBusy)return 'Aggiornamento piano…';
+ if(remotePhase==='stale'||remotePhase==='error'||remotePhase==='blocked')return remoteStatus;
+ return remoteAppliedAt?'Piano aggiornato · '+new Date(remoteAppliedAt).toLocaleString('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Piano remoto · '+(remoteStatus||'in attesa di controllo');
+}
+function paintPrivateStatus(){
+ const h=$('#remote-home-status');if(h){h.textContent=remoteHomeText();h.dataset.state=remotePhase==='applied'||(remotePhase==='none'&&remoteAppliedAt)?'applied':remotePhase;}
+ const p=$('#private-sync-status');if(p)p.textContent=privateStatus;
+ const r=$('#remote-plan-status');if(r)r.textContent=remoteStatus;
+ for(const el of document.querySelectorAll('[data-act=private-sync-now]')){el.disabled=snapshotBusy||remoteBusy;el.textContent=snapshotBusy?'Sincronizzazione…':'Aggiorna copia privata';el.setAttribute('aria-busy',String(snapshotBusy));}
+ for(const el of document.querySelectorAll('[data-act=remote-plan-now]')){el.disabled=remoteBusy||snapshotBusy;el.textContent=remoteBusy?'Controllo piano…':'Controlla piano remoto';el.setAttribute('aria-busy',String(remoteBusy));}
+}
 async function syncRemotePlan(force=false){
- if(document.visibilityState!=='visible'||remoteBusy||snapshotBusy||personalBusy||state.settings.remotePlans!==true||state.settings.privateSync===false||!navigator.onLine||state.taskFocus||state.timer||ui.sheet||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')||(!force&&now()-remoteLast<300000))return;
- remoteBusy=true;remoteLast=now();const originalState=state,epoch=personalEpoch;
+ if(state.settings.remotePlans!==true||state.settings.privateSync===false)return;
+ if(document.visibilityState!=='visible')return;
+ if(!navigator.onLine){remotePhase='offline';remoteStatus='Offline · ultimo piano disponibile';paintPrivateStatus();return;}
+ if(remoteBusy||snapshotBusy||personalBusy)return;
+ if(state.taskFocus||state.timer||ui.sheet||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){remotePhase='blocked';remoteStatus='Controllo piano dopo attività o modifica in corso';paintPrivateStatus();return;}
+ if(!force&&now()-remoteLast<60000)return;
+ remoteBusy=true;remoteLast=now();remotePhase='checking';remoteStatus='Aggiornamento del piano…';paintPrivateStatus();
+ const originalState=state,epoch=personalEpoch;
  try{
   const r=await receiveRemotePlan(originalState,localStorage,PUSH_API);
-  if(epoch!==personalEpoch||state!==originalState)return;
+  if(epoch!==personalEpoch||state!==originalState){remotePhase='stale';remoteStatus='Piano non applicato: stato locale cambiato';return;}
   if(r.status==='ready'){
-   if(!r.unchanged()||ui.sheet||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){remoteStatus='Piano non applicato: modifiche locali in corso';return;}
-   save(localStorage,r.state);state=r.state;remoteStatus='Piano applicato · '+r.count+' nuove attività, '+r.edited+' modificate, '+r.days+' giornate';scheduleSnapshot();scheduleSync();render();toast('Piano personale aggiornato');
-  }else remoteStatus=({none:'Nessun nuovo piano',stale:'Copia cambiata: rigenera il piano', 'not-connected':'Collega archivio e notifiche', 'no-copy':'Aggiorna prima la copia privata',disabled:'Aggiornamenti sospesi'})[r.status]||'Piano non verificabile';
- }catch(e){remoteStatus=e.message;}finally{remoteBusy=false;const el=$('#remote-plan-status');if(el)el.textContent=remoteStatus;if(snapshotAgain){snapshotAgain=false;scheduleSnapshot();}}
+   if(!r.unchanged()||ui.sheet||/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){remotePhase='stale';remoteStatus='Piano non applicato: modifiche locali in corso';return;}
+   save(localStorage,r.state);state=r.state;remoteAppliedAt=now();try{localStorage.setItem(REMOTE_APPLIED_KEY,String(remoteAppliedAt));}catch{/* plan already saved */}
+   remotePhase='applied';remoteStatus='Piano applicato · '+r.count+' nuove attività, '+r.edited+' modificate, '+r.days+' giornate';
+   scheduleSnapshot();scheduleSync();render();toast('Piano personale aggiornato');
+  }else{remotePhase=r.status;remoteStatus=({none:'Nessun nuovo piano',stale:'Copia cambiata o piano non più valido', 'not-connected':'Collega archivio e notifiche', 'no-copy':'In attesa della copia privata',disabled:'Aggiornamenti sospesi'})[r.status]||'Piano non verificabile';}
+ }catch(e){remotePhase='error';remoteStatus=e.message;}finally{remoteBusy=false;paintPrivateStatus();if(snapshotAgain){snapshotAgain=false;scheduleSnapshot();}}
 }
-
+// One foreground cycle. Receive before note processing, replanning, snapshot and reminder writes.
+function refreshPrivate(force=false){
+ if(document.visibilityState!=='visible')return Promise.resolve();
+ if(privateCycle){if(force)privateAgain=true;return privateCycle;}
+ privateCycle=Promise.resolve().then(async()=>{
+  await syncRemotePlan(force);
+  replanIfNeeded();await syncPersonal();syncNow(false);
+ }).finally(()=>{privateCycle=null;if(privateAgain){privateAgain=false;refreshPrivate(true);}});
+ return privateCycle;
+}
 function scheduleSnapshot(){clearTimeout(snapshotTimer);snapshotTimer=setTimeout(()=>syncSnapshot(),2500);}
 async function syncSnapshot(force=false){
- if(snapshotBusy||remoteBusy){snapshotAgain=true;return;}
- if(!localStorage.getItem(PERSONAL_AUTH)||state.settings.privateSync===false||!navigator.onLine)return;
- snapshotBusy=true;const epoch=personalEpoch;
+ if(snapshotBusy||remoteBusy){if(!force)snapshotAgain=true;return;}
+ if(!localStorage.getItem(PERSONAL_AUTH)||state.settings.privateSync===false)return;
+ if(!navigator.onLine){privateStatus='Offline · copia non inviata';paintPrivateStatus();return;}
+ snapshotBusy=true;privateStatus='Sincronizzazione…';paintPrivateStatus();const epoch=personalEpoch;
  try{const result=await uploadSnapshot(state,localStorage,PUSH_API,{force});if(epoch!==personalEpoch)return;if(result){privateStatus='Copia privata aggiornata alle '+new Date(result.synced_at).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});}}
  catch(e){privateStatus=e.message;}
- finally{snapshotBusy=false;const el=$('#private-sync-status');if(el)el.textContent=privateStatus;if(snapshotAgain){snapshotAgain=false;scheduleSnapshot();}}
+ finally{snapshotBusy=false;paintPrivateStatus();if(snapshotAgain){snapshotAgain=false;scheduleSnapshot();}}
 }
 // ---------- persistence ----------
 
@@ -168,7 +201,7 @@ async function syncPersonal() {
   const waiting=(state.personalInbox?.notes||[]).filter(x=>x.status==='sent').length, remaining=(state.personalInbox?.notes||[]).filter(x=>x.status==='queued').length;
   inboxStatus=remaining?`${remaining} note da inviare · ${waiting} in attesa`:'Archivio sincronizzato'+(waiting?` · ${waiting} in attesa`:'');
  }catch(e){inboxStatus=e.message;}
- finally{personalBusy=false;inboxPaint(updated);await syncRemotePlan();syncSnapshot();}
+ finally{personalBusy=false;inboxPaint(updated);await syncSnapshot();}
 }
 
 // ---------- helpers ----------
@@ -232,6 +265,7 @@ function viewNow() {
   const { current, next } = nowAndNext(state, t);
   const out = [];
   out.push(`<h1>${esc(longDate(today()))} · ${timeOf(t)}</h1>`);
+  if(state.settings.remotePlans===true&&localStorage.getItem(PERSONAL_AUTH))out.push(`<p class="small mut remote-home" id="remote-home-status" role="status">${esc(remoteHomeText())}</p>`);
   const dailyThought = reflectionForDate(today());
   out.push(`<div class="card soft ritual-preview">
     <div class="mut small"><b>Riflessione di oggi · ${esc(dailyThought.title)}</b></div>
@@ -357,7 +391,7 @@ function viewCampaigns(nowMs){
 let lastCampaignDay='';
 function replanIfNeeded(force=false){
  const d=today();if(!force&&d===lastCampaignDay)return;
- if(state.taskFocus||state.timer)return;
+ if(state.taskFocus||state.timer||remoteBusy)return;
  lastCampaignDay=d;
  if(!(state.campaigns||[]).some(c=>c.active&&c.autoPlan))return;
  try{const next=load(localStorage).state;if(replanCampaigns(next,now())){save(localStorage,next);state=next;scheduleSnapshot();scheduleSync();}}catch(err){toast('Piano conservato: '+err.message,6000);}
@@ -807,7 +841,7 @@ const actions = {
  'micro-retry'(){refreshMicro(microDate||romeDate());},
  'micro-save'(el){const c=micro?.edition?.cards.find(x=>x.id===el.dataset.id)||(state.microSaved||[]).find(x=>x.id===el.dataset.id);if(!c)return;commit(s=>{s.microSaved||=[];const i=s.microSaved.findIndex(x=>x.id===c.id);if(i>=0)s.microSaved.splice(i,1);else if(s.microSaved.length<2000)s.microSaved.push({...c,date:el.dataset.date});else toast('Archivio delle preferite pieno: esporta un backup.');},{repaint:false});el.setAttribute('aria-pressed',String(el.getAttribute('aria-pressed')!=='true'));el.textContent=el.getAttribute('aria-pressed')==='true'?'Conservata ✓':'Conserva';},
  'private-sync-now'(){syncSnapshot(true);},
- 'remote-plan-now'(){syncRemotePlan(true);},
+ 'remote-plan-now'(){refreshPrivate(true);},
  'remote-plan-toggle'(el){commit(s=>{s.settings.remotePlans=el.checked;},{repaint:false});remoteStatus=el.checked?'Aggiorno la copia privata prima di ricevere il piano':'Aggiornamenti sospesi';const n=$('#remote-plan-status');if(n)n.textContent=remoteStatus;syncSnapshot(true);},
  'remote-plan-undo'(){if(!confirm('Annullare l’ultima modifica remota del piano? Lo storico resta intatto.'))return;if(taskMutation(s=>Object.assign(s,undoRemotePlan(s,now()))))toast('Modifica del piano annullata');},
  async 'private-new-client'(){
@@ -1278,6 +1312,7 @@ function pushError(err) {
 // increasing revision so the worker can also ignore an older one that arrives late.
 let syncing = null, syncAgain = false;
 function syncNow(force) {
+  if(remoteBusy){scheduleSync();return Promise.resolve();}
   if (syncing) { syncAgain = true; return syncing; }
   syncing = (async () => {
     try { await syncOnce(force); } finally { syncing = null; }
@@ -1347,6 +1382,7 @@ function render() {
     ? renderTodos(state, ui.todoFilter, today(), { esc, actOptions, sw, actName })
     : ui.tab==='chiusura'?viewClosing(): ui.tab === 'stats' ? viewStats() : ui.tab === 'altro' ? viewMore() : viewNow();
   ui.lastPaint = now();
+  paintPrivateStatus();
   syncTaskWakeLock();
 }
 
@@ -1411,10 +1447,12 @@ document.addEventListener('change', (ev) => {
 document.addEventListener('input', (ev) => { if (ev.target.closest('#rows')) updateRemain(); if(ev.target.id==='inbox-text'){inboxDraft=ev.target.value;try{sessionStorage.setItem('aurelius.inbox.draft',inboxDraft);}catch{/* editor remains usable */}} });
 document.addEventListener('visibilitychange', () => {
   syncTaskWakeLock();
-  if (document.visibilityState === 'visible') {refreshRadar();replanIfNeeded();if(ui.tab==='microlearning')refreshMicro(/^#microlearning\/\d/.test(location.hash)?microDate:romeDate());syncPersonal();settleTimer();render();syncNow(false);syncFeedback(localStorage,P.apiBase(state));if(!articleSelection&&editorialDate!==romeDate())refreshEditorial();}
+  if (document.visibilityState === 'visible') {settleTimer();render();refreshPrivate(true);refreshRadar();if(ui.tab==='microlearning')refreshMicro(/^#microlearning\/\d/.test(location.hash)?microDate:romeDate());syncFeedback(localStorage,P.apiBase(state));if(!articleSelection&&editorialDate!==romeDate())refreshEditorial();}
 });
 window.addEventListener('hashchange',()=>{route();render();window.scrollTo(0,0);});
-window.addEventListener('online',()=>{refreshRadar();syncPersonal();refreshEditorial(articleSelection?editorialDate:romeDate());syncFeedback(localStorage,P.apiBase(state));});
+window.addEventListener('online',()=>{refreshPrivate(true);refreshRadar();refreshEditorial(articleSelection?editorialDate:romeDate());syncFeedback(localStorage,P.apiBase(state));});
+window.addEventListener('offline',()=>paintPrivateStatus());
+window.addEventListener('pageshow',ev=>{if(ev.persisted)refreshPrivate(true);});
 window.addEventListener('storage', (ev) => { if (ev.key === 'aurelius.v2') { state = load(localStorage).state; scheduleSnapshot(); render(); } });
 
 function route() {
@@ -1448,14 +1486,12 @@ settleTimer();
 route();
 render();
 if (notice) toast(notice, 6000);
-replanIfNeeded();render();
+refreshPrivate(true);
 setInterval(tick, 1000);
-syncNow(false);
 if(!editorialRequest)refreshEditorial();
 syncFeedback(localStorage,P.apiBase(state));
-syncPersonal();
 refreshRadar();
-setInterval(()=>{if(document.visibilityState==='visible'){syncPersonal();refreshRadar();}},60000);
+setInterval(()=>{if(document.visibilityState==='visible'){refreshPrivate();refreshRadar();}},60000);
 window.__aurelius = { get state() { return state; }, render, now };
 
 function privateControls(){
