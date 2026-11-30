@@ -78,3 +78,28 @@ test('schema 2 rejects past, overlapping, stale, completed and forbidden fields 
  x=>x.task_changes.push({...x.task_changes[0]}),x=>x.plan.settings={remotePlans:true}
  ]){const p=structuredClone(doc);edit(p);assert.throws(()=>applyRemotePlan(state,p,at+2000));assert.equal(JSON.stringify(state),before);}
 });
+
+test('V3 durable patch survives unrelated edits and old acknowledged base, but rejects touched conflicts',async()=>{
+ const {state,storage,doc,meta}=await fixture();state.template=Object.fromEntries(Array.from({length:7},(_,i)=>[i,[]]));state.campaigns=[];
+ const base=await makeSnapshot(state,storage,at);const m={...meta,revision:base.snapshot.revision,data_hash:base.data_hash,synced_at:at};storage.setItem(PRIVATE_META,JSON.stringify(m));
+ const future='2026-10-23',late=Date.parse('2026-10-22T11:00:00+02:00');
+ const p={...doc,schema:3,base_revision:m.revision,base_data_hash:m.data_hash,expires_at:null,plan:{format:'aurelius-plan-patch',version:2,id:doc.update_id,days:[{date:d,expectedBlocks:[],blocks:[{id:'expired',start:'08:00',end:'12:00',act:'atp'}]},{date:future,expectedBlocks:[],blocks:[{id:'future',start:'08:00',end:'12:00',act:'atp'}]}]}};
+ state.settings.sound=!state.settings.sound;storage.setItem(KEY,JSON.stringify(state));
+ const r=await receiveRemotePlan(state,storage,'https://worker.test',{now:late,clock:()=>late,fetchImpl:async()=>Response.json({status:'ready',update:p})});
+ assert.equal(r.status,'ready');assert.deepEqual(r.skippedDates,[d]);assert.equal(r.state.dateOverrides[d],undefined);assert.equal(r.state.dateOverrides[future][0].id,'future');assert.equal(r.state.settings.sound,state.settings.sound);assert.equal(r.state.remotePlanReceipt.changed,true);
+ checkRemoteBase(p,{client_id:m.client_id,revision:m.revision+1,data_hash:'b'.repeat(64),captured_at:late});
+ assert.throws(()=>checkRemoteBase(p,{client_id:m.client_id,revision:m.revision-1,data_hash:m.data_hash,captured_at:at}));
+ const conflict=structuredClone(state);conflict.dateOverrides[future]=[{id:'local',start:'09:00',end:'10:00',act:'vita'}];assert.throws(()=>applyRemotePlan(conflict,p,late),/Conflitto/);
+ const legacy={...p,schema:2,expires_at:at+3600000};assert.throws(()=>validateRemotePlan(legacy,late));
+ assert.throws(()=>validateRemotePlan({...p,expires_at:late+3600000},late));
+});
+test('V3 late current-day edit is not backdated; independent future day and explicit task completion apply',async()=>{
+ const {state,doc}=await fixture();state.template=Object.fromEntries(Array.from({length:7},(_,i)=>[i,[]]));state.campaigns=[];
+ state.backlog=[{id:'duty',text:'Task',act:'atp',priority:'P1',done:false,at:1}];
+ const today='2026-10-19',future='2026-10-20';state.dateOverrides[today]=[{id:'old',start:'08:00',end:'12:00',act:'atp'}];
+ const p={...doc,schema:3,expires_at:null,plan:{format:'aurelius-plan-patch',version:2,id:doc.update_id,days:[{date:today,expectedBlocks:state.dateOverrides[today],blocks:[{id:'rewrite',start:'09:00',end:'11:00',act:'vita'}]},{date:future,expectedBlocks:[],blocks:[{id:'new',start:'08:00',end:'12:00',act:'atp'}]}]},task_changes:[{id:'duty',expected:taskProjection(state,state.backlog[0]),changes:{done:true,completedAt:at+1000}}]};
+ const r=applyRemotePlan(state,p,at+2000);assert.deepEqual(r.skippedDates,[today]);assert.deepEqual(r.state.dateOverrides[today],state.dateOverrides[today]);assert.equal(r.state.dateOverrides[future][0].id,'new');assert.equal(r.state.backlog[0].done,true);assert.equal(r.state.backlog[0].completedAt,at+1000);assert.deepEqual(r.state.entries,state.entries);assert.equal(applyRemotePlan(r.state,p,at+2000).alreadyApplied,true);
+ const lateOnly={...p,plan:{...p.plan,days:[p.plan.days[0]]},task_changes:[]};const n=applyRemotePlan(state,lateOnly,at+2000);assert.equal(n.changed,false);assert.equal(n.state.remotePlanReceipt.changed,false);assert.deepEqual(n.state.dateOverrides,state.dateOverrides);
+ const bad=structuredClone(p);bad.task_changes[0].changes.completedAt=at+3000;assert.throws(()=>applyRemotePlan(state,bad,at+2000));
+ const protectedState=structuredClone(state);protectedState.dateOverrides[today][0].fixed=true;const protectedDoc=structuredClone(p);protectedDoc.plan.days[0].expectedBlocks=protectedState.dateOverrides[today];assert.throws(()=>applyRemotePlan(protectedState,protectedDoc,at+2000),/fisso/);
+});

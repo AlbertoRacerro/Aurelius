@@ -42,6 +42,16 @@ test('runtime authenticates device and delivers only private, unchanged, opted-i
   assert.equal((await post('plan',{...req,device_token:'wrong-device-token-1234567890'})).status,403);
   const ready=await post('plan',req);assert.equal(ready.status,200);assert.deepEqual(await ready.json(),{status:'ready',update:doc});assert.equal(files.size,2);
   setDoc({...doc,base_revision:doc.base_revision+1});assert.deepEqual(await (await post('plan',req)).json(),{status:'stale'});setDoc(doc);
+  // Simulate an already acknowledged snapshot retained for two days, not a new stale upload.
+  const old=await makeSnapshot(state,store,now-2*86400000),oldBase={...old.snapshot,context:JSON.parse(Buffer.from(files.get('/repos/AlbertoRacerro/-Aurelius-Personal/contents/state/'+client+'.json').content,'base64').toString()).context,context_hash:old.context_hash,data_hash:old.data_hash};
+  // Derive the old context at its capture time, exactly like the real upload.
+  const {planningContext}=await import('../../src/private-sync-contract.js');oldBase.context=planningContext(oldBase.state,oldBase.captured_at);
+  const statePath='/repos/AlbertoRacerro/-Aurelius-Personal/contents/state/'+client+'.json';files.set(statePath,{content:Buffer.from(JSON.stringify(oldBase)).toString('base64'),sha:'old-sha'});
+  await db.prepare('UPDATE private_clients SET revision=?,context_hash=?,captured=?,sha=? WHERE client=?').bind(oldBase.revision,oldBase.context_hash,oldBase.captured_at,'old-sha',client).run();
+  const durable={...doc,schema:3,base_revision:oldBase.revision,base_captured_at:oldBase.captured_at,base_data_hash:oldBase.data_hash,generated_at:oldBase.captured_at,expires_at:null};setDoc(durable);
+  assert.deepEqual(await (await post('plan',req)).json(),{status:'ready',update:durable});
+  const noCapability={...oldBase};delete noCapability.plan_protocol;files.set(statePath,{content:Buffer.from(JSON.stringify(noCapability)).toString('base64'),sha:'old-sha'});assert.deepEqual(await (await post('plan',req)).json(),{status:'none'});
+  files.set(statePath,{content:Buffer.from(JSON.stringify(oldBase)).toString('base64'),sha:'old-sha'});
   isPrivate=false;assert.equal((await post('plan',req)).status,503);isPrivate=true;
   redirect=true;assert.equal((await post('plan',req)).status,503);
  }finally{await mf.dispose();}
