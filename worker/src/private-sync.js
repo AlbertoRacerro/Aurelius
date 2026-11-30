@@ -136,7 +136,7 @@ export async function remotePlanRequest(req,env,fetchImpl=fetch,now=Date.now()){
   const raw=decode(source.data);
   // Only an already acknowledged V3-capable copy may be read beyond the upload TTL.
   // Never relax the age limit of incoming snapshots, legacy commands, or notifications.
-  if(doc?.schema>=3&&(![3,4].includes(raw.plan_protocol)||raw.plan_protocol<doc.schema))return result(200,{status:'none'});
+  if(doc?.schema>=3&&(![3,4,5].includes(raw.plan_protocol)||raw.plan_protocol<doc.schema))return result(200,{status:'none'});
   const validationNow=doc?.schema>=3&&Number.isSafeInteger(raw.captured_at)&&raw.captured_at<=now+300000?Math.min(now,raw.captured_at):now;
   const base=validateSnapshot(raw,validationNow);
   if(source.data.sha!==client.sha||base.client_id!==body.client_id||base.revision!==client.revision||base.context_hash!==client.context_hash)return result(200,{status:'stale'});

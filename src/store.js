@@ -4,6 +4,7 @@
 // keeps working on the original key.
 
 import {validPlanUndo} from './remote-plan-undo.js';
+import {validTemplateHistory} from './schedule.js';
 import {validWants} from './todos.js';
 import {validCampaignState} from './campaign.js';
 import {validTaskFocus,validTaskRuns} from './task-focus.js';
@@ -23,7 +24,7 @@ const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 /** Structural check before trusting stored or imported state: wrong shapes are treated as corruption. */
 export function sane(s) {
   if (!isObj(s) || !Array.isArray(s.entries)) return false;
-  if(!validCampaignState(s)||!validWants(s)||!validPlanUndo(s.remotePlanUndo))return false;
+  if(!validCampaignState(s)||!validWants(s)||!validPlanUndo(s.remotePlanUndo)||!validTemplateHistory(s.templateHistory))return false;
   if(!validTaskFocus(s.taskFocus)||!validTaskRuns(s.taskRuns)||(s.timer&&s.taskFocus))return false;
   if ('personalInbox' in s) {
     const box=s.personalInbox;

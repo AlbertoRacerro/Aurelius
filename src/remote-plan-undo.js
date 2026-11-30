@@ -21,7 +21,7 @@ export function makePlanUndo(before,after,id,now){
  const r={id,appliedAt:now,before:{},after:{}};
  for(const k of KEYS)if(!same(scope(before,k),scope(after,k))){r.before[k]=structuredClone(scope(before,k));r.after[k]=structuredClone(scope(after,k));}
  if(!Object.keys(r.before).length)return null;
- if(r.before.dateOverrides)r.calendarGuard={template:structuredClone(before.template),weekOverrides:structuredClone(before.weekOverrides)};
+ if(r.before.dateOverrides)r.calendarGuard={template:structuredClone(before.template),weekOverrides:structuredClone(before.weekOverrides),templateHistory:structuredClone(before.templateHistory||[])};
  assert(validPlanUndo(r),'Modifica troppo grande per un annullamento sicuro; suddividi il piano');
  return r;
 }
@@ -39,7 +39,7 @@ export function undoRemotePlan(state,now=Date.now()){
  const changed=new Set(afterTasks.filter(t=>!same(t,beforeTasks.find(x=>x.id===t.id))).map(t=>t.id));
  assert(!(state.taskRuns||[]).some(run=>changed.has(run.taskId)&&(!beforeTasks.some(t=>t.id===run.taskId)||run.endedAt>=r.appliedAt)),'Esiste attività misurata: conserva lo storico');
  if(r.before.dateOverrides){
-  assert(same(state.template,r.calendarGuard.template)&&same(state.weekOverrides,r.calendarGuard.weekOverrides),'Il modello settimanale è cambiato; annullamento non sicuro');
+  assert(same(state.template,r.calendarGuard.template)&&same(state.weekOverrides,r.calendarGuard.weekOverrides)&&same(state.templateHistory||[],r.calendarGuard.templateHistory||[]),'Il modello settimanale è cambiato; annullamento non sicuro');
   const dates=new Set([...Object.keys(r.before.dateOverrides),...Object.keys(r.after.dateOverrides)]);
   for(const d of dates){
    if(same(r.before.dateOverrides[d],r.after.dateOverrides[d]))continue;

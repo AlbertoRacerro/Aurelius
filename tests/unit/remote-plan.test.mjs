@@ -130,3 +130,37 @@ test('V4 combines declaration, habit and completion and rejects future time, arb
  const fix={...p,update_id:'fix-entry',plan:{...p.plan,id:'fix-entry'},task_changes:[],operations:[{kind:'accounting.reopen_entry',expected:r.state.entries[1]}]};assert.equal(applyRemotePlan(r.state,fix,now+1).state.entries.length,1);
  fix.operations[0].expected={...fix.operations[0].expected,act:'atp'};assert.throws(()=>applyRemotePlan(r.state,fix,now+1));
 });
+
+test('V5 permanent model changes preserve past and current days, overrides, and exact weekday guards',async()=>{
+ const {state,doc}=await fixture(),now=at+2000;
+ const {dayPlan,findOccurrence,changeWeeklyTemplate}=await import('../../src/schedule.js');
+ state.campaigns=[];state.template=Object.fromEntries(Array.from({length:7},(_,i)=>[i,[]]));
+ state.template[0]=[{id:'mon',start:'08:00',end:'10:00',act:'atp'}];state.template[1]=[{id:'tue',start:'08:00',end:'10:00',act:'atp'}];
+ state.accounts['2026-10-19~08:00~mon']={status:'partial'};
+ state.dateOverrides['2026-10-27']=[{id:'date',start:'12:00',end:'13:00',act:'vita'}];state.weekOverrides['2026-W45']={1:[{id:'week',start:'14:00',end:'15:00',act:'vita'}]};
+ const blocks=[{id:'new',start:'09:00',end:'11:00',act:'atp'}],p={...doc,schema:5,expires_at:null,plan:{format:'aurelius-plan-patch',version:2,id:doc.update_id},operations:[{kind:'planning.template',changes:[{weekday:0,expectedBlocks:state.template[0],blocks},{weekday:1,expectedBlocks:state.template[1],blocks}]}]};
+ const before=JSON.stringify(state),r=applyRemotePlan(state,p,now);
+ assert.equal(JSON.stringify(state),before);assert.equal(r.state.remotePlanReceipt.template_effective_from,'2026-10-20');
+ assert.equal(dayPlan(r.state,'2026-10-12').blocks[0].id,'mon');assert.equal(dayPlan(r.state,'2026-10-19').blocks[0].id,'mon');assert.equal(findOccurrence(r.state,'2026-10-19~08:00~mon').block.id,'mon');
+ assert.equal(dayPlan(r.state,'2026-10-13').blocks[0].id,'tue');assert.equal(dayPlan(r.state,'2026-10-20').blocks[0].id,'new');assert.equal(dayPlan(r.state,'2026-10-27').blocks[0].id,'date');assert.equal(dayPlan(r.state,'2026-11-03').blocks[0].id,'week');
+ assert.deepEqual(r.state.accounts,state.accounts);assert.deepEqual(r.state.entries,state.entries);assert.equal(sane(r.state),true);
+ assert.equal(applyRemotePlan(r.state,p,now).alreadyApplied,true);
+ const stale=structuredClone(p);stale.operations[0].changes[0].expectedBlocks=[];assert.throws(()=>applyRemotePlan(state,stale,now),/Modello cambiato/);
+ assert.throws(()=>applyRemotePlan(state,{...p,schema:4},now));
+ changeWeeklyTemplate(r.state,[{weekday:1,expectedBlocks:blocks,blocks:[{id:'newer',start:'10:00',end:'11:00',act:'atp'}]}],now);
+ assert.equal(r.state.templateHistory.length,1);assert.equal(dayPlan(r.state,'2026-10-13').blocks[0].id,'tue');assert.equal(dayPlan(r.state,'2026-10-20').blocks[0].id,'newer');
+ changeWeeklyTemplate(r.state,[{weekday:1,expectedBlocks:r.state.template[1],blocks:[]}],Date.parse('2026-10-21T10:00:00+02:00'));
+ assert.equal(r.state.templateHistory.length,2);assert.equal(dayPlan(r.state,'2026-10-20').blocks[0].id,'newer');assert.deepEqual(dayPlan(r.state,'2026-11-10').blocks,[]);
+});
+test('V5 combines permanent model and explicit day edits; rejects overnight conflicts and recorded future blocks',async()=>{
+ const {state,doc}=await fixture(),now=at+2000;
+ const {dayPlan,changeWeeklyTemplate}=await import('../../src/schedule.js');
+ state.campaigns=[];state.template=Object.fromEntries(Array.from({length:7},(_,i)=>[i,[]]));
+ state.template[1]=[{id:'old',start:'08:00',end:'10:00',act:'atp'}];
+ const changes=[{weekday:1,expectedBlocks:state.template[1],blocks:[{id:'new',start:'09:00',end:'11:00',act:'atp'}]}];
+ const p={...doc,schema:5,expires_at:null,plan:{format:'aurelius-plan-patch',version:2,id:doc.update_id,days:[{date:'2026-10-20',expectedBlocks:state.template[1],blocks:[{id:'special',start:'12:00',end:'13:00',act:'vita'}]}]},operations:[{kind:'planning.template',changes}]};
+ const r=applyRemotePlan(state,p,now);assert.equal(dayPlan(r.state,'2026-10-20').blocks[0].id,'special');assert.equal(dayPlan(r.state,'2026-10-27').blocks[0].id,'new');
+ const future=structuredClone(state);future.accounts['2026-10-27~08:00~old']={status:'all'};assert.throws(()=>changeWeeklyTemplate(future,changes,now),/registrato/);
+ const overnight=structuredClone(state);overnight.dateOverrides['2026-10-26']=[{id:'night',start:'23:00',end:'10:00',act:'vita'}];assert.throws(()=>changeWeeklyTemplate(overnight,changes,now),/Sovrapposizione/);
+ const fixed=structuredClone(state);fixed.template[1][0].fixed=true;assert.throws(()=>changeWeeklyTemplate(fixed,[{...changes[0],expectedBlocks:fixed.template[1]}],now),/fisso/);
+});
