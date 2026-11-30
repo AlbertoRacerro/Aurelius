@@ -706,7 +706,7 @@ function sheetSplit(s) {
     <div class="mut small">${esc(actName(occ.act))} · ${esc(occ.block.start)}–${esc(occ.block.end)} · ${dur(avail)} disponibili</div>
     <div id="rows">${s.rows.map((r, i) => `<div class="alloc" data-i="${i}"><select data-f="act">${actOptions(r.act)}</select>
       <div class="step"><button data-act="step" data-d="-15" data-i="${i}">−</button><input type="number" inputmode="numeric" min="0" step="${planning?15:5}" max="${avail}" aria-label="Minuti attività ${i+1}" data-f="min" value="${r.minutes}"><button data-act="step" data-d="15" data-i="${i}">+</button></div></div>`).join('')}</div>
-    <div class="chips" style="margin:10px 0">${(s.mode==='other'&&!s.rows.length?state.activities.filter(a=>!QUICK_IDS.includes(a.id)&&a.id!==occ.act):[...quickActs(),...studyActs().filter(a=>!QUICK_IDS.includes(a.id)),A().altro,A().pausa].filter(Boolean)).map((a) =>
+    <div class="chips" style="margin:10px 0">${(s.mode==='other'?[...quickActs(),...state.activities.filter(a=>!QUICK_IDS.includes(a.id))]:[...quickActs(),...studyActs().filter(a=>!QUICK_IDS.includes(a.id)),A().altro,A().pausa].filter(Boolean)).map((a) =>
       `<button class="chip" data-act="split-add" data-subj="${esc(a.id)}">+ ${esc(a.name)}</button>`).join('')}</div>
     <div class="small">Restano <span class="remain${used > avail ? ' over' : ''}" id="remain">${dur(originalLeft)}</span> ${planning?'sull’attività originale.':'non registrati (né studio né perso).'}</div>
     ${planning?`<p class="small mut">Cambiamento dalle ${hm(window.start)} · durate in passi di 15 minuti.</p>`:''}
