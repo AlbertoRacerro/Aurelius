@@ -74,11 +74,11 @@ jobs:
           PUB="$(grep '^export const VAPID_PUBLIC = ' src/config.js | cut -d "'" -f 2)"
           test -n "$PUB"
           for i in {1..8}; do
-            if curl -fsS --max-time 15 "$URL/v1/health" | jq -e '.ok == true and .personal_plan_protocol == 2' >/dev/null; then break; fi
+            if curl -fsS --max-time 15 "$URL/v1/health" | jq -e '.ok == true and .personal_plan_protocol == 3' >/dev/null; then break; fi
             sleep 5
           done
-          curl -fsS --max-time 20 "$URL/v1/health" | jq -e '.ok == true and .personal_plan_protocol == 2' >/dev/null
+          curl -fsS --max-time 20 "$URL/v1/health" | jq -e '.ok == true and .personal_plan_protocol == 3' >/dev/null
           curl -fsS --max-time 20 "$URL/v1/vapid" | jq -e --arg key "$PUB" '.key == $key' >/dev/null
           status="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data '{}' "$URL/v1/personal/plan")"
           test "$status" = 401
-          echo "Worker protocol 2, public VAPID and unauthorized rejection verified. Device smoke remains required."
+          echo "Worker protocol 3, public VAPID and unauthorized rejection verified. Device smoke remains required."

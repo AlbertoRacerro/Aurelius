@@ -19,9 +19,12 @@ export async function receiveRemotePlan(state,storage,api,{now=Date.now(),fetchI
  const doc=validateRemotePlan(res.update,now);
  if((state.importedPlans||[]).includes(doc.update_id))return {status:'none'};
  checkRemoteBase(doc,{client_id:meta.client_id,revision:meta.revision,data_hash:meta.data_hash,captured_at:meta.synced_at});
- // Recompute from the live local state at the ORIGINAL capture time, not today.
- const local=await makeSnapshot(state,storage,doc.base_captured_at);
- if(!unchanged()||local.data_hash!==doc.base_data_hash)return {status:'stale'};
+ // Legacy contracts bind the entire snapshot. V3 checks exact element preconditions
+ // against current local state instead; the final unchanged() CAS still protects concurrent writes.
+ if(doc.schema<3){
+  const local=await makeSnapshot(state,storage,doc.base_captured_at);
+  if(!unchanged()||local.data_hash!==doc.base_data_hash)return {status:'stale'};
+ }
  const result=applyRemotePlan(state,doc,clock());
- return {status:'ready',state:result.state,count:result.backlogAdded,edited:result.tasksEdited||0,days:result.daysEdited||0,unchanged};
+ return {status:'ready',state:result.state,count:result.backlogAdded,edited:result.tasksEdited||0,days:result.daysEdited||0,changed:result.changed??true,skippedDates:result.skippedDates||[],unchanged};
 }
