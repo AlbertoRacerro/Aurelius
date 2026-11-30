@@ -73,7 +73,7 @@ test('partial split: ATP 45 + POCI 30 + pausa 15, rest unaccounted', async ({ pa
   const card = page.locator('.card.alert', { hasText: '10:15–13:15' });
   await card.getByRole('button', { name: 'Altro',exact:true }).click();
   const sheet = page.locator('#sheet');
-  await expect(sheet.getByRole('button',{name:'+ ATP',exact:true})).toHaveCount(0);
+  await expect(sheet.getByRole('button',{name:'+ ATP',exact:true})).toBeVisible();
   await expect(sheet.getByRole('button',{name:'+ PSE B',exact:true})).toBeVisible();
   await sheet.getByRole('button',{name:'Annulla'}).click();
   // ATP is now a direct all-block choice on generic study blocks; use In parte to split.
@@ -290,4 +290,27 @@ test('settings use collapsed categories and preserve the opened group across ren
  await page.locator('[data-more-section=focus] > summary').click();
  await expect(page.locator('[data-more-section=focus][open]')).toHaveCount(0);
  await page.locator('[data-more-section=rituals] > summary').click();await expect(page.locator('#h-water-on')).toBeVisible();
+});
+
+test('Altro keeps every activity available throughout mixed accounting',async({page})=>{
+ await boot(page,T('13:20'));
+ const card=page.locator('.card.alert',{hasText:'10:15–13:15'}),sheet=page.locator('#sheet');
+ const before=await entries(page);
+ await card.getByRole('button',{name:'Altro',exact:true}).click();
+ const ids=await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')).activities.map(a=>a.id));
+ const buttons=()=>sheet.locator('[data-act=split-add]').evaluateAll(es=>es.map(e=>e.dataset.subj));
+ expect((await buttons()).sort()).toEqual(ids.sort());
+ for(const [i,id,minutes] of [[0,'jarvis',45],[1,'palestra',60],[2,'pasto',30]]){
+  await sheet.locator('[data-act=split-add][data-subj="'+id+'"]').click();
+  await sheet.locator('.alloc').nth(i).locator('input').fill(String(minutes));
+  expect((await buttons()).sort()).toEqual(ids);
+ }
+ await sheet.locator('[data-act=split-add][data-subj=pseb]').click();
+ await expect(sheet.locator('.alloc').nth(3).locator('input')).toHaveValue('45');
+ await expect(sheet.locator('#remain')).toHaveText("0'");
+ expect(await entries(page)).toEqual(before);
+ await sheet.getByRole('button',{name:'Salva',exact:true}).click();
+ const es=await entries(page);
+ expect(mins(es,'jarvis')).toBe(45);expect(mins(es,'palestra')).toBe(60);expect(mins(es,'pasto')).toBe(30);expect(mins(es,'pseb')).toBe(45);expect(mins(es)).toBe(180);
+ await expect(card).toHaveCount(0);
 });
