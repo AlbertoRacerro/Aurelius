@@ -1,13 +1,61 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-11-30T02:37:50Z",
-  "last_success_at": "2026-11-30T02:37:50Z",
+  "last_attempt_at": "2026-11-30T16:00:56.000Z",
+  "last_success_at": "2026-11-30T16:00:56.000Z",
   "new_ids": [
-    "opencode-v2-4-3-codemode-agent-schema",
-    "hermes-canary-20261129-loop-cas"
+    "llamacpp-b12857-vulkan-verify-fold",
+    "llamacpp-b12864-qwen3-asr-prompt"
   ],
   "items": [
+    {
+      "id": "llamacpp-b12857-vulkan-verify-fold",
+      "title": "llama.cpp b12857: folding Vulkan per verifica speculativa",
+      "event_date": "2026-11-30",
+      "observed_at": "2026-11-30T16:00:56.000Z",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #30190 accorpa token di verifica e teste GQA in una tile Flash Attention Vulkan condividendo letture K/V. Su Radeon PRO W7800 48 GB, Qwen3.8-27B Q8_0, MTP massimo 4 e prompt 32768 token, il tempo per step speculativo passa da 74,55 a 70,29 ms (-5,71%).",
+      "why": "Possibile riduzione del costo di verifica con contesti lunghi. È un percorso Vulkan opt-in, non un risultato CUDA o un miglioramento del decode a token singolo.",
+      "limits": "Benchmark dell'autore su AMD 48 GB. A 32k non è dimostrata la neutralità numerica: distanza totale media 0,111 e accordo top-1 0,909; niente misura su GPU laptop 12 GB.",
+      "test": "Su un modello GQA con MTP supportato confrontare Vulkan con GGML_VK_FA_QTOK_FOLD disattivo/attivo, stessi seed, prompt 8k/32k e KV; misurare latenza, accettazione, VRAM e discrepanze numeriche.",
+      "sources": [
+        {
+          "title": "PR #30190: metodo, benchmark e limiti",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/30190",
+          "kind": "primary"
+        },
+        {
+          "title": "Release b12857",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12857",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-b12864-qwen3-asr-prompt",
+      "title": "llama.cpp b12864: correzione del prompt Qwen3-ASR",
+      "event_date": "2026-11-30",
+      "observed_at": "2026-11-30T16:00:56.000Z",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #33135 corregge il posizionamento del testo di condizionamento nell'endpoint /v1/audio/transcriptions: Qwen3-ASR riceve il prompt nel turno system, lasciando audio-only il turno user. Evita che il testo introduttivo venga interpretato come contenuto da trascrivere.",
+      "why": "Rilevante per pipeline di trascrizione locale con glossari e contesto, dove un'eco del prompt può contaminare i dati a valle.",
+      "limits": "Test di regressione sul layout dei messaggi; il controllo indipendente riportato nella PR non riproduceva l'eco sulla macchina usata. Percorso realtime escluso; nessun benchmark di velocità.",
+      "test": "Con lo stesso audio e un glossario contenente parole assenti dalla registrazione confrontare trascrizioni con e senza prompt, prima e dopo b12864; verificare eco, errori e latenza.",
+      "sources": [
+        {
+          "title": "PR #33135 e test",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33135",
+          "kind": "primary"
+        },
+        {
+          "title": "Release b12864",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12864",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "opencode-v2-4-3-codemode-agent-schema",
       "title": "OpenCode 2.4.3: output strutturati e correzioni del runtime agentico",
