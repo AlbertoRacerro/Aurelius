@@ -91,7 +91,7 @@ test('partial split: ATP 45 + POCI 30 + pausa 15, rest unaccounted', async ({ pa
   expect(mins(es, 'pausa')).toBe(15);
   expect(mins(es)).toBe(90);
   // Over-allocation is refused.
-  await page.locator('.day button', { hasText: '10:15–13:15' }).click();
+  await page.locator('.home-timeline .day button[data-occ^="2026-10-19~10:15~"]').click();
   await page.locator('#sheet').getByRole('button', { name: 'In parte' }).click();
   await page.locator('#sheet .alloc').nth(0).locator('input').fill('500');
   await page.locator('#sheet').getByRole('button', { name: 'Salva' }).click();
@@ -251,7 +251,7 @@ test('split editor: suggested remaining minutes can always be saved (no rounding
 
 test('a block in progress cannot be closed early', async ({ page }) => {
   await boot(page, T('10:30'));
-  await page.locator('.day button', { hasText: '10:15–13:15' }).click();
+  await page.locator('.home-timeline .day button[data-occ^="2026-10-19~10:15~"]').click();
   await expect(page.locator('#sheet')).toContainText('potrai registrarlo allora');
   await expect(page.locator('#sheet').getByRole('button', { name: 'Sì, tutto' })).toHaveCount(0);
 });

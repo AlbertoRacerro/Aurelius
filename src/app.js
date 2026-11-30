@@ -82,7 +82,7 @@ async function refreshMicro(date=romeDate()) {
 }
 let radarResult=null,radarBusy=false,radarLast=0;
 function radarQuiet(t){const m=partsAt(t,tz()).minute,close=parseHM(state.settings.habits?.shutdown?.time);return close!=null&&m>=close||m<7*60;}
-function paintRadar(){const el=$('#radar-home');if(!el)return;const open=!!el.querySelector('details[open]');el.innerHTML=renderRadar(radarResult,now(),open,radarQuiet(now()));}
+function paintRadar(){for(const id of ['radar-home','radar-ritual']){const el=$('#'+id);if(!el)continue;const d=el.querySelector('details');const open=d?d.open:id==='radar-ritual';el.innerHTML=renderRadar(radarResult,now(),open,id==='radar-home'&&radarQuiet(now()));}}
 async function refreshRadar(){
  if(radarBusy||document.visibilityState!=='visible'||now()-radarLast<300000)return;
  radarBusy=true;radarLast=now();
@@ -261,10 +261,13 @@ const STATUS_LABEL = { all: ['✓ fatto', 'ok'], partial: ['◐ in parte', 'part
 
 // ---------- Now ----------
 
+function secondaryHomeTask(x){
+  return !x.campaignId&&!A()[x.act]?.study&&A()[x.act]?.kind==='project'&&x.intent!=='must'&&x.priority!=='P0';
+}
 function homeDailyTasks(){
-  const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>x.done?partsAt(x.completedAt||0,tz()).date===today():x.campaignId?!!x.scheduledDate&&x.scheduledDate<=today():!x.due||x.due<=today());
+  const dailyTasks=orderedTasks(state.backlog,'all').filter(x=>!secondaryHomeTask(x)&&(x.done?partsAt(x.completedAt||0,tz()).date===today():x.campaignId?!!x.scheduledDate&&x.scheduledDate<=today():!x.due||x.due<=today()));
   // Explicitly urgent tasks remain first; otherwise foreground today's study without changing stored priority.
-  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(b.priority==='P0')-Number(a.priority==='P0')||((validImportance(a.importance)||validImportance(b.importance))?taskImportance(b)-taskImportance(a):0)||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study)||(a.campaignId&&a.campaignId===b.campaignId?Number(a.planOrder??0)-Number(b.planOrder??0):0));
+  dailyTasks.sort((a,b)=>Number(!!a.done)-Number(!!b.done)||Number(!!A()[b.act]?.study)-Number(!!A()[a.act]?.study)||Number(b.priority==='P0')-Number(a.priority==='P0')||((validImportance(a.importance)||validImportance(b.importance))?taskImportance(b)-taskImportance(a):0)||(a.campaignId&&a.campaignId===b.campaignId?Number(a.planOrder??0)-Number(b.planOrder??0):0));
   return dailyTasks;
 }
 function hasStudyAdvice(task){
@@ -282,25 +285,28 @@ function studyAdviceButton(taskId=''){
   return `<button class="btn sm" data-act="study-advice" data-id="${esc(taskId)}">Consigli di studio</button>`;
 }
 
+function compactHomeRow(x){
+  return `<div class="todo-item compact-task${x.done?' is-done':''}" data-todo-id="${esc(x.id)}"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''} aria-label="Completata: ${esc(x.text)}"><button class="task-title grow" data-act="task-detail" data-id="${esc(x.id)}"><span class="todo-text">${esc(x.text)}</span><span class="mut small task-estimate">${Number.isFinite(x.estimatedMinutes)?dur(x.estimatedMinutes)+' stimati':'Stima non definita'}</span></button>${!x.done?`<button class="btn task-play" data-act="tf-start" data-id="${esc(x.id)}" aria-label="Avvia obiettivo: ${esc(x.text)}"${state.timer?' disabled':''}>▶</button>`:''}</div>`;
+}
+function viewDailyFocus(occs,tasks){
+ const planned=L.minutes(L.union(occs.filter(o=>A()[o.act]?.study).map(o=>({s:o.startMs,e:o.endMs}))));
+ const study=tasks.filter(x=>A()[x.act]?.study),open=study.filter(x=>!x.done);
+ const estimated=open.reduce((n,x)=>n+(Number.isFinite(x.estimatedMinutes)?x.estimatedMinutes:0),0);
+ return `<section class="daily-focus" aria-label="Studio oggi"><div><span>Studio in agenda</span><strong>${dur(planned)}</strong></div><div><span>Obiettivi studio</span><strong>${study.length-open.length}/${study.length}</strong></div><div class="daily-estimate">${open.some(x=>Number.isFinite(x.estimatedMinutes))?`Da completare: <b>${dur(estimated)}</b> stimati${open.some(x=>!Number.isFinite(x.estimatedMinutes))?' + attività senza stima':''}`:open.length?'Attività ancora senza stima':'Nessun obiettivo di studio aperto'}</div></section>`;
+}
 function viewNow() {
   const t = now();
   if(state.taskFocus)return viewTaskFocus(t);
   const { current, next } = nowAndNext(state, t);
   const out = [];
-  out.push(`<h1>${esc(longDate(today()))} · ${timeOf(t)}</h1>`);
-  if(state.settings.remotePlans===true&&localStorage.getItem(PERSONAL_AUTH))out.push(`<p class="small mut remote-home" id="remote-home-status" role="status">${esc(remoteHomeText())}</p>`);
-  const dailyThought = reflectionForDate(today());
-  out.push(`<div class="card soft ritual-preview">
-    <div class="mut small"><b>Riflessione di oggi · ${esc(dailyThought.title)}</b></div>
-    <p>${esc(dailyThought.thought)}</p>
-    <p class="mut small">${esc(dailyThought.source || '')}</p>
-    <button class="btn sm" data-act="open-rituals">Apri Rituali e attenzioni</button>
-  </div>`);
-  out.push(viewCampaigns(t));
-  const closeAt=parseHM(state.settings.habits?.shutdown?.time);
-  if(closeAt!=null&&closeAt<1440&&partsAt(t,tz()).minute>=Math.max(0,closeAt-30))out.push('<a class="card home-inbox" href="#chiusura"><span><b>Chiusura della giornata</b><span class="small mut">Riepilogo, domani e stop al lavoro</span></span><span aria-hidden="true">↗</span></a>');
+  const dailyThought=reflectionForDate(today()),occs=occurrences(state,today()),dailyTasks=homeDailyTasks();
+  const optional=orderedTasks([...(state.wants||[]),...state.backlog.filter(secondaryHomeTask)],'open');
+  out.push(`<div class="home-date"><span>Aurelius</span><span>${esc(longDate(today()))} · ${timeOf(t)}</span></div><div class="card soft ritual-preview compact-quote"><div class="row"><span class="quote-mark" aria-hidden="true">“</span><div class="grow"><p class="quote-text">${esc(dailyThought.thought)}</p><p class="mut small quote-source">${esc(dailyThought.source||'Riflessione di oggi')}</p></div><button class="btn sm quote-link" data-act="open-rituals" aria-label="Apri Rituali e attenzioni">›</button></div></div>`);
+  out.push(viewDailyFocus(occs,dailyTasks));
+  out.push(`<section class="card home-checklist"><div class="compact-heading"><h2>Devo oggi</h2><a href="#todos" class="small">Tutte</a>${dailyTasks.some(hasStudyAdvice)?studyAdviceButton():''}</div><div class="todo-list">${dailyTasks.length?dailyTasks.map(compactHomeRow).join(''):'<p class="small mut">Nessun impegno da fare oggi.</p>'}</div></section>`);
+  out.push(`<details class="card home-wants" data-home-wants${ui.homeWants?' open':''}><summary><b>Voglio</b><span class="small mut">${optional.length} facoltativi</span></summary><div>${optional.length?optional.map(compactHomeRow).join(''):'<p class="small mut">Nessun desiderio aperto.</p>'}</div></details>`);
   // What now.
-  out.push(`<h2>Adesso · piano</h2>`);
+  out.push(`<h2 class="home-section-label">Blocco attuale</h2>`);
   if (current) {
     const total = current.endMs - current.startMs, done = t - current.startMs;
     const note = current.block.note ? `<div class="mut small" style="margin-top:6px">${esc(current.block.note)}</div>` : '';
@@ -309,42 +315,40 @@ function viewNow() {
       <div class="row">${sw(current.act)}<span class="when">${esc(current.block.start)}–${esc(current.block.end)}${prov}</span></div>
       <div class="what">${esc(actName(current.act))}</div>
       <div class="left">mancano ${until(current.endMs - t)}</div>
-      <div class="bar"><i style="width:${Math.min(100, (100 * done) / total).toFixed(1)}%"></i></div>${note}<button class="btn" data-act="replan-open" style="margin-top:14px">Modifica il tempo rimanente</button></div>`);
+      <div class="bar"><i style="width:${Math.min(100, (100 * done) / total).toFixed(1)}%"></i></div>${note}<button class="btn sm" data-act="replan-open" style="margin-top:7px">Modifica il tempo rimanente</button></div>`);
   } else {
     out.push(`<div class="card now"><div class="what" style="font-size:24px">Niente in programma</div>
       <div class="when">${next ? `Prossimo blocco tra ${until(next.startMs - t)}` : 'Nessun blocco nei prossimi giorni'}</div></div>`);
   }
-  const dailyTasks=homeDailyTasks();
-  if(dailyTasks.some(hasStudyAdvice))out.push(`<div class="row">${studyAdviceButton()}</div>`);
-  out.push(`<section class="home-checklist"><div class="row"><h2 class="grow">Checklist di oggi</h2><a class="btn sm" href="#todos">Tutte le attività</a></div><div class="card todo-list">${dailyTasks.length?dailyTasks.map(x=>`<div class="todo-item${x.done?' is-done':''}"><label class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''}><span class="todo-text">${esc(x.text)}${Number.isFinite(x.estimatedMinutes)?`<span class="mut small"> · ${dur(x.estimatedMinutes)} stimati</span>`:''}</span></label>${!x.done?`<button class="btn sm" data-act="tf-start" data-id="${esc(x.id)}" aria-label="Avvia obiettivo: ${esc(x.text)}"${state.timer?' disabled':''}>▶</button>`:''}</div>`).join(''):'<p class="small mut">Nessuna attività da fare oggi.</p>'}</div></section>`);
   if (next) {
     const nd = partsAt(next.startMs, tz()).date;
     out.push(`<div class="card soft next">${sw(next.act)}<span class="grow"><b>Dopo:</b> ${esc(actName(next.act))}</span>
       <span class="mut small">${nd !== today() ? GIORNI_BREVI[weekday(nd)] + ' ' : ''}${esc(next.block.start)}–${esc(next.block.end)}</span></div>`);
   }
 
+  // Today.
+  if (occs.length) {
+    out.push(`<section class="card home-timeline"><h2>Scaletta di oggi</h2><ul class="day">`);
+    for (const o of occs) {
+      const st = statusOf(o);
+      const cls = o === current || o.id === current?.id ? 'cur' : o.endMs <= t ? 'past' : '';
+      const lab = STATUS_LABEL[st];
+      out.push(`<li class="${cls}"${cls==='cur'?' aria-current="time"':''}><button class="li" data-act="open-occ" data-occ="${esc(o.id)}">
+        <span class="timeline-node" aria-hidden="true"></span><span class="grow">${esc(actName(o.act))}</span>${cls==='past'?'':`<span class="t">${esc(o.block.start)}–${esc(o.block.end)}</span>`}</button></li>`);
+    }
+    out.push(`</ul></section>`);
+  }
+  out.push(viewTimer(current));
+  out.push(viewRecentTaskRuns());
   out.push(renderHomeCycle(today(), loadRelationship(localStorage), esc));
   const waitingNotes=(state.personalInbox?.notes||[]).filter(x=>x.status!=='applied').length;
   out.push(`<a class="card home-inbox" href="#inbox"><span><b>Appunti</b><span class="small mut">${waitingNotes ? `${waitingNotes} da organizzare` : 'Scrivi un pensiero o qualcosa da fare'}</span></span><span aria-hidden="true">↗</span></a>`);
 
 
 
-  // Today.
-  const occs = occurrences(state, today());
-  if (occs.length) {
-    out.push(`<h2>Oggi</h2><ul class="day card">`);
-    for (const o of occs) {
-      const st = statusOf(o);
-      const cls = o === current || o.id === current?.id ? 'cur' : o.endMs <= t ? 'past' : '';
-      const lab = STATUS_LABEL[st];
-      out.push(`<li class="${cls}"${cls==='cur'?' aria-current="time"':''}><button class="li" data-act="open-occ" data-occ="${esc(o.id)}">
-        <span class="t">${esc(o.block.start)}–${esc(o.block.end)}</span>${sw(o.act)}<span class="grow">${esc(actName(o.act))}</span>
-        ${lab ? `<span class="st ${lab[1]}">${lab[0]}</span>` : ''}</button></li>`);
-    }
-    out.push(`</ul>`);
-  }
-  out.push(viewTimer(current));
-  out.push(viewRecentTaskRuns());
+  const closeAt=parseHM(state.settings.habits?.shutdown?.time);
+  if(closeAt!=null&&closeAt<1440&&partsAt(t,tz()).minute>=Math.max(0,closeAt-30))out.push('<a class="card home-inbox" href="#chiusura"><span><b>Chiusura della giornata</b><span class="small mut">Riepilogo, domani e stop al lavoro</span></span><span aria-hidden="true">↗</span></a>');
+  if(state.settings.remotePlans===true&&localStorage.getItem(PERSONAL_AUTH))out.push(`<p class="small mut remote-home" id="remote-home-status" role="status">${esc(remoteHomeText())}</p>`);
 
 
   // Daily presence is confirmed explicitly and expires at midnight.
@@ -373,7 +377,8 @@ function viewNow() {
   }
 
   out.push(`<div class="btns"><button class="btn ghost" data-act="manual">+ Registra altro tempo</button></div>`);
-  out.push(`<div id="radar-home">${renderRadar(radarResult,t,false,radarQuiet(t))}</div>`);
+  out.push(`<div id="radar-home">${renderRadar(radarResult,t,!!ui.homeRadar,radarQuiet(t))}</div>`);
+  out.push(viewCampaigns(t));
   return out.join('');
 }
 
@@ -408,11 +413,11 @@ function viewCampaigns(nowMs){
     if(c.autoPlan){const r=planCampaign(state,c.id,nowMs,capacity);if(r.unplanned.length)diagnostic=`<p class="small">Da ripianificare: ${r.unplanned.length} segnalazioni di capacità o dipendenze. ${dur(r.unplanned.reduce((n,x)=>n+x.minutes,0))} stimati coinvolti. <a href="#todos">Vedi gli obiettivi</a></p>`;}
    }catch(err){diagnostic=`<p class="small">Piano non verificabile: ${esc(err.message)}</p>`;}
   }
-  return `<section class="card campaign-home"><div class="mut small">Missione attuale</div><h2>${esc(c.title)}</h2>${c.why?`<p>${esc(c.why)}</p>`:''}
+  return `<details class="card campaign-home" data-home-campaign="${esc(c.id)}"${ui.campaignOpen?.has(c.id)?' open':''}><summary>${esc(c.title)} · ${p.done}/${p.total}</summary>
     <p class="small">Obiettivi completati: <b>${p.done}/${p.total}</b> · Prima passata: ${p.covered}/${p.coverage}. Non è un voto di preparazione.</p>
     <ul class="small">${c.milestones.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(m=>`<li>${esc(m.label)} · ${esc(longDate(m.date))}</li>`).join('')}</ul>
     ${capacityView}${diagnostic}${p.unplanned?`<p class="small">${p.unplanned} obiettivi senza giornata assegnata.</p>`:''}
-    ${c.autoPlan?`<button class="btn sm" data-act="campaign-replan">Ripianifica adesso</button>`:''}</section>`;
+    ${c.autoPlan?`<button class="btn sm" data-act="campaign-replan">Ripianifica adesso</button>`:''}</details>`;
  }).join('');
 }
 let lastCampaignDay='';
@@ -713,9 +718,19 @@ function renderSheet() {
   else if (s.type === 'backlog') body = sheetBacklog(s);
   else if (s.type === 'care-context') body = sheetCareContext();
   else if (s.type === 'study-advice') body = sheetStudyAdvice(s);
+  else if (s.type === 'task-detail') body = sheetTaskDetail(s);
   el.innerHTML = `<div class="panel" role="dialog" aria-modal="true">${body}</div>`;
 }
 
+function sheetTaskDetail(s){
+ const x=findTask(state,s.taskId);
+ if(!x)return '<p>Attività non trovata.</p><button class="btn" data-act="close">Chiudi</button>';
+ const want=(state.wants||[]).some(t=>t.id===x.id);
+ const parts=typeof x.criterion==='string'?studyAdviceParts(x.criterion):null;
+ return `<div class="detail-heading"><h3>${esc(x.text)}</h3><button class="btn sm" data-act="close" aria-label="Chiudi">×</button></div><p class="small mut">${esc(actName(x.act))}${Number.isFinite(x.estimatedMinutes)?' · '+dur(x.estimatedMinutes)+' stimati':''}${x.scheduledDate?' · Piano: '+esc(x.scheduledDate):''}${x.due?' · Entro: '+esc(x.due):''}</p>
+ ${parts?.advice?`<h3>Consigli di studio</h3><p>${esc(parts.advice)}</p>`:''}${parts?.criterion?`<p><b>Completa quando:</b> ${esc(parts.criterion)}</p>`:''}
+ <div class="btns">${!x.done?`<button class="btn pri" data-act="tf-start" data-id="${esc(x.id)}"${state.timer||state.taskFocus?' disabled':''}>Avvia obiettivo</button>`:''}<button class="btn" data-act="bl-edit" data-id="${esc(x.id)}">Modifica attività</button>${x.campaignId?'':`<button class="btn ghost" data-act="bl-move" data-id="${esc(x.id)}" data-dest="${want?'must':'want'}">Sposta in ${want?'Devo':'Voglio'}</button>`}</div>`;
+}
 function sheetStudyAdvice(s){
   const tasks=(s.taskId?[findTask(state,s.taskId)]:homeDailyTasks()).filter(hasStudyAdvice);
   return `<h3>Consigli di studio</h3><p class="small mut">Obiettivi e indicazioni per lo studio. Il completamento resta una tua scelta.</p>
@@ -886,6 +901,7 @@ function sheetCareContext() {
 
 const actions = {
   'study-advice'(el){openSheet({type:'study-advice',taskId:el.dataset.id||''});},
+  'task-detail'(el){openSheet({type:'task-detail',taskId:el.dataset.id});},
  'closing-chat-save'(){try{const url=chatUrl($('#closing-chat-url').value);if(url)localStorage.setItem(CHAT_KEY,url);else localStorage.removeItem(CHAT_KEY);toast('Collegamento salvato su questo dispositivo');}catch(e){toast(e.message,5000);}},
  async 'closing-copy'(){const input=$('#closing-text');try{await navigator.clipboard.writeText(input.value);toast('Riepilogo copiato');}catch{input.focus();input.select();toast('Seleziona e copia il riepilogo');}},
  'micro-retry'(){refreshMicro(microDate||romeDate());},
@@ -1013,7 +1029,7 @@ const actions = {
   close() { closeSheet(); },
 
   // objective timer
-  'tf-start'(el){unlockAudio();if(taskMutation(s=>F.startTask(s,el.dataset.id,now(),{focusMin:s.settings.focusMinutes||25,breakMin:5}))){ui.tab='ora';if(location.hash!=='#ora')location.hash='ora';else render();}},
+  'tf-start'(el){unlockAudio();if(ui.sheet?.type==='task-detail')closeSheet();if(taskMutation(s=>F.startTask(s,el.dataset.id,now(),{focusMin:s.settings.focusMinutes||25,breakMin:5}))){ui.tab='ora';if(location.hash!=='#ora')location.hash='ora';else render();}},
   'tf-phase'(el){unlockAudio();taskMutation(s=>F.changePhase(s,el.dataset.phase,now()));},
   'tf-finish'(el){if(taskMutation(s=>F.finishTask(s,now(),{complete:el.dataset.complete==='1'}))){replanIfNeeded(true);render();}},
   'campaign-replan'(){replanIfNeeded(true);render();},
@@ -1178,7 +1194,7 @@ const actions = {
     }, { resync: true });
     if(state.campaigns?.some(c=>c.active&&c.autoPlan)){replanIfNeeded(true);render();}
   },
-  'bl-move'(el){const id=el.dataset.id,dest=el.dataset.dest,t=findTask(state,id);if(!t)return;if(dest==='want'&&(t.due||t.remindAt)&&!confirm('Spostare in Voglio? Scadenza e promemoria verranno sospesi, non cancellati.'))return;if(taskMutation(s=>moveTask(s,id,dest)))toast(dest==='want'?'Spostato in Voglio':'Spostato in Devo');},
+  'bl-move'(el){const id=el.dataset.id,dest=el.dataset.dest,t=findTask(state,id);if(!t)return;if(dest==='want'&&(t.due||t.remindAt)&&!confirm('Spostare in Voglio? Scadenza e promemoria verranno sospesi, non cancellati.'))return;if(taskMutation(s=>moveTask(s,id,dest))){closeSheet();toast(dest==='want'?'Spostato in Voglio':'Spostato in Devo');}},
   'bl-del'(el) {
     const id = el.dataset.id;
     if(state.taskFocus?.taskId===id){toast('Termina prima il timer di questa attività');return;}
@@ -1429,14 +1445,17 @@ function render() {
     }
   }
   const main = $('#main');
+  if(main.querySelector('[data-home-wants]'))ui.homeWants=main.querySelector('[data-home-wants]').open;
+  if(main.querySelector('#radar-home details'))ui.homeRadar=main.querySelector('#radar-home details').open;
+  if(main.querySelector('[data-home-campaign]'))ui.campaignOpen=new Set([...main.querySelectorAll('[data-home-campaign][open]')].map(e=>e.dataset.homeCampaign));
   if(main.querySelector('[data-more-section]'))ui.moreOpen=new Set([...main.querySelectorAll('[data-more-section][open]')].map(e=>e.dataset.moreSection));
   document.documentElement.classList.toggle('micro-reading',ui.tab==='microlearning');
   document.documentElement.classList.toggle('reading',ui.tab==='rituali'&&!!articleSelection);
   main.innerHTML = ui.tab==='microlearning'?renderMicro(micro,esc,state.microSaved||[],microMode):ui.tab==='inbox'?renderInbox(state,esc,!!localStorage.getItem(PERSONAL_AUTH),inboxStatus,inboxDraft)+privateControls():ui.tab==='idee'?renderIdeas(ideas(),today(),!!state.settings.habits.ideas?.enabled,esc)+renderPersonalItems(state,esc,'idea'):ui.tab==='spesa'?renderShopping(state.shopping||[],esc):ui.tab === 'rituali'
-    ? (articleSelection?'':'<nav class="btns ritual-shortcuts" aria-label="Esplora e annota"><a class="btn" href="#inbox">Appunti</a><a class="btn" href="#microlearning">Microlearning</a></nav>')+renderEditorial(editorial,articleSelection,esc,localStorage)+(articleSelection?'':viewRituals(today(), loadRelationship(localStorage), state.settings.habits,
+    ? (articleSelection?'':'<nav class="btns ritual-shortcuts" aria-label="Esplora e annota"><a class="btn" href="#inbox">Appunti</a><a class="btn" href="#microlearning">Microlearning</a></nav>')+renderEditorial(editorial,articleSelection,esc,localStorage,`<div id="radar-ritual">${renderRadar(radarResult,now(),true,false)}</div>`)+(articleSelection?'':viewRituals(today(), loadRelationship(localStorage), state.settings.habits,
         state.settings.carePresence, state.settings.careDays || [], esc, !!editorial?.edition))
     : ui.tab === 'piano' ? viewPlan() : ui.tab === 'todos'
-    ? renderTodos(state, ui.todoFilter, today(), { esc, actOptions, sw, actName })
+    ? renderTodos(state, ui.todoFilter, today(), { esc, actOptions, sw, actName, dur })
     : ui.tab==='chiusura'?viewClosing(): ui.tab === 'stats' ? viewStats() : ui.tab === 'altro' ? viewMore() : viewNow();
   ui.lastPaint = now();
   paintPrivateStatus();

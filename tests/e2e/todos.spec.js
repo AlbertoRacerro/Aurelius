@@ -42,7 +42,8 @@ test('imported backlog appears sorted; completion, adding and editing persist af
   await page.getByRole('button', { name: /Aggiungi alla checklist/ }).click();
   await expect(page.locator('.todo-item')).toHaveCount(3);
   const added = page.locator('.todo-item', { hasText: 'Fare il bucato' });
-  await added.getByRole('button', { name: 'Modifica attività' }).click();
+  await added.locator('.task-title').click();
+  await page.getByRole('button',{name:'Modifica attività'}).click();
   await page.locator('#b-text').fill('Lavare vestiti delicati');
   await page.locator('#b-priority').selectOption('P0');
   await page.getByRole('button', { name: 'Salva modifiche' }).click();
@@ -56,7 +57,8 @@ test('imported backlog appears sorted; completion, adding and editing persist af
   expect(saved.entries).toHaveLength(0);
 
   const row = page.locator('.todo-item', { hasText:'Lavare vestiti delicati' });
-  await row.getByRole('button', { name: 'Modifica attività' }).click();
+  await row.locator('.task-title').click();
+  await page.getByRole('button',{name:'Modifica attività'}).click();
   page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Elimina' }).click();
   await expect(page.locator('.todo-item', { hasText:'Lavare vestiti delicati' })).toHaveCount(0);
@@ -89,6 +91,7 @@ test('personal plan import feeds Da fare without duplicating tasks', async ({ pa
 
 test('Voglio does not pollute home or Devo; moving an old task preserves it across reload',async({page})=>{
  await bootWithBacklog(page,[{id:'optional',act:'bluerev',text:'Optional fixture',priority:'P1',done:false,at:1}]);
+ await page.locator('[data-todo-id=optional] .task-title').click();
  await page.getByRole('button',{name:'Sposta in Voglio',exact:true}).click();
  await expect(page.locator('.todo-item')).toHaveCount(0);
  await page.getByRole('button',{name:'Voglio',exact:true}).click();
@@ -98,10 +101,14 @@ test('Voglio does not pollute home or Devo; moving an old task preserves it acro
  await expect(page.locator('.todo-item')).toHaveCount(2);
  await page.locator('#nav [data-tab=ora]').click();
  await expect(page.locator('.home-checklist')).not.toContainText('Optional fixture');
+ await expect(page.locator('.home-wants')).not.toHaveAttribute('open','');
+ await page.locator('.home-wants summary').click();
+ await expect(page.locator('.home-wants .task-title').filter({hasText:'Optional fixture'})).toBeVisible();
  await page.reload();await page.locator('#nav [data-tab=todos]').click();
  await page.getByRole('button',{name:'Voglio',exact:true}).click();
  await expect(page.locator('.todo-item')).toHaveCount(2);
- await page.locator('[data-todo-id=optional]').getByRole('button',{name:'Sposta in Devo',exact:true}).click();
+ await page.locator('[data-todo-id=optional] .task-title').click();
+ await page.getByRole('button',{name:'Sposta in Devo',exact:true}).click();
  await page.getByRole('button',{name:'Devo',exact:true}).click();await expect(page.locator('.todo-item')).toContainText('Optional fixture');
  const s=await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')));
  expect(s.backlog[0].id).toBe('optional');expect(s.wants).toHaveLength(1);expect(s.entries).toEqual([]);

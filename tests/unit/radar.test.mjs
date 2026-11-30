@@ -28,3 +28,11 @@ test('network failure or invalid/stale response never clears last verified feed;
  }
  const html=renderRadar(good,at);assert.match(html,/<details class="radar-details">/);assert.doesNotMatch(html,/data-act=.*refresh/i);assert.match(html,/Synthetic release/);assert.doesNotMatch(renderRadar(good,at,false,true),/Synthetic release/);
 });
+
+test('radar retains all 24 available entries and orders latest discoveries first',()=>{
+ const items=Array.from({length:24},(_,i)=>({...item,id:'fixture-'+i,title:'Fixture item '+i,observed_at:new Date(at-i*60000).toISOString()})).reverse();
+ const doc={...feed,items,new_ids:['fixture-0']};validateRadar(doc,at);
+ const html=renderRadar({doc,networkError:false},at,true);
+ assert.equal((html.match(/class="radar-item"/g)||[]).length,24);
+ assert.ok(html.indexOf('Fixture item 0</h3>')<html.indexOf('Fixture item 23</h3>'));
+});

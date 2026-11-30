@@ -11,7 +11,7 @@ async function home(page){
 }
 test('home hierarchy and current-block edit: 75 available minutes, no actual hours invented',async({page})=>{
  await home(page);
- const selectors=['.ritual-preview','.now','.home-checklist','.home-cycle','.home-inbox','.day'];
+ const selectors=['.ritual-preview','.daily-focus','.home-checklist','.home-wants','.now','.home-timeline','.home-cycle','.home-inbox'];
  const tops=await Promise.all(selectors.map(selector=>page.locator(selector).evaluate(el=>el.getBoundingClientRect().top)));
  expect(tops).toEqual([...tops].sort((a,b)=>a-b));
  await expect(page.locator('.day [aria-current=time]')).toContainText('POCI');
@@ -23,7 +23,7 @@ test('home hierarchy and current-block edit: 75 available minutes, no actual hou
  await sheet.locator('[data-f=min]').fill('75');await sheet.getByRole('button',{name:'Aggiorna piano'}).click();await expect(sheet).toBeHidden();
  const s=await page.evaluate(()=>JSON.parse(localStorage.getItem('aurelius.v2')));expect(s.entries).toEqual([]);expect(s.accounts).toEqual({});
  expect(s.dateOverrides['2026-10-21'].map(b=>[b.start,b.end,b.act])).toEqual([['10:00','10:33','poci'],['10:33','11:48','atp'],['11:48','12:00','poci']]);
- await expect(page.locator('.now .what')).toHaveText('ATP');await expect(page.locator('.day .past')).toHaveCount(1);
+ await expect(page.locator('.now .what')).toHaveText('ATP');await expect(page.locator('.day .past')).toHaveCount(1);await expect(page.locator('.home-timeline .past .t')).toHaveCount(0);await expect(page.locator('.home-timeline .cur .t')).toHaveText('10:33–11:48');
 });
 test('an open editor rechecks elapsed time, rejects stale duration, and does not backdate',async({page})=>{
  await home(page);await page.locator('.now [data-act=replan-open]').click();await page.locator('#sheet').getByRole('button',{name:'+ ATP',exact:true}).click();

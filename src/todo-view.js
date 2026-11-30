@@ -1,7 +1,7 @@
 import {orderedTasks,PRIORITIES,taskPriority,validImportance} from './todos.js';
 
 // View-only HTML. Optional desires live outside the planning/reminder backlog.
-export function renderTodos(state,filter,date,{esc,actOptions,sw,actName}){
+export function renderTodos(state,filter,date,{esc,actOptions,sw,actName,dur}){
  const want=filter==='want',list=want?(state.wants||[]):state.backlog;
  const open=state.backlog.filter(x=>!x.done).length,completed=state.backlog.length-open;
  const shown=orderedTasks(list,want?'all':filter);
@@ -10,7 +10,7 @@ export function renderTodos(state,filter,date,{esc,actOptions,sw,actName}){
   ${[['open','Devo'],['want','Voglio']].map(([id,label])=>`<button class="chip${(id==='want')===want?' on':''}" data-act="todo-filter" data-filter="${id}" aria-pressed="${(id==='want')===want}">${label}</button>`).join('')}
  </div>`);
  if(want)out.push('<p class="mut small">Idee e desideri senza arretrati, scadenze attive o obbligo di completamento.</p>');
- out.push(`<div class="card todo-add"><h2>Aggiungi a ${want?'Voglio':'Devo'}</h2>
+ const addForm=`<div class="card todo-add"><h2>Aggiungi a ${want?'Voglio':'Devo'}</h2>
   <label class="small" for="q-text">${want?'Cosa ti piacerebbe fare?':'Cosa devi fare?'}</label>
   <input type="text" id="q-text" maxlength="300" placeholder="Descrivi l’attività" autocomplete="off">
   <div class="todo-fields">
@@ -19,20 +19,13 @@ export function renderTodos(state,filter,date,{esc,actOptions,sw,actName}){
    <label class="small" for="q-act">Categoria<select id="q-act">${actOptions('vita')}</select></label>
   </div>
   ${want?'<input id="q-due" type="hidden" value="">':'<label class="small" for="q-due">Scadenza (facoltativa)<input id="q-due" type="date"></label>'}
-  <button class="btn pri big" data-act="bl-quick-add" style="margin-top:12px">${want?'+ Aggiungi a Voglio':'+ Aggiungi alla checklist'}</button></div>`);
+  <button class="btn pri big" data-act="bl-quick-add" style="margin-top:12px">${want?'+ Aggiungi a Voglio':'+ Aggiungi alla checklist'}</button></div>`;
  if(!want)out.push(`<div class="chips todo-filters" aria-label="Filtra gli impegni">${[['open','Aperte'],['done','Completate'],['all','Tutte']].map(([id,label])=>`<button class="chip${filter===id?' on':''}" data-act="todo-filter" data-filter="${id}" aria-pressed="${filter===id}">${label}</button>`).join('')}</div>`);
  out.push(`<h2>${want?'Voglio':'Devo'} · ${shown.length}</h2>`);
  if(shown.length)out.push(`<div class="card todo-list todo-full">${shown.map(x=>{
-  const due=!want&&x.due?`<span class="todo-date${!x.done&&x.due<date?' late':''}">${x.due<date&&!x.done?'Scaduta: ':'Entro: '}${esc(x.due)}</span>`:'';
-  const score=!want?`<span class="todo-level todo-level-${esc(taskPriority(x))}">${validImportance(x.importance)?esc(String(x.importance).replace('.',','))+'/10':esc(taskPriority(x))}</span>`:'';
-  return `<div class="todo-item${x.done?' is-done':''}" data-todo-id="${esc(x.id)}">
-   <label class="todo-main"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''} aria-label="Completata: ${esc(x.text)}">
-    <span class="todo-body"><span class="todo-text">${esc(x.text)}</span><span class="todo-meta">${sw(x.act)}${esc(actName(x.act))}${score}${due}${!want&&!x.intent?'<span class="mut small">Da classificare</span>':''}${x.scheduledDate?`<span class="mut small">Piano: ${esc(x.scheduledDate)}</span>`:''}</span></span></label>
-   <div class="btns" style="flex-wrap:wrap"><button class="btn sm todo-edit" data-act="bl-edit" data-id="${esc(x.id)}" aria-label="Modifica attività">Modifica</button>
-    ${!x.done&&!state.taskFocus&&!state.timer?`<button class="btn sm" data-act="tf-start" data-id="${esc(x.id)}" aria-label="Avvia obiettivo: ${esc(x.text)}">▶</button>`:''}
-    ${x.campaignId?'':`<button class="btn sm ghost" data-act="bl-move" data-id="${esc(x.id)}" data-dest="${want?'must':'want'}">Sposta in ${want?'Devo':'Voglio'}</button>`}</div>
-   </div>`;
+  return `<div class="todo-item compact-task${x.done?' is-done':''}" data-todo-id="${esc(x.id)}"><input type="checkbox" data-act="bl-toggle" data-id="${esc(x.id)}"${x.done?' checked':''} aria-label="Completata: ${esc(x.text)}"><button class="task-title grow" data-act="task-detail" data-id="${esc(x.id)}"><span class="todo-text">${esc(x.text)}</span><span class="mut small task-estimate">${Number.isFinite(x.estimatedMinutes)?dur(x.estimatedMinutes)+' stimati':'Stima non definita'}</span></button>${!x.done&&!state.taskFocus&&!state.timer?`<button class="btn task-play" data-act="tf-start" data-id="${esc(x.id)}" aria-label="Avvia obiettivo: ${esc(x.text)}">▶</button>`:''}</div>`;
  }).join('')}</div>`);
  else out.push(`<div class="card soft">${want?'Nessun desiderio salvato.':filter==='done'?'Nessuna attività completata.':'Nessuna attività aperta.'}</div>`);
+ out.push(addForm);
  return out.join('');
 }
