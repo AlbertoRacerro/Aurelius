@@ -24,5 +24,16 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install Chromium and check runtime dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx playwright install chromium
+          smoke() {
+            node --input-type=module -e 'import { chromium } from "@playwright/test"; const b = await chromium.launch(); await b.close();'
+          }
+          if ! smoke; then
+            npx playwright install-deps chromium
+            smoke
+          fi
       - run: npm run e2e
