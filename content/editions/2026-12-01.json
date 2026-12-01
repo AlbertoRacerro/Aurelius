@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "updated_at": "2026-12-01T14:24:00Z",
+  "articles": [
+    {
+      "slot": "philosophy",
+      "id": "philosophy-20261201-r1",
+      "kind": "synthesis",
+      "title": "Anche il riposo merita attenzione",
+      "basis": "Epitteto, Diatribe, IV, 12, Sull’attenzione, nella traduzione inglese di P. E. Matheson (1916), in pubblico dominio. Rielaborazione autonoma del ragionamento, con esempi contemporanei del redattore.",
+      "sections": [
+        {
+          "heading": "Ritornare alla propria scelta",
+          "paragraphs": [
+            "Capita di arrivare alla sera con la sensazione che la giornata sia trascorsa senza averla davvero scelta. Si è fatto qualcosa, certamente. Si è risposto a qualcuno, si è risolto un problema, si è letto un messaggio e poi un altro. Ma il momento che si voleva dedicare a una certa cosa è passato quasi senza accorgersene. Il disagio nasce anche da questo: ci ricordiamo di avere avuto una direzione, e non sappiamo bene quando abbiamo smesso di seguirla.",
+            "Quando Epitteto parla dell’attenzione, parte da una difficoltà molto simile. Ogni volta che ci abituiamo ad agire senza esaminare le nostre scelte, diventa un poco più difficile tornare a esaminarle. Pensiamo di poter rimandare a domani la cura del nostro comportamento, come se il modo in cui viviamo oggi non avesse alcuna influenza sul modo in cui vivremo domani. Eppure proprio oggi stiamo formando le nostre abitudini.",
+            "Questo non significa che si debba tenere sotto controllo ogni minuto. Il marinaio ha bisogno di attenzione per condurre la nave e il falegname per lavorare il legno: Epitteto si serve di questi mestieri per ricordare quanto sia strano credere che la nostra vita, a differenza di qualunque altra attività, riesca meglio quando non vi prestiamo attenzione. Ma quale parte della vita abbiamo davvero il compito di governare? Le nostre decisioni, il modo in cui giudichiamo quello che accade, il comportamento che scegliamo nei confronti degli altri."
+          ]
+        },
+        {
+          "heading": "È possibile scegliere di fermarsi",
+          "paragraphs": [
+            "Nella discussione qualcuno potrebbe obiettare di voler giocare, o di voler cantare. Epitteto non gli vieta né il gioco né il canto. Gli chiede di farlo conservando l’attenzione. Anche il piacere ha un momento, dei compagni, delle circostanze. La questione è riuscire a riconoscere quello che si sta facendo e a comportarsi in modo adatto alla situazione.",
+            "Immagina di aver deciso di trascorrere una serata con una persona a cui tieni. Non sarebbe necessario giustificare quella decisione dicendo che domani sarai più efficiente. Puoi desiderare quella serata per ciò che è. L’attenzione consiste, in questo caso, nell’ascoltare veramente chi ti parla, accorgerti che la conversazione ti interessa, lasciare che una parte della giornata appartenga a quell’incontro. Sarebbe singolare passare tutto il tempo a pensare al lavoro e chiamare poi quel tempo riposo.",
+            "Lo stesso vale quando sei solo. Se sei stanco e scegli di leggere per piacere, non serve verificare dopo ogni pagina quanto hai imparato. Hai già preso una decisione sulla qualità del tempo che desideri trascorrere. Puoi rispettarla come rispetteresti una decisione presa sul lavoro. E puoi cambiarla se scopri di avere bisogno di dormire: l’attenzione serve anche ad accorgersi delle proprie condizioni."
+          ]
+        },
+        {
+          "heading": "Senza aspettare domani",
+          "paragraphs": [
+            "Epitteto non ritiene possibile passare la vita senza sbagliare. Vale però la pena cercare di ridurre gli errori, anche quando il miglioramento è piccolo. Questa osservazione è importante perché permette di continuare proprio nei momenti in cui sarebbe più facile abbandonare ogni proposito. Ti accorgi di esserti distratto? L’occasione di scegliere di nuovo esiste già, prima ancora che finisca la giornata.",
+            "Se il pomeriggio non è andato come avresti voluto, non devi necessariamente recuperarlo sottraendo qualcosa alla sera. Puoi riconoscere che cosa è successo, capire se la tua previsione era ragionevole e prendere una decisione adeguata al tempo e alle energie che ti restano. Un giorno imperfetto può ancora contenere una buona decisione.",
+            "La responsabilità che puoi assumerti riguarda questo prossimo gesto. Non devi dimostrare di essere stato impeccabile finora per avere il diritto di orientarti diversamente. Quello che conta è che il tempo successivo sia nuovamente tuo, anche quando decidi di dedicarlo al riposo, a una persona cara o a qualcosa che non ha alcuno scopo oltre al piacere di farlo."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Epitteto, Diatribe IV, 12: On attention",
+          "url": "https://en.wikisource.org/wiki/Epictetus,_The_Discourses_and_Manual,_together_with_Fragments_of_his_Writings/Book_4/Chapter_12",
+          "edition": "P. E. Matheson, 1916; traduzione inglese storica, non riprodotta letteralmente.",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "books",
+      "id": "books-20261201-r1",
+      "kind": "synthesis",
+      "title": "La storia chimica di una candela",
+      "basis": "Michael Faraday, The Chemical History of a Candle, lezione I (Royal Institution, 1860–61), edizione William Crookes, Chatto & Windus, 1908. Nuova traduzione italiana selettiva dall’inglese in pubblico dominio, con tagli di esempi e raccordi minimi; titoli redazionali. Le dimostrazioni appartengono alla lezione storica.",
+      "sections": [
+        {
+          "heading": "La porta della filosofia naturale",
+          "paragraphs": [
+            "Intendo presentarvi, in queste lezioni, la storia chimica di una candela. Ho già trattato questo argomento in un’altra occasione, e se dipendesse dalla mia volontà preferirei ripeterlo quasi ogni anno: tanto è ricco l’interesse che vi si accompagna, tanto sono meravigliose le vie che apre verso i diversi rami della filosofia naturale. Non vi è legge che governi una parte qualsiasi dell’universo che non intervenga, o non sia in qualche modo toccata, da questi fenomeni. Non conosco porta migliore, né più aperta, per entrare nello studio della natura che quella che ci è offerta dai fenomeni fisici di una candela.",
+            "E prima di procedere lasciatemi dire anche questo: per quanto grande sia il nostro argomento, e per quanto desideriamo trattarlo onestamente, seriamente e da filosofi, ho intenzione di lasciare da parte tutti coloro che fra noi sono più anziani. Rivendico il privilegio di parlare ai giovani come se fossi giovane anch’io. L’ho fatto in altre occasioni e, se me lo permettete, lo farò ancora. Benché io sappia che le parole che pronuncio saranno rese pubbliche, continuerò a parlare con la medesima familiarità a coloro che in questa circostanza considero più vicini a me.",
+            "E ora, ragazzi e ragazze, devo anzitutto dirvi di che cosa sono fatte le candele. Alcune sono delle grandi curiosità. Ho qui alcuni pezzi di legno, rami di alberi che hanno una particolare fama per il modo in cui bruciano. Ed ecco un pezzo di quella singolarissima sostanza che si estrae da certe torbiere d’Irlanda: un legno duro, resistente, capace di sopportare molto bene gli sforzi e che nondimeno brucia così bene che, là dove lo si trova, ne fanno schegge e torce. Brucia come una candela e dà davvero una buona luce. Abbiamo in questo legno una delle più belle illustrazioni della natura generale di una candela: il combustibile, il mezzo per condurlo al luogo dell’azione chimica, il rifornimento regolare e graduale dell’aria in quel luogo, il calore e la luce, tutto prodotto da un piccolo pezzo di legno che costituisce, in effetti, una candela naturale.",
+            "Ma dobbiamo parlare delle candele così come si trovano in commercio. Eccone due che si chiamano comunemente candele a immersione. Si fanno con fili di cotone tagliati a misura, sospesi mediante un cappio, immersi nel sego fuso, ritirati e lasciati raffreddare, poi immersi di nuovo, finché intorno al cotone si è accumulato il sego necessario. Per darvi un’idea dei diversi caratteri di queste candele, osservate quelle che tengo in mano: sono piccolissime e assai curiose. Erano le candele adoperate dai minatori nelle miniere di carbone. Un tempo il minatore doveva procurarsi da sé le proprie candele, e si supponeva che una candela piccola avrebbe acceso il grisù meno facilmente di una grande. Per questo motivo, oltre che per economia, se ne facevano venti, trenta, quaranta o perfino sessanta per libbra. Da allora sono state sostituite da altri mezzi d’illuminazione, e infine dalla lampada di sicurezza di Davy e da altre lampade di sicurezza.",
+            "Ho qui una candela che, a quanto si dice, fu tratta dal Royal George dal colonnello Pasley. È rimasta per molti anni in fondo al mare, esposta all’azione dell’acqua salata. Vi mostra quanto bene si possano conservare le candele: benché questa sia tutta screpolata e in parecchi punti spezzata, una volta accesa continua a bruciare regolarmente, e il sego riprende la sua condizione naturale non appena viene fuso."
+          ]
+        },
+        {
+          "heading": "Il lavoro delle mani",
+          "paragraphs": [
+            "Il signor Field, di Lambeth, mi ha fornito in abbondanza bellissimi esempi di candele e delle materie di cui sono fatte. Consideriamoli. Ecco il sego, ed ecco accanto a esso quella bella sostanza che se ne ottiene, la stearina. La candela non è più una cosa untuosa come una comune candela di sego, ma un oggetto pulito; potete quasi raschiare e ridurre in polvere le gocce che ne cadono senza sporcare nulla. Qui vedete i diversi materiali che si ottengono nel corso della preparazione, fino alla sostanza che viene fusa e formata nelle candele che vi mostro. La candela che tengo in mano è una candela di stearina. Eccone una di spermaceti; e qui abbiamo della cera d’api gialla e della cera d’api raffinata. Ecco ancora quella curiosa sostanza che si chiama paraffina, e alcune candele fatte con la paraffina delle torbiere irlandesi. Ho persino qui una specie di cera venuta dal Giappone, inviatami da un amico.",
+            "Come si fabbricano queste candele? Vi ho parlato delle candele a immersione; ora vi mostrerò quelle fatte negli stampi. Supponiamo di avere una materia che possa essere colata. Colata! direte voi. Ma una candela è una cosa che fonde: certamente, se la potete fondere, la potete colare. Non sempre. È meraviglioso osservare, nel progresso delle manifatture e nella ricerca dei mezzi più adatti a conseguire un certo risultato, come si presentino difficoltà che non avremmo previsto. Le candele non si possono fare tutte negli stampi. La candela di cera, per esempio, richiede il procedimento particolare che fra poco vi mostrerò.",
+            "Ecco un telaio nel quale sono fissati parecchi stampi. Anzitutto bisogna farvi passare uno stoppino. Qui ne ho uno intrecciato, che non richiede di essere smoccolato, sostenuto da un piccolo filo metallico. Arriva fino al fondo, dove viene fissato da un piolo: il piolo tiene teso il cotone e chiude l’apertura, affinché non ne possa uscire il liquido. Nella parte superiore si dispone una piccola traversa, che mantiene il cotone teso e fermo nello stampo. Si fonde allora il sego e si riempiono gli stampi. Passato un certo tempo, quando si sono raffreddati, si versa via l’eccesso di sego e si tagliano le estremità degli stoppini. Non restano negli stampi che le candele. Basta capovolgerli, come faccio ora, ed eccole cadere: hanno una forma leggermente conica, più stretta in cima che alla base, e grazie a questa forma e alla loro contrazione basta un piccolo scuotimento perché vengano fuori. Così si fanno anche le candele di stearina e di paraffina.",
+            "È curioso vedere come si facciano le candele di cera. Si sospendono numerosi fili di cotone a questi telai che vedete, proteggendone le estremità con piccoli pezzi di metallo perché la cera non le ricopra. I telai vengono portati presso un apparecchio nel quale la cera è fusa. Come vedete, possono girare; mentre girano, un operaio prende un recipiente di cera e la versa lungo il primo filo, poi lungo il secondo, poi lungo il successivo, e così di seguito. Quando ha compiuto un giro, se la prima cera si è raffreddata abbastanza, le dà un secondo rivestimento, e continua così finché tutte le candele hanno lo spessore richiesto. Una volta rivestite, o nutrite, o costruite fino a quel punto, si tolgono e si portano altrove.",
+            "Ho qui, grazie alla cortesia del signor Field, parecchi esemplari di queste candele. Eccone una finita soltanto a metà. Dopo essere state staccate dai telai, vengono rotolate bene sopra una bella lastra di pietra; si forma la punta con tubi della forma opportuna e si tagliano e rifiniscono le basi. Il lavoro è eseguito tanto bene che si possono produrre in questo modo candele del peso esatto di quattro o sei alla libbra, o del numero che si desidera.",
+            "Non vi ho ancora parlato del lusso nelle candele, perché anche nelle candele vi è una specie di lusso. Guardate come sono bellamente colorate: qui vedete il malva, il magenta e tutti i colori chimici introdotti di recente, applicati alle candele. Osservate anche le forme differenti. Ecco una colonna scanalata, modellata in modo bellissimo; e ho qui delle candele inviatemi dal signor Pearsall, con disegni ornamentali, così che mentre bruciano sembra di vedere un sole splendente in alto e un mazzo di fiori al di sotto. Ma non tutto ciò che è bello e raffinato è utile. Queste candele scanalate, per quanto graziose, sono cattive candele; e sono cattive a causa della loro forma esterna. Fra poco vedrete il perché."
+          ]
+        },
+        {
+          "heading": "La piccola coppa",
+          "paragraphs": [
+            "Ora, quanto alla luce della candela. Accendiamone una o due e mettiamole al lavoro, affinché compiano le loro funzioni. Vedete che una candela è una cosa assai diversa da una lampada. Con una lampada prendete un po’ d’olio, riempite il vostro recipiente, vi mettete un po’ di muschio o di cotone preparato opportunamente, quindi accendete la cima dello stoppino. Quando la fiamma scende lungo il cotone fino all’olio si spegne, ma continua a bruciare nella parte che rimane al di sopra. Non dubito che mi domanderete come faccia l’olio a salire fino alla cima del cotone, dove può bruciare. Lo esamineremo fra poco; ma nella combustione della candela vi è una cosa ancora più meravigliosa. Avete qui una sostanza solida, senza alcun recipiente che la contenga: come può quella sostanza arrivare al luogo in cui si trova la fiamma? Come vi arriva, non essendo liquida? E una volta resa liquida, come fa a non disperdersi?",
+            "Qui abbiamo molto vento, che ci sarà utile in alcune dimostrazioni e ci darà fastidio in altre. Per ottenere un poco di regolarità e semplificare le cose, farò dunque in modo di avere una fiamma tranquilla: chi può studiare un argomento quando si frappongono difficoltà che non appartengono all’argomento stesso? Ecco un’ingegnosa invenzione di qualche venditore ambulante, per riparare le candele nelle sere del sabato quando si vendono verdure, patate o pesce al mercato. L’ho ammirata molto spesso. Si mette un vetro da lampada intorno alla candela, sostenuto da una specie di anello che la stringe e che si può far scorrere in alto o in basso secondo il bisogno. Con questo vetro otteniamo una fiamma stabile, che potete osservare ed esaminare attentamente.",
+            "Vedete anzitutto che si forma una bellissima coppa. L’aria che arriva alla candela si muove verso l’alto per effetto della corrente prodotta dal calore, e raffredda i lati della cera o del sego, mantenendone il bordo assai più freddo della parte interna. La parte interna fonde per effetto della fiamma, che scende lungo lo stoppino fin dove può arrivare prima di spegnersi; ma la parte esterna non fonde. Se producessi una corrente d’aria da una sola direzione, la mia coppa diventerebbe asimmetrica e il liquido traboccherebbe. Perché la medesima forza di gravità che tiene insieme i mondi mantiene questo liquido in posizione orizzontale: se il bordo della coppa non è orizzontale, naturalmente il liquido si riversa e scorre lungo la candela.",
+            "Vedete dunque che la coppa è formata da questa corrente ascendente così regolare, che investendo da ogni parte la candela ne mantiene fresco l’esterno. Nessun combustibile potrebbe servirci per una candela di questa specie se non avesse la proprietà di formare una simile coppa, salvo quelli come il legno delle torbiere irlandesi, in cui il materiale stesso somiglia a una spugna e trattiene il proprio combustibile. Ora capite perché avreste ottenuto un cattivo risultato bruciando le belle candele che vi ho mostrato, irregolari nella forma e perciò incapaci di mantenere quel bordo ben formato che costituisce la grande bellezza di una candela. Spero che vediate come la perfezione di un procedimento, vale a dire la sua utilità, sia anche il suo aspetto più bello. Questa candela dall’apparenza così bella brucia male.",
+            "Potete vedere alcuni graziosi esempi dell’azione della corrente ascendente quando una piccola colatura è scesa lungo un lato della candela, rendendola più spessa in quel punto che altrove. Mentre la candela continua a bruciare, quella parte conserva il proprio posto e forma una piccola colonna che sporge da un lato. Quanto più emerge rispetto al resto della cera, tanto meglio l’aria può circolare intorno a essa: è maggiormente raffreddata e meglio capace di resistere all’azione del calore. Ebbene, i più grandi errori e difetti delle candele, come accade in molte altre cose, ci recano spesso insegnamenti che non avremmo ricevuto se essi non fossero avvenuti. Siamo venuti qui per essere filosofi; e spero che ricorderete sempre, quando si presenta un risultato, specialmente se nuovo, di domandarvi quale ne sia la causa."
+          ]
+        },
+        {
+          "heading": "Come sale il combustibile",
+          "paragraphs": [
+            "Vi è poi un’altra questione che riguarda queste candele: come faccia il liquido a uscire dalla coppa, a salire lungo lo stoppino e ad arrivare nel luogo della combustione. Sapete che le fiamme di questi stoppini accesi nelle candele di cera d’api, di stearina o di spermaceti non scendono fino alla cera fondendola interamente, ma rimangono nel loro proprio luogo. Sono tenute separate dal liquido sottostante, e non invadono la coppa ai lati. Non riesco a immaginare esempio più bello di questo accordo per cui, in una candela, ciascuna parte serve alle altre fino al termine della sua azione. Una sostanza così combustibile che si consuma gradualmente senza essere invasa dalla fiamma è un bellissimo spettacolo, soprattutto quando apprenderete quale forza possieda la fiamma nel distruggere la cera quando riesce a raggiungerla.",
+            "Ma come fa la fiamma a impossessarsi del combustibile? Qui abbiamo un fenomeno bellissimo: l’attrazione capillare. Attrazione capillare, direte: l’attrazione dei capelli! Non badate al nome; le fu dato in tempi lontani, prima che si avesse una buona comprensione della forza in questione. È per mezzo di ciò che chiamiamo attrazione capillare che il combustibile viene trasportato nella parte dove si compie la combustione, e vi è condotto con grande precisione, nel centro stesso dell’azione che si svolge intorno a esso. Quando vi lavate le mani, le bagnate interamente; e se immergete un dito pulito in un po’ d’acqua, l’acqua risale un poco lungo il dito, benché voi forse non vi fermiate a osservarlo.",
+            "Ho qui una sostanza piuttosto porosa, una colonna di sale. Verserò nel piatto alla sua base non acqua, come potrebbe sembrare, ma una soluzione satura di sale che non può scioglierne altro. L’azione che vedrete non sarà dunque dovuta al fatto che il liquido scioglie qualcosa. Possiamo considerare il piatto come la candela, il sale come lo stoppino e la soluzione come il sego fuso. Ho colorato il liquido affinché possiate vedere meglio quel che accade. Osservate: ora che verso il liquido, esso sale e si arrampica gradualmente lungo il sale, sempre più in alto; e, purché la colonna non cada, arriverà fino in cima. Se questo liquido azzurro fosse combustibile e collocassimo uno stoppino in cima alla colonna di sale, esso brucerebbe mentre entra nello stoppino.",
+            "Quando vi lavate le mani prendete un asciugamano per asciugarle; ed è per quella medesima specie di bagnamento, o di attrazione, per cui l’asciugamano si bagna d’acqua, che lo stoppino si bagna di sego. Ho conosciuto ragazzi e ragazze un poco sbadati (e ho visto accadere la cosa anche a persone attente) che, dopo essersi lavati le mani e averle asciugate, gettavano l’asciugamano sul bordo del catino. Poco dopo l’asciugamano aveva tratto tutta l’acqua dal catino, portandola sul pavimento, perché era stato gettato in una posizione in cui poteva servire da sifone.",
+            "Perché possiate vedere meglio come le sostanze agiscano l’una sull’altra, ho qui un recipiente fatto di rete metallica e pieno d’acqua. Lo potete paragonare, sotto un certo aspetto, al cotone e sotto un altro a una pezza di tela. Noterete che questo recipiente è poroso: se verso dell’acqua in cima, essa esce di sotto. Sareste per un po’ imbarazzati se vi domandassi in quale stato si trovi il recipiente, che cosa contenga e perché la contenga. Il recipiente è pieno d’acqua e tuttavia l’acqua vi entra e ne esce come se fosse vuoto. Per dimostrarvelo non ho che da vuotarlo. Il filo metallico, una volta bagnato, rimane bagnato; le maglie sono così piccole che il liquido è trattenuto in esse, e rimane nel recipiente benché questo sia poroso. Nello stesso modo il sego fuso sale lungo il cotone e arriva alla cima; altro liquido segue quello che è salito e, giungendo alla fiamma, viene gradualmente consumato."
+          ]
+        },
+        {
+          "heading": "L'ombra di una fiamma",
+          "paragraphs": [
+            "C’è un’altra condizione della candela che dovete conoscere, senza la quale non potreste comprenderne pienamente la filosofia: lo stato di vapore del combustibile. Conoscete, certo, l’odore del vapore di una candela appena spenta; e non è affatto un buon odore. Ma se la spegniamo con destrezza possiamo vedere abbastanza bene ciò in cui questa materia solida si è trasformata. Nella dimostrazione, dopo aver spento la candela senza turbare troppo l’aria circostante, avvicino una fiamma alla scia che si alza dallo stoppino. Vedete una linea di fuoco percorrere l’aria fino a raggiungere la candela. Bisogna essere pronti, perché, quando la scia si raffredda, il materiale combustibile si condensa, o la corrente che lo trasporta viene turbata.",
+            "Quanto alla forma della fiamma, ci importa molto conoscere la condizione che la materia della candela assume infine alla cima dello stoppino, dove si hanno una bellezza e uno splendore quali soltanto la combustione o la fiamma possono produrre. Avete la lucente bellezza dell’oro e dell’argento, e il lustro ancora maggiore delle gemme, come il rubino e il diamante; ma nessuna di queste cose rivaleggia con lo splendore della fiamma. Quale diamante può brillare come una fiamma? Di notte deve la sua lucentezza proprio alla fiamma che lo illumina. La fiamma risplende nell’oscurità, ma la luce del diamante non è nulla finché la fiamma non lo illumina e lo rende nuovamente brillante.",
+            "Ora osserviamo un poco la forma della fiamma come la vedete sotto il riparo di vetro. È stabile e uniforme; la sua forma generale è allungata, più brillante nella parte superiore che in quella inferiore, con lo stoppino nel mezzo e, oltre allo stoppino, certe parti più scure verso il basso. Ho qui un disegno tracciato molti anni fa da Hooke nel corso delle sue ricerche. È il disegno della fiamma di una lampada, ma si può applicare a quella di una candela. La coppa della candela corrisponde al recipiente della lampada; il combustibile fuso corrisponde all’olio, e lo stoppino è comune a entrambi. Nel disegno, Hooke rappresenta attorno alla fiamma una certa quantità di materia che sale e che voi non vedete. Vi ha rappresentato le parti dell’atmosfera circostante essenziali alla fiamma e che si trovano sempre con essa.",
+            "Si forma una corrente che trae la fiamma verso l’alto, fino a una notevole altezza. Potete vederla mettendo una candela accesa al sole in maniera che la sua ombra cada sopra un pezzo di carta. Quanto è notevole che ciò che è abbastanza luminoso da produrre le ombre degli altri oggetti possa a sua volta proiettare un’ombra su un foglio di carta bianca, e che possiate vedere attorno alla fiamma qualcosa che non fa parte della fiamma, ma sale e la trae verso l’alto! Ora imiterò la luce del sole mediante la lampada elettrica alimentata dalla pila voltaica. Vedete il nostro sole e la sua grande luminosità; collocando una candela tra esso e lo schermo, otteniamo l’ombra della fiamma.",
+            "Vedete l’ombra della candela e quella dello stoppino; poi una parte piuttosto scura e un’altra più distinta. Curiosamente, quella che nell’ombra vediamo come la parte più scura della fiamma è in realtà la sua parte più luminosa. E qui vedete salire la corrente di aria calda indicata da Hooke, che distende la fiamma, le fornisce aria e raffredda i lati della coppa di combustibile fuso."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Michael Faraday, The Chemical History of a Candle, Lecture I",
+          "url": "https://github.com/GITenberg/The-Chemical-History-of-a-Candle_14474/blob/master/14474.txt",
+          "edition": "Chatto & Windus, 1908, a cura di William Crookes; originale inglese consultato integralmente per la lezione I, nuova traduzione selettiva. Faraday (1867) e Crookes (1919) sono morti da oltre 70 anni; edizione anteriore al 1931.",
+          "accessed": "2026-12-01"
+        },
+        {
+          "title": "Project Gutenberg, edizione e testo",
+          "url": "https://www.gutenberg.org/ebooks/14474",
+          "edition": "E-book 14474. Conservati i modelli fisici storici; non sono istruzioni sperimentali domestiche. La risalita capillare coinvolge bagnamento e tensione superficiale; la scia di una candela spenta comprende anche goccioline condensate, e l’ombra della fiamma dipende anche dalle particelle e dai gradienti di indice di rifrazione.",
+          "accessed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "slot": "future",
+      "id": "future-20261201-r1",
+      "kind": "reduced",
+      "title": "Apertus, memoria degli agenti e verifica delle azioni",
+      "event_date": "2026-12-01",
+      "publication_date": "2026-12-01",
+      "basis": "Dieci sviluppi nella finestra delle 24 ore precedenti la preparazione del 1° dicembre (Europe/Rome). Per i preprint il fatto nuovo è la prima pubblicazione nell’elenco arXiv del 1° dicembre, distinta dalla data di deposito. Edizione ridotta: esclusi i rilanci e le schede già presenti nel feed urgente. Risultati sperimentali attribuiti agli autori.",
+      "sections": [
+        {
+          "heading": "llama.cpp b12898 · Apertus v1.5",
+          "paragraphs": [
+            "Il 1° dicembre la build b12898 integra supporto testuale ad Apertus v1.5. La PR #32880 distingue il percorso testuale da quello multimodale."
+          ],
+          "bullets": [
+            "Conversione dei checkpoint, template di chat, parsing delle chiamate a strumenti e terminazione.",
+            "Il supporto multimodale è rinviato nella revisione finale.",
+            "Nessun benchmark di velocità né fit in 12 GiB verificato."
+          ]
+        },
+        {
+          "heading": "Hermes Agent · canary 20261201T024413Z",
+          "paragraphs": [
+            "La canary v0.23.5 del 1° dicembre interviene sui loop persistenti e sulla manutenzione del database delle esecuzioni. È un delta distinto dalla correzione CAS del 29 novembre."
+          ],
+          "bullets": [
+            "Il limite max_spawn viene riletto a runtime; logging meno ripetitivo.",
+            "Pulizia delle righe aperte e vuote rimaste da esecuzioni fire-driven.",
+            "Pre-release; smoke test di installazione e chat non equivalgono a verifiche di concorrenza."
+          ]
+        },
+        {
+          "heading": "LeaveItOutBench · omissioni nei tool call",
+          "paragraphs": [
+            "Preprint reso pubblico il 1° dicembre: 120 famiglie di task e cinque modelli, con semantiche di default invertite a parità di prompt."
+          ],
+          "bullets": [
+            "Accuratezza 76,2% con semantica convenzionale, 49,5% con quella invertita.",
+            "Quando omettere significa conservare: 76,9%; quando significa resettare: 3,8%.",
+            "Regole esplicite: +39,8 punti nel confronto riportato. Utile valutare lo stato risultante, non solo il JSON."
+          ]
+        },
+        {
+          "heading": "CommitJIT · verificare le mutazioni GUI",
+          "paragraphs": [
+            "Il preprint Screenshots Are Not State, pubblico il 1° dicembre, propone verifiche concentrate sul confine fra policy e modifica dello stato."
+          ],
+          "bullets": [
+            "Log write-ahead di tipo saga, controllo visivo locale da 4B e replay verificato.",
+            "HealthAdminBench: errori silenziosi dal 61,5% all’1,9% (52 casi); ST-WebAgentBench dal 95,5% al 27,3% (44 casi).",
+            "Risultati dell’autore, non garanzia di sicurezza generalizzata."
+          ]
+        },
+        {
+          "heading": "CSBench · coding di sistema",
+          "paragraphs": [
+            "Pubblicato il 1° dicembre, CSBench raccoglie 100 task in ambienti containerizzati: sistemi operativi, compilatori, database e machine learning."
+          ],
+          "bullets": [
+            "Nove modelli valutati; GPT-5.2 passa dal 94,44% nell’area ML al 34,78% in System.",
+            "Fra i failure mode osservati, terminazione prematura e verifica insufficiente.",
+            "Complementare a SWE-bench per worker che devono interagire con toolchain e runtime."
+          ]
+        },
+        {
+          "heading": "MCP-RepairBench · riparazione dei server",
+          "paragraphs": [
+            "Il preprint del 1° dicembre valuta 60 riparazioni reali in 25 repository, con verifiche comportamentali offline su revisioni fissate."
+          ],
+          "bullets": [
+            "Stesso modello e budget: agente MCP-aware 34 riparazioni al primo tentativo contro 18.",
+            "Entro tre tentativi: 41 contro 26.",
+            "Configurazione, packaging, risposte esatte e modifiche distribuite tra file sono parte del problema."
+          ]
+        },
+        {
+          "heading": "WMem · aggiornare senza perdere memoria",
+          "paragraphs": [
+            "Prima pubblicazione il 1° dicembre: WMem tratta la scrittura in memoria come decisione esplicita, anziché aggiungere indiscriminatamente ogni nuova informazione."
+          ],
+          "bullets": [
+            "Operazioni di conservazione, aggiornamento e cancellazione.",
+            "Penalità per revisioni non supportate e perdita di contesto, con feedback a livello di singolo passaggio.",
+            "Valutazioni su PersonaMem, PrefEval e PersonaBench; nessuna misura indipendente di costi runtime."
+          ]
+        },
+        {
+          "heading": "MergeASR · riduzione dei token per STT",
+          "paragraphs": [
+            "Preprint pubblico dal 1° dicembre: riduzione dei token con trattamento distinto delle componenti di encoder, decoder e cache."
+          ],
+          "bullets": [
+            "Speedup di 1,49× riportato dagli autori con aumento WER di 0,38 punti percentuali.",
+            "Interesse per trascrizione locale: verificare separatamente latenza, memoria e WER su registrazioni reali.",
+            "Non estrapolare la velocità a una GPU laptop senza misure."
+          ]
+        },
+        {
+          "heading": "Point-ResKAN · surrogate CFD",
+          "paragraphs": [
+            "Il 1° dicembre è pubblico il lavoro su un surrogate per campi fluidodinamici basato su point cloud e reti KAN residuali."
+          ],
+          "bullets": [
+            "Encoder separati per geometria e inflow; fusione per predire pressione e velocità puntuali.",
+            "Test su geometrie e inflow non visti nel dataset Aneumo e pressione superficiale su Ahmed body.",
+            "Inferenza sub-secondo dichiarata; accuratezza, conservazione e generalizzazione fuori distribuzione restano da verificare."
+          ]
+        },
+        {
+          "heading": "CBAM · accordo provvisorio europeo",
+          "paragraphs": [
+            "Il 1° dicembre Consiglio UE e Parlamento annunciano un accordo provvisorio per rafforzare il meccanismo di adeguamento del carbonio alle frontiere."
+          ],
+          "bullets": [
+            "Estensione a 417 prodotti a valle dal 1° gennaio 2028.",
+            "Vendite a distanza incluse dal luglio 2028, indipendentemente dal valore per i venditori interessati.",
+            "Resta l’approvazione formale; attendere il testo definitivo per valutare l’impatto sulle filiere."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "llama.cpp b12898",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12898",
+          "edition": "Release del 1 dicembre",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "llama.cpp PR #32880",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32880",
+          "edition": "Modifiche della release; leggere la revisione finale",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "Hermes Agent canary",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261201T024413Z-v0.23.5",
+          "edition": "Canary 1 dicembre",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "LeaveItOutBench",
+          "url": "https://arxiv.org/abs/2611.41768",
+          "edition": "Deposito 30 novembre; prima pubblicazione nell’elenco del 1 dicembre, preprint degli autori",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "CommitJIT: Screenshots Are Not State",
+          "url": "https://arxiv.org/abs/2611.39728",
+          "edition": "Deposito 29 novembre; prima pubblicazione nell’elenco del 1 dicembre, preprint degli autori",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "CSBench",
+          "url": "https://arxiv.org/abs/2611.39717",
+          "edition": "Deposito 29 novembre; prima pubblicazione nell’elenco del 1 dicembre, preprint degli autori",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "MCP-RepairBench",
+          "url": "https://arxiv.org/abs/2611.39113",
+          "edition": "Deposito 28 novembre; prima pubblicazione nell’elenco del 1 dicembre, preprint degli autori",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "WMem",
+          "url": "https://arxiv.org/abs/2611.41270",
+          "edition": "Deposito 30 novembre; prima pubblicazione nell’elenco del 1 dicembre, preprint degli autori",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "MergeASR",
+          "url": "https://arxiv.org/abs/2611.39333",
+          "edition": "Deposito 29 novembre; prima pubblicazione nell’elenco del 1 dicembre, preprint degli autori",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "Point-ResKAN",
+          "url": "https://arxiv.org/abs/2611.39467",
+          "edition": "Deposito 29 novembre; prima pubblicazione nell’elenco del 1 dicembre, preprint degli autori",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "arXiv: tempi di disponibilità e annunci",
+          "url": "https://info.arxiv.org/help/availability.html",
+          "edition": "Calendario di annunci; data di deposito distinta dall’annuncio pubblico.",
+          "accessed": "2026-12-01"
+        },
+        {
+          "title": "Consiglio UE: accordo CBAM",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/01/carbon-border-adjustment-mechanism-council-and-parliament-strike-deal-on-stronger-rules/",
+          "edition": "Comunicato ufficiale del 1 dicembre",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        },
+        {
+          "title": "Reuters: accordo CBAM",
+          "url": "https://www.reuters.com/business/energy/eu-council-parliament-reach-provisional-deal-strengthen-carbon-emissions-scheme-2026-12-01/",
+          "edition": "Cronaca indipendente 1 dicembre",
+          "accessed": "2026-12-01",
+          "event_date": "2026-12-01",
+          "publication_date": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

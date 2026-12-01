@@ -1,0 +1,554 @@
+{
+  "schema": 1,
+  "date": "2026-12-01",
+  "cards": [
+    {
+      "id": "20261201-gravity-assist",
+      "topic": "Spazio",
+      "title": "Un pianeta presta velocità",
+      "hook": "Un pianeta presta velocità",
+      "paragraphs": [
+        "Voyager 2 passò vicino a Giove senza accendere un motore per ottenere tutta la spinta necessaria. La gravità piegò la traiettoria della sonda; rispetto al Sole, il suo movimento in uscita risultò più veloce. L’energia in più proveniva dal moto orbitale di Giove, che subì una variazione impercettibile in confronto."
+      ],
+      "takeaway": "Il riferimento cambia il bilancio di velocità.",
+      "basis": "NASA descrive il passaggio di Voyager 2 presso Giove. Il disegno è un esempio cinematico semplificato: velocità relative lontano dal pianeta di uguale modulo, direzioni opposte.",
+      "sources": [
+        {
+          "title": "NASA · Basics of Space Flight, Trajectories",
+          "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-gravity-assist.svg",
+        "alt": "Due somme vettoriali: il pianeta si muove verso destra; la sonda cambia direzione nel riferimento del pianeta.",
+        "caption": "Esempio qualitativo, non la traiettoria misurata.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/"
+      }
+    },
+    {
+      "id": "20261201-webb-shield",
+      "topic": "Ingegneria",
+      "title": "Cinque veli contro il Sole",
+      "hook": "Cinque veli contro il Sole",
+      "paragraphs": [
+        "Il telescopio James Webb osserva nell’infrarosso, quindi il calore emesso dallo strumento stesso potrebbe coprire i segnali che cerca. Cinque membrane sottili, separate fra loro, riflettono e disperdono il calore verso lo spazio. NASA stima una differenza di circa 299 °C attraverso lo scudo: una protezione enorme, senza un blocco massiccio di isolamento."
+      ],
+      "takeaway": "La separazione delle membrane permette di dissipare calore.",
+      "basis": "NASA, pagina dedicata allo scudo termico; differenza approssimativa di temperatura, non temperatura assoluta. Sezione schematica non in scala.",
+      "sources": [
+        {
+          "title": "NASA · Webb’s Sunshield",
+          "url": "https://science.nasa.gov/mission/webb/webbs-sunshield/"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-webb-shield.svg",
+        "alt": "Sezione con cinque membrane separate, Sole sotto e specchio sopra; calore disperso lateralmente.",
+        "caption": "Le membrane non si toccano.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://science.nasa.gov/mission/webb/webbs-sunshield/"
+      }
+    },
+    {
+      "id": "20261201-merge-streams",
+      "topic": "Informatica",
+      "title": "Tre registri, un solo ordine",
+      "hook": "Tre registri, un solo ordine",
+      "paragraphs": [
+        "Tre dispositivi hanno registrato eventi in file diversi, ciascuno già ordinato per orario. Per ricostruire la cronologia non occorre caricare tutti gli eventi in memoria. Basta confrontare il primo elemento non ancora letto di ogni file, emettere il più piccolo e avanzare soltanto in quel file. Python offre proprio questa operazione con heapq.merge."
+      ],
+      "takeaway": "L’ordine già presente nei dati può essere riutilizzato.",
+      "basis": "Documentazione ufficiale Python, heapq.merge. Orari e valori illustrativi, tutti gli input sono già ordinati.",
+      "sources": [
+        {
+          "title": "Python · heapq.merge",
+          "url": "https://docs.python.org/3/library/heapq.html"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-merge-streams.svg",
+        "alt": "Tre sequenze ordinate 1,4,8; 2,5,7; 3,6,9 confluiscono in una sequenza 1–9.",
+        "caption": "Il prossimo valore si sceglie fra le tre teste.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://docs.python.org/3/library/heapq.html"
+      }
+    },
+    {
+      "id": "20261201-query-plan",
+      "topic": "Informatica",
+      "title": "L’indice non vince sempre",
+      "hook": "L’indice non vince sempre",
+      "paragraphs": [
+        "Se vuoi leggere quasi tutte le pagine di un libro, seguire ogni rimando dell’indice può essere più scomodo che sfogliarlo dall’inizio alla fine. Anche PostgreSQL può preferire una scansione sequenziale a un indice quando deve recuperare molte righe. EXPLAIN mostra il piano scelto: la strategia dipende dai costi stimati, non dalla sola esistenza dell’indice."
+      ],
+      "takeaway": "Il piano di accesso dipende dalla quantità di dati richiesta.",
+      "basis": "Documentazione PostgreSQL 18: scansione sequenziale più ordinamento può superare l’indice per molte righe. Disegno illustrativo, non un benchmark.",
+      "sources": [
+        {
+          "title": "PostgreSQL · Using EXPLAIN",
+          "url": "https://www.postgresql.org/docs/18/using-explain.html"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-query-plan.svg",
+        "alt": "Due accessi a sei pagine: nel primo si visitano tutte in ordine, nel secondo si saltano pagine seguendo tre rimandi.",
+        "caption": "Percorsi diversi attraverso le stesse pagine.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.postgresql.org/docs/18/using-explain.html"
+      }
+    },
+    {
+      "id": "20261201-apollo-adapter",
+      "topic": "Storia della tecnologia",
+      "title": "Il filtro quadrato di Apollo 13",
+      "hook": "Il filtro quadrato di Apollo 13",
+      "paragraphs": [
+        "Nel 1970 il modulo lunare diventò il rifugio dei tre astronauti di Apollo 13. Avevano filtri a idrossido di litio per rimuovere l’anidride carbonica, ma quelli del modulo di comando erano quadrati e non entravano negli attacchi rotondi del rifugio. Da Terra progettarono un adattatore con sacchetti, cartone e nastro già presenti a bordo."
+      ],
+      "takeaway": "La disponibilità di un componente non garantisce la compatibilità.",
+      "basis": "NASA, dettagli della missione Apollo 13. Schema concettuale dell’interfaccia, non replica dell’adattatore storico.",
+      "sources": [
+        {
+          "title": "NASA · Apollo 13 Mission Details",
+          "url": "https://www.nasa.gov/missions/apollo/apollo-13-mission-details/"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-apollo-adapter.svg",
+        "alt": "Filtro quadrato collegato con un adattatore concettuale a un’apertura circolare.",
+        "caption": "La geometria incompatibile fu risolta con materiali disponibili.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nasa.gov/missions/apollo/apollo-13-mission-details/"
+      }
+    },
+    {
+      "id": "20261201-artesian",
+      "topic": "Geologia",
+      "title": "L’acqua sale senza pompa",
+      "hook": "L’acqua sale senza pompa",
+      "paragraphs": [
+        "Una falda racchiusa fra strati di roccia poco permeabili può essere alimentata da terreni a quota maggiore. Se un pozzo la raggiunge, la pressione fa risalire l’acqua nel tubo. Quando il livello a cui tenderebbe supera il terreno circostante, l’acqua affiora da sola: è un pozzo artesiano zampillante, non semplicemente un pozzo molto profondo."
+      ],
+      "takeaway": "Conta il livello piezometrico rispetto alla superficie.",
+      "basis": "USGS, spiegazione delle falde confinate e dei pozzi artesiani. Sezione qualitativa senza scala.",
+      "sources": [
+        {
+          "title": "USGS · Artesian Water and Artesian Wells",
+          "url": "https://www.usgs.gov/water-science-school/science/artesian-water-and-artesian-wells"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-artesian.svg",
+        "alt": "Sezione di una falda confinata che scende da una collina; un tubo raggiunge la falda e l’acqua emerge sopra il terreno.",
+        "caption": "La ricarica avviene a quota maggiore.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.usgs.gov/water-science-school/science/artesian-water-and-artesian-wells"
+      }
+    },
+    {
+      "id": "20261201-shark-denticles",
+      "topic": "Natura",
+      "title": "La pelle fatta di denti",
+      "hook": "La pelle fatta di denti",
+      "paragraphs": [
+        "La pelle di uno squalo non è liscia come potrebbe apparire da lontano. La superficie porta piccoli denticoli dermici, strutture più simili a denti che alle tipiche squame dei pesci ossei. Le loro forme contribuiscono a proteggere la pelle e possono modificare il flusso d’acqua vicino al corpo."
+      ],
+      "takeaway": "La rugosità biologica può essere orientata e funzionale.",
+      "basis": "Smithsonian Ocean, denticoli dermici. Illustrazione originale qualitativa: forma e dimensioni variano con specie e regione del corpo.",
+      "sources": [
+        {
+          "title": "Smithsonian Ocean · Biomimicry Shark Denticles",
+          "url": "https://ocean.si.edu/ocean-life/sharks-rays/biomimicry-shark-denticles"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-shark-denticles.svg",
+        "alt": "Silhouette di uno squalo e ingrandimento di denticoli sovrapposti orientati verso la coda.",
+        "caption": "Schema qualitativo, non una micrografia.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://ocean.si.edu/ocean-life/sharks-rays/biomimicry-shark-denticles"
+      }
+    },
+    {
+      "id": "20261201-roman-dichroism",
+      "topic": "Storia",
+      "title": "Il vetro romano a due colori",
+      "hook": "Il vetro romano a due colori",
+      "paragraphs": [
+        "Un frammento di coppa romana del III–IV secolo, oggi al Metropolitan Museum, cambia aspetto secondo come viene illuminato. Minuscole particelle d’oro e d’argento disperse nel vetro producono una tonalità verde oliva in luce riflessa e ambrata rossastra quando la luce lo attraversa. L’effetto era incorporato nel materiale, non dipinto sulla superficie."
+      ],
+      "takeaway": "La luce incidente e quella trasmessa non devono avere lo stesso colore.",
+      "basis": "Scheda del reperto Met 26.60.95, effettivamente consultata. Il disegno mostra il principio ottico, non ricostruisce la coppa o la fotografia.",
+      "sources": [
+        {
+          "title": "Metropolitan Museum · Glass cage cup fragment",
+          "url": "https://www.metmuseum.org/art/collection/search/252559"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-roman-dichroism.svg",
+        "alt": "Due campioni schematici dello stesso vetro, illuminati dal lato dell’osservatore o da dietro, appaiono verde oliva e ambra rossastra.",
+        "caption": "Colori illustrativi del dicroismo.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.metmuseum.org/art/collection/search/252559"
+      }
+    },
+    {
+      "id": "20261201-voyager-clock",
+      "topic": "Spazio",
+      "title": "Un orologio da miliardi di anni",
+      "hook": "Un orologio da miliardi di anni",
+      "paragraphs": [
+        "La copertina del disco d’oro di Voyager porta una piccola sorgente di uranio-238. Il rapporto fra l’uranio residuo e i prodotti del suo decadimento potrebbe aiutare chi trovasse la sonda a stimare il tempo trascorso dal lancio. La sua emivita è circa 4,51 miliardi di anni: un orologio pensato per tempi cosmici."
+      ],
+      "takeaway": "Il decadimento fornisce un riferimento temporale senza meccanismi mobili.",
+      "basis": "NASA, spiegazione della copertina del Golden Record. Curva teorica N/N0 = 2^(-t/4,51), con t espresso in miliardi di anni; non sono misure sulla sonda.",
+      "sources": [
+        {
+          "title": "NASA · Golden Record Cover",
+          "url": "https://science.nasa.gov/mission/voyager/golden-record-cover/"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-voyager-clock.svg",
+        "alt": "Grafico della frazione residua di uranio-238: 100% all’inizio, 50% dopo 4,51 miliardi di anni, 25% dopo 9,02.",
+        "caption": "Decadimento analitico, non dati sperimentali.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://science.nasa.gov/mission/voyager/golden-record-cover/"
+      }
+    },
+    {
+      "id": "20261201-sofar-channel",
+      "topic": "Oceano",
+      "title": "Il corridoio del suono",
+      "hook": "Il corridoio del suono",
+      "paragraphs": [
+        "Nell’oceano la velocità del suono cambia con temperatura, pressione e salinità. In certe regioni raggiunge un minimo a una particolare profondità: i raggi acustici tendono a curvarsi verso quella fascia invece di allontanarsene. Idrofoni collocati vicino all’asse di questo canale naturale possono ascoltare richiami di balene e terremoti molto lontani."
+      ],
+      "takeaway": "La rifrazione può confinare il suono senza pareti.",
+      "basis": "NOAA Ocean Service, SOFAR. Traiettorie illustrative, senza scala; non si tratta di riflessioni su superfici solide.",
+      "sources": [
+        {
+          "title": "NOAA · What is SOFAR?",
+          "url": "https://oceanservice.noaa.gov/facts/sofar.html"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-sofar-channel.svg",
+        "alt": "Sezione di oceano: i raggi si incurvano attorno a una fascia a velocità del suono minima.",
+        "caption": "Il canale guida i suoni a distanza.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://oceanservice.noaa.gov/facts/sofar.html"
+      }
+    },
+    {
+      "id": "20261201-tree-fire-scar",
+      "topic": "Natura",
+      "title": "Un incendio scritto nel tronco",
+      "hook": "Un incendio scritto nel tronco",
+      "paragraphs": [
+        "Un pino delle montagne del Montana sopravvisse a un incendio nel 1723 e a un altro nel 1863. Il calore uccise porzioni del tessuto che produce il legno; negli anni successivi l’albero crebbe ai lati delle ferite, lasciando tracce scure nella sezione. Confrontando gli anelli con altri alberi, gli studiosi hanno datato quelle cicatrici."
+      ],
+      "takeaway": "Il legno può conservare la storia di una ferita sopravvissuta.",
+      "basis": "USGS, studio della sezione di un Pinus albicaulis vissuto dal 1708 al 2007. Schema della crescita attorno a una ferita, non immagine del campione.",
+      "sources": [
+        {
+          "title": "USGS · The Value of Tree Rings",
+          "url": "https://www.usgs.gov/programs/climate-research-and-development-program/news/value-tree-rings-a-natural-history-a"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-tree-fire-scar.svg",
+        "alt": "Sezione schematica di un tronco con anelli che si interrompono intorno a una ferita e crescono ai suoi lati.",
+        "caption": "Crescita successiva attorno alla cicatrice.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.usgs.gov/programs/climate-research-and-development-program/news/value-tree-rings-a-natural-history-a"
+      }
+    },
+    {
+      "id": "20261201-beaver-wetland",
+      "topic": "Ecologia",
+      "title": "Un castoro costruisce una palude",
+      "hook": "Un castoro costruisce una palude",
+      "paragraphs": [
+        "Un ruscello stretto può diventare uno stagno quando i castori accumulano rami e fango lungo il suo corso. L’acqua rallenta e si allarga, creando ambienti utilizzabili da uccelli, pesci e altre specie. La diga non deve essere impermeabile: anche lasciando passare acqua, modifica profondamente il paesaggio a monte."
+      ],
+      "takeaway": "Un animale può creare habitat per molti altri.",
+      "basis": "National Park Service, descrizione delle dighe di castoro e degli habitat di zone umide. Sezione illustrativa, livelli non misurati.",
+      "sources": [
+        {
+          "title": "NPS · Build a Beaver Dam",
+          "url": "https://www.nps.gov/articles/buildabeaverdam.htm"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-beaver-wetland.svg",
+        "alt": "Profilo di un corso d’acqua con stagno a monte di una diga di rami e flusso più basso a valle.",
+        "caption": "La diga rallenta l’acqua senza sigillarla.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nps.gov/articles/buildabeaverdam.htm"
+      }
+    },
+    {
+      "id": "20261201-petrified-cells",
+      "topic": "Geologia",
+      "title": "Il legno che diventa pietra",
+      "hook": "Il legno che diventa pietra",
+      "paragraphs": [
+        "Un tronco sepolto fra sedimenti ricchi di cenere vulcanica può ricevere acqua contenente silice disciolta. Quando la silice precipita nei pori, riempie le cavità del legno; talvolta sostituisce anche parte del materiale originario. Per questo un fossile può conservare l’architettura cellulare di un albero pur essendo ormai soprattutto minerale."
+      ],
+      "takeaway": "La forma microscopica può sopravvivere al materiale originale.",
+      "basis": "NPS distingue permineralizzazione (riempimento dei pori) e sostituzione. Schema qualitativo di cellule del legno, non micrografia.",
+      "sources": [
+        {
+          "title": "NPS · Permineralization and Replacement",
+          "url": "https://www.nps.gov/articles/000/permineralization-and-replacement.htm"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-petrified-cells.svg",
+        "alt": "Due sezioni schematiche di cellule: cavità vuote nel legno e cavità riempite da minerale nel fossile.",
+        "caption": "La silice può riempire i pori senza cancellarne la forma.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nps.gov/articles/000/permineralization-and-replacement.htm"
+      }
+    },
+    {
+      "id": "20261201-pillow-lava",
+      "topic": "Geologia",
+      "title": "La lava fa cuscini sott’acqua",
+      "hook": "La lava fa cuscini sott’acqua",
+      "paragraphs": [
+        "Quando la lava entra in acqua, la superficie si raffredda molto più rapidamente dell’interno e forma una crosta. Il materiale ancora fluido può gonfiare il lobo, romperne la pelle e alimentarne un altro. Restano così masse rotonde sovrapposte, le lave a cuscino: una traccia geologica di eruzioni avvenute in acqua o di colate entratevi."
+      ],
+      "takeaway": "Una forma della roccia rivela l’ambiente in cui si è raffreddata.",
+      "basis": "USGS California Volcano Observatory, 29 luglio 2026. Sezione qualitativa, interno incandescente indicato schematicamente.",
+      "sources": [
+        {
+          "title": "USGS · Don't try to have a pillow fight with these pillows!",
+          "url": "https://www.usgs.gov/observatories/calvo/news/dont-try-have-a-pillow-fight-these-pillows"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-pillow-lava.svg",
+        "alt": "Lobi di lava sovrapposti sotto acqua: crosta scura, interno caldo e nuovo lobo che emerge lateralmente.",
+        "caption": "Il guscio si raffredda prima dell’interno.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.usgs.gov/observatories/calvo/news/dont-try-have-a-pillow-fight-these-pillows"
+      }
+    },
+    {
+      "id": "20261201-mercury-shadow",
+      "topic": "Spazio",
+      "title": "Ghiaccio sul pianeta più vicino al Sole",
+      "hook": "Ghiaccio sul pianeta più vicino al Sole",
+      "paragraphs": [
+        "Mercurio ha un’inclinazione dell’asse molto piccola. Vicino ai poli, alcune depressioni sono così profonde che la luce solare non raggiunge mai parti del loro fondo. Le osservazioni radar e quelle della sonda MESSENGER indicano la presenza di ghiaccio d’acqua in questi rifugi freddi, anche su un pianeta vicino al Sole."
+      ],
+      "takeaway": "La geometria dell’illuminazione crea regioni permanentemente fredde.",
+      "basis": "NASA MESSENGER, evidenza di ghiaccio nei crateri polari; profilo illustrativo, angoli esagerati e non in scala.",
+      "sources": [
+        {
+          "title": "NASA · Water Ice on Mercury",
+          "url": "https://science.nasa.gov/photojournal/water-ice-on-mercury/"
+        },
+        {
+          "title": "NASA · It was a Dark and Stormy Night",
+          "url": "https://science.nasa.gov/photojournal/it-was-a-dark-and-stormy-night/"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-mercury-shadow.svg",
+        "alt": "Sezione di un cratere polare con raggi solari quasi orizzontali bloccati dal bordo, lasciando il fondo in ombra.",
+        "caption": "Il bordo intercetta la luce radente.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://science.nasa.gov/photojournal/water-ice-on-mercury/"
+      }
+    },
+    {
+      "id": "20261201-andon",
+      "topic": "Organizzazione",
+      "title": "Il pulsante che può fermare la fabbrica",
+      "hook": "Il pulsante che può fermare la fabbrica",
+      "paragraphs": [
+        "Nel sistema produttivo Toyota, un operatore che incontra un’anomalia può attivare un segnale visibile sul pannello Andon e chiamare il responsabile. L’obiettivo non è far viaggiare comunque il pezzo successivo, ma risolvere il problema prima di continuare. È una scelta organizzativa: la qualità entra nel processo, anziché essere lasciata soltanto al controllo finale."
+      ],
+      "takeaway": "Rendere visibile un’anomalia permette di intervenire prima che si propaghi.",
+      "basis": "Toyota, tour ufficiale del sistema produttivo, sezione Jidoka. Esempio schematico, non riproduzione di una specifica linea.",
+      "sources": [
+        {
+          "title": "Toyota · Toyota Production System",
+          "url": "https://global.toyota/en/company/plant-tours/production-system/"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-andon.svg",
+        "alt": "Linea con tre stazioni, spia ambra sopra quella centrale e pezzo fermato prima dell’ultima stazione.",
+        "caption": "Il problema è segnalato dove emerge.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://global.toyota/en/company/plant-tours/production-system/"
+      }
+    },
+    {
+      "id": "20261201-khipu",
+      "topic": "Antropologia",
+      "title": "Un archivio fatto di nodi",
+      "hook": "Un archivio fatto di nodi",
+      "paragraphs": [
+        "Una corda può conservare informazioni senza una sola lettera scritta su carta. Nel Museo Nazionale degli Indiani d’America è catalogato un khipu probabilmente inca, datato 1450–1532: corde di cotone colorate, legate e annodate, usate come supporto di registrazione. Il reperto è un promemoria di quanto possa essere diversa la forma materiale di un archivio."
+      ],
+      "takeaway": "I sistemi di registrazione non sono limitati ai segni tracciati su una superficie.",
+      "basis": "NMAI, reperto 14/3866, classificato come counting record. Lo schema non è una ricostruzione dell’oggetto né decodifica nodi specifici.",
+      "sources": [
+        {
+          "title": "NMAI · Quipu/Counting record",
+          "url": "https://americanindian.si.edu/collections-search/object/NMAI_154591"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-khipu.svg",
+        "alt": "Corda portante con sei cordicelle pendenti di diversa tinta, ciascuna con gruppi di nodi.",
+        "caption": "Illustrazione del supporto, non una trascrizione.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://americanindian.si.edu/collections-search/object/NMAI_154591"
+      }
+    },
+    {
+      "id": "20261201-copper-complaint",
+      "topic": "Storia",
+      "title": "Un cliente scontento nel 1750 a.C.",
+      "hook": "Un cliente scontento nel 1750 a.C.",
+      "paragraphs": [
+        "Una tavoletta d’argilla conservata al British Museum contiene una lettera di Nanni a un mercante di nome Ea-nasir. Il cliente protesta per la qualità del rame consegnato e per problemi con un’ulteriore spedizione. Il documento, datato intorno al 1750 a.C., testimonia che specifiche di fornitura e contestazioni commerciali sono molto più antiche della posta elettronica."
+      ],
+      "takeaway": "L’accordo sulla qualità di una merce è un problema commerciale antico.",
+      "basis": "Metadati del British Museum, numero 131236, riprodotti nel record Zenodo indicato. L’illustrazione rappresenta il rapporto commerciale, non imita il testo cuneiforme.",
+      "sources": [
+        {
+          "title": "British Museum · Clay tablet, metadata in Zenodo",
+          "url": "https://zenodo.org/records/21492143"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-copper-complaint.svg",
+        "alt": "Una tavoletta senza scrittura simulata affiancata a lingotti color rame; etichette identificano mittente, mercante e merce.",
+        "caption": "La lettera riguarda la qualità della fornitura.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://zenodo.org/records/21492143"
+      }
+    },
+    {
+      "id": "20261201-franklin-algebra",
+      "topic": "Decisioni",
+      "title": "Franklin cancellava i pro e i contro",
+      "hook": "Franklin cancellava i pro e i contro",
+      "paragraphs": [
+        "Nel 1772 Joseph Priestley chiese consiglio a Benjamin Franklin. Questi suggerì di annotare per alcuni giorni le ragioni favorevoli e contrarie, quindi cancellare quelle che sembravano equivalenti per importanza. Una ragione forte poteva compensarne due deboli. Non sosteneva che le ragioni fossero misurabili con precisione matematica: voleva renderle confrontabili tutte insieme."
+      ],
+      "takeaway": "Contare gli argomenti non equivale a pesarli.",
+      "basis": "Lettera di Franklin a Joseph Priestley, 19 settembre 1772, trascrizione consultata. Pesi nel disegno esclusivamente illustrativi.",
+      "sources": [
+        {
+          "title": "Benjamin Franklin · Letter to Joseph Priestley",
+          "url": "https://letterlibrary.com/letters/benjamin-franklin-to-joseph-priestley-19-september-1772/"
+        }
+      ],
+      "tone": "plum",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-franklin-algebra.svg",
+        "alt": "Due colonne di argomenti: una ragione forte favorevole bilancia due ragioni contrarie deboli; rimane un’altra ragione favorevole.",
+        "caption": "Esempio illustrativo: i motivi non hanno unità di misura.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://letterlibrary.com/letters/benjamin-franklin-to-joseph-priestley-19-september-1772/"
+      }
+    },
+    {
+      "id": "20261201-limulus-blood",
+      "topic": "Biologia",
+      "title": "Un sangue blu sentinella",
+      "hook": "Un sangue blu sentinella",
+      "paragraphs": [
+        "Nel sangue del limulo, un artropode marino più vicino ai ragni che ai granchi, il contatto con alcune tossine batteriche provoca una rapida coagulazione. Da questa proprietà sono nati test per rilevare endotossine in farmaci e dispositivi medici. Si sviluppano anche alternative per ridurre il prelievo di sangue dagli animali."
+      ],
+      "takeaway": "Una difesa immunitaria animale è diventata uno strumento di controllo.",
+      "basis": "NOAA Ocean Today e NOAA Fisheries descrivono il test e la ricerca di alternative. Il disegno illustra la risposta, non un protocollo di laboratorio.",
+      "sources": [
+        {
+          "title": "NOAA · Horseshoe Crab Spawning; NOAA Fisheries",
+          "url": "https://oceantoday.noaa.gov/horseshoecrabspawning/"
+        },
+        {
+          "title": "NOAA Fisheries · Horseshoe Crabs: Managing a Resource for Birds, Bait, and Blood",
+          "url": "https://www.fisheries.noaa.gov/feature-story/horseshoe-crabs-managing-resource-birds-bait-and-blood"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261201-limulus-blood.svg",
+        "alt": "Limulo visto dall’alto, seguito da due campioni illustrativi: fluido blu e fluido con aggregato dopo esposizione a endotossina.",
+        "caption": "La coagulazione segnala la presenza di endotossine.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://oceantoday.noaa.gov/horseshoecrabspawning/"
+      }
+    }
+  ]
+}
