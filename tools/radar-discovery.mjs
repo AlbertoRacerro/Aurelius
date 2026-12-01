@@ -3,7 +3,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 const HOUR=3600000, DAY=24*HOUR, LIMIT=100, MAX_BYTES=8*1024*1024;
 const labs=['stepfun-ai','Qwen','deepseek-ai','zai-org','THUDM','MiniMaxAI','moonshotai','tencent','LiquidAI','mistralai','NousResearch','nvidia','google','microsoft','meta-llama','HuggingFaceTB'];
-const repos=['ggml-org/llama.cpp','ollama/ollama','sgl-project/sglang','vllm-project/vllm','kvcache-ai/ktransformers','anomalyco/opencode','NousResearch/hermes-agent','Aider-AI/aider','badlogic/pi-mono','huggingface/transformers','huggingface/optimum','huggingface/huggingface_hub','ggerganov/whisper.cpp','pytorch/ao'];
+const repos=['ggml-org/llama.cpp','ollama/ollama','sgl-project/sglang','vllm-project/vllm','kvcache-ai/ktransformers','anomalyco/opencode','NousResearch/hermes-agent','Aider-AI/aider','earendil-works/pi','huggingface/transformers','huggingface/optimum','huggingface/huggingface_hub','ggml-org/whisper.cpp','pytorch/ao'];
 const validId=x=>typeof x==='string'&&/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.:.-]+$/.test(x);
 const stamp=x=>typeof x==='string'&&Number.isFinite(Date.parse(x))?new Date(x).toISOString():null;
 const text=(x,n=180)=>typeof x==='string'?x.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,n):'';
