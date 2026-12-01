@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tools/radar-discovery.mjs'
+      - 'tests/unit/radar-discovery.test.mjs'
+      - '.github/workflows/radar-discovery.yml'
 permissions:
   contents: read
 concurrency:
@@ -10,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -24,6 +29,9 @@ jobs:
       - run: node tools/radar-discovery.mjs radar-discovery.json
         env:
           GH_READ_TOKEN: ${{ github.token }}
+      - name: Report source coverage and Step 5 regression probe
+        run: |
+          jq -c '{coverage,window, sources: [.sources[] | {source,status,records,capped}], step5: [.candidates[] | select(.id=="stepfun/step-5") | {id,event,date}]}' radar-discovery.json
       - uses: actions/upload-artifact@v4
         with:
           name: radar-discovery
