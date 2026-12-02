@@ -1,13 +1,86 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-01T15:56:00Z",
-  "last_success_at": "2026-12-01T15:56:00Z",
+  "last_attempt_at": "2026-12-02T07:11:11Z",
+  "last_success_at": "2026-12-02T07:11:11Z",
   "new_ids": [
-    "stepfun-step5-final-api-20261201",
-    "mistral-clipstral-1b-release-20261130"
+    "llamacpp-b12916-vulkan-short-row-hy4",
+    "hermes-agent-v0236-stable",
+    "nvidia-nemotron35-decision-8b-announcement-20261201"
   ],
   "items": [
+    {
+      "id": "llamacpp-b12916-vulkan-short-row-hy4",
+      "title": "llama.cpp b12916: accelerazione Vulkan di Hy4 Flash a contesto lungo",
+      "event_date": "2026-12-02",
+      "observed_at": "2026-12-02T07:11:11Z",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #33197, integrata il 1 dicembre e distribuita in b12916 il 2 dicembre, modifica le riduzioni Vulkan su righe fino a 8 elementi. L'autore misura Hy4 Flash Q2_K_XL da 53 a 60 tok/s a 4k e da 9,6 a 54,8 tok/s a 16k su RTX PRO 6000.",
+      "why": "Il collo di bottiglia delle riduzioni può compromettere il decode a contesto lungo. Vale un confronto Vulkan/CUDA su GPU consumer 12 e 6 GB con offload controllato.",
+      "limits": "Benchmark dell'autore su GPU workstation; non prova che il modello entri in memoria locale né che CUDA migliori. Release preliminare; test upstream non equivalgono a validazione applicativa.",
+      "test": "Con lo stesso GGUF e impostazioni KV/offload, confrontare b12915 e b12916 su prompt 4k/16k; misurare tok/s, TTFT, VRAM/RAM, errori numerici e arresti. Ripetere su CUDA come controllo.",
+      "sources": [
+        {
+          "title": "PR #33197 — benchmark e test",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33197",
+          "kind": "primary"
+        },
+        {
+          "title": "Release b12916",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12916",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-agent-v0236-stable",
+      "title": "Hermes Agent 0.23.6 stabile: cambiamenti dei plugin e della memoria",
+      "event_date": "2026-12-02",
+      "observed_at": "2026-12-02T07:11:11Z",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Il tag stabile, pubblicato su GitHub il 2 dicembre UTC con note datate 1 dicembre, consolida 586 PR dalla 0.23.5. Rimuove i provider memoria ByteRover e RetainDB; sposta diversi gateway in plugin. Introduce anche indicazioni sulla cache dei prompt e una inbox cron.",
+      "why": "Prima di aggiornare un harness persistente, verificare migrazione dei provider e dei gateway; il monitoraggio della cache può aiutare a diagnosticare costi e latenza.",
+      "limits": "Non è un benchmark indipendente; note complete rinviate alla 0.24.0. Il tag stabile consolida anche modifiche già disponibili nelle canary. Alcuni installer desktop non cambiano.",
+      "test": "In profilo isolato con copia sintetica della memoria, eseguire 20 task con strumenti, riavvio e job pianificati prima/dopo; confrontare errori, persistenza, duplicati, cache e regressioni dei gateway.",
+      "sources": [
+        {
+          "title": "Release stabile 0.23.6",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6",
+          "kind": "primary"
+        },
+        {
+          "title": "Diff completo 0.23.5–0.23.6",
+          "url": "https://github.com/NousResearch/hermes-agent/compare/v0.23.5...v0.23.6",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-nemotron35-decision-8b-announcement-20261201",
+      "title": "NVIDIA annuncia Nemotron 3.5 Decision 8B e la famiglia Nemotron 4",
+      "event_date": "2026-12-01",
+      "observed_at": "2026-12-02T07:11:11Z",
+      "category": "models",
+      "evidence": "official",
+      "summary": "NVIDIA annuncia un modello decisionale da 8B per selezionare strumenti, classificare documenti e decidere escalation tra opzioni definite. Rilascio previsto a metà dicembre. Nemotron 4 Super è previsto a inizio 2027, con Ultra e Lightning annunciati come successivi.",
+      "why": "Decision 8B è un candidato per routing locale advisory: circa 4 GB di soli pesi a 4 bit in teoria. I controlli di autorizzazione devono restare deterministici.",
+      "limits": "Annuncio, non disponibilità dei pesi o supporto engine verificati. Quantizzazione, licenza effettiva, memoria runtime e benchmark indipendenti da confermare; 6 GB non garantiscono fit. Il throughput dichiarato per Super non è un test locale.",
+      "test": "Dopo rilascio, fissare hash e licenza; valutare 200 decisioni sintetiche, falsi permessi, escalation, latenza p95 e picco VRAM su 6/12 GB; confrontare con regole e classificatore esistente.",
+      "sources": [
+        {
+          "title": "NVIDIA Newsroom — annuncio e disponibilità",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
+          "kind": "primary"
+        },
+        {
+          "title": "NVIDIA Developer Forums — riepilogo tecnico",
+          "url": "https://forums.developer.nvidia.com/t/nvidia-open-model-updates-nemotron-4-super-nemotron-3-5-decision-and-models-for-industry-workflows/390820",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "stepfun-step5-final-api-20261201",
       "title": "StepFun Step 5 definitivo: API e benchmark aggiornati",
