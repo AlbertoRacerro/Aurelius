@@ -1,13 +1,86 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-02T20:28:12Z",
-  "last_success_at": "2026-12-02T20:28:12Z",
+  "last_attempt_at": "2026-12-02T20:35:51Z",
+  "last_success_at": "2026-12-02T20:35:51Z",
   "new_ids": [
-    "amazon-ergo-openweights-20261201",
-    "glm54-openrouter-api-listing-20261202"
+    "strata-v0224-inkling-fp8-kv",
+    "llamacpp-b12928-cuda-pdl-fa-race",
+    "google-cellgemma-e4b-release-20261201"
   ],
   "items": [
+    {
+      "id": "strata-v0224-inkling-fp8-kv",
+      "title": "Strata 0.2.24: Inkling 2 Mini con cache KV FP8 e crescita dinamica",
+      "event_date": "2026-12-02",
+      "observed_at": "2026-12-02T20:35:51Z",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Strata 0.2.24 introduce KV FP8 predefinita su NVIDIA e crescita della cache CUDA senza copia. Su RTX 5070 desktop 12 GB, SQ-20 v2, il decode di un documento 4k passa da 37,5 a 46,3 tok/s; su codice da 50,5 a 60,5. Il testo generato cambia con FP8. Qwen dispone di una modalità deterministica opt-in.",
+      "why": "Candidato prioritario per contesti lunghi su GPU consumer da 12 GB; cache più piccola e riuso del prefisso possono ridurre memoria e latenza. La modalità deterministica aiuta la ripetibilità dei test.",
+      "limits": "Misure dell'autore su 5070 desktop, non laptop. FP8 non garantisce equivalenza qualitativa e può rallentare GPU senza hardware FP8. Hy4 Flash GGUF richiede circa 128 GB RAM libera; non è una soluzione per 32 GB. Alcuni pacchetti non testati a runtime.",
+      "test": "Confrontare 0.2.23/0.2.24, KV FP16/FP8, stessi pesi e prompt 4k/32k, batch 1. Registrare TTFT, decode, RAM/VRAM, tool-call validi e accuratezza; ripetere su 6 GB solo se il caricamento è fattibile.",
+      "sources": [
+        {
+          "title": "Strata 0.2.24 — note, benchmark e limiti",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.24",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-b12928-cuda-pdl-fa-race",
+      "title": "llama.cpp b12928: fix race CUDA in Flash Attention con PDL",
+      "event_date": "2026-12-02",
+      "observed_at": "2026-12-02T20:35:51Z",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #33384 corregge letture anticipate di Q nel kernel CUDA Flash Attention vettoriale con PDL. Il problema riduceva l'accettazione dei draft Gemma 4 MTP con cache F8_E4M3, senza cambiare l'output del target nel caso documentato. La release b12928 include il fix.",
+      "why": "Evita una regressione silenziosa della decodifica speculativa con KV quantizzata su GPU compatibili. Utile per verificare stabilità e prestazioni prima di abilitare PDL.",
+      "limits": "Caso riprodotto su GB10; non è un benchmark indipendente su RTX laptop. La PR non dimostra miglioramenti su GPU prive di PDL né per tutti i kernel. Release preliminare.",
+      "test": "Con Gemma 4 MTP e cache F8_E4M3 confrontare b12927/b12928, PDL on/off, stesso seed e prompt. Misurare acceptance rate, tok/s e output target; includere cache FP16 come controllo.",
+      "sources": [
+        {
+          "title": "PR #33384 — causa e verifica del fix",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33384",
+          "kind": "primary"
+        },
+        {
+          "title": "Release b12928",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12928",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "google-cellgemma-e4b-release-20261201",
+      "title": "CellGemma E4B: modello aperto per risposte cellulari alle perturbazioni",
+      "event_date": "2026-12-01",
+      "observed_at": "2026-12-02T20:35:51Z",
+      "category": "science",
+      "evidence": "author-claim",
+      "summary": "Google DeepMind pubblica CellGemma, basato su Gemma 4 E4B, con pesi Apache 2.0 e addestramento su oltre 564 milioni di stati cellulari. Predice variazioni di espressione genica; gli autori riportano risultati su 32 valutazioni e una validazione sperimentale in ambito oncologico.",
+      "why": "Esempio concreto di surrogate biologico usato per selezionare esperimenti prima della verifica in laboratorio, con pesi scaricabili per ricerca locale.",
+      "limits": "Addestrato su dati cellulari umani; non dimostra validità su microalghe o bioreattori. E4B non indica necessariamente tutti i parametri memorizzati; fit su 6/12 GB e precisione delle quantizzazioni non verificati. Risultati degli autori.",
+      "test": "Riprodurre una valutazione pubblica del modello su dati di riferimento non sensibili; confrontare con baseline statistica, misurare errore fuori distribuzione, latenza e memoria. Nessuna estrapolazione a organismi diversi senza dati dedicati.",
+      "sources": [
+        {
+          "title": "Google — annuncio del 1 dicembre",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "kind": "primary"
+        },
+        {
+          "title": "Model card e pesi",
+          "url": "https://huggingface.co/google/cellgemma-e4b",
+          "kind": "primary"
+        },
+        {
+          "title": "DeepMind — architettura e risultati",
+          "url": "https://deepmind.google/models/gemma/cellgemma/",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "amazon-ergo-openweights-20261201",
       "title": "Amazon Ergo: modello agentico open-weight da 1,1T",
