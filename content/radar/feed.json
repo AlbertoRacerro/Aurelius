@@ -1,14 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-02T07:11:11Z",
-  "last_success_at": "2026-12-02T07:11:11Z",
+  "last_attempt_at": "2026-12-02T20:28:12Z",
+  "last_success_at": "2026-12-02T20:28:12Z",
   "new_ids": [
-    "llamacpp-b12916-vulkan-short-row-hy4",
-    "hermes-agent-v0236-stable",
-    "nvidia-nemotron35-decision-8b-announcement-20261201"
+    "amazon-ergo-openweights-20261201",
+    "glm54-openrouter-api-listing-20261202"
   ],
   "items": [
+    {
+      "id": "amazon-ergo-openweights-20261201",
+      "title": "Amazon Ergo: modello agentico open-weight da 1,1T",
+      "event_date": "2026-12-01",
+      "observed_at": "2026-12-02T20:28:12Z",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Amazon pubblica Ergo, MoE da 1,1T parametri totali e 55B attivi, contesto 1M. Pesi su Hugging Face sotto licenza dedicata. L'autore riporta DeepSWE 74,2%, Terminal-Bench 4.0 46,2% e oltre 400 tok/s su Bedrock Trainium3; prezzo standard $1/M input e $3/M output.",
+      "why": "Candidato cloud per coding agentico e lavori scientifici. I soli pesi a 2 bit richiederebbero circa 275 GB in teoria: non adatto alle GPU consumer da 6/12 GB con 16/32 GB RAM.",
+      "limits": "Benchmark e velocità indicati dal produttore, non misure locali. Turbo 2200 tok/s in anteprima limitata con prezzo non pubblicato. Licenza dedicata con condizioni d'uso; non è Apache/MIT. Costo per task reale da misurare.",
+      "test": "Su 20 task pubblici fissare harness, budget token, timeout e permessi; confrontare successo, costo per successo, latenza e tool error con il worker attuale. Nessuna chiamata a pagamento senza autorizzazione.",
+      "sources": [
+        {
+          "title": "Amazon FMR — annuncio, architettura e risultati",
+          "url": "https://www.aboutamazon.com/amazon-ergo",
+          "kind": "primary"
+        },
+        {
+          "title": "Hugging Face — repository dei pesi",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo/tree/main",
+          "kind": "primary"
+        },
+        {
+          "title": "AWS — licenza dei pesi",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html",
+          "kind": "primary"
+        },
+        {
+          "title": "AWS — model card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "glm54-openrouter-api-listing-20261202",
+      "title": "GLM-5.4 arriva su OpenRouter: API pubblica e Loop Transformer",
+      "event_date": "2026-12-02",
+      "observed_at": "2026-12-02T20:28:12Z",
+      "category": "models",
+      "evidence": "official",
+      "summary": "OpenRouter registra GLM-5.4 dal 2 dicembre con 6 provider, prezzi da $0,40/M input e $2,464/M output. La documentazione Z.ai descrive il riuso di 28 layer in due iterazioni, visione nativa e contesto 1M. Il modello era già accessibile nel Coding Plan; la novità è il catalogo API multi-provider.",
+      "why": "Rilevante per worker agentici cloud e per valutare architetture ricorrenti. Il riuso dei layer aumenta la profondità computazionale senza duplicare i pesi, non garantisce maggiore velocità di decode.",
+      "limits": "Nessun nuovo benchmark indipendente o checkpoint finale verificato in questo controllo. Non inferire parametri attivi, fit locale o costo per task dalle tariffe. Tool calling indicato da OpenRouter su 3 dei 6 provider.",
+      "test": "Con budget autorizzato confrontare 20 task pubblici identici con GLM-5.3, fissando provider, harness e reasoning; misurare successi, costo per successo, token, latenza e errori di tool calling.",
+      "sources": [
+        {
+          "title": "OpenRouter — listing del 2 dicembre e provider",
+          "url": "https://openrouter.ai/z-ai/glm-5.4",
+          "kind": "primary"
+        },
+        {
+          "title": "Z.ai — architettura, modalità e API",
+          "url": "https://docs.z.ai/guides/llm/glm-5.4",
+          "kind": "primary"
+        },
+        {
+          "title": "Z.ai — prezzi diretti",
+          "url": "https://docs.z.ai/guides/overview/pricing",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "llamacpp-b12916-vulkan-short-row-hy4",
       "title": "llama.cpp b12916: accelerazione Vulkan di Hy4 Flash a contesto lungo",
