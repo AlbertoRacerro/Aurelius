@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "cards": [
+    {
+      "id": "20261202-gps-time",
+      "topic": "Tecnologia",
+      "title": "Il GPS ha bisogno di Einstein",
+      "hook": "Il GPS ha bisogno di Einstein",
+      "paragraphs": [
+        "Gli orologi dei satelliti GPS non avanzano esattamente come quelli terrestri. La velocità orbitale li rallenta di circa 7 microsecondi al giorno; la gravità più debole li accelera di circa 45. Il saldo è un anticipo di 38 microsecondi al giorno. Senza correggerlo, il sistema perderebbe rapidamente precisione."
+      ],
+      "takeaway": "Anche il ritmo degli orologi è una variabile ingegneristica.",
+      "basis": "Valori riportati dal NIST per satelliti GPS; le barre rappresentano i due contributi e la loro somma, non errori di posizione misurati.",
+      "sources": [
+        {
+          "title": "NIST · Putting Einstein to the Test",
+          "url": "https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-gps-time.svg",
+        "alt": "Tre barre mostrano −7, +45 e +38 microsecondi al giorno rispetto agli orologi terrestri.",
+        "caption": "Effetti approssimativi sul ritmo degli orologi GPS.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test"
+      }
+    },
+    {
+      "id": "20261202-heat-pipe",
+      "topic": "Ingegneria",
+      "title": "Il calore viaggia in un tubo chiuso",
+      "hook": "Il calore viaggia in un tubo chiuso",
+      "paragraphs": [
+        "In un heat pipe il liquido evapora all'estremità calda, attraversa il tubo come vapore e condensa dove la temperatura è minore. Una struttura porosa riporta il liquido alla partenza per capillarità. Il ciclo trasferisce calore senza pompa meccanica: per questo è utile anche nel controllo termico dei satelliti."
+      ],
+      "takeaway": "Il fluido circola e trasporta energia attraverso cambiamenti di fase.",
+      "basis": "Schema qualitativo di heat pipe tradizionale a conduttanza costante; non rappresenta un particolare dispositivo né i suoi limiti di portata termica.",
+      "sources": [
+        {
+          "title": "NASA · Small Spacecraft Thermal Control, §7.2.8",
+          "url": "https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-heat-pipe.svg",
+        "alt": "Sezione di un tubo: vapore da sinistra a destra, ritorno del liquido nella parete porosa verso sinistra.",
+        "caption": "Evaporazione, condensazione e ritorno capillare.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/"
+      }
+    },
+    {
+      "id": "20261202-taipei-damper",
+      "topic": "Ingegneria",
+      "title": "Una sfera pesa contro il vento",
+      "hook": "Una sfera pesa contro il vento",
+      "paragraphs": [
+        "Nel Taipei 101, una sfera d'acciaio di 660 tonnellate è sospesa vicino alla sommità. Se il vento fa oscillare l'edificio, la massa può muoversi rispetto alla struttura. Ammortizzatori idraulici dissipano parte dell'energia del movimento, riducendo le oscillazioni percepite ai piani alti. La massa non irrigidisce semplicemente il grattacielo: partecipa al suo moto."
+      ],
+      "takeaway": "Una massa mobile può ridurre un'oscillazione strutturale.",
+      "basis": "Il gestore del Taipei 101 indica diametro circa 5,5 m, massa 660 t e otto smorzatori viscosi primari. Sezione originale semplificata, non disegno costruttivo.",
+      "sources": [
+        {
+          "title": "Taipei 101 · Wind Damping Ball",
+          "url": "https://www.taipei-101.com.tw/en/observatory/feature/damper"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-taipei-damper.svg",
+        "alt": "Sezione schematica di due piani, cavi, sfera d'acciaio sospesa e ammortizzatori inferiori.",
+        "caption": "Massa sospesa di 660 t; disegno non in scala.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.taipei-101.com.tw/en/observatory/feature/damper"
+      }
+    },
+    {
+      "id": "20261202-qr-redundancy",
+      "topic": "Tecnologia",
+      "title": "Il codice QR sa ripararsi",
+      "hook": "Il codice QR sa ripararsi",
+      "paragraphs": [
+        "Un QR può essere leggibile anche dopo essersi sporcato perché contiene dati di correzione oltre al messaggio. Il metodo Reed–Solomon ricostruisce parte delle unità danneggiate. Nel livello Q, la capacità nominale è circa il 25% dei codeword complessivi: non equivale a garantire la lettura dopo aver coperto un quarto qualsiasi dell'immagine."
+      ],
+      "takeaway": "La ridondanza può rendere recuperabile un messaggio.",
+      "basis": "DENSO WAVE illustra 100 codeword dati e 100 aggiuntivi, con capacità di correggerne 50. Non è la disposizione dei moduli di un QR reale.",
+      "sources": [
+        {
+          "title": "DENSO WAVE · Error Correction Feature",
+          "url": "https://www.qrcode.com/en/about/error_correction.html?trk=article-ssr-frontend-pulse_little-text-block"
+        }
+      ],
+      "tone": "plum",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-qr-redundancy.svg",
+        "alt": "Barra di 200 codeword: cento dati e cento di correzione; cinquanta unità evidenziate come correggibili nell'esempio.",
+        "caption": "Esempio semplificato: 50 codeword su 200.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.qrcode.com/en/about/error_correction.html?trk=article-ssr-frontend-pulse_little-text-block"
+      }
+    },
+    {
+      "id": "20261202-flywheel",
+      "topic": "Ingegneria",
+      "title": "Una batteria che gira",
+      "hook": "Una batteria che gira",
+      "paragraphs": [
+        "Un volano accumula energia facendo ruotare una massa. Un motore la accelera quando c'è elettricità disponibile; quando serve energia, un generatore la rallenta. A parità di inerzia, raddoppiare la velocità angolare quadruplica l'energia cinetica. I volani sono particolarmente utili quando occorre scambiare potenza rapidamente, anche se la riserva energetica è limitata."
+      ],
+      "takeaway": "La velocità è una riserva di energia, non solo un movimento.",
+      "basis": "La pagina DOE descrive accumulo e recupero; il grafico deriva dalla legge dell'energia cinetica rotazionale, E = Iω²/2, a inerzia I costante.",
+      "sources": [
+        {
+          "title": "U.S. Department of Energy · Solar Energy and Storage Basics",
+          "url": "https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-flywheel.svg",
+        "alt": "Sezione di un rotore con asse e curva analitica normalizzata energia proporzionale al quadrato della velocità.",
+        "caption": "Curva ideale E/E₁ = (ω/ω₁)², inerzia costante.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics"
+      }
+    },
+    {
+      "id": "20261202-parrotfish-sand",
+      "topic": "Natura",
+      "title": "La spiaggia passa da un pesce",
+      "hook": "La spiaggia passa da un pesce",
+      "paragraphs": [
+        "Parte della sabbia bianca delle barriere tropicali nasce dall'alimentazione dei pesci pappagallo. Mentre raschiano le alghe, ingeriscono frammenti di carbonato di calcio della barriera. Il materiale minerale viene triturato ed espulso sotto forma di sedimento. Un granello sotto i piedi può quindi essere passato attraverso il tratto digerente di un pesce."
+      ],
+      "takeaway": "Una spiaggia può essere anche un prodotto biologico.",
+      "basis": "NOAA descrive il contributo dei pesci pappagallo alla sabbia carbonatica; non tutte le spiagge bianche hanno questa origine. Illustrazione originale qualitativa.",
+      "sources": [
+        {
+          "title": "NOAA · How does sand form?",
+          "url": "https://oceanservice.noaa.gov/facts/sand.html"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-parrotfish-sand.svg",
+        "alt": "Pesce pappagallo dal profilo arrotondato accanto a corallo, con frammenti minerali e granelli sul fondale.",
+        "caption": "Illustrazione della produzione biologica di sedimento.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://oceanservice.noaa.gov/facts/sand.html"
+      }
+    },
+    {
+      "id": "20261202-archerfish-jet",
+      "topic": "Natura",
+      "title": "Un pesce caccia fuori dall'acqua",
+      "hook": "Un pesce caccia fuori dall'acqua",
+      "paragraphs": [
+        "Un insetto appoggiato a una foglia sopra l'acqua non è necessariamente al sicuro dai pesci. Il pesce arciere può dirigere verso di lui un getto d'acqua, facendolo cadere. La preda diventa così raggiungibile senza che il pesce debba uscire dal proprio ambiente. Una bocca si trasforma, per un istante, in uno strumento di caccia a distanza."
+      ],
+      "takeaway": "Il confine acqua-aria non è necessariamente un confine di caccia.",
+      "basis": "Il record Smithsonian descrive il getto diretto agli insetti. La traiettoria è schematica, non misura velocità o angoli reali.",
+      "sources": [
+        {
+          "title": "Smithsonian Channel · The Archer Fish Catches Insects",
+          "url": "https://collections.si.edu/search/detail/edanmdm:yt_nrITCFbuhTw"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-archerfish-jet.svg",
+        "alt": "Pesce arciere sotto la superficie con un getto diretto verso un insetto su una foglia.",
+        "caption": "Ricostruzione qualitativa della caccia.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://collections.si.edu/search/detail/edanmdm:yt_nrITCFbuhTw"
+      }
+    },
+    {
+      "id": "20261202-aspen-clone",
+      "topic": "Natura",
+      "title": "Il bosco nascosto sotto il bosco",
+      "hook": "Il bosco nascosto sotto il bosco",
+      "paragraphs": [
+        "In Utah, il gruppo di pioppi tremuli chiamato Pando appare come una foresta di alberi distinti. Molti tronchi possono però nascere come germogli di uno stesso apparato radicale, formando un clone. La morte di un singolo fusto non coincide necessariamente con quella dell'intero organismo: la sua continuità vive anche sottoterra."
+      ],
+      "takeaway": "Un insieme di tronchi può avere una sola origine genetica.",
+      "basis": "NPS descrive Pando e la riproduzione vegetativa da radici. Il disegno è un esempio di collegamento, non una mappa reale del clone.",
+      "sources": [
+        {
+          "title": "National Park Service · Quaking Aspen",
+          "url": "https://www.nps.gov/brca/learn/nature/quakingaspen.htm"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-aspen-clone.svg",
+        "alt": "Quattro pioppi con tronchi chiari collegati da un apparato radicale sotterraneo e un nuovo germoglio.",
+        "caption": "Schema della riproduzione vegetativa.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nps.gov/brca/learn/nature/quakingaspen.htm"
+      }
+    },
+    {
+      "id": "20261202-otolith-rings",
+      "topic": "Biologia",
+      "title": "Un calendario nell'orecchio del pesce",
+      "hook": "Un calendario nell'orecchio del pesce",
+      "paragraphs": [
+        "Gli otoliti sono piccole strutture mineralizzate dell'orecchio interno dei pesci. Possono conservare incrementi di crescita. In uno studio sul pesce gatto americano, ricercatori hanno verificato che nei giovani gli anelli si formavano giornalmente fino a 119 giorni dalla schiusa. La loro lettura permetteva di stimare l'età, con maggiore accuratezza nei primi 60 giorni."
+      ],
+      "takeaway": "Una struttura minerale può registrare la storia della crescita.",
+      "basis": "Sakaris e Irwin (2008) hanno validato gli incrementi giornalieri nella specie Ictalurus punctatus giovane. Non tutti gli anelli di tutte le specie sono giornalieri.",
+      "sources": [
+        {
+          "title": "USGS · Validation of daily ring deposition in age-0 channel catfish",
+          "url": "https://www.usgs.gov/publications/validation-daily-ring-deposition-otoliths-age-0-channel-catfish"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-otolith-rings.svg",
+        "alt": "Sezione stilizzata di un otolite con anelli concentrici e un tratto a crescita più ravvicinata.",
+        "caption": "Anelli illustrativi, non una micrografia.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.usgs.gov/publications/validation-daily-ring-deposition-otoliths-age-0-channel-catfish"
+      }
+    },
+    {
+      "id": "20261202-platypus-uv",
+      "topic": "Biologia",
+      "title": "La pelliccia cambia luce",
+      "hook": "La pelliccia cambia luce",
+      "paragraphs": [
+        "Nel 2020 alcuni ricercatori illuminarono esemplari museali di ornitorinco con luce ultravioletta. La pelliccia, normalmente marrone, apparve verde o ciano: assorbiva radiazione a lunghezza d'onda più corta e riemetteva luce visibile, con un picco intorno a 500 nanometri. La funzione biologica di questa fluorescenza non è stata dimostrata da quell'esperimento."
+      ],
+      "takeaway": "La fluorescenza richiede una radiazione incidente.",
+      "basis": "Mammalia 85(2), 179–181, DOI 10.1515/mammalia-2020-0027. L'osservazione riguarda esemplari museali, non dimostra uno specifico vantaggio adattativo.",
+      "sources": [
+        {
+          "title": "Anich et al. · Biofluorescence in the platypus",
+          "url": "https://www.degruyterbrill.com/de/document/doi/10.1515/mammalia-2020-0027/html"
+        }
+      ],
+      "tone": "plum",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-platypus-uv.svg",
+        "alt": "Due sagome dell'ornitorinco: marrone in luce visibile e verde-ciano sotto UV.",
+        "caption": "Colori illustrativi dei risultati sui campioni museali.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.degruyterbrill.com/de/document/doi/10.1515/mammalia-2020-0027/html"
+      }
+    },
+    {
+      "id": "20261202-sea-ice-brine",
+      "topic": "Oceano",
+      "title": "Il ghiaccio respinge il sale",
+      "hook": "Il ghiaccio respinge il sale",
+      "paragraphs": [
+        "Quando l'acqua marina congela, la struttura cristallina del ghiaccio incorpora poco sale. Parte della salamoia rimane inizialmente intrappolata in piccole sacche e poi può essere espulsa nell'acqua sottostante. Questa diventa più salata e densa, favorendo la discesa verso il fondo: la formazione del ghiaccio marino contribuisce così alla circolazione oceanica profonda."
+      ],
+      "takeaway": "Congelare una superficie può influenzare le correnti in profondità.",
+      "basis": "NOAA spiega l'espulsione di salamoia e l'aumento della densità sottostante. Schema qualitativo senza profilo quantitativo di salinità.",
+      "sources": [
+        {
+          "title": "NOAA · JetStream, Sea Water",
+          "url": "https://www.noaa.gov/jetstream/ocean/sea-water"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-sea-ice-brine.svg",
+        "alt": "Sezione di ghiaccio marino con sacche saline, salamoia che scende e acqua più densa sotto.",
+        "caption": "Il sale resta soprattutto nell'acqua liquida.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.noaa.gov/jetstream/ocean/sea-water"
+      }
+    },
+    {
+      "id": "20261202-snow-water",
+      "topic": "Storia della scienza",
+      "title": "Due acquedotti, due epidemie",
+      "hook": "Due acquedotti, due epidemie",
+      "paragraphs": [
+        "Durante l'epidemia londinese di colera del 1854, John Snow confrontò quartieri serviti da due aziende idriche. Nei distretti riforniti soltanto dalla società che prelevava acqua a valle della città morirono circa 5 persone ogni mille abitanti; in quelli serviti soltanto dall'altra, circa 0,9. Snow approfondì l'indagine confrontando abitazioni dello stesso quartiere."
+      ],
+      "takeaway": "Un confronto può suggerire una causa che richiede ulteriori verifiche.",
+      "basis": "Tabella 1.1 CDC: 844 decessi su 167.654 e 18 su 19.133. Confronto osservazionale; Snow verificò ulteriormente le forniture delle singole abitazioni.",
+      "sources": [
+        {
+          "title": "CDC · Principles of Epidemiology, Lesson 1",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section2.html"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-snow-water.svg",
+        "alt": "Due barre a scala comune: 5,0 e 0,9 decessi per mille abitanti nei distretti serviti esclusivamente dalle due compagnie.",
+        "caption": "Londra, 9 luglio–26 agosto 1854; decessi per 1.000 abitanti.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section2.html"
+      }
+    },
+    {
+      "id": "20261202-uranus-axis",
+      "topic": "Spazio",
+      "title": "Un pianeta coricato",
+      "hook": "Un pianeta coricato",
+      "paragraphs": [
+        "Urano compie un giro intorno al Sole in circa 84 anni terrestri. Il suo asse di rotazione è inclinato di quasi 98 gradi rispetto alla normale al piano orbitale: sembra rotolare su un fianco. La geometria produce stagioni estreme, con lunghissimi periodi in cui le regioni polari ricevono luce oppure restano al buio."
+      ],
+      "takeaway": "La durata delle stagioni dipende anche dalla geometria dell'asse.",
+      "basis": "NASA indica periodo orbitale 84 anni e inclinazione assiale 97,77°. Rappresentazione semplificata dei solstizi, omette gli equinozi.",
+      "sources": [
+        {
+          "title": "NASA · Uranus Facts",
+          "url": "https://science.nasa.gov/Uranus/facts/"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-uranus-axis.svg",
+        "alt": "Urano a due posizioni opposte dell'orbita, con assi quasi paralleli al piano orbitale e emisferi illuminati rivolti verso il Sole.",
+        "caption": "Due solstizi separati da circa 42 anni; non in scala.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://science.nasa.gov/Uranus/facts/"
+      }
+    },
+    {
+      "id": "20261202-desert-varnish",
+      "topic": "Geologia",
+      "title": "La roccia ha una vernice naturale",
+      "hook": "La roccia ha una vernice naturale",
+      "paragraphs": [
+        "Sulle pareti di arenaria di Mesa Verde, negli Stati Uniti, compaiono strisce scure che sembrano pennellate. Non sono necessariamente pigmenti umani: l'acqua può trasportare sostanze che si depositano sulla superficie, fra cui ossidi di manganese. L'USGS associa la formazione della patina anche all'attività batterica. Il colore racconta una trasformazione della superficie."
+      ],
+      "takeaway": "Una roccia può acquisire un rivestimento diverso dal suo interno.",
+      "basis": "USGS descrive il fenomeno osservato a Mesa Verde e la possibile partecipazione batterica. Lo spessore del rivestimento è esagerato per renderlo visibile.",
+      "sources": [
+        {
+          "title": "USGS · Geology of Mesa Verde National Park",
+          "url": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-mesa-verde-national-park"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-desert-varnish.svg",
+        "alt": "Parete di arenaria con strisce di patina e ingrandimento della sottile pellicola superficiale.",
+        "caption": "Schema della patina scura su arenaria.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-mesa-verde-national-park"
+      }
+    },
+    {
+      "id": "20261202-apollo-quarantine",
+      "topic": "Storia",
+      "title": "Dalla Luna alla quarantena",
+      "hook": "Dalla Luna alla quarantena",
+      "paragraphs": [
+        "Dopo il rientro di Apollo 11, nel luglio 1969, i tre astronauti non tornarono immediatamente alla vita normale. NASA li trasferì in un'unità mobile di isolamento, poi in un laboratorio a Houston. Era una precauzione contro eventuali organismi lunari, ritenuti improbabili. La quarantena prevista durava 21 giorni a partire dalla partenza dalla Luna."
+      ],
+      "takeaway": "Il protocollo gestiva un rischio incerto prima di conoscerne l'esito.",
+      "basis": "Il rapporto NASA descrive trasferimento a bordo della portaerei, unità mobile e 21 giorni dalla partenza dalla Luna; non sostiene che fossero stati rilevati organismi.",
+      "sources": [
+        {
+          "title": "NASA · Apollo 11 Mission Report",
+          "url": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_PAOMissionReport.html"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-apollo-quarantine.svg",
+        "alt": "Unità mobile di isolamento schematica con finestra, tre occupanti e sequenza dalla partenza lunare alla fine del periodo di quarantena.",
+        "caption": "Ricostruzione non in scala dell'isolamento post-missione.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://history.nasa.gov/wp-content/uploads/static/history/alsj/a11/A11_PAOMissionReport.html"
+      }
+    },
+    {
+      "id": "20261202-ice-worm",
+      "topic": "Natura",
+      "title": "Un verme abita il ghiacciaio",
+      "hook": "Un verme abita il ghiacciaio",
+      "paragraphs": [
+        "Sui ghiacciai della costa pacifica del Nord America vivono piccoli vermi adattati al ghiaccio. Si muovono negli spazi e nei tunnel, aiutandosi con setole che fanno presa sulla superficie. Si nutrono di alghe e altri organismi microscopici; tendono a comparire al crepuscolo. Un ghiacciaio non è solo una massa d'acqua congelata: può essere un habitat."
+      ],
+      "takeaway": "Anche il ghiaccio persistente ospita organismi specializzati.",
+      "basis": "NPS descrive setole, alimentazione e attività crepuscolare; il disegno ingrandisce gli animali e i canali, senza scala anatomica.",
+      "sources": [
+        {
+          "title": "National Park Service · Glacier Ice Worms",
+          "url": "https://www.nps.gov/subjects/geology/learnglaciericeworms.htm"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-ice-worm.svg",
+        "alt": "Sezione di ghiaccio azzurro con sottili canali, piccoli vermi scuri e particelle di alghe vicino alla superficie.",
+        "caption": "Illustrazione qualitativa dell'habitat glaciale.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nps.gov/subjects/geology/learnglaciericeworms.htm"
+      }
+    },
+    {
+      "id": "20261202-postit",
+      "topic": "Imprenditoria",
+      "title": "La colla che non doveva essere forte",
+      "hook": "La colla che non doveva essere forte",
+      "paragraphs": [
+        "Nel 1968 Spencer Silver, ricercatore di 3M, ottenne un adesivo diverso da quello resistente che cercava: le superfici potevano separarsi facilmente. Art Fry conobbe quella tecnologia durante un incontro tecnico interno e la applicò alla carta. Da quella combinazione nacque il Post-it. Il valore della scoperta dipese anche dall'incontro fra competenze e problemi diversi."
+      ],
+      "takeaway": "Un risultato inatteso può trovare un'applicazione grazie alla condivisione interna.",
+      "basis": "Racconto storico aziendale 3M: Silver nel 1968, Fry e il forum tecnico interno. Le microsfere sono rappresentate qualitativamente, non in scala.",
+      "sources": [
+        {
+          "title": "3M · One scientist, good. Many scientists, even better",
+          "url": "https://www.3m.com/3M/en_US/consumer-us/stories/full-story/?storyid=e9f444d3-a5c5-46f1-a34b-082ff275aa7d"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-postit.svg",
+        "alt": "Foglio adesivo sollevato da una pagina e ingrandimento delle microsfere che toccano la superficie.",
+        "caption": "Illustrazione del contatto adesivo, non micrografia.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.3m.com/3M/en_US/consumer-us/stories/full-story/?storyid=e9f444d3-a5c5-46f1-a34b-082ff275aa7d"
+      }
+    },
+    {
+      "id": "20261202-ford-interchange",
+      "topic": "Impresa",
+      "title": "La catena aveva bisogno di precisione",
+      "hook": "La catena aveva bisogno di precisione",
+      "paragraphs": [
+        "La catena di montaggio della Ford Model T non funzionava soltanto perché l'auto si muoveva fra gli operai. Le oltre diecimila parti dovevano essere riproducibili e intercambiabili, senza adattarle singolarmente. Secondo il museo The Henry Ford, il sistema avviato nel 1913 ridusse infine il lavoro necessario per un'auto da circa 12,5 a 1,5 ore-uomo."
+      ],
+      "takeaway": "La standardizzazione dei componenti rende praticabile il flusso di produzione.",
+      "basis": "Il museo attribuisce il miglioramento alla combinazione di flusso di assemblaggio, tolleranze e macchine di precisione. Valori approssimativi storici, non tempi di percorrenza della linea.",
+      "sources": [
+        {
+          "title": "The Henry Ford · Ingersoll Milling Machine and Mass Production",
+          "url": "https://www.thehenryford.org/collections/explore/articles/detail/articles/2020/04/25/the-henry-ford-s-ingersoll-milling-machine-and-mass-production-at-highland-park"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-ford-interchange.svg",
+        "alt": "Barre proporzionali delle ore-uomo prima e dopo l'introduzione del sistema di produzione, con tre elementi intercambiabili.",
+        "caption": "Stime storiche del museo, ore-uomo per Model T.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.thehenryford.org/collections/explore/articles/detail/articles/2020/04/25/the-henry-ford-s-ingersoll-milling-machine-and-mass-production-at-highland-park"
+      }
+    },
+    {
+      "id": "20261202-meteor-trail",
+      "topic": "Spazio",
+      "title": "Le stelle cadenti tornano ogni anno",
+      "hook": "Le stelle cadenti tornano ogni anno",
+      "paragraphs": [
+        "Le Perseidi ricompaiono ogni agosto anche se la cometa Swift–Tuttle torna vicino al Sole soltanto ogni 135 anni circa. La cometa lascia dietro di sé una scia di detriti; l'orbita terrestre attraversa quella regione periodicamente. Quando minuscole particelle entrano nell'atmosfera, si riscaldano e producono le strisce luminose che osserviamo dalla superficie."
+      ],
+      "takeaway": "Le particelle restano lungo l'orbita anche quando la cometa è lontana.",
+      "basis": "NASA spiega la periodicità degli sciami e l'origine delle Perseidi nella cometa Swift–Tuttle. Non sono mostrate posizioni astronomiche reali.",
+      "sources": [
+        {
+          "title": "NASA · Meteor Showers",
+          "url": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-meteor-trail.svg",
+        "alt": "Orbita terrestre e scia cometaria che si intersecano; la Terra attraversa ogni anno la regione dei detriti.",
+        "caption": "Geometria orbitale schematica, non orbite reali in scala.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://science.nasa.gov/solar-system/meteors-meteorites/meteor-showers/"
+      }
+    },
+    {
+      "id": "20261202-vatican-chain",
+      "topic": "Storia dei libri",
+      "title": "Un libro in prestito con la catena",
+      "hook": "Un libro in prestito con la catena",
+      "paragraphs": [
+        "Nella Biblioteca Vaticana del Rinascimento i libri erano organizzati per argomento su banchi, ai quali erano incatenati. Per un periodo si potevano anche prendere in prestito: il bibliotecario registrava il nome e cancellava l'iscrizione alla restituzione. Il lettore portava via anche la catena, un promemoria materiale che il volume apparteneva alla biblioteca."
+      ],
+      "takeaway": "La gestione della conoscenza richiedeva anche dispositivi fisici di custodia.",
+      "basis": "La mostra della Library of Congress descrive i banchi, gli inventari e il secondo registro dei prestiti; l'illustrazione non riproduce un manufatto specifico.",
+      "sources": [
+        {
+          "title": "Library of Congress · The Vatican Library",
+          "url": "https://www.loc.gov/exhibits/vatican/vatican.html"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261202-vatican-chain.svg",
+        "alt": "Ricostruzione di un libro legato al banco da una catena e di un registro di prestito.",
+        "caption": "Ricostruzione illustrativa del sistema di prestito.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.loc.gov/exhibits/vatican/vatican.html"
+      }
+    }
+  ]
+}
