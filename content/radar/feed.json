@@ -1,17 +1,18 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-03T05:40:02Z",
-  "last_success_at": "2026-12-03T05:40:02Z",
+  "last_attempt_at": "2026-12-03T08:38:01Z",
+  "last_success_at": "2026-12-03T08:38:01Z",
   "new_ids": [
-    "llamacpp-b12938-ergo-gguf-support"
+    "llamacpp-b12938-ergo-gguf-support",
+    "openclaw-v2026121-code-mode-reliability"
   ],
   "items": [
     {
       "id": "llamacpp-b12938-ergo-gguf-support",
       "title": "llama.cpp b12938: supporto GGUF per Amazon Ergo 1,1T",
-      "event_date": "2026-12-03",
-      "observed_at": "2026-12-03T05:40:02Z",
+      "event_date": "2026-12-02",
+      "observed_at": "2026-12-03T08:38:01Z",
       "category": "inference",
       "evidence": "author-claim",
       "summary": "La build b12938 integra il supporto Ergo. La PR #33485 documenta conversione MXFP4 in GGUF da 622 GB, esecuzione su otto RTX PRO 6000 e decode di 23,3 tok/s nel test tg128; gli autori riportano confronto dei logits su una porzione del modello.",
@@ -27,6 +28,30 @@
         {
           "title": "Release b12938",
           "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12938",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "openclaw-v2026121-code-mode-reliability",
+      "title": "OpenClaw 2026.12.1: richieste utente più affidabili in Code Mode",
+      "event_date": "2026-12-02",
+      "observed_at": "2026-12-03T08:38:01Z",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La release corregge le domande ask_user annullate alla chiusura del turno dopo la breve finestra di attesa della cella. Espone operazioni e scadenze pendenti del bridge Code Mode nelle diagnostiche del watchdog e ripristina gli argomenti obbligatori negli hint compatti.",
+      "why": "Delta operativo per chi usa un harness in cui un passo può dover aspettare l'utente: aiuta a distinguere una richiesta ancora pendente da una cella davvero bloccata.",
+      "limits": "Modifiche riportate dal progetto. Nessuna misura indipendente della riduzione degli stalli o dei token; non è un aggiornamento del modello.",
+      "test": "Confrontare con la release precedente: lasciare attendere una domanda oltre la finestra breve e verificare che resti rispondibile; ripetere con uno schema strumento largo e controllare che tutti i campi obbligatori restino visibili.",
+      "sources": [
+        {
+          "title": "Tag ufficiale v2026.12.1",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.1",
+          "kind": "primary"
+        },
+        {
+          "title": "Note ufficiali: Code Mode and tool ergonomics",
+          "url": "https://docs.openclaw.ai/releases/2026.12.1",
           "kind": "primary"
         }
       ]
