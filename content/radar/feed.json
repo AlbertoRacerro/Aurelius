@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-03T02:31:42Z",
-  "last_success_at": "2026-12-03T02:31:42Z",
+  "last_attempt_at": "2026-12-03T05:40:02Z",
+  "last_success_at": "2026-12-03T05:40:02Z",
   "new_ids": [
-    "opencode-v244-http-hooks-managed-policy"
+    "llamacpp-b12938-ergo-gguf-support"
   ],
   "items": [
+    {
+      "id": "llamacpp-b12938-ergo-gguf-support",
+      "title": "llama.cpp b12938: supporto GGUF per Amazon Ergo 1,1T",
+      "event_date": "2026-12-03",
+      "observed_at": "2026-12-03T05:40:02Z",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b12938 integra il supporto Ergo. La PR #33485 documenta conversione MXFP4 in GGUF da 622 GB, esecuzione su otto RTX PRO 6000 e decode di 23,3 tok/s nel test tg128; gli autori riportano confronto dei logits su una porzione del modello.",
+      "why": "Nuovo backend locale per un modello open-weight già annunciato: utile per valutare infrastrutture multi-GPU e portabilità, non per inferenza su laptop.",
+      "limits": "Test degli autori, non indipendente. Il file da 622 GB esclude il caricamento integrale su macchine da 32 GB RAM e 12 GB VRAM. Nessuna prova di qualità generale o tool use affidabile.",
+      "test": "Su hardware con memoria sufficiente confrontare GGUF e riferimento PyTorch, misurare perplexity, pp512, pp4096 e tg128; verificare separazione reasoning/content e chiamate tool con schema.",
+      "sources": [
+        {
+          "title": "PR #33485: conversione e test",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33485",
+          "kind": "primary"
+        },
+        {
+          "title": "Release b12938",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12938",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "opencode-v244-http-hooks-managed-policy",
       "title": "OpenCode 2.4.4: gateway HTTP personalizzati e policy gestite",
