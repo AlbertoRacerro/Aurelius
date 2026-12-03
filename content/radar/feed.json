@@ -1,13 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-03T08:38:01Z",
-  "last_success_at": "2026-12-03T08:38:01Z",
+  "last_attempt_at": "2026-12-03T13:39:00Z",
+  "last_success_at": "2026-12-03T13:39:00Z",
   "new_ids": [
-    "llamacpp-b12938-ergo-gguf-support",
-    "openclaw-v2026121-code-mode-reliability"
+    "allenai-molmoweb2-weights-20261202"
   ],
   "items": [
+    {
+      "id": "allenai-molmoweb2-weights-20261202",
+      "title": "MolmoWeb 2: agenti aperti per navigare sul web, da 4 a 27 miliardi di parametri",
+      "event_date": "2026-12-02",
+      "observed_at": "2026-12-03T13:39:00Z",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Ai2 rende disponibili pesi, dati e codice di addestramento per agenti che navigano tramite schermate e controlli dei siti. Nei test degli autori il modello 4B completa il 60,3% dei compiti Online-Mind2Web; il 27B raggiunge il 75,3% e completa perfettamente il 46% dei compiti complessi Odysseys.",
+      "why": "Utile per automatizzare siti privi di interfacce programmabili e studiare agenti visuali locali. Non sostituisce le integrazioni dirette quando queste sono più affidabili.",
+      "limits": "Risultati degli autori, non replica indipendente. Il 27B richiede molta memoria; compatibilità e velocità delle versioni quantizzate non dimostrate. I siti cambiano e il successo non garantisce sicurezza.",
+      "test": "Provare il 4B su 20 compiti di navigazione in sola lettura, misurando successo, azioni errate, memoria e latenza. Confrontare con un agente basato su strumenti strutturati.",
+      "sources": [
+        {
+          "title": "Ai2: annuncio, risultati e collegamenti a pesi e codice",
+          "url": "https://huggingface.co/blog/allenai/molmoweb2",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "llamacpp-b12938-ergo-gguf-support",
       "title": "llama.cpp b12938: supporto GGUF per Amazon Ergo 1,1T",
