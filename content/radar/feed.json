@@ -1,14 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-02T20:35:51Z",
-  "last_success_at": "2026-12-02T20:35:51Z",
+  "last_attempt_at": "2026-12-03T02:31:42Z",
+  "last_success_at": "2026-12-03T02:31:42Z",
   "new_ids": [
-    "strata-v0224-inkling-fp8-kv",
-    "llamacpp-b12928-cuda-pdl-fa-race",
-    "google-cellgemma-e4b-release-20261201"
+    "opencode-v244-http-hooks-managed-policy"
   ],
   "items": [
+    {
+      "id": "opencode-v244-http-hooks-managed-policy",
+      "title": "OpenCode 2.4.4: gateway HTTP personalizzati e policy gestite",
+      "event_date": "2026-12-03",
+      "observed_at": "2026-12-03T02:31:42Z",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La release introduce risposte HTTP personalizzate tramite session.http.request, azioni sperimentali di policy tool.auto e permission.save, e richiesta di conferma per comandi shell non interpretabili con policy deny attiva.",
+      "why": "Consente mock e gateway controllati per testare agenti e ridurre dipendenza dai provider; utile per verificare enforcement delle policy.",
+      "limits": "Le policy sono sperimentali. Un hook non costituisce da solo un confine di sicurezza; nessuna prova indipendente di isolamento o risparmio.",
+      "test": "Con provider mock, verificare risposte sintetiche, timeout, comandi shell non interpretabili e policy deny; controllare che nessuna richiesta raggiunga il provider quando bloccata.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.4 — release ufficiale",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "strata-v0224-inkling-fp8-kv",
       "title": "Strata 0.2.24: Inkling 2 Mini con cache KV FP8 e crescita dinamica",
