@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "date": "2026-12-03",
+  "cards": [
+    {
+      "id": "20261203-stardust",
+      "topic": "Ingegneria",
+      "title": "Acchiappare polvere a sei chilometri al secondo",
+      "hook": "Come fai a frenare un granello senza distruggerlo?",
+      "paragraphs": [
+        "La sonda Stardust doveva riportare a Terra granelli di una cometa. Dietro al pannello di raccolta non c’era una parete rigida, ma aerogel di silice: un solido leggerissimo e pieno di pori. Entrando, i granelli perdevano velocità e lasciavano una traccia a imbuto. La traccia aiutava anche a ritrovare i frammenti."
+      ],
+      "takeaway": "Un mezzo poco denso può distribuire la frenata lungo il percorso.",
+      "basis": "NASA descrive il collettore Stardust; la velocità di incontro di circa 6 km/s è documentata nel rapporto NASA 20250009148. Microfotografia NASA/JPL.",
+      "sources": [
+        {
+          "title": "NASA · Stardust",
+          "url": "https://science.nasa.gov/mission/stardust/"
+        },
+        {
+          "title": "NASA Technical Reports Server · Stardust and preserved tracks",
+          "url": "https://ntrs.nasa.gov/api/citations/20250009148/downloads/GerakinesIceSTI.pdf"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-stardust.webp",
+        "alt": "Microfotografia di un blocco di aerogel: due frecce indicano granelli lungo una scia affusolata, con barra di scala da 0,5 mm.",
+        "caption": "Granelli della cometa Wild 2 lungo la traccia nell’aerogel.",
+        "credit": "NASA/JPL · Stardust",
+        "license": "Pubblico dominio negli Stati Uniti (NASA)",
+        "source": "https://commons.wikimedia.org/wiki/File:Stardust-particle-Tsou060207b.jpg"
+      }
+    },
+    {
+      "id": "20261203-reindeer",
+      "topic": "Natura",
+      "title": "L’occhio della renna cambia in inverno",
+      "hook": "Oro d’estate, blu quando il Sole quasi non sorge.",
+      "paragraphs": [
+        "Nelle renne artiche cambia colore la superficie riflettente dietro la retina. D’estate appare dorata; d’inverno vira al blu. Non è l’iride a cambiare. Il cambiamento modifica il modo in cui la luce rimbalza nell’occhio e aiuta a sfruttare la poca luce disponibile durante il lungo crepuscolo artico."
+      ],
+      "takeaway": "Il colore che cambia è quello del riflettore interno, non dell’iride.",
+      "basis": "Natural History Museum, campioni e sintesi degli studi sul tapetum lucidum. Le sezioni illustrano il colore riflesso, non le dimensioni oculari.",
+      "sources": [
+        {
+          "title": "Natural History Museum · Reindeer eye",
+          "url": "https://www.nhm.ac.uk/discover/colour-in-collection-reindeer-eye.html"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-reindeer.svg",
+        "alt": "Due sezioni di occhio: lo strato riflettente dietro la retina è dorato in estate e blu in inverno.",
+        "caption": "Stesso strato riflettente, due stagioni.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nhm.ac.uk/discover/colour-in-collection-reindeer-eye.html"
+      }
+    },
+    {
+      "id": "20261203-bridge",
+      "topic": "Storia viva",
+      "title": "Il ponte che si rifà ogni anno",
+      "hook": "Quattro comunità tengono in vita un ponte con l’erba.",
+      "paragraphs": [
+        "Sul fiume Apurímac, in Perù, quattro comunità quechua si ritrovano per rifare il Q’eswachaka. Torcono fibre vegetali, uniscono le corde in grossi cavi e intrecciano il piano di passaggio. Sostituire il ponte fa parte della tradizione: ripetendo il lavoro, le persone più giovani imparano come farlo a loro volta."
+      ],
+      "takeaway": "La ricostruzione annuale conserva il mestiere oltre al passaggio.",
+      "basis": "UNESCO, ricostruzione del Q’eswachaka e ruolo delle quattro comunità. Rappresentazione originale senza scala.",
+      "sources": [
+        {
+          "title": "UNESCO · Q’eswachaka",
+          "url": "https://www.unesco.org/en/articles/inca-suspension-bridge-restored-peru-0"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-bridge.svg",
+        "alt": "Un ponte a cavi fra due sponde sopra un fiume; un particolare mostra più corde intrecciate in un cavo.",
+        "caption": "Le corde sottili diventano cavi portanti.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.unesco.org/en/articles/inca-suspension-bridge-restored-peru-0"
+      }
+    },
+    {
+      "id": "20261203-piezo",
+      "topic": "Tecnologia",
+      "title": "Una goccia stampata a freddo",
+      "hook": "L’elettricità muove una parete, non scalda l’inchiostro.",
+      "paragraphs": [
+        "In alcune stampanti, un impulso elettrico deforma un elemento minuscolo. Il movimento comprime una camera d’inchiostro, che espelle una goccia dall’ugello. È il principio piezoelettrico: non serve formare una bolla con il calore. Cambiando la forma dell’impulso si può regolare la quantità di inchiostro che esce."
+      ],
+      "takeaway": "Il segnale elettrico si trasforma in un piccolo movimento meccanico.",
+      "basis": "Epson Micro Piezo; schema qualitativo di una camera e non disegno di una testina commerciale.",
+      "sources": [
+        {
+          "title": "Epson · Micro Piezo Inkjet",
+          "url": "https://corporate.epson/en/technology/overview/printer-inkjet/micro-piezo.html"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-piezo.svg",
+        "alt": "Una parete si incurva nella camera piena d’inchiostro e una goccia esce dall’ugello.",
+        "caption": "Impulso, deformazione, goccia.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://corporate.epson/en/technology/overview/printer-inkjet/micro-piezo.html"
+      }
+    },
+    {
+      "id": "20261203-wombat",
+      "topic": "Natura",
+      "title": "Come si piega un cubo di wombat",
+      "hook": "Gli spigoli si formano dentro l’intestino.",
+      "paragraphs": [
+        "Il wombat non ha un’apertura quadrata. I cubetti prendono forma nell’ultimo tratto dell’intestino, dove pareti più rigide e più cedevoli si alternano. In un modello studiato dai ricercatori, le contrazioni di una parete con quella disomogeneità formano angoli. Un tubo morbido può quindi modellare quello che contiene senza uno stampo rigido."
+      ],
+      "takeaway": "Le pareti non cedono allo stesso modo lungo tutto il contorno.",
+      "basis": "Yang e colleghi, Soft Matter 2021: misure su tessuto e modello meccanico con rigidità non uniforme. Lo schema non assegna proprietà a settori anatomici specifici.",
+      "sources": [
+        {
+          "title": "Yang et al. · Intestines of non-uniform stiffness",
+          "url": "https://hu.gatech.edu/wp-content/uploads/2021/01/Hu21-wombat.pdf"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-wombat.svg",
+        "alt": "Una sezione semplificata a settori più o meno cedevoli è affiancata a un cubetto.",
+        "caption": "La rigidità della parete varia lungo il contorno.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://hu.gatech.edu/wp-content/uploads/2021/01/Hu21-wombat.pdf"
+      }
+    },
+    {
+      "id": "20261203-antik",
+      "topic": "Storia",
+      "title": "Un’eclissi dentro una scatola",
+      "hook": "Un calcolo del cielo fatto a ruote dentate.",
+      "paragraphs": [
+        "Il meccanismo ritrovato nel relitto di Anticitera usava ingranaggi per rappresentare cicli astronomici. Girando il comando, gli indicatori avanzavano insieme su scale con significati diversi. Uno dei calendari permetteva di individuare periodi in cui potevano verificarsi eclissi. Il calcolo non era scritto in una formula: era incorporato nei rapporti fra gli ingranaggi."
+      ],
+      "takeaway": "L’accoppiamento degli ingranaggi traduceva un movimento in più calendari.",
+      "basis": "Ministero della Cultura greco. Il disegno spiega solo l’accoppiamento di ruote e quadrante, non ricostruisce il congegno.",
+      "sources": [
+        {
+          "title": "Ministero della Cultura greco · Antikythera Mechanism",
+          "url": "https://olympicgames.culture.gov.gr/en/texnologia/1_Mixanismos-Antikithirwn.html"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-antik.svg",
+        "alt": "Ingranaggi accoppiati affiancati a un quadrante con un indicatore: schema concettuale.",
+        "caption": "Rapporti meccanici, indicazioni astronomiche.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://olympicgames.culture.gov.gr/en/texnologia/1_Mixanismos-Antikithirwn.html"
+      }
+    },
+    {
+      "id": "20261203-glassfrog",
+      "topic": "Natura",
+      "title": "La rana che ritira il rosso",
+      "hook": "Dormendo nasconde gran parte dei globuli rossi.",
+      "paragraphs": [
+        "Quando riposa su una foglia, una rana di vetro rende meno visibile il proprio corpo raccogliendo nel fegato circa l’89% dei globuli rossi normalmente in circolo. I tessuti lasciano già filtrare la luce, ma il sangue ossigenato è rosso: spostarne gran parte in un punto aiuta a rendere più trasparente il resto."
+      ],
+      "takeaway": "La trasparenza dipende anche da dove si trova il sangue.",
+      "basis": "Taboada e colleghi, Science 2022, misure durante il riposo. Il colore dell’inserto grafico serve a localizzare i globuli, non riproduce il colore del fegato.",
+      "sources": [
+        {
+          "title": "Taboada et al. · Glassfrogs conceal blood",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36548427/"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-glassfrog.svg",
+        "alt": "Due sagome: da attiva ha globuli rossi diffusi, a riposo una parte molto maggiore è concentrata nel fegato.",
+        "caption": "A riposo circolano molti meno globuli rossi.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36548427/"
+      }
+    },
+    {
+      "id": "20261203-zip",
+      "topic": "Design",
+      "title": "La chiusura con un bivio",
+      "hook": "Lo stesso cursore avvicina o separa due file.",
+      "paragraphs": [
+        "Quando tiri una cerniera, dentro il cursore due canali convergono. Le file di denti vengono guidate una dentro l’altra e si incastrano in sequenza. Muovendo il cursore in senso opposto, la stessa geometria separa le file. Le mani spostano un cursore, non devono allineare ogni singolo dente."
+      ],
+      "takeaway": "Il cursore rende ripetibile un incastro, un dente alla volta.",
+      "basis": "Brevetto Sundback US1219881A; schema originale dei percorsi nel cursore, senza riprodurre le tavole del brevetto.",
+      "sources": [
+        {
+          "title": "Gideon Sundback · Separable fastener",
+          "url": "https://patents.google.com/patent/US1219881A/en"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-zip.svg",
+        "alt": "Due file di denti entrano dai lati larghi del cursore ed escono al centro incastrate.",
+        "caption": "Il cursore guida i due lati verso un unico percorso.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://patents.google.com/patent/US1219881A/en"
+      }
+    },
+    {
+      "id": "20261203-dune",
+      "topic": "Terra",
+      "title": "Il deserto bianco che comincia con l’acqua",
+      "hook": "A White Sands il vento sposta un minerale lasciato dall’acqua.",
+      "paragraphs": [
+        "A White Sands, in Nuovo Messico, l’acqua trasporta minerali disciolti fino al fondo di un bacino chiuso. Evaporando, lascia depositi ricchi di gesso. Il vento sposta i granelli e costruisce le dune chiare. Il passo sorprendente è il primo: prima del vento, per accumulare il materiale è servita l’acqua."
+      ],
+      "takeaway": "Le dune di gesso dipendono sia dall’acqua sia dal vento.",
+      "basis": "National Park Service, storia idrologica e monitoraggio di White Sands. Fotografia di dune e increspature superficiali.",
+      "sources": [
+        {
+          "title": "NPS · White Sands",
+          "url": "https://www.nps.gov/im/chdn/whsa.htm"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-dune.webp",
+        "alt": "Primo piano della sabbia di gesso ondulata a White Sands con dune e rilievi sullo sfondo.",
+        "caption": "A White Sands il vento modella anche le piccole increspature.",
+        "credit": "Z3lvs · Wikimedia Commons",
+        "license": "CC0 1.0 · https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Rippled_gypsum_sand_and_dunes,_White_Sands_National_Park,_New_Mexico.jpg"
+      }
+    },
+    {
+      "id": "20261203-ikea",
+      "topic": "Impresa",
+      "title": "Progettare il tavolo partendo dalla scatola",
+      "hook": "Il LÖVET poteva viaggiare smontato già nel 1956.",
+      "paragraphs": [
+        "Il tavolino LÖVET compariva nel catalogo IKEA del 1956. Separare le gambe dal piano permetteva di riporre i pezzi in un pacco più piatto. Non era l’invenzione del mobile smontabile: la scelta interessante fu far lavorare insieme forma del prodotto, trasporto e assemblaggio a casa invece di progettare soltanto l’oggetto finito."
+      ],
+      "takeaway": "Il volume da spedire può decidere dove mettere una giunzione.",
+      "basis": "IKEA Museum, catalogo LÖVET. Schema originale di un piano e tre gambe, non riproduzione del disegno industriale.",
+      "sources": [
+        {
+          "title": "IKEA Museum · LÖVET",
+          "url": "https://ikeamuseum.com/en/explore/product-stories/lovet-coffee-table-1956/"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-ikea.svg",
+        "alt": "A sinistra tavolino montato, a destra lo stesso piano e tre gambe affiancate nel pacco.",
+        "caption": "Il volume dipende da come si dispongono i pezzi.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://ikeamuseum.com/en/explore/product-stories/lovet-coffee-table-1956/"
+      }
+    },
+    {
+      "id": "20261203-wood",
+      "topic": "Natura",
+      "title": "Una rana con ghiaccio fuori dalle cellule",
+      "hook": "Congelare una parte del corpo può essere compatibile con la vita.",
+      "paragraphs": [
+        "Nella rana dei boschi nordamericana una parte dell’acqua del corpo può gelare durante l’inverno. Il fegato libera molto glucosio, che aiuta a proteggere le cellule mentre il ghiaccio si forma soprattutto negli spazi esterni. Al disgelo riprendono le funzioni sospese. La differenza importante è dove si forma il ghiaccio."
+      ],
+      "takeaway": "Gelo nei tessuti e gelo dentro le cellule non sono la stessa cosa.",
+      "basis": "NPS, Rana sylvatica e risposta al congelamento. Il dettaglio distingue compartimenti in modo qualitativo, senza riportare temperature soglia.",
+      "sources": [
+        {
+          "title": "NPS · Wood frog: Biological Miracle",
+          "url": "https://home.nps.gov/gaar/learn/nature/wood-frog-page-2.htm"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-wood.svg",
+        "alt": "Dettaglio con più cellule, simboli del glucosio all’interno e cristalli negli spazi esterni.",
+        "caption": "La protezione ha a che fare con il punto in cui ghiaccia l’acqua.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://home.nps.gov/gaar/learn/nature/wood-frog-page-2.htm"
+      }
+    },
+    {
+      "id": "20261203-bimetal",
+      "topic": "Ingegneria",
+      "title": "Due metalli litigano col calore",
+      "hook": "La striscia si piega senza bisogno di un motore.",
+      "paragraphs": [
+        "In un termostato meccanico due metalli sono uniti lungo una striscia. Quando si scaldano, uno tenderebbe ad allungarsi più dell’altro; siccome non possono scorrere separatamente, la striscia si incurva. Il movimento può azionare un contatto. La differenza fra due dilatazioni diventa così un piccolo interruttore."
+      ],
+      "takeaway": "Due allungamenti diversi diventano un movimento comune.",
+      "basis": "Brevetto US2241902A; schema ideale di una striscia bimetallica al freddo e al caldo. Non è un progetto elettrico.",
+      "sources": [
+        {
+          "title": "US2241902A · Thermostat",
+          "url": "https://patents.google.com/patent/US2241902A/en"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-bimetal.svg",
+        "alt": "Due strati uniti appaiono dritti a freddo; scaldati si incurvano, con lo strato a maggiore dilatazione all’esterno.",
+        "caption": "Il lato che si allunga di più finisce all’esterno della curva.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://patents.google.com/patent/US2241902A/en"
+      }
+    },
+    {
+      "id": "20261203-pack",
+      "topic": "Storia",
+      "title": "Quando la biblioteca arrivava a cavallo",
+      "hook": "Strade difficili? I libri viaggiavano in sella.",
+      "paragraphs": [
+        "Nel Kentucky orientale, tra gli anni Trenta e l’inizio dei Quaranta, il progetto Pack Horse Library portò letture in zone rurali isolate. Bibliotecarie retribuite trasportavano libri e riviste a cavallo o a dorso di mulo e li scambiavano lungo percorsi regolari. L’invenzione non era il libro: era l’ultimo pezzo del tragitto."
+      ],
+      "takeaway": "Un servizio cambia natura quando raggiunge chi non può raggiungerlo.",
+      "basis": "Studio archivistico di T. K. Boyd, University of Tennessee; cronologia locale del progetto. Paesaggio schematico, non percorso storico documentato.",
+      "sources": [
+        {
+          "title": "University of Tennessee · Pack Horse Library Project",
+          "url": "https://trace.tennessee.edu/entities/publication/6fce6397-d9c0-40db-be82-ec0f5ff046fc"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-pack.svg",
+        "alt": "Un itinerario schematico collega un deposito di libri a tre case attraversando un paesaggio collinare.",
+        "caption": "I prestiti arrivavano attraverso itinerari rurali.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://trace.tennessee.edu/entities/publication/6fce6397-d9c0-40db-be82-ec0f5ff046fc"
+      }
+    },
+    {
+      "id": "20261203-shrimp",
+      "topic": "Natura",
+      "title": "Il botto non viene dalla chela",
+      "hook": "La chiusura della chela avvia una bolla: è la bolla a far rumore.",
+      "paragraphs": [
+        "Un gambero pistolero chiude la chela abbastanza in fretta da lanciare un getto d’acqua. Nel getto si forma una bolla di cavitazione, cioè una cavità che nasce dove la pressione scende. Le riprese ad alta velocità hanno mostrato che il forte schiocco coincide con il collasso della bolla, non con il contatto fra le due parti della chela."
+      ],
+      "takeaway": "Il rumore arriva un istante dopo il gesto che lo innesca.",
+      "basis": "Versluis e colleghi, Science 2000, riprese sincronizzate con il suono. La sequenza non mostra misure o tempi in scala.",
+      "sources": [
+        {
+          "title": "Versluis et al. · How Snapping Shrimp Snap",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11000111/"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-shrimp.svg",
+        "alt": "Tre fotogrammi schematici mostrano la chiusura della chela, la bolla nel getto e il collasso.",
+        "caption": "Il suono forte coincide con il collasso.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/11000111/"
+      }
+    },
+    {
+      "id": "20261203-map",
+      "topic": "Design",
+      "title": "La metro può deformare la città",
+      "hook": "Se stai cambiando linea, non ti serve sapere quanto è largo il parco.",
+      "paragraphs": [
+        "La mappa della metropolitana di New York firmata dal gruppo di Massimo Vignelli nei primi anni Settanta trattava le linee come un diagramma. Distanze e forme della città potevano cambiare per rendere leggibili fermate e coincidenze. È utile a bordo; se poi devi camminare, torna utile una mappa geografica."
+      ],
+      "takeaway": "Una mappa può privilegiare le connessioni o le distanze: cambia il compito.",
+      "basis": "New York Transit Museum e MoMA. Il visual usa una rete immaginaria, non riproduce la mappa di Vignelli.",
+      "sources": [
+        {
+          "title": "New York Transit Museum · Vignelli",
+          "url": "https://www.nytransitmuseum.org/vignelli/"
+        }
+      ],
+      "tone": "plum",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-map.svg",
+        "alt": "Due rappresentazioni immaginarie della stessa rete evidenziano percorso reale e collegamenti schematici.",
+        "caption": "Stesse coincidenze. Distanze rappresentate diversamente.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nytransitmuseum.org/vignelli/"
+      }
+    },
+    {
+      "id": "20261203-hummingbird",
+      "topic": "Natura",
+      "title": "Il colibrì che si lascia raffreddare",
+      "hook": "Di notte un volo rapidissimo può lasciare posto al torpore.",
+      "paragraphs": [
+        "Alcuni colibrì delle Ande entrano in torpore nelle notti fredde: riducono attività e metabolismo, lasciando scendere la temperatura corporea. In uno studio sul campo, un individuo di Metallura phoebe scese fino a 3,26 °C. È un minimo osservato in quel singolo uccello, non la temperatura tipica di tutti i colibrì."
+      ],
+      "takeaway": "Il minimo misurato mostra quanto può variare il torpore.",
+      "basis": "Wolf e colleghi, Biology Letters 2020; un solo minimo individuale. Nel visual compare un valore misurato, non una curva inventata.",
+      "sources": [
+        {
+          "title": "Wolf et al. · Andean hummingbird torpor",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7532710/"
+        }
+      ],
+      "tone": "blue",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-hummingbird.svg",
+        "alt": "Sagoma di un colibrì vicino a un termometro con il valore registrato di 3,26 gradi Celsius.",
+        "caption": "Minimo misurato in un individuo di Metallura phoebe.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7532710/"
+      }
+    },
+    {
+      "id": "20261203-fresnel",
+      "topic": "Ingegneria",
+      "title": "Un faro fatto di anelli",
+      "hook": "Raccogliere più luce senza usare un blocco enorme di vetro.",
+      "paragraphs": [
+        "La lente di Fresnel di un faro circonda la lampada con una struttura a gradini. Lenti e prismi deviano verso l’orizzonte raggi che altrimenti andrebbero troppo in alto o in basso. Si concentra così una parte maggiore della luce dove serve a chi naviga, senza dover ingrandire la fiamma."
+      ],
+      "takeaway": "Il faro ridistribuisce la luce: non ne crea di più.",
+      "basis": "NPS, Faro di Anacapa; lo schema illustra una sezione semplificata con raggi indicativi, senza angoli esatti.",
+      "sources": [
+        {
+          "title": "NPS · The Fresnel Lens",
+          "url": "https://www.nps.gov/chis/learn/historyculture/fresnellens.htm"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-fresnel.svg",
+        "alt": "Raggi partono dalla lampada in diverse direzioni e dopo le sezioni ottiche escono quasi paralleli.",
+        "caption": "I segmenti ottici indirizzano la luce verso l’orizzonte.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.nps.gov/chis/learn/historyculture/fresnellens.htm"
+      }
+    },
+    {
+      "id": "20261203-bower",
+      "topic": "Natura",
+      "title": "Un uccello sistema la prospettiva",
+      "hook": "Il punto di vista della femmina è già nel progetto.",
+      "paragraphs": [
+        "Il maschio dell’uccello giardiniere maggiore dispone piccoli oggetti vicino all’ingresso della sua costruzione e più grandi verso il fondo. Dalla posizione dove guarda la femmina, la differenza di dimensione compensa in parte la distanza: gli oggetti sembrano simili. Gli studiosi l’hanno misurato dal punto di vista di chi sta nel corridoio."
+      ],
+      "takeaway": "Spostare l’osservatore può far sparire l’illusione.",
+      "basis": "John Endler e collaboratori, prospettiva forzata in Chlamydera nuchalis; schema planimetrico non in scala.",
+      "sources": [
+        {
+          "title": "Deakin University · Great bowerbird perspective",
+          "url": "https://www.deakin.edu.au/research/research-news-and-publications/articles/males-up-to-their-old-tricks"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-bower.svg",
+        "alt": "Vista dall’alto: una femmina guarda dal corridoio verso oggetti che crescono con la distanza.",
+        "caption": "Oggetti piccoli davanti, grandi in fondo.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.deakin.edu.au/research/research-news-and-publications/articles/males-up-to-their-old-tricks"
+      }
+    },
+    {
+      "id": "20261203-container",
+      "topic": "Impresa",
+      "title": "La scatola che non si svuota al porto",
+      "hook": "Come fa il carico a cambiare mezzo senza essere riconfezionato?",
+      "paragraphs": [
+        "Nel 1956 la Ideal-X trasportò contenitori caricati separatamente a bordo. La novità pratica era poter spostare la stessa unità fra camion e nave, invece di maneggiare di nuovo ogni collo al porto. Perché funzionasse su vasta scala non bastava il contenitore: servivano terminal, gru e dimensioni compatibili."
+      ],
+      "takeaway": "Il salto di produttività riguarda il passaggio fra mezzi.",
+      "basis": "Smithsonian, storia del waterfront e dell’Ideal-X. Schema concettuale e non rappresentazione della nave del 1956.",
+      "sources": [
+        {
+          "title": "Smithsonian · Transforming the Waterfront",
+          "url": "https://www.americanhistory.si.edu/explore/exhibitions/america-on-the-move/online/transforming-waterfront"
+        }
+      ],
+      "tone": "clay",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-container.svg",
+        "alt": "Lo stesso contenitore è visibile sul camion, appeso alla gru e a bordo di una nave.",
+        "caption": "Cambia il mezzo. Il carico resta nella stessa unità.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.americanhistory.si.edu/explore/exhibitions/america-on-the-move/online/transforming-waterfront"
+      }
+    },
+    {
+      "id": "20261203-octopus",
+      "topic": "Natura",
+      "title": "Il polpo che si porta il rifugio",
+      "hook": "Prima trasporta i gusci, poi ci si chiude dentro.",
+      "paragraphs": [
+        "Alcuni polpi osservati su fondali sabbiosi trasportavano mezzi gusci di cocco sotto il corpo. Durante il tragitto quei gusci non li coprivano e rendevano il movimento scomodo. Più tardi i polpi li usavano come riparo, anche accostandone due. È proprio la separazione fra trasporto e uso che ha incuriosito i ricercatori."
+      ],
+      "takeaway": "Un oggetto può costare fatica ora e diventare utile dopo.",
+      "basis": "Finn, Tregenza e Norman, Current Biology 2009, osservazioni di Amphioctopus marginatus. Disegno originale di due comportamenti distinti.",
+      "sources": [
+        {
+          "title": "Finn et al. · Coconut-carrying octopus",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20064403/"
+        }
+      ],
+      "tone": "sage",
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261203-octopus.svg",
+        "alt": "Un polpo tiene un mezzo guscio sotto il corpo; un secondo pannello mostra due gusci accostati come riparo.",
+        "caption": "Trasportare e ripararsi sono due momenti distinti.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/20064403/"
+      }
+    }
+  ]
+}
