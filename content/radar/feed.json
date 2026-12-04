@@ -1,12 +1,61 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-03T13:39:00Z",
-  "last_success_at": "2026-12-03T13:39:00Z",
+  "last_attempt_at": "2026-12-04T02:32:56.868Z",
+  "last_success_at": "2026-12-04T02:32:56.868Z",
   "new_ids": [
-    "allenai-molmoweb2-weights-20261202"
+    "minimax-m4-api-20261203",
+    "pi-v180-stateless-mcp-local-models"
   ],
   "items": [
+    {
+      "id": "minimax-m4-api-20261203",
+      "title": "MiniMax M4 disponibile via API: pesi ancora da pubblicare",
+      "event_date": "2026-12-03",
+      "observed_at": "2026-12-04T02:32:56.868Z",
+      "category": "models",
+      "evidence": "official",
+      "summary": "MiniMax offre un nuovo modello per agenti e programmazione con 2.740 miliardi di parametri totali, 66 miliardi attivi per token e contesto da un milione di token. Il servizio costa 0,80 dollari per milione di token in ingresso e 3,10 in uscita. Il repository ufficiale conferma che i pesi arriveranno successivamente.",
+      "why": "Interessante per confrontare costo e affidabilità degli agenti cloud. Non offre ancora una nuova opzione locale; anche con pesi disponibili, la dimensione esclude i normali laptop.",
+      "limits": "Il ragionamento resta attivo. OpenRouter segnala un provider provvisorio con revisione di sicurezza incompleta. Il prezzo per token non dimostra un costo inferiore per compito; nessuna verifica locale.",
+      "test": "Su compiti pubblici non sensibili confrontare 20 attività di coding con un modello di riferimento, registrando successo, token, costo totale e latenza. Attendere i pesi prima di test locali.",
+      "sources": [
+        {
+          "title": "MiniMax: rapporto tecnico e stato dei pesi",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+          "kind": "primary"
+        },
+        {
+          "title": "OpenRouter: disponibilità, prezzi e condizioni del provider",
+          "url": "https://openrouter.ai/minimax/minimax-m4",
+          "kind": "primary"
+        },
+        {
+          "title": "Vercel: disponibilità dal 3 dicembre",
+          "url": "https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "pi-v180-stateless-mcp-local-models",
+      "title": "Pi 1.8.0: selezione dei modelli locali e connessioni agli strumenti",
+      "event_date": "2026-12-03",
+      "observed_at": "2026-12-04T02:32:56.868Z",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La versione pubblicata di Pi può elencare modelli llama.cpp non ancora caricati, se il router supporta il caricamento automatico. Supporta inoltre la revisione senza stato del Model Context Protocol (MCP), il protocollo di collegamento agli strumenti, e permette alle estensioni di contabilizzare il consumo dei sottoagenti.",
+      "why": "Utile per chi alterna modelli locali o usa estensioni con sottoagenti. Nessun vantaggio diretto sulla qualità del modello o sulla velocità di generazione.",
+      "limits": "Cambia il modo in cui le estensioni avviano Git Bash su Windows e cambia il nome di una configurazione OpenRouter per immagini. Nessuna misura indipendente di affidabilità.",
+      "test": "Aggiornare in ambiente isolato, verificare selezione di un modello non caricato, connessione MCP e conteggio dei token di un sottoagente. Su Windows controllare anche le estensioni shell.",
+      "sources": [
+        {
+          "title": "Pi 1.8.0: note della versione",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "allenai-molmoweb2-weights-20261202",
       "title": "MolmoWeb 2: agenti aperti per navigare sul web, da 4 a 27 miliardi di parametri",
