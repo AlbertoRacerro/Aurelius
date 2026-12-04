@@ -1,13 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-04T02:32:56.868Z",
-  "last_success_at": "2026-12-04T02:32:56.868Z",
+  "last_attempt_at": "2026-12-04T11:30:18Z",
+  "last_success_at": "2026-12-04T11:30:18Z",
   "new_ids": [
-    "minimax-m4-api-20261203",
-    "pi-v180-stateless-mcp-local-models"
+    "qwen4-35b-a3b-openweights-20261204"
   ],
   "items": [
+    {
+      "id": "qwen4-35b-a3b-openweights-20261204",
+      "title": "Qwen4-35B-A3B: pesi aperti e versioni quantizzate disponibili",
+      "event_date": "2026-12-04",
+      "observed_at": "2026-12-04T11:30:18Z",
+      "category": "models",
+      "evidence": "official",
+      "summary": "Alibaba pubblica Qwen4 con licenza Apache 2.0, supporto a immagini e video e contesto dichiarato di un milione di token. Usa circa 35 miliardi di parametri principali, 3,8 miliardi attivi per token e altri 20,5 miliardi in tabelle di embedding: circa 56 miliardi totali. Sono disponibili versioni quantizzate per llama.cpp a 4, 6 e 8 bit.",
+      "why": "Candidato per agenti e ragionamento locale con memoria condivisa tra CPU e GPU. Non è un modello da soli 3,8 miliardi di parametri da caricare; non implica un miglioramento automatico per chi usa servizi cloud.",
+      "limits": "A 4 bit, 56 miliardi di parametri equivalgono idealmente a circa 28 GB di soli pesi, prima di metadati e cache; la dimensione reale dipende dalla quantizzazione. Compatibilità con 12 GB VRAM e 32 GB RAM e velocità non ancora misurate indipendentemente.",
+      "test": "Con llama.cpp aggiornato provare Q4_K_M a 4k e 32k token, misurando RAM, VRAM, velocità di lettura e generazione. Confrontare 20 compiti scientifici e chiamate a strumenti con il modello precedente, a pari effort.",
+      "sources": [
+        {
+          "title": "Qwen: annuncio ufficiale e disponibilità dei pesi",
+          "url": "https://github.com/QwenLM/Qwen4",
+          "kind": "primary"
+        },
+        {
+          "title": "Hugging Face: architettura, quantizzazioni e supporto inference",
+          "url": "https://huggingface.co/blog/qwen4",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "minimax-m4-api-20261203",
       "title": "MiniMax M4 disponibile via API: pesi ancora da pubblicare",
