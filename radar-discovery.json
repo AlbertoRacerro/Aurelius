@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T09:12:31.140Z",
+  "generated_at": "2026-12-04T18:08:10.854Z",
   "window": {
-    "since": "2026-12-02T02:32:56.868Z",
-    "lastSuccess": "2026-12-04T02:32:56.868Z",
+    "since": "2026-12-02T11:30:18.000Z",
+    "lastSuccess": "2026-12-04T11:30:18.000Z",
     "gap": false
   },
   "coverage": "partial",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-27T05:42:54.000Z"
+      "oldest": "2026-11-27T13:06:01.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -55,7 +55,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2025-03-28T14:44:24.000Z"
+      "oldest": "2025-03-31T15:03:35.000Z"
     },
     {
       "source": "gh:huggingface/optimum",
@@ -167,7 +167,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-02-24T01:51:07.000Z"
+      "oldest": "2026-03-18T00:51:15.000Z"
     },
     {
       "source": "hf-created:MiniMaxAI",
@@ -295,7 +295,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-04-02T01:40:29.000Z"
+      "oldest": "2026-04-02T01:42:20.000Z"
     },
     {
       "source": "hf-updated:MiniMaxAI",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-09T01:52:48.000Z"
+      "oldest": "2026-11-09T01:52:50.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -380,13 +380,145 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 468,
+      "records": 470,
       "invalid": 26,
       "capped": false,
       "oldest": "2023-05-28T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB:model-card-or-repo-updated:f1a3b5dda3d2d77ac0e48adc61f54d6e4b1af66e",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "date": "2026-12-04T17:53:22.000Z",
+      "revision": "f1a3b5dda3d2d77ac0e48adc61f54d6e4b1af66e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16:model-card-or-repo-updated:6152316a0dc84afb2aec00df23eb8a8265632bfb",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "date": "2026-12-04T17:52:54.000Z",
+      "revision": "6152316a0dc84afb2aec00df23eb8a8265632bfb",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b12992",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b12992",
+      "title": "b12992",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12992",
+      "date": "2026-12-04T16:42:50.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b12991",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b12991",
+      "title": "b12991",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12991",
+      "date": "2026-12-04T16:22:07.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b12988",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b12988",
+      "title": "b12988",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12988",
+      "date": "2026-12-04T16:07:10.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b12987",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b12987",
+      "title": "b12987",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12987",
+      "date": "2026-12-04T15:34:58.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b12986",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b12986",
+      "title": "b12986",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12986",
+      "date": "2026-12-04T14:14:45.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:huggingface/huggingface_hub:release:v2.6.0",
+      "kind": "github",
+      "id": "huggingface/huggingface_hub",
+      "event": "release:v2.6.0",
+      "title": "[v2.6.0] Manage resource groups, check billing credits, deploy endpoints by region",
+      "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.6.0",
+      "date": "2026-12-04T13:43:10.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "hf-updated:microsoft/Sico-GUI-9B:model-card-or-repo-updated:39b3cf47132ffb837139c27dc3aab51ab57e48d0",
+      "kind": "hf-updated",
+      "id": "microsoft/Sico-GUI-9B",
+      "event": "model-card-or-repo-updated",
+      "title": "microsoft/Sico-GUI-9B",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "date": "2026-12-04T13:15:39.000Z",
+      "revision": "39b3cf47132ffb837139c27dc3aab51ab57e48d0",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:microsoft/Sico-GUI-4B:model-card-or-repo-updated:4761338ce00b93ed396868a563c3034d8c4949e4",
+      "kind": "hf-updated",
+      "id": "microsoft/Sico-GUI-4B",
+      "event": "model-card-or-repo-updated",
+      "title": "microsoft/Sico-GUI-4B",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+      "date": "2026-12-04T11:47:49.000Z",
+      "revision": "4761338ce00b93ed396868a563c3034d8c4949e4",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:microsoft/Sico-GUI-2B:model-card-or-repo-updated:35e4b1941e5b63ebed69e570a39d0ab959465ef6",
+      "kind": "hf-updated",
+      "id": "microsoft/Sico-GUI-2B",
+      "event": "model-card-or-repo-updated",
+      "title": "microsoft/Sico-GUI-2B",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-2B",
+      "date": "2026-12-04T11:44:37.000Z",
+      "revision": "35e4b1941e5b63ebed69e570a39d0ab959465ef6",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:microsoft/Sico-GUI-0.8B:model-card-or-repo-updated:38c4a817a311d8c823b45d3f3ef94050acdae9bd",
+      "kind": "hf-updated",
+      "id": "microsoft/Sico-GUI-0.8B",
+      "event": "model-card-or-repo-updated",
+      "title": "microsoft/Sico-GUI-0.8B",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
+      "date": "2026-12-04T11:44:20.000Z",
+      "revision": "38c4a817a311d8c823b45d3f3ef94050acdae9bd",
+      "prerelease": null
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:v1.1.1",
       "kind": "github",
@@ -419,6 +551,50 @@
       "date": "2026-12-04T07:46:23.000Z",
       "revision": null,
       "prerelease": true
+    },
+    {
+      "key": "hf-created:microsoft/Sico-GUI-9B:model-created",
+      "kind": "hf-created",
+      "id": "microsoft/Sico-GUI-9B",
+      "event": "model-created",
+      "title": "microsoft/Sico-GUI-9B",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "date": "2026-12-04T07:06:55.000Z",
+      "revision": "39b3cf47132ffb837139c27dc3aab51ab57e48d0",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:microsoft/Sico-GUI-4B:model-created",
+      "kind": "hf-created",
+      "id": "microsoft/Sico-GUI-4B",
+      "event": "model-created",
+      "title": "microsoft/Sico-GUI-4B",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+      "date": "2026-12-04T07:06:52.000Z",
+      "revision": "4761338ce00b93ed396868a563c3034d8c4949e4",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:microsoft/Sico-GUI-2B:model-created",
+      "kind": "hf-created",
+      "id": "microsoft/Sico-GUI-2B",
+      "event": "model-created",
+      "title": "microsoft/Sico-GUI-2B",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-2B",
+      "date": "2026-12-04T07:06:50.000Z",
+      "revision": "35e4b1941e5b63ebed69e570a39d0ab959465ef6",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:microsoft/Sico-GUI-0.8B:model-created",
+      "kind": "hf-created",
+      "id": "microsoft/Sico-GUI-0.8B",
+      "event": "model-created",
+      "title": "microsoft/Sico-GUI-0.8B",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
+      "date": "2026-12-04T07:06:48.000Z",
+      "revision": "38c4a817a311d8c823b45d3f3ef94050acdae9bd",
+      "prerelease": null
     },
     {
       "key": "github:ggml-org/llama.cpp:release:b12974",
@@ -463,6 +639,17 @@
       "date": "2026-12-04T03:20:31.000Z",
       "revision": null,
       "prerelease": false
+    },
+    {
+      "key": "catalog:qwen/qwen4-35b-a3b:provider-listing",
+      "kind": "catalog",
+      "id": "qwen/qwen4-35b-a3b",
+      "event": "provider-listing",
+      "title": "Qwen: Qwen4 35B A3B",
+      "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "date": "2026-12-04T02:21:08.000Z",
+      "revision": null,
+      "prerelease": null
     },
     {
       "key": "github:huggingface/transformers:release:v5.26.0",
@@ -1242,182 +1429,6 @@
       "title": "b12924",
       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12924",
       "date": "2026-12-02T11:48:38.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12923",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12923",
-      "title": "b12923",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12923",
-      "date": "2026-12-02T11:10:11.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12921",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12921",
-      "title": "b12921",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12921",
-      "date": "2026-12-02T07:05:33.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:v0.23.6",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:v0.23.6",
-      "title": "Hermes Agent v0.23.6",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6",
-      "date": "2026-12-02T05:35:59.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Ecom-0.8B-GGUF:model-card-or-repo-updated:f32bab83ed51fb9773f1cd51077a1868fbc969f6",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Ecom-0.8B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Ecom-0.8B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Ecom-0.8B-GGUF",
-      "date": "2026-12-02T05:14:04.000Z",
-      "revision": "f32bab83ed51fb9773f1cd51077a1868fbc969f6",
-      "prerelease": null
-    },
-    {
-      "key": "catalog:z-ai/glm-5.4:provider-listing",
-      "kind": "catalog",
-      "id": "z-ai/glm-5.4",
-      "event": "provider-listing",
-      "title": "Z.ai: GLM 5.4",
-      "url": "https://openrouter.ai/z-ai/glm-5.4",
-      "date": "2026-12-02T04:47:16.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12919",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12919",
-      "title": "b12919",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12919",
-      "date": "2026-12-02T04:42:36.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12918",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12918",
-      "title": "b12918",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12918",
-      "date": "2026-12-02T04:14:42.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12917",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12917",
-      "title": "b12917",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12917",
-      "date": "2026-12-02T03:55:08.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/CodonFM-Encodon-5B-CDWT-v1:model-card-or-repo-updated:b67d4a70dafac4a1417fb32e7d02ef9ddf08370a",
-      "kind": "hf-updated",
-      "id": "nvidia/CodonFM-Encodon-5B-CDWT-v1",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/CodonFM-Encodon-5B-CDWT-v1",
-      "url": "https://huggingface.co/nvidia/CodonFM-Encodon-5B-CDWT-v1",
-      "date": "2026-12-02T03:50:59.000Z",
-      "revision": "b67d4a70dafac4a1417fb32e7d02ef9ddf08370a",
-      "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12916",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12916",
-      "title": "b12916",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12916",
-      "date": "2026-12-02T03:36:43.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12914",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12914",
-      "title": "b12914",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12914",
-      "date": "2026-12-02T03:19:57.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/CodonFM-Encodon-5B-v1:model-card-or-repo-updated:e46dab6361bc8d909f85f113c0a894ce1455fac2",
-      "kind": "hf-updated",
-      "id": "nvidia/CodonFM-Encodon-5B-v1",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/CodonFM-Encodon-5B-v1",
-      "url": "https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1",
-      "date": "2026-12-02T03:13:09.000Z",
-      "revision": "e46dab6361bc8d909f85f113c0a894ce1455fac2",
-      "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12913",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12913",
-      "title": "b12913",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12913",
-      "date": "2026-12-02T02:56:08.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:tencent/Tencent-Yuanbao-Reranker-v1.5-2B:model-card-or-repo-updated:424f968518e5e0a8db14eae0fc6f2088e65c2283",
-      "kind": "hf-updated",
-      "id": "tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
-      "url": "https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
-      "date": "2026-12-02T02:47:24.000Z",
-      "revision": "424f968518e5e0a8db14eae0fc6f2088e65c2283",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B:model-card-or-repo-updated:2eea5fed9e74a1a80dd58ddb675b30cf270dfadc",
-      "kind": "hf-updated",
-      "id": "tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B",
-      "url": "https://huggingface.co/tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B",
-      "date": "2026-12-02T02:47:21.000Z",
-      "revision": "2eea5fed9e74a1a80dd58ddb675b30cf270dfadc",
-      "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b12912",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b12912",
-      "title": "b12912",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12912",
-      "date": "2026-12-02T02:41:13.000Z",
       "revision": null,
       "prerelease": true
     }
