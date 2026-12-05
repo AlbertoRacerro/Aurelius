@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T21:25:00Z",
+  "started_at": "2026-12-05T21:21:42.537256+00:00",
+  "coverage": "partial",
+  "outcome": "ok_no_news",
+  "coverage_notes": "Scansione campionaria di release e repository di Hermes e llama.cpp, oltre a runtime, modelli locali e memoria. Nessuna novità distinta verificata per questa fascia. Il report Qwen4/Inkling e il supporto Qwen4 in llama.cpp erano già registrati; il tag KoboldCpp esaminato riguarda le anteprime delle immagini.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "recent material compared against production and previous slots",
+    "no production feed changed"
+  ],
+  "overlap_ids": [
+    "llamacpp-qwen4-chat-parser-33626",
+    "gvoix-qwen4-inkling-strata-suite-20261205"
+  ],
+  "candidates": []
+}
