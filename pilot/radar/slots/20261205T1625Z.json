@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T16:25:00Z",
+  "started_at": "2026-12-05T16:27:38.313057+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrata una patch distinta da FlashHead; nessuna novità distinta sulla memoria agentica verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "merge and measurements checked against primary sources",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-qwen4-mtp-normalization-33778",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "llama.cpp corregge il modulo che propone token in Qwen4 35B",
+      "summary": "La PR #33778 è confluita in master. Nel test del contributor su GB10 con Q4_K_M e tre step di draft MTP, il modello verifica e accetta più spesso i token proposti: 66,8→73,2% nel lavoro di copia e modifica di codice e 46,0→47,5% in chat mista.",
+      "why": "Può ridurre la latenza con MTP a più step senza ricreare il GGUF. Non è un cambiamento alla qualità del modello principale.",
+      "limits": "La PR non mostra un miglioramento a profondità 1, non misura tok/s o qualità agentica e non conferma il beneficio su Windows/WSL2 con 12 GB. Merge in master verificato; disponibilità in una release non verificata.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33778",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/issues/33723",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
