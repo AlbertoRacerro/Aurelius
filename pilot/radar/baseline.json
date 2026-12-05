@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "scope": "isolated radar pilot, no merge or deploy",
+  "window_timezone": "Europe/Rome",
+  "first_slot": "2026-12-05T08:25:00+01:00",
+  "last_slot": "2026-12-08T07:25:00+01:00",
+  "expected_slots": 72,
+  "production_baseline": {
+    "commit": "cead81ae00b2f2dead5352b0b74c7c0536c9e2ad",
+    "feed_len": 23,
+    "last_success_at": "2026-12-05T01:37:42Z"
+  },
+  "slot_path": "pilot/radar/slots/YYYYMMDDTHHMMZ.json"
+}
