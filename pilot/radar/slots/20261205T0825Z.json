@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T08:25:00Z",
+  "started_at": "2026-12-05T08:29:51.277906+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Verifica diretta Strata, llama.cpp e release Hermes; nessuna nuova modifica Hermes o memoria confermata dal campione; indagine non esaustiva e senza benchmark eseguiti.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel IDs compared against production and previous pilot slot",
+    "public primary source per candidate",
+    "no production feed changed"
+  ],
+  "overlap_ids": [
+    "qwen4-35b-a3b-openweights-20261204"
+  ],
+  "previous_pilot_ids": [
+    "strata-v0226-qwen4-native",
+    "hermes-canary-20261204-mcp-reconcile"
+  ],
+  "candidates": [
+    {
+      "id": "strata-control-01744-qwen4-toggle",
+      "event_date": "2026-12-05",
+      "category": "inference",
+      "title": "Strata ripristina lo spegnimento di MTP e Loop su Qwen4",
+      "summary": "Control 0.1.74.4 fa applicare di nuovo l’opzione Off al caricamento successivo su Windows e Linux. È una correzione distinta dal supporto Qwen4 introdotto in 0.2.26.",
+      "why": "Permette un controllo MTP/Loop spenti più affidabile per misurare qualità e latenza a parità di pesi.",
+      "limits": "Note di rilascio, non benchmark; nessuna prova effettuata sul laptop o sotto WSL2.",
+      "sources": [
+        {
+          "url": "https://www.stratat.com/en/releases/v0.2.27",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-qwen4-chat-parser-33626",
+      "event_date": "2026-12-03",
+      "category": "inference",
+      "title": "llama.cpp: supporto al formato conversazione Qwen4",
+      "summary": "La PR #33626, già integrata, include il grafo Qwen4-Exp, vocabolario, template conversazionale e parser.",
+      "why": "Aggiunge una strada upstream distinta da Strata per provare le GGUF Qwen4; il template è rilevante quando il modello deve chiamare strumenti.",
+      "limits": "Il merge non misura affidabilità del tool use o performance in Hermes. È una voce recuperata di due giorni prima.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33626",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
