@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T15:25:00Z",
+  "started_at": "2026-12-05T15:27:20.717347+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato un benchmark dell’autore di FlashHead; nessuna novità distinta sulla memoria agentica verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "public primary source checked",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "qwen4-flashhead-mtp-author-bench-20261205",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "FlashHead su Qwen4 35B: +11% di velocità oltre MTP nel primo test",
+      "summary": "L’autore del metodo riporta 49,4 tok/s senza MTP, 63,6 con MTP e 70,5 con MTP più FlashHead su Ryzen AI Max+ 395 e llama.cpp b12977 Vulkan, stesso GGUF e prompt da 2 mila token. Su Jetson AGX Orin riporta 37,3→41,1 tok/s e output identico nella prova; il file ausiliario pesa circa 0,4 GB.",
+      "why": "Riduce il lavoro del modulo che propone token; il modello principale li verifica comunque. È una possibile ottimizzazione del tempo di risposta, non un fine-tune di ragionamento.",
+      "limits": "Misure dell’autore, non replica indipendente; risultato non dimostrato a contesto lungo, sulla RTX laptop da 12 GB o su benchmark agentici. GGUF dedicato annunciato ma non verificato come disponibile.",
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ydfnn7/qwen435ba3b_flashhead_11_speed_on_top_of_mtp_same/",
+          "kind": "primary"
+        },
+        {
+          "url": "https://arxiv.org/abs/2603.14591",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
