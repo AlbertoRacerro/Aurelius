@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T10:25:00Z",
+  "started_at": "2026-12-05T10:22:18.661555+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Verificato un benchmark Hermes pubblico e la release llama.cpp corrispondente; controllati a campione canali modelli/motori/memoria. Nessuna nuova release separata verificata dai risultati.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "measurement source and engine version verified",
+    "no production feed changed"
+  ],
+  "overlap_ids": [
+    "llamacpp-qwen4-chat-parser-33626"
+  ],
+  "candidates": [
+    {
+      "id": "localagentboard-qwen4-hermes-v2-20261205",
+      "event_date": "2026-12-05",
+      "category": "agents",
+      "title": "Qwen4 in Hermes: 39/39 task conclusi, 60,5% delle chiamate riuscite",
+      "summary": "LocalAgentBoard misura su DGX Spark Qwen4 UD-Q6_K, llama.cpp 1579b02 e Hermes 0.23.0. Su 195 invocazioni, 77 sono fallite; i tentativi successivi hanno consentito di completare tutte le prove. Riporta 52,8 tok/s in generazione e 2.339,5 in lettura del prompt.",
+      "why": "Misurare sia esito finale sia chiamate senza errore e costo dei retry; il primo numero da solo nasconde attrito operativo.",
+      "limits": "Benchmark indipendente dal produttore, non prova del ramo Jarvis. Contesto circa 192K e 31,3 GB di memoria server; hardware, quant e versioni diverse da altre righe della suite e dal profilo 12 GB.",
+      "sources": [
+        {
+          "url": "https://localagentboard.com/models/qwen4-35b-a3b/",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
