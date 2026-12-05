@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T07:25:00Z",
+  "first_started_at": "2026-12-05T07:20:16Z",
+  "first_attempt": "simulated_precommit_error_no_write_attempted",
+  "coverage": "partial",
+  "coverage_notes": "Ricerca multi-fonte e verifica diretta per Hermes, Strata e modello Qwen; nessuna novità su memoria verificata; non rivendicata scansione esaustiva delle singole PR.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "exact canonical path absent on pilot branch",
+    "candidate IDs unique and not in production",
+    "primary references present and claims checked",
+    "no feed changed"
+  ],
+  "overlap_ids": [
+    "qwen4-35b-a3b-openweights-20261204"
+  ],
+  "candidates": [
+    {
+      "id": "strata-v0226-qwen4-native",
+      "event_date": "2026-12-04",
+      "category": "inference",
+      "title": "Strata 0.2.26: supporto nativo per Qwen4",
+      "summary": "Motore dedicato per tier .strata e GGUF Unsloth; MTP opzionale, Loop separato disattivato di default. La patch Control 0.1.74.1 su Windows/Linux corregge caricamento e opzioni di cache.",
+      "why": "Un percorso separato per Qwen4 sulle GPU RTX 50 su Windows e Linux.",
+      "limits": "I test di parità sono dell’autore, su 36 prompt; nessuna replica WSL2 12 GB accertata. Non si presume un guadagno qualitativo da Loop.",
+      "sources": [
+        {
+          "url": "https://www.stratat.com/en/releases/v0.2.26",
+          "title": "Strata 0.2.26",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-canary-20261204-mcp-reconcile",
+      "event_date": "2026-12-04",
+      "category": "agents",
+      "title": "Hermes canary: aggiornamenti incrementali degli strumenti MCP",
+      "summary": "La prerelease cambia discovery e reload MCP: ricalcola la differenza di configurazione e aggiorna le connessioni interessate invece di ricostruire tutto.",
+      "why": "Da provare in ambiente isolato per verificare che il set degli strumenti resti corretto a sessione aperta.",
+      "limits": "Prerelease; i test di avvio pubblicati per macOS e Windows non sono un benchmark di correttezza o latenza del tool use.",
+      "sources": [
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261204T064749Z-v0.23.6",
+          "title": "Release Hermes canary",
+          "kind": "primary"
+        }
+      ]
+    }
+  ],
+  "retry_checked_at": "2026-12-05T07:39:53Z",
+  "retry_scheduled_at": "2026-12-05T07:35:00Z",
+  "outcome": "recovered_from_simulation",
+  "retry_production_last_success_at": "2026-12-05T01:37:42Z",
+  "retry_production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "retry_new_overlap_ids": []
+}
