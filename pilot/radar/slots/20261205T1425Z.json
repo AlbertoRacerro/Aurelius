@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T14:25:00Z",
+  "started_at": "2026-12-05T14:22:43.672705+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il recupero di una release della sera prima. Nessun aggiornamento indipendente di memoria o modello locale promosso in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "public primary sources checked",
+    "no production feed changed"
+  ],
+  "overlap_ids": [
+    "llamacpp-qwen4-chat-parser-33626",
+    "hermes-agent-v0236-stable"
+  ],
+  "candidates": [
+    {
+      "id": "llamafile-0107-agentfile-cli",
+      "event_date": "2026-12-04",
+      "category": "agents",
+      "title": "llamafile 0.10.7 include la prima versione di Agentfile",
+      "summary": "La nuova release di Mozilla.ai include una CLI per far usare strumenti a un modello locale, basata su agent.cpp. La PR documenta strumenti da abilitare esplicitamente e registrazione della sessione JSONL.",
+      "why": "È un candidato leggero da valutare per prove locali riproducibili con tool selezionati e log leggibili.",
+      "limits": "Release del 4 dicembre alle 21:15 UTC recuperata in questa fascia, non uscita nell’ultima ora. Il progetto mostra Qwen3.5-4B in una prova esemplificativa: non conferma Qwen4, Inkling o prestazioni comparative con Hermes.",
+      "sources": [
+        {
+          "url": "https://github.com/mozilla-ai/llamafile/releases/tag/0.10.7",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/mozilla-ai/llamafile/pull/1060",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
