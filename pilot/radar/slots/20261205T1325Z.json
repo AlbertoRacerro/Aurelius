@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T13:25:00Z",
+  "started_at": "2026-12-05T13:24:57.411974+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrata una nuova misura community; proposte DFlash2 senza verifica di merge in questa fascia non promosse a release.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "public primary source checked",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-qwen4-lazy-ple-measurement-33631",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "llama.cpp: misure separate per lookup da SSD e calcolo MoE su CPU",
+      "summary": "Un tester ha confrontato sul Qwen4 35B UD-IQ2_M Windows/CUDA con RTX 5060 Ti 16 GB il caricamento lazy della tabella PLE da circa 11,5 GB su disco e l’offload di esperti sulla CPU. In due brevi repliche per configurazione riporta 84,0 tok/s in generazione con lazy predefinito e 67,9 tok/s nell’assetto con quattro layer MoE su CPU; quest’ultimo ha un picco VRAM inferiore (14.573 vs 15.541 MiB). Il riepilogo Host non distingue i due tipi di memoria.",
+      "why": "La dimensione del GGUF e il totale Host non bastano per capire se il collo di bottiglia è la tabella letta da SSD o il calcolo degli esperti spostati dalla GPU.",
+      "limits": "Singolo report community con prompt brevi, su GPU desktop da 16 GB. Le due configurazioni differiscono anche nella collocazione della PLE; il divario non isola l’effetto dell’offload. Nessuna conferma su 12 GB, WSL2 o suite agentica a contesto lungo.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/issues/33631",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
