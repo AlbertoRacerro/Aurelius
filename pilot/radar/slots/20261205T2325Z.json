@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T23:25:00Z",
+  "started_at": "2026-12-05T23:29:02.786399+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il test ArgoDrive con condizioni esplicite; nessuna novità distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "measurement checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "argodrive-qwen4-two-drafters-20261205",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "Argonaut: 754 tok/s su Qwen4 in una riscrittura ripetitiva",
+      "summary": "Gli autori di ArgoDrive misurano Qwen4 35B Q4_K_M a 261 tok/s senza generazione speculativa con prompt da 2K su due RTX PRO 6000 da 96 GB ciascuna. I 754 tok/s sono un caso di riscrittura di codice con pesi duplicati sulle due schede e due sistemi di proposta, uno dei quali riusa sequenze già presenti nel prompt.",
+      "why": "Mostra perché un picco di decode su codice ripetitivo non è una stima per prosa o simulazioni. Nel confronto del giorno precedente i due sistemi insieme non acceleravano significativamente il riassunto.",
+      "limits": "Dati degli autori, hardware da workstation e casi sintetici. Il confronto con llama.cpp usa inoltre un contesto iniziale diverso; nessuna replica indipendente o prova su 12 GB.",
+      "sources": [
+        {
+          "url": "https://argonautlabs.ai/research/qwen4.html",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
