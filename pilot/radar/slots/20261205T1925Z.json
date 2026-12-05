@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T19:25:00Z",
+  "started_at": "2026-12-05T19:27:26.990272+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il benchmark sperimentale DFlash2; la PR llama.cpp #33786 non è stata trattata come release e non sono emerse novità distinte di memoria persistente.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "measurement checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-dflash2-sm120-bench-8058",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "Strata: primi confronti DFlash2 contro MTP su Qwen4 35B",
+      "summary": "Il tracker #8058 raccoglie prove su RTX 5090 32 GB (CUDA 13) con build sperimentale. In un caso a 2.611 token di prompt, Q4_K_XL sale da 482,85 a 570,52 tok/s (+18,2%) passando da MTP a DFlash2; output greedy identico in quel confronto.",
+      "why": "DFlash2 è una strada distinta da FlashHead per ridurre la latenza, e il report separa risultati per quantizzazione e configurazione.",
+      "limits": "Benchmark del contributor con patch sperimentali, prompt breve, scheda da 32 GB; non è garanzia di disponibilità in release o di vantaggio a 12 GB, in WSL2 o sul carico Jarvis.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/issues/8058",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/7927",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
