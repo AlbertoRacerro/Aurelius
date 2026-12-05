@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T09:25:00Z",
+  "started_at": "2026-12-05T09:25:39.732466+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Fonti primarie per i due candidati rilette nella ricerca della mattina. Release Hermes e llama.cpp controllate a campione, cambi Qwen4 upstream già trattati; nessuna notizia di memoria accertata. Anteprima AlphaSignal controllata per non duplicare Freehand e Docling.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel IDs compared against production and previous slots",
+    "public primary source checked per candidate",
+    "no production feed changed"
+  ],
+  "overlap_ids": [
+    "qwen4-35b-a3b-openweights-20261204"
+  ],
+  "candidates": [
+    {
+      "id": "qwen4-open-channel-v10-loop",
+      "event_date": "2026-12-04",
+      "category": "models",
+      "title": "Qwen4 35B: adattatore ricorrente Open-Channel",
+      "summary": "Addestra i collegamenti fra passaggi senza variare i pesi di base. Ai tre passaggi, gli autori riportano BFCL 108→112/120 e LiveCodeBench v6 29→40/60, rispetto a stock FP8 su vLLM.",
+      "why": "Esperimento distinto dal ripetere blocchi congelati senza adattatore; possibile pista per il tool use.",
+      "limits": "Campioni ridotti, misure dell’autore, nessuna replica scientifica o su WSL2 12 GB accertata. Il percorso NVIDIA documentato usa H100 80 GB.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/jasontitus/loopedqwen/blob/main/docs/SCORECARD_QWEN4_35B.md",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-laptop-mtp-bench-8059",
+      "event_date": "2026-12-05",
+      "category": "inference",
+      "title": "Strata: prove community di MTP su due GPU mobili da 16 GB",
+      "summary": "Il membro della community riporta fino a circa 76 e 115 tok/s in generazione su due workstation, Qwen4 UD-Q4_K_XL, su due compiti brevi Python e C++, variando MTP e cache degli esperti.",
+      "why": "Contesto per progettare un confronto separato di lettura del prompt, generazione e latenza reale.",
+      "limits": "Dati di un singolo tester, Windows, 16 GB VRAM, niente WSL2 né contesto da 30–60k o test di simulazione. Non dimostra lo stesso risultato sul profilo da 12 GB.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/issues/8059",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
