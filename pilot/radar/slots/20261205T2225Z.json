@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T22:25:00Z",
+  "started_at": "2026-12-05T22:25:11.600155+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il recupero di un commit Hermes pubblicato oggi, distinto dalla diagnostica cache; nessuna novità distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "commit checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "hermes-cron-workdir-isolation-07846ca",
+      "event_date": "2026-12-05",
+      "category": "agents",
+      "title": "Hermes separa la cartella dei job avviati dalla chat",
+      "summary": "Il commit 07846ca modifica i job cron avviati da una conversazione affinché il terminale del job usi la propria cartella senza spostare quella della chat. La patch mantiene le regole di approvazione già applicate in quel flusso.",
+      "why": "Quando una chat avvia un job, una cartella separata riduce il rischio di leggere o scrivere nel progetto sbagliato.",
+      "limits": "Commit verificato su main, non in una release stabile. La separazione della cartella non è un isolamento di sicurezza del filesystem e non autorizza nuovi accessi.",
+      "sources": [
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/commit/07846ca",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/commits",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
