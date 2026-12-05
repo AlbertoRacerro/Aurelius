@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T17:25:00Z",
+  "started_at": "2026-12-05T17:27:08.474014+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrata una misura di memoria runtime; nessuna novità distinta sulla memoria persistente degli agenti verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "measurement checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-parallel-slot-memory-8030",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "Strata e Qwen4 35B: quanto costa tenere più sessioni aperte",
+      "summary": "Una prova community su Radeon R9700 32 GB, Windows/HIP e UD-Q4_K_XL riporta RAM bloccata dalla cache di attenzione per sessione pari a 10,31 GiB con limite a 1M token, 5,16 a 512K e circa 2,6 a 262K. Con due richieste brevi, elaborarle insieme ha ridotto il throughput totale del 23% rispetto alla coda quando il limite era 1M.",
+      "why": "Il contesto massimo configurato può pesare sulla RAM anche per richieste brevi. Per più sessioni locali conviene misurare la coda prima di abilitare il parallelismo.",
+      "limits": "Build locale modificata da un ramo non confluito e quantizzazione specifica; non descrive una release di Strata né una macchina da 12 GB. Il test non misura la latenza del primo token con richieste lunghe concorrenti.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/issues/8030",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
