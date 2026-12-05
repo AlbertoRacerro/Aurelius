@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T18:25:00Z",
+  "started_at": "2026-12-05T18:27:33.180846+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato un confronto pratico Qwen4/Inkling distinto dalle misure già raccolte; nessuna notizia distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "measurement checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "gvoix-qwen4-inkling-strata-suite-20261205",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "Qwen4 Compact e Inkling SQ-15 a confronto su Strata",
+      "summary": "In una suite pubblicata dal tester, su RTX 5060 Ti 16 GB Qwen4 35B Compact 2 bit con MTP supera il singolo scenario agentico in 7 s contro 23 s di Inkling SQ-15. Nello stesso report, Qwen4 Compact ottiene 0/6 nella scrittura in giapponese; Inkling passa tutte e cinque le suite principali e legge 24K a 1.333 tok/s.",
+      "why": "La rapidità nel singolo loop non basta per scegliere un modello unico. Vale la pena misurare separatamente tool use, qualità dei testi nella lingua d’uso e lettura dei documenti.",
+      "limits": "Un solo tester, quantizzazioni e versioni Strata diverse, un singolo scenario agentico e nessuna equivalenza dimostrata con Hermes, Haiku o l’Inkling GGUF Q2 effettivamente in uso.",
+      "sources": [
+        {
+          "url": "https://gvoix.com/strata/models-en.html",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
