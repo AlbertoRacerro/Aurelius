@@ -1,12 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-04T11:30:18Z",
-  "last_success_at": "2026-12-04T11:30:18Z",
+  "last_attempt_at": "2026-12-05T01:37:42Z",
+  "last_success_at": "2026-12-05T01:37:42Z",
   "new_ids": [
-    "qwen4-35b-a3b-openweights-20261204"
+    "sglang-v100-paged-experts-upgrade",
+    "opencode-v245-mcp-reconnect"
   ],
   "items": [
+    {
+      "id": "sglang-v100-paged-experts-upgrade",
+      "title": "SGLang 1.0: modelli più grandi su GPU consumer e controlli più rigorosi",
+      "event_date": "2026-12-04",
+      "observed_at": "2026-12-05T01:37:42Z",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La versione 1.0 è pubblicata. Gli sviluppatori riportano DeepSeek-V4-Flash su una GPU da 16 GB con 62 GB di RAM grazie al caricamento selettivo degli esperti. Le configurazioni non supportate ora vengono rifiutate invece di essere ignorate in alcuni casi.",
+      "why": "Utile per chi serve modelli locali o gestisce server di inferenza. Il risultato non dimostra che bastino 12 GB di memoria video e 32 GB di RAM, né cambia le prestazioni di chi usa soltanto API esterne.",
+      "limits": "Risultato degli sviluppatori, non replica indipendente. I comandi di avvio della serie 0.5 possono richiedere modifiche. Le route amministrative richiedono una chiave separata.",
+      "test": "Su una macchina con 16 GB di memoria video e almeno 64 GB di RAM ripetere la configurazione Paged Experts documentata, misurando memoria, token al secondo e stabilità. Verificare anche il rifiuto di opzioni non valide.",
+      "sources": [
+        {
+          "title": "SGLang 1.0: note ufficiali della versione",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "opencode-v245-mcp-reconnect",
+      "title": "OpenCode 2.4.5: gli strumenti restano disponibili dopo una disconnessione",
+      "event_date": "2026-12-04",
+      "observed_at": "2026-12-05T01:37:42Z",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La versione pubblicata conserva l'elenco degli strumenti MCP (Model Context Protocol) quando cade la connessione al server e tenta di riconnettersi alla chiamata successiva. Le nuove sessioni possono partire senza attendere i server lenti.",
+      "why": "Utile per agenti con strumenti remoti intermittenti. Non migliora il ragionamento del modello e non offre vantaggi diretti a chi non usa server MCP.",
+      "limits": "I server definitivamente rimossi non vengono ritentati. Non sono pubblicate misure indipendenti di affidabilità; una riconnessione non garantisce che una precedente operazione sia stata eseguita una sola volta.",
+      "test": "In ambiente isolato interrompere un server MCP durante una sessione, ripristinarlo e verificare la successiva chiamata in sola lettura. Controllare separatamente errori e duplicazioni nelle operazioni con effetti.",
+      "sources": [
+        {
+          "title": "OpenCode 2.4.5: note ufficiali della versione",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+          "kind": "primary"
+        }
+      ]
+    },
     {
       "id": "qwen4-35b-a3b-openweights-20261204",
       "title": "Qwen4-35B-A3B: pesi aperti e versioni quantizzate disponibili",
