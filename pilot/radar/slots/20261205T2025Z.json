@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T20:25:00Z",
+  "started_at": "2026-12-05T20:27:38.607310+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il commit Hermes; nessuna notizia distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "commit checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "hermes-prefix-cache-optin-36eac4b",
+      "event_date": "2026-12-05",
+      "category": "agents",
+      "title": "Hermes rende più leggibili i mancati riusi della cache dei prompt",
+      "summary": "Il commit 36eac4b introduce telemetria opt-in che confronta impronte delle parti del prompt. Quando il provider segnala un mancato riuso, può indicare quale tipo di parte è cambiato oppure che il prefisso è rimasto uguale.",
+      "why": "Aiuta a separare riscritture del prompt lato harness da un mancato riuso lato provider, utile per indagare latenza e costi delle sessioni lunghe.",
+      "limits": "Commit verificato su main, non in una release stabile. È diagnostica, non un aumento di prestazioni; dipende dalla telemetria disponibile nella rotta usata. Nessun test su backend locali di Alberto.",
+      "sources": [
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/commit/36eac4b52b221561c42ff6babf1cdea311657162",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
