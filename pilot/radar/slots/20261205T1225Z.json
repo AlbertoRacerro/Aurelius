@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-05T12:25:00Z",
+  "started_at": "2026-12-05T12:26:09.502404+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release e modelli locali, memoria e runtime. Nessun aggiornamento recente distinto di Hermes o llama.cpp verificato; un approfondimento preprint recente fuori finestra stretta, segnalato come recupero e non nuova release.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "public primary source checked",
+    "no production feed changed"
+  ],
+  "overlap_ids": [
+    "llamacpp-qwen4-chat-parser-33626",
+    "hermes-canary-20261204-mcp-reconcile"
+  ],
+  "candidates": [
+    {
+      "id": "perdura-runtime-state-2612.05288v1",
+      "event_date": "2026-12-03",
+      "category": "agents",
+      "title": "Perdura: il runtime conserva lo stato operativo dell’agente",
+      "summary": "Il preprint separa le decisioni del modello dallo stato eseguibile tenuto dal runtime. Gli autori riportano ripresa dopo interruzione e, nell’ablazione, costi maggiori dell’11–38% senza i meccanismi di stato per il modello forte, con punteggio entro la variabilità.",
+      "why": "Per automazioni con effetti, checkpoint e ricevute esplicite possono essere più utili di un semplice resoconto nel contesto.",
+      "limits": "Preprint del 3 dicembre recuperato oggi, non notizia delle ultime 24 ore; risultati degli autori, nessuna replica né verifica di idempotenza delle scritture Aurelius.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.05288v1",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/R0k1e/perdura-agent",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
