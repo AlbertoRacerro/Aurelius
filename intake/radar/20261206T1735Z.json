@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T17:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "control-flow-tax-specialized-routing-2611-32365",
+      "title": "Un router specializzato fa risparmiare solo se evita chiamate al modello grande",
+      "event_date": "2026-11-24",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "In un preprint su quattro compiti software, Jev sceglie fra azioni finite mentre Sol scrive documenti. Gli autori riportano 40/40 run con routing specializzato completate. Nel primo compito: costo di riferimento −49,6% e tempo −33,2%. Delegare solo la verifica di esistenza fa risparmiare l'1,8%.",
+      "why": "Filone B e ipotesi per A: il prezzo di una decisione non basta. Conta se l'intero percorso riduce chiamate e rifacimenti; un router piccolo va confrontato anche con regole deterministiche.",
+      "limits": "Preprint degli autori su quattro compiti e azioni finite. Non dimostra vantaggi su cataloghi di tool dinamici, solver o hardware consumer.",
+      "test": "Confrontare regole, piccolo router e modello principale su decisioni ripetute e casi ambigui. Misurare successo per task, chiamate al modello maggiore, astensioni, retry e tempo totale.",
+      "sources": [
+        {
+          "title": "The Control-Flow Tax, preprint degli autori",
+          "url": "https://arxiv.org/abs/2611.32365",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
