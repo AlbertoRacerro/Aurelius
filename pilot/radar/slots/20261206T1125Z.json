@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T11:25:00Z",
+  "started_at": "2026-12-06T11:29:27.548106+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e ricerca sul routing. Selezionata una revisione verificata sul routing degli strumenti.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses and has 23 items",
+    "canonical slot absent",
+    "ID and source checked against production and previous slots",
+    "numbers and scope checked against primary preprint",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "cacherouter-v2-cache-preserving-tool-discovery-20261203",
+      "event_date": "2026-12-03",
+      "category": "agents",
+      "title": "CacheRouter v2: un catalogo di strumenti dinamico senza riscrivere il prompt principale",
+      "summary": "Gli autori separano gli strumenti più usati, sempre visibili, dagli strumenti rari, affidati a un router. Nel confronto su 30 domande dichiarano tutte completate usando circa metà dei token in input rispetto all'esposizione completa, con tasso di riuso della cache comparabile.",
+      "why": "Permette di verificare se un router per gli strumenti meno frequenti riduce il tempo di lettura del prompt senza penalizzare i casi più comuni.",
+      "limits": "Preprint degli autori e campione ridotto. Non dimostra guadagni di latenza su hardware locale né correttezza semantica su solver scientifici; il risparmio di prezzo dello studio dipende dalla tariffa di cache ipotizzata.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2608.22708v2",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
