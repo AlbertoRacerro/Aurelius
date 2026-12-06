@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T04:25:00Z",
+  "started_at": "2026-12-06T04:26:07.911242+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il recupero del confronto a contesto lungo; nessuna novità distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "measurement checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "kr4ckhe4d-qwen4-rocm-124k-bench",
+      "event_date": "2026-12-04",
+      "category": "local-inference",
+      "title": "Qwen4 35B su due Radeon: misure con 124K token già in contesto",
+      "summary": "Un tester community riporta 105,8 tok/s a contesto breve e 71,3 con 124K token già in contesto, usando Q6, MTP a due step e cache f16 su due Radeon con 48,9 GB di VRAM complessivi. Lo stesso report indica 50/63 nella propria suite agentica di coding.",
+      "why": "Misurare a contesto pieno rende visibile il calo rispetto al benchmark breve; è più utile per progettare prove su sessioni di lavoro lunghe.",
+      "limits": "Report del 4 dicembre recuperato in questa fascia. Tester singolo, fork ROCm, suite propria e hardware non confrontabile con il portatile da 12 GB.",
+      "sources": [
+        {
+          "url": "https://github.com/kr4ckhe4d/local-llm-benchmarks/blob/main/qwen4-35B-A3B.md",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/kr4ckhe4d/local-llm-benchmarks",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
