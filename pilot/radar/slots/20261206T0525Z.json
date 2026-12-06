@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T05:25:00Z",
+  "started_at": "2026-12-06T05:21:07.262022+00:00",
+  "coverage": "partial",
+  "outcome": "ok_no_news",
+  "coverage_notes": "Scansione campionaria di release Hermes e llama.cpp, runtime, modelli locali e memoria. Le fonti emerse riproponevano la canary Hermes, il Qwen4 base e la valutazione LoRA GvoiX; nessuna novità distinta verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "recent material compared against production and previous slots",
+    "no production feed changed"
+  ],
+  "overlap_ids": [
+    "hermes-canary-20261204-mcp-reconcile",
+    "qwen4-35b-a3b-openweights-20261204",
+    "gvoix-qwen4-japanese-lora-phase4-20261206"
+  ],
+  "candidates": []
+}
