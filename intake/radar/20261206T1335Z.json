@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "intervention-to-skill-arxiv-2612-05100",
+      "title": "Intervention-to-Skill: procedure riutilizzabili senza cambiare i pesi",
+      "event_date": "2026-12-03",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Quando Qwen3-8B ricorre a un modello più forte, il metodo usa il riscontro dell’ambiente per ricavare una procedura da riutilizzare. Su ALFWorld, WebShop e ScienceWorld gli autori riportano, rispetto a SkillGen, fino a 27,1 punti in più di qualità e fino al 63,2% in meno di token ponderati.",
+      "why": "Filone A (assistente ingegneristico) e B (coding): le correzioni già verificate possono diventare procedure esterne versionabili, senza riaddestrare i modelli né vincolare la conoscenza a un solo checkpoint.",
+      "limits": "Massimi, non medie, dichiarati dagli autori in ambienti simulati. La metrica ponderata non è latenza reale; non ci sono prove su solver, repository di produzione o hardware locale equivalente.",
+      "test": "Su compiti ripetibili confrontare routing semplice, retrieval di procedure curate e procedure ricavate da correzioni. Tenere separati casi nuovi e ripetuti; misurare successo, errori, riuso, escalation e latenza.",
+      "sources": [
+        {
+          "title": "From Intervention to Skill, preprint degli autori",
+          "url": "https://arxiv.org/abs/2612.05100",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
