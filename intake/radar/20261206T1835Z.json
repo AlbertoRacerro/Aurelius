@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T18:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "xylolabs-qwen4-vram-q8e-presets-20261205",
+      "title": "Xylolabs separa la precisione della tabella PLE da quella dei pesi di Qwen4",
+      "event_date": "2026-12-05",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Il GGUF 12GB-VRAM-Q8E pesa 32,10 GB, di cui 21,76 GB per la tabella PLE Q8_0 da collocare in RAM. La scheda dichiara il 77,96% di concordanza top-1 con BF16 sul set non usato per la calibrazione; il Q4_K_M Xylolabs arriva al 91,85%.",
+      "why": "Filoni A e B: una tabella in RAM a maggiore precisione può liberare VRAM, ma non compensa automaticamente la perdita dovuta alla compressione del resto. È quantizzazione e collocazione, non fine-tune.",
+      "limits": "La dimensione di un file non è il picco di RAM/VRAM. Top-1 è accordo sul prossimo token, non percentuale di problemi risolti. La raccomandazione 32K della scheda non dimostra prestazioni o affidabilità su WSL2.",
+      "test": "Confrontare le due precisioni della tabella con lo stesso corpo del modello. Misurare RAM/VRAM, latenza e correttezza degli strumenti a 30K/60K; poi isolare l'effetto della quantizzazione del corpo.",
+      "sources": [
+        {
+          "title": "Xylolabs, scheda dei preset GGUF e benchmark dichiarati",
+          "url": "https://huggingface.co/Xylolabs/Qwen4-35B-A3B-GGUF",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
