@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T11:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "cacherouter-v2-cache-preserving-tool-discovery-20261203",
+      "title": "CacheRouter v2: meno contesto senza escludere gli strumenti rari",
+      "event_date": "2026-12-03",
+      "category": "science",
+      "evidence": "author-claim",
+      "summary": "Gli autori separano gli strumenti più frequenti, sempre presenti nel prompt, da quelli rari, gestiti da un router. Nel confronto su 30 domande dichiarano tutte completate usando circa metà dei token in input rispetto all'esposizione completa e con tasso di riuso della cache comparabile.",
+      "why": "Filone A (assistente ingegneristico): un catalogo aggiornabile e un router per gli strumenti rari possono ridurre il prefill senza riscrivere il prompt principale o modificare i pesi.",
+      "limits": "Preprint con campione ridotto, senza replica indipendente. Non misura la correttezza nell'uso di solver né latenza e memoria su RTX 5070 Ti Laptop e WSL2. Il risparmio economico dichiarato dipende dalla tariffa di cache ipotizzata.",
+      "test": "Con lo stesso modello, confrontare catalogo completo, shortlist semantica e percorso doppio. Misurare correttezza su strumenti comuni e rari, riuso della cache, latenza p50/p95 e memoria a 30K/60K.",
+      "sources": [
+        {
+          "title": "CacheRouter v2, preprint degli autori",
+          "url": "https://arxiv.org/abs/2608.22708v2",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
