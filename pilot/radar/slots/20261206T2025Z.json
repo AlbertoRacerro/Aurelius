@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T20:25:00Z",
+  "started_at": "2026-12-06T20:27:38.792736+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e memoria; verificata una PR aperta con misure specifiche su Qwen4.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "numbers checked against primary PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-qwen4-qsa-short-prefix-pr33873",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "llama.cpp: proposta per saltare calcoli ridondanti nei prompt brevi di Qwen4",
+      "summary": "Quando tutti i blocchi della cache sono già entro la selezione, la PR evita di ricalcolarne la graduatoria. Con Qwen4 UD-Q4_K_XL su Snapdragon X2 Elite Linux l'autore riporta 24,34→30,69 tok/s in generazione e 75,25→89,11 tok/s in prefill, con parità in 64 token greedy.",
+      "why": "Una strada per alleggerire l'inferenza a contesto breve senza ricorrere a nuova quantizzazione o modifica dei pesi.",
+      "limits": "PR aperta, prova dell'autore; 64 token uguali non dimostrano equivalenza generale. Su RTX 5090 è riportata parità ma non un guadagno di velocità isolato; niente misure a 30–60K, WSL2 o su RTX 5070 Ti Laptop.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33873",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
