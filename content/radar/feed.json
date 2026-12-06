@@ -1,12 +1,160 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-06T16:35:00Z",
-  "last_success_at": "2026-12-06T16:35:00Z",
+  "last_attempt_at": "2026-12-06T23:35:00Z",
+  "last_success_at": "2026-12-06T23:35:00Z",
   "new_ids": [
-    "strata-qwen4-engine-01751-rtx5070"
+    "llamacpp-b13036-qwen4exp-cuda-fusion-33707"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13036-qwen4exp-cuda-fusion-33707",
+      "title": "llama.cpp b13036 riduce i lanci GPU di Qwen4 sperimentale",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La pre-release fonde tre operazioni su checkpoint qwen4exp convertiti con w_down_inject unificato. L’autore riporta 160 lanci di kernel evitati per token su Qwen4-35B-A3B e 19/19 test dell’operazione passati su AMD MI308X, ROCm 7.2.3.",
+      "why": "Filoni A e B: modifica del runtime, non dei pesi. Può ridurre l’overhead dell’inferenza per lo stesso checkpoint.",
+      "limits": "Codice condiviso CUDA/HIP, verifica riportata solo su AMD. Nessun dato end-to-end di throughput o latenza e nessuna misura indipendente su NVIDIA.",
+      "test": "Confrontare prima e dopo con lo stesso GGUF compatibile, contesto e offload. Misurare prefill, decode e tempo per risposta corretta.",
+      "sources": [
+        {
+          "title": "llama.cpp b13036",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13036",
+          "kind": "primary"
+        },
+        {
+          "title": "PR 33707: fusione CUDA/HIP e verifica su ROCm",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33707",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T23:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13035-hip-prefix-sum-32867",
+      "title": "llama.cpp b13035: somma cumulativa più veloce sul backend AMD",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La pre-release ottimizza la somma cumulativa su HIP. Su RX 9060 XT l’autore misura 83,06→64,88 µs per un vettore da 131.072 valori FP32; sui vettori da 1.024 il tempo resta invariato. La PR mostra guadagni anche su MI50.",
+      "why": "Filoni A e B, solo per hardware AMD: è una modifica del motore da isolare nei confronti tra configurazioni, non un motivo per cambiare modello.",
+      "limits": "Microbenchmark di un’operazione, non velocità di inferenza end-to-end. Nessuna evidenza di guadagni su Qwen4, Inkling o RTX 5070 Ti Laptop.",
+      "test": "Su AMD, se le tracce mostrano che l’operazione è usata, confrontare i due build con le stesse impostazioni, misurando tempo al primo token e generazione.",
+      "sources": [
+        {
+          "title": "llama.cpp b13035, note della pre-release",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13035",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #32867: microbenchmark su RX 9060 XT e MI50",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32867",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T22:35:00Z"
+    },
+    {
+      "id": "llamacpp-qwen4-fp8-kv-pr33912",
+      "title": "llama.cpp: proposta di cache KV FP8 per Qwen4Exp",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una PR propone di abilitare la cache dell’attenzione FP8 per Qwen4Exp. La modifica riguarda la memoria del contesto, non la precisione dei pesi del modello.",
+      "why": "Filoni A e B: se confermata, la riduzione della memoria occupata dal contesto può lasciare più VRAM agli esperti senza comprimere ancora il checkpoint.",
+      "limits": "PR aperta. Non ci sono benchmark comparabili della patch su Qwen4-35B: niente misure isolate di risparmio, latenza o qualità. I dati del processo di sviluppo non sono un benchmark.",
+      "test": "Una volta integrata, confrontare con la cache predefinita mantenendo checkpoint, runtime e contesto fissi. Misurare picchi di RAM/VRAM, latenza e precisione su dialoghi a 30K/60K.",
+      "sources": [
+        {
+          "title": "PR #33912: proposta di cache KV FP8 per Qwen4Exp",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33912",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T21:35:00Z"
+    },
+    {
+      "id": "llamacpp-qwen4-qsa-short-prefix-pr33873",
+      "title": "llama.cpp: proposta per velocizzare Qwen4 a contesto breve senza cambiare i pesi",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Quando tutti i blocchi della cache sono già entro la selezione, la PR evita di ricalcolarne la graduatoria. Con Qwen4 UD-Q4_K_XL su Snapdragon X2 Elite Linux l'autore riporta 24,34→30,69 tok/s in generazione e 75,25→89,11 tok/s in prefill, con parità in 64 token greedy.",
+      "why": "Filoni A e B: è una possibile riduzione della latenza per richieste brevi, senza cambiare quantizzazione o checkpoint.",
+      "limits": "PR aperta e test dell'autore. 64 token uguali non dimostrano equivalenza generale. Su RTX 5090 è riportata parità, non un guadagno isolato; niente misure a 30–60K, WSL2 o su RTX 5070 Ti Laptop.",
+      "test": "Una volta integrata, confrontare stessa quantizzazione e stesso hardware con contesti brevi e lunghi; misurare latenza, prefill, generazione e parità degli output.",
+      "sources": [
+        {
+          "title": "PR #33873: ottimizzazione del prefisso e verifica dell'autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33873",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T20:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13033-cuda-moe-skipped-slots-33618",
+      "title": "llama.cpp b13033 corregge la gestione degli esperti saltati su CUDA",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La pre-release integra una correzione di correttezza nei kernel CUDA che elaborano gli esperti. Nel benchmark degli autori Qwen3.5-35B-A3B Q8_0 su RTX PRO 6000 passa da 269,9 a 269,5 tok/s in generazione: non è un'accelerazione.",
+      "why": "Filoni A e B: se si aggiorna il motore per questa correzione, ha senso misurare la stabilità dell'inferenza prima di cambiare checkpoint o quantizzazione.",
+      "limits": "Test GPU degli autori su RTX PRO 6000 e DGX Spark. Il benchmark numerico è Qwen3.5, non Qwen4 o Inkling; HIP e MUSA non sono stati compilati per la PR.",
+      "test": "A parità di modello e runtime, confrontare completamenti brevi e multi-turno, output non validi e velocità. Non attribuire differenze di qualità al modello se si è cambiato motore.",
+      "sources": [
+        {
+          "title": "llama.cpp b13033, note ufficiali della pre-release",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13033",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33618: casi verificati e benchmark",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33618",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T19:35:00Z"
+    },
+    {
+      "id": "xylolabs-qwen4-vram-q8e-presets-20261205",
+      "title": "Xylolabs separa la precisione della tabella PLE da quella dei pesi di Qwen4",
+      "event_date": "2026-12-05",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Il GGUF 12GB-VRAM-Q8E pesa 32,10 GB, di cui 21,76 GB per la tabella PLE Q8_0 da collocare in RAM. La scheda dichiara il 77,96% di concordanza top-1 con BF16 sul set non usato per la calibrazione; il Q4_K_M Xylolabs arriva al 91,85%.",
+      "why": "Filoni A e B: una tabella in RAM a maggiore precisione può liberare VRAM, ma non compensa automaticamente la perdita dovuta alla compressione del resto. È quantizzazione e collocazione, non fine-tune.",
+      "limits": "La dimensione di un file non è il picco di RAM/VRAM. Top-1 è accordo sul prossimo token, non percentuale di problemi risolti. La raccomandazione 32K della scheda non dimostra prestazioni o affidabilità su WSL2.",
+      "test": "Confrontare le due precisioni della tabella con lo stesso corpo del modello. Misurare RAM/VRAM, latenza e correttezza degli strumenti a 30K/60K; poi isolare l'effetto della quantizzazione del corpo.",
+      "sources": [
+        {
+          "title": "Xylolabs, scheda dei preset GGUF e benchmark dichiarati",
+          "url": "https://huggingface.co/Xylolabs/Qwen4-35B-A3B-GGUF",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T18:35:00Z"
+    },
+    {
+      "id": "control-flow-tax-specialized-routing-2611-32365",
+      "title": "Un router specializzato fa risparmiare solo se evita chiamate al modello grande",
+      "event_date": "2026-11-24",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "In un preprint su quattro compiti software, Jev sceglie fra azioni finite mentre Sol scrive documenti. Gli autori riportano 40/40 run con routing specializzato completate. Nel primo compito: costo di riferimento −49,6% e tempo −33,2%. Delegare solo la verifica di esistenza fa risparmiare l'1,8%.",
+      "why": "Filone B e ipotesi per A: il prezzo di una decisione non basta. Conta se l'intero percorso riduce chiamate e rifacimenti; un router piccolo va confrontato anche con regole deterministiche.",
+      "limits": "Preprint degli autori su quattro compiti e azioni finite. Non dimostra vantaggi su cataloghi di tool dinamici, solver o hardware consumer.",
+      "test": "Confrontare regole, piccolo router e modello principale su decisioni ripetute e casi ambigui. Misurare successo per task, chiamate al modello maggiore, astensioni, retry e tempo totale.",
+      "sources": [
+        {
+          "title": "The Control-Flow Tax, preprint degli autori",
+          "url": "https://arxiv.org/abs/2611.32365",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T17:35:00Z"
+    },
     {
       "id": "strata-qwen4-engine-01751-rtx5070",
       "title": "Strata 0.2.28: con Qwen4 Compact raddoppia il prefill nel test su RTX 5070",
@@ -376,184 +524,6 @@
         {
           "title": "Note ufficiali: Code Mode and tool ergonomics",
           "url": "https://docs.openclaw.ai/releases/2026.12.1",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "opencode-v244-http-hooks-managed-policy",
-      "title": "OpenCode 2.4.4: gateway HTTP personalizzati e policy gestite",
-      "event_date": "2026-12-03",
-      "observed_at": "2026-12-03T02:31:42Z",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La release introduce risposte HTTP personalizzate tramite session.http.request, azioni sperimentali di policy tool.auto e permission.save, e richiesta di conferma per comandi shell non interpretabili con policy deny attiva.",
-      "why": "Consente mock e gateway controllati per testare agenti e ridurre dipendenza dai provider; utile per verificare enforcement delle policy.",
-      "limits": "Le policy sono sperimentali. Un hook non costituisce da solo un confine di sicurezza; nessuna prova indipendente di isolamento o risparmio.",
-      "test": "Con provider mock, verificare risposte sintetiche, timeout, comandi shell non interpretabili e policy deny; controllare che nessuna richiesta raggiunga il provider quando bloccata.",
-      "sources": [
-        {
-          "title": "OpenCode v2.4.4 — release ufficiale",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "strata-v0224-inkling-fp8-kv",
-      "title": "Strata 0.2.24: Inkling 2 Mini con cache KV FP8 e crescita dinamica",
-      "event_date": "2026-12-02",
-      "observed_at": "2026-12-02T20:35:51Z",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Strata 0.2.24 introduce KV FP8 predefinita su NVIDIA e crescita della cache CUDA senza copia. Su RTX 5070 desktop 12 GB, SQ-20 v2, il decode di un documento 4k passa da 37,5 a 46,3 tok/s; su codice da 50,5 a 60,5. Il testo generato cambia con FP8. Qwen dispone di una modalità deterministica opt-in.",
-      "why": "Candidato prioritario per contesti lunghi su GPU consumer da 12 GB; cache più piccola e riuso del prefisso possono ridurre memoria e latenza. La modalità deterministica aiuta la ripetibilità dei test.",
-      "limits": "Misure dell'autore su 5070 desktop, non laptop. FP8 non garantisce equivalenza qualitativa e può rallentare GPU senza hardware FP8. Hy4 Flash GGUF richiede circa 128 GB RAM libera; non è una soluzione per 32 GB. Alcuni pacchetti non testati a runtime.",
-      "test": "Confrontare 0.2.23/0.2.24, KV FP16/FP8, stessi pesi e prompt 4k/32k, batch 1. Registrare TTFT, decode, RAM/VRAM, tool-call validi e accuratezza; ripetere su 6 GB solo se il caricamento è fattibile.",
-      "sources": [
-        {
-          "title": "Strata 0.2.24 — note, benchmark e limiti",
-          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.24",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "llamacpp-b12928-cuda-pdl-fa-race",
-      "title": "llama.cpp b12928: fix race CUDA in Flash Attention con PDL",
-      "event_date": "2026-12-02",
-      "observed_at": "2026-12-02T20:35:51Z",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La PR #33384 corregge letture anticipate di Q nel kernel CUDA Flash Attention vettoriale con PDL. Il problema riduceva l'accettazione dei draft Gemma 4 MTP con cache F8_E4M3, senza cambiare l'output del target nel caso documentato. La release b12928 include il fix.",
-      "why": "Evita una regressione silenziosa della decodifica speculativa con KV quantizzata su GPU compatibili. Utile per verificare stabilità e prestazioni prima di abilitare PDL.",
-      "limits": "Caso riprodotto su GB10; non è un benchmark indipendente su RTX laptop. La PR non dimostra miglioramenti su GPU prive di PDL né per tutti i kernel. Release preliminare.",
-      "test": "Con Gemma 4 MTP e cache F8_E4M3 confrontare b12927/b12928, PDL on/off, stesso seed e prompt. Misurare acceptance rate, tok/s e output target; includere cache FP16 come controllo.",
-      "sources": [
-        {
-          "title": "PR #33384 — causa e verifica del fix",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33384",
-          "kind": "primary"
-        },
-        {
-          "title": "Release b12928",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12928",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "google-cellgemma-e4b-release-20261201",
-      "title": "CellGemma E4B: modello aperto per risposte cellulari alle perturbazioni",
-      "event_date": "2026-12-01",
-      "observed_at": "2026-12-02T20:35:51Z",
-      "category": "science",
-      "evidence": "author-claim",
-      "summary": "Google DeepMind pubblica CellGemma, basato su Gemma 4 E4B, con pesi Apache 2.0 e addestramento su oltre 564 milioni di stati cellulari. Predice variazioni di espressione genica; gli autori riportano risultati su 32 valutazioni e una validazione sperimentale in ambito oncologico.",
-      "why": "Esempio concreto di surrogate biologico usato per selezionare esperimenti prima della verifica in laboratorio, con pesi scaricabili per ricerca locale.",
-      "limits": "Addestrato su dati cellulari umani; non dimostra validità su microalghe o bioreattori. E4B non indica necessariamente tutti i parametri memorizzati; fit su 6/12 GB e precisione delle quantizzazioni non verificati. Risultati degli autori.",
-      "test": "Riprodurre una valutazione pubblica del modello su dati di riferimento non sensibili; confrontare con baseline statistica, misurare errore fuori distribuzione, latenza e memoria. Nessuna estrapolazione a organismi diversi senza dati dedicati.",
-      "sources": [
-        {
-          "title": "Google — annuncio del 1 dicembre",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
-          "kind": "primary"
-        },
-        {
-          "title": "Model card e pesi",
-          "url": "https://huggingface.co/google/cellgemma-e4b",
-          "kind": "primary"
-        },
-        {
-          "title": "DeepMind — architettura e risultati",
-          "url": "https://deepmind.google/models/gemma/cellgemma/",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "amazon-ergo-openweights-20261201",
-      "title": "Amazon Ergo: modello agentico open-weight da 1,1T",
-      "event_date": "2026-12-01",
-      "observed_at": "2026-12-02T20:28:12Z",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Amazon pubblica Ergo, MoE da 1,1T parametri totali e 55B attivi, contesto 1M. Pesi su Hugging Face sotto licenza dedicata. L'autore riporta DeepSWE 74,2%, Terminal-Bench 4.0 46,2% e oltre 400 tok/s su Bedrock Trainium3; prezzo standard $1/M input e $3/M output.",
-      "why": "Candidato cloud per coding agentico e lavori scientifici. I soli pesi a 2 bit richiederebbero circa 275 GB in teoria: non adatto alle GPU consumer da 6/12 GB con 16/32 GB RAM.",
-      "limits": "Benchmark e velocità indicati dal produttore, non misure locali. Turbo 2200 tok/s in anteprima limitata con prezzo non pubblicato. Licenza dedicata con condizioni d'uso; non è Apache/MIT. Costo per task reale da misurare.",
-      "test": "Su 20 task pubblici fissare harness, budget token, timeout e permessi; confrontare successo, costo per successo, latenza e tool error con il worker attuale. Nessuna chiamata a pagamento senza autorizzazione.",
-      "sources": [
-        {
-          "title": "Amazon FMR — annuncio, architettura e risultati",
-          "url": "https://www.aboutamazon.com/amazon-ergo",
-          "kind": "primary"
-        },
-        {
-          "title": "Hugging Face — repository dei pesi",
-          "url": "https://huggingface.co/Amazon-FMR/Ergo/tree/main",
-          "kind": "primary"
-        },
-        {
-          "title": "AWS — licenza dei pesi",
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html",
-          "kind": "primary"
-        },
-        {
-          "title": "AWS — model card",
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "glm54-openrouter-api-listing-20261202",
-      "title": "GLM-5.4 arriva su OpenRouter: API pubblica e Loop Transformer",
-      "event_date": "2026-12-02",
-      "observed_at": "2026-12-02T20:28:12Z",
-      "category": "models",
-      "evidence": "official",
-      "summary": "OpenRouter registra GLM-5.4 dal 2 dicembre con 6 provider, prezzi da $0,40/M input e $2,464/M output. La documentazione Z.ai descrive il riuso di 28 layer in due iterazioni, visione nativa e contesto 1M. Il modello era già accessibile nel Coding Plan; la novità è il catalogo API multi-provider.",
-      "why": "Rilevante per worker agentici cloud e per valutare architetture ricorrenti. Il riuso dei layer aumenta la profondità computazionale senza duplicare i pesi, non garantisce maggiore velocità di decode.",
-      "limits": "Nessun nuovo benchmark indipendente o checkpoint finale verificato in questo controllo. Non inferire parametri attivi, fit locale o costo per task dalle tariffe. Tool calling indicato da OpenRouter su 3 dei 6 provider.",
-      "test": "Con budget autorizzato confrontare 20 task pubblici identici con GLM-5.3, fissando provider, harness e reasoning; misurare successi, costo per successo, token, latenza e errori di tool calling.",
-      "sources": [
-        {
-          "title": "OpenRouter — listing del 2 dicembre e provider",
-          "url": "https://openrouter.ai/z-ai/glm-5.4",
-          "kind": "primary"
-        },
-        {
-          "title": "Z.ai — architettura, modalità e API",
-          "url": "https://docs.z.ai/guides/llm/glm-5.4",
-          "kind": "primary"
-        },
-        {
-          "title": "Z.ai — prezzi diretti",
-          "url": "https://docs.z.ai/guides/overview/pricing",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "llamacpp-b12916-vulkan-short-row-hy4",
-      "title": "llama.cpp b12916: accelerazione Vulkan di Hy4 Flash a contesto lungo",
-      "event_date": "2026-12-02",
-      "observed_at": "2026-12-02T07:11:11Z",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #33197, integrata il 1 dicembre e distribuita in b12916 il 2 dicembre, modifica le riduzioni Vulkan su righe fino a 8 elementi. L'autore misura Hy4 Flash Q2_K_XL da 53 a 60 tok/s a 4k e da 9,6 a 54,8 tok/s a 16k su RTX PRO 6000.",
-      "why": "Il collo di bottiglia delle riduzioni può compromettere il decode a contesto lungo. Vale un confronto Vulkan/CUDA su GPU consumer 12 e 6 GB con offload controllato.",
-      "limits": "Benchmark dell'autore su GPU workstation; non prova che il modello entri in memoria locale né che CUDA migliori. Release preliminare; test upstream non equivalgono a validazione applicativa.",
-      "test": "Con lo stesso GGUF e impostazioni KV/offload, confrontare b12915 e b12916 su prompt 4k/16k; misurare tok/s, TTFT, VRAM/RAM, errori numerici e arresti. Ripetere su CUDA come controllo.",
-      "sources": [
-        {
-          "title": "PR #33197 — benchmark e test",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33197",
-          "kind": "primary"
-        },
-        {
-          "title": "Release b12916",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12916",
           "kind": "primary"
         }
       ]
