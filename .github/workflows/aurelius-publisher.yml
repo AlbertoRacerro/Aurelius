@@ -1,0 +1,87 @@
+name: Aurelius Radar publisher (shadow)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/aurelius-publisher.yml'
+      - 'tools/publisher-radar.mjs'
+      - 'tests/unit/publisher-radar.test.mjs'
+  schedule:
+    - cron: '43,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/unit/publisher-radar.test.mjs
+
+  publish-shadow:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: write
+    concurrency:
+      group: aurelius-public-content-publisher
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate, publish, and reread the shadow feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          publisher="$PWD/tools/publisher-radar.mjs"
+          validator="$PWD/tools/validate-content.mjs"
+          target=aurelius-shadow-v2
+          intake=aurelius-intake-v2
+          git config user.name 'Aurelius Publisher'
+          git config user.email 'aurelius-publisher@users.noreply.github.com'
+          git fetch --no-tags --depth=1 origin "refs/heads/$intake:refs/remotes/origin/$intake"
+          scratch=$(mktemp -d)
+          mkdir -p "$scratch/intake"
+          # The intake contains data only. Do not execute code from it.
+          git ls-tree "refs/remotes/origin/$intake:intake/radar" | while read -r mode type oid name; do
+            if [[ "$mode" == 100644 && "$type" == blob && "$name" =~ ^[0-9]{8}T[0-9]{4}Z\.json$ ]] && [[ $(git cat-file -s "$oid") -le 65536 ]]; then
+              git cat-file blob "$oid" > "$scratch/intake/$name"
+            fi
+          done
+          for attempt in 1 2; do
+            git fetch --no-tags --depth=1 origin "refs/heads/$target:refs/remotes/origin/$target"
+            git worktree add --detach "$scratch/target" "refs/remotes/origin/$target"
+            status=0
+            (
+              cd "$scratch/target" || exit 1
+              node "$publisher" content/radar/feed.json "$scratch/intake" --write | tee -a "$GITHUB_STEP_SUMMARY" || exit 1
+              if git diff --quiet -- content/radar/feed.json; then exit 0; fi
+              node "$validator" content || exit 1
+              git add -- content/radar/feed.json || exit 1
+              git commit -m 'radar: publish verified intake' || exit 1
+              git push origin "HEAD:refs/heads/$target" || exit 75
+              local_blob=$(git hash-object content/radar/feed.json) || exit 1
+              git fetch --no-tags --depth=1 origin "refs/heads/$target" || exit 1
+              remote_blob=$(git rev-parse FETCH_HEAD:content/radar/feed.json) || exit 1
+              test "$local_blob" = "$remote_blob" || exit 1
+              echo "Verified shadow feed blob: $remote_blob" >> "$GITHUB_STEP_SUMMARY"
+            ) || status=$?
+            if [[ "$status" == 0 ]]; then exit 0; fi
+            git worktree remove --force "$scratch/target"
+            if [[ "$status" != 75 ]]; then exit "$status"; fi
+            sleep "$((attempt * 3))"
+          done
+          exit 75
