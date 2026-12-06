@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "kv-eviction-shared-prefix-agents-arxiv-2612-00909",
+      "title": "Cache degli agenti: preservare le istruzioni condivise migliora il formato dei comandi",
+      "event_date": "2026-12-01",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "In replay di sessioni SWE-agent, gli autori confrontano sette politiche di rimozione dalla cache su quattro modelli Qwen2.5/Llama 3.1 da 1,5 a 14B. Conservare il prefisso condiviso migliora l'aderenza al formato dei comandi di 10–22 punti percentuali su tre modelli, senza costo marginale per sessione se il motore condivide davvero il prefisso.",
+      "why": "Filone B (coding) e ipotesi per A (assistente ingegneristico): proteggere le specifiche dei tool nella cache può essere più utile che aumentare il budget di generazione o riaddestrare il modello.",
+      "limits": "Preprint su replay. Non misura la scelta del tool corretto o il successo end-to-end. Il prefisso occupa memoria almeno una volta; il costo marginale nullo vale solo con condivisione reale tra sessioni.",
+      "test": "A 30K/60K con pressione comparabile sulla cache, confrontare rimozione uniforme e prefisso protetto. Misurare separatamente formato, validità degli argomenti, correttezza semantica, RAM/VRAM e latenza.",
+      "sources": [
+        {
+          "title": "Evaluating KV-Cache Eviction Policies for LLM Agents, preprint",
+          "url": "https://arxiv.org/abs/2612.00909",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
