@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T07:25:00Z",
+  "started_at": "2026-12-06T07:28:02.804957+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e memoria. Registrata una release del mattino sui sottoagenti asincroni; nessuna novità distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "release checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "deepagents-0745-subagent-status",
+      "event_date": "2026-12-06",
+      "category": "agents",
+      "title": "Deep Agents 0.7.45 controlla lo stato dei sottoagenti senza scaricarne la sessione",
+      "summary": "La release LangChain separa il controllo dei thread asincroni dal download del loro stato. Include anche un limite alla quota prenotata per l’output quando max_tokens occuperebbe l’intero budget d’ingresso e corregge il recupero dei risultati con allegati rifiutati.",
+      "why": "Sono correzioni utili per chi verifica molti task concorrenti o lavora vicino al limite di contesto: meno stato da trasferire per sapere se un task è terminato.",
+      "limits": "Note degli autori; non quantificano il risparmio. Non prova vantaggi per Hermes o per modelli specifici.",
+      "sources": [
+        {
+          "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/langchain-ai/deepagents/pull/8096",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
