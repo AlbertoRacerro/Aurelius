@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13036-qwen4exp-cuda-fusion-33707",
+      "title": "llama.cpp b13036 riduce i lanci GPU di Qwen4 sperimentale",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La pre-release fonde tre operazioni su checkpoint qwen4exp convertiti con w_down_inject unificato. L’autore riporta 160 lanci di kernel evitati per token su Qwen4-35B-A3B e 19/19 test dell’operazione passati su AMD MI308X, ROCm 7.2.3.",
+      "why": "Filoni A e B: modifica del runtime, non dei pesi. Può ridurre l’overhead dell’inferenza per lo stesso checkpoint.",
+      "limits": "Codice condiviso CUDA/HIP, verifica riportata solo su AMD. Nessun dato end-to-end di throughput o latenza e nessuna misura indipendente su NVIDIA.",
+      "test": "Confrontare prima e dopo con lo stesso GGUF compatibile, contesto e offload. Misurare prefill, decode e tempo per risposta corretta.",
+      "sources": [
+        {
+          "title": "llama.cpp b13036",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13036",
+          "kind": "primary"
+        },
+        {
+          "title": "PR 33707: fusione CUDA/HIP e verifica su ROCm",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33707",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
