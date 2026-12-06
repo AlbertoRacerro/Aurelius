@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T16:25:00Z",
+  "started_at": "2026-12-06T16:23:28.500667+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime locali e memoria. Verificato aggiornamento del motore Qwen4 nella release Strata 0.2.28.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "numbers checked against release author",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-engine-01751-rtx5070",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "Strata 0.2.28 aggiorna il motore Qwen4: prefill circa doppio su RTX 5070 con Compact",
+      "summary": "Gli autori misurano sulla RTX 5070 12 GB il passaggio da 85 a 112 tok/s in generazione e da 984 a 1.981 tok/s nel prefill a 16K con Compact. Con Balanced i guadagni sono minori: 27→29 tok/s in generazione e 285→416 nel prefill.",
+      "why": "Dà una baseline vicina per memoria grafica e suggerisce di misurare il divario tra Compact e Balanced su contesti tipici, senza attribuirlo al solo checkpoint.",
+      "limits": "Misure degli autori a immagini spente; non sono una prova su RTX 5070 Ti Laptop, WSL2, contesti da 30–60K o qualità dei risultati. È un aggiornamento del motore, non un fine-tune.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.28#engine-update-control-01751",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
