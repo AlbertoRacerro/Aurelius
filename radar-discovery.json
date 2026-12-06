@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T18:10:23.949Z",
+  "generated_at": "2026-12-06T00:14:26.285Z",
   "window": {
     "since": "2026-12-03T01:37:42.000Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-28T13:50:25.000Z"
+      "oldest": "2026-11-28T17:07:40.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -380,13 +380,35 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 472,
+      "records": 464,
       "invalid": 26,
       "capped": false,
-      "oldest": "2023-05-28T00:00:00.000Z"
+      "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13023",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13023",
+      "title": "b13023",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13023",
+      "date": "2026-12-05T22:51:14.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13019",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13019",
+      "title": "b13019",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13019",
+      "date": "2026-12-05T18:27:09.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13018",
       "kind": "github",
