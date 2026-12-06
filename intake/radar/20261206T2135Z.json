@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-qwen4-fp8-kv-pr33912",
+      "title": "llama.cpp: proposta di cache KV FP8 per Qwen4Exp",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una PR propone di abilitare la cache dell’attenzione FP8 per Qwen4Exp. La modifica riguarda la memoria del contesto, non la precisione dei pesi del modello.",
+      "why": "Filoni A e B: se confermata, la riduzione della memoria occupata dal contesto può lasciare più VRAM agli esperti senza comprimere ancora il checkpoint.",
+      "limits": "PR aperta. Non ci sono benchmark comparabili della patch su Qwen4-35B: niente misure isolate di risparmio, latenza o qualità. I dati del processo di sviluppo non sono un benchmark.",
+      "test": "Una volta integrata, confrontare con la cache predefinita mantenendo checkpoint, runtime e contesto fissi. Misurare picchi di RAM/VRAM, latenza e precisione su dialoghi a 30K/60K.",
+      "sources": [
+        {
+          "title": "PR #33912: proposta di cache KV FP8 per Qwen4Exp",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33912",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
