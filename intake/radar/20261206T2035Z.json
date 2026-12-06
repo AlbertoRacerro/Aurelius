@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T20:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-qwen4-qsa-short-prefix-pr33873",
+      "title": "llama.cpp: proposta per velocizzare Qwen4 a contesto breve senza cambiare i pesi",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Quando tutti i blocchi della cache sono già entro la selezione, la PR evita di ricalcolarne la graduatoria. Con Qwen4 UD-Q4_K_XL su Snapdragon X2 Elite Linux l'autore riporta 24,34→30,69 tok/s in generazione e 75,25→89,11 tok/s in prefill, con parità in 64 token greedy.",
+      "why": "Filoni A e B: è una possibile riduzione della latenza per richieste brevi, senza cambiare quantizzazione o checkpoint.",
+      "limits": "PR aperta e test dell'autore. 64 token uguali non dimostrano equivalenza generale. Su RTX 5090 è riportata parità, non un guadagno isolato; niente misure a 30–60K, WSL2 o su RTX 5070 Ti Laptop.",
+      "test": "Una volta integrata, confrontare stessa quantizzazione e stesso hardware con contesti brevi e lunghi; misurare latenza, prefill, generazione e parità degli output.",
+      "sources": [
+        {
+          "title": "PR #33873: ottimizzazione del prefisso e verifica dell'autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33873",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
