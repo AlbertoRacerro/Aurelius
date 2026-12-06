@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T09:25:00Z",
+  "started_at": "2026-12-06T09:22:45.768060+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp e modelli locali. Registrato annuncio originale sulla quantizzazione Qwen4; disponibilità diretta checkpoint non verificata e nessun nuovo sviluppo distinto sulla memoria verificato.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and announcement compared against production and previous slots",
+    "numbers checked against primary announcement",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "ista-daslab-qwen4-gsq-rco-20261206",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "ISTA DASLab annuncia quattro GGUF GSQ-RCO per Qwen4 35B",
+      "summary": "Gli autori misurano IQ2_S a 86,03 su GPQA-Diamond e 68,38 su LiveCodeBench v6, contro 88,72 e 70,86 del BF16. Per Q2_K_XL riportano 87,54 e 68,95; tutte le misure sono a xhigh con tabella n-gram BF16.",
+      "why": "Stesso laboratorio dell’Inkling Q2 in uso: confronto utile sulla perdita da quantizzazione e possibile candidato al test locale.",
+      "limits": "Annuncio degli autori. IQ2_S occupa 13,39 GB su disco e dichiarati 11,88 GB di pesi GPU, prima di margine runtime; tabella separata BF16 40,96 GB o Q8_0 21,76 GB. Nessuna prova sul portatile 12 GB / 32 GB né di equivalenza Q8. Repository del modello non verificato direttamente in questa fascia.",
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ye58hn/release_qwen4_35b_a3b_gsqrco/",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/IST-DASLab/GSQ-RCO-eval",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
