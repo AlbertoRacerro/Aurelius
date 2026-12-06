@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T14:25:00Z",
+  "started_at": "2026-12-06T14:21:22.010992+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime locali e memoria. Verificato un preprint sulle regole di rimozione di token dalla cache per agenti.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and study compared against production and previous slots",
+    "numbers checked against primary abstract",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "kv-eviction-shared-prefix-agents-arxiv-2612-00909",
+      "event_date": "2026-12-01",
+      "category": "memory",
+      "title": "Cache degli agenti: preservare le istruzioni condivise migliora il formato dei comandi",
+      "summary": "In replay di sessioni SWE-agent, gli autori confrontano sette politiche di rimozione dalla cache su quattro modelli Qwen2.5/Llama 3.1 da 1,5 a 14B. Conservare il prefisso condiviso migliora l'aderenza al formato dei comandi di 10–22 punti percentuali su tre modelli, senza costo marginale per sessione se il motore condivide davvero il prefisso.",
+      "why": "Distingue risparmi sulla cronologia della singola chat da quelli sul prefisso comune. Evita di sacrificare le specifiche dei tool senza liberare memoria per quel processo.",
+      "limits": "Preprint e replay, non successo end-to-end o correttezza semantica. Il costo marginale zero vale solo nelle ipotesi di caching condiviso: il prefisso occupa memoria almeno una volta.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.00909",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
