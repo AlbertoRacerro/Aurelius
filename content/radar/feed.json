@@ -1,13 +1,189 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-05T01:37:42Z",
-  "last_success_at": "2026-12-05T01:37:42Z",
+  "last_attempt_at": "2026-12-06T15:35:00Z",
+  "last_success_at": "2026-12-06T15:35:00Z",
   "new_ids": [
-    "sglang-v100-paged-experts-upgrade",
-    "opencode-v245-mcp-reconnect"
+    "llamacpp-b13024-pipelined-moe-cache-33698"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13024-pipelined-moe-cache-33698",
+      "title": "llama.cpp b13024 sovrappone lettura SSD e caricamento GPU degli esperti MoE",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Gli autori misurano il prefill di 432 token in circa 20,5 s contro 32,3 s con Qwen3.8-Flash-Next IQ4_NL, SSD QLC e RTX PRO 6000, limite RAM del processo a 24 GiB e cache da 8.000 MiB. La generazione resta quasi invariata: circa 2,5 tok/s.",
+      "why": "Filoni A e B: se gli esperti non entrano in RAM, il tempo per iniziare la risposta può scendere senza aumentare la velocità di generazione. È una modifica del motore, non del checkpoint.",
+      "limits": "Pre-release, singolo test degli autori e prompt breve. Nessuna prova del guadagno su Qwen4 35B, WSL2 o con pesi residenti in RAM. La configurazione provata non è un obiettivo di velocità per un portatile.",
+      "test": "A parità di pesi, cache e limiti di RAM, confrontare avvio a freddo e a caldo misurando tempo al primo token, letture SSD e velocità di generazione.",
+      "sources": [
+        {
+          "title": "llama.cpp b13024, note ufficiali della pre-release",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33698: metodo di lettura e risultati prima/dopo",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33698",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T15:35:00Z"
+    },
+    {
+      "id": "kv-eviction-shared-prefix-agents-arxiv-2612-00909",
+      "title": "Cache degli agenti: preservare le istruzioni condivise migliora il formato dei comandi",
+      "event_date": "2026-12-01",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "In replay di sessioni SWE-agent, gli autori confrontano sette politiche di rimozione dalla cache su quattro modelli Qwen2.5/Llama 3.1 da 1,5 a 14B. Conservare il prefisso condiviso migliora l'aderenza al formato dei comandi di 10–22 punti percentuali su tre modelli, senza costo marginale per sessione se il motore condivide davvero il prefisso.",
+      "why": "Filone B (coding) e ipotesi per A (assistente ingegneristico): proteggere le specifiche dei tool nella cache può essere più utile che aumentare il budget di generazione o riaddestrare il modello.",
+      "limits": "Preprint su replay. Non misura la scelta del tool corretto o il successo end-to-end. Il prefisso occupa memoria almeno una volta; il costo marginale nullo vale solo con condivisione reale tra sessioni.",
+      "test": "A 30K/60K con pressione comparabile sulla cache, confrontare rimozione uniforme e prefisso protetto. Misurare separatamente formato, validità degli argomenti, correttezza semantica, RAM/VRAM e latenza.",
+      "sources": [
+        {
+          "title": "Evaluating KV-Cache Eviction Policies for LLM Agents, preprint",
+          "url": "https://arxiv.org/abs/2612.00909",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T14:35:00Z"
+    },
+    {
+      "id": "intervention-to-skill-arxiv-2612-05100",
+      "title": "Intervention-to-Skill: procedure riutilizzabili senza cambiare i pesi",
+      "event_date": "2026-12-03",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Quando Qwen3-8B ricorre a un modello più forte, il metodo usa il riscontro dell’ambiente per ricavare una procedura da riutilizzare. Su ALFWorld, WebShop e ScienceWorld gli autori riportano, rispetto a SkillGen, fino a 27,1 punti in più di qualità e fino al 63,2% in meno di token ponderati.",
+      "why": "Filone A (assistente ingegneristico) e B (coding): le correzioni già verificate possono diventare procedure esterne versionabili, senza riaddestrare i modelli né vincolare la conoscenza a un solo checkpoint.",
+      "limits": "Massimi, non medie, dichiarati dagli autori in ambienti simulati. La metrica ponderata non è latenza reale; non ci sono prove su solver, repository di produzione o hardware locale equivalente.",
+      "test": "Su compiti ripetibili confrontare routing semplice, retrieval di procedure curate e procedure ricavate da correzioni. Tenere separati casi nuovi e ripetuti; misurare successo, errori, riuso, escalation e latenza.",
+      "sources": [
+        {
+          "title": "From Intervention to Skill, preprint degli autori",
+          "url": "https://arxiv.org/abs/2612.05100",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T13:35:00Z"
+    },
+    {
+      "id": "polystrata-poly11-qwen4-long-context-cuda-20261206",
+      "title": "PolyStrata poly.11: correzioni Qwen4 a contesto lungo e cache opzionale per Inkling",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La release del fork corregge crash e output corrotti di Qwen4 a contesto lungo. Gli autori riportano 13 turni fino a 106.524 token senza crash su RTX 4090 D, con UD-Q4_K_XL, BasinKV e picco di 13.541 MiB. Aggiunge BasinKV per Inkling 2, verificato dagli autori per parità degli output su RTX 4070 e RTX 4090 D.",
+      "why": "Filoni A e B: conversazioni ingegneristiche e sessioni di coding lunghe vanno misurate su più turni, non con un solo prefill. La cache in RAM è una pista separata dagli adattatori ricorrenti.",
+      "limits": "Dati degli autori. Il caso Qwen4 provato supera 12 GiB; nessun risultato equivalente su RTX 5070 Ti Laptop con 32 GB di RAM e WSL2. Il recupero esatto di un'informazione non misura né ragionamento né correttezza dell'uso degli strumenti.",
+      "test": "Confrontare 30K/60K con e senza BasinKV, stessa quantizzazione e stesso ramo del motore. Misurare RAM, VRAM, latenza e correttezza su turni successivi.",
+      "sources": [
+        {
+          "title": "PolyStrata v0.2.20-poly.11: note di rilascio e misure degli autori",
+          "url": "https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.11",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #444: correzione Qwen4 per sessioni lunghe",
+          "url": "https://github.com/simplexai-labs/PolyStrata/pull/444",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T12:35:00Z"
+    },
+    {
+      "id": "cacherouter-v2-cache-preserving-tool-discovery-20261203",
+      "title": "CacheRouter v2: meno contesto senza escludere gli strumenti rari",
+      "event_date": "2026-12-03",
+      "category": "science",
+      "evidence": "author-claim",
+      "summary": "Gli autori separano gli strumenti più frequenti, sempre presenti nel prompt, da quelli rari, gestiti da un router. Nel confronto su 30 domande dichiarano tutte completate usando circa metà dei token in input rispetto all'esposizione completa e con tasso di riuso della cache comparabile.",
+      "why": "Filone A (assistente ingegneristico): un catalogo aggiornabile e un router per gli strumenti rari possono ridurre il prefill senza riscrivere il prompt principale o modificare i pesi.",
+      "limits": "Preprint con campione ridotto, senza replica indipendente. Non misura la correttezza nell'uso di solver né latenza e memoria su RTX 5070 Ti Laptop e WSL2. Il risparmio economico dichiarato dipende dalla tariffa di cache ipotizzata.",
+      "test": "Con lo stesso modello, confrontare catalogo completo, shortlist semantica e percorso doppio. Misurare correttezza su strumenti comuni e rari, riuso della cache, latenza p50/p95 e memoria a 30K/60K.",
+      "sources": [
+        {
+          "title": "CacheRouter v2, preprint degli autori",
+          "url": "https://arxiv.org/abs/2608.22708v2",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T11:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-rx9070-32gb-450k-20261206",
+      "title": "Qwen4 35B su RX 9070 16 GB e 32 GB RAM: test Strata fino a 450K",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Un tester Linux misura generazione/prefill di 88/4.560 tok/s a 16K, 92/4.300 a 120K e 77/3.460 a 450K. Setup: Strata 0.2.27 percorso GGUF, Unsloth UD-Q4_K_XL, KV int8 e MTP a tre token.",
+      "why": "Filoni A/B: separa lettura del prompt e generazione con 32 GB di RAM. Utile come riferimento per misurare l’offload su contesti realistici.",
+      "limits": "Un solo tester, RX 9070 16 GB/Linux nativo. Il confronto storico con Gyro usa una cache diversa. Nessuna replica a 12 GB su WSL2 né valutazione scientifica.",
+      "test": "Replicare a 30K/60K con stesso checkpoint, MTP e cache, misurando picchi RAM/VRAM, latenza e correttezza degli output.",
+      "sources": [
+        {
+          "title": "Report originale del tester",
+          "url": "https://www.reddit.com/r/LocalLLM/comments/1ye4vw5/rx_9070_nonxt_16_gb_32_gb_ram_qwen435ba3b_at_512k/",
+          "kind": "independent"
+        },
+        {
+          "title": "Configurazione e risultati",
+          "url": "https://github.com/AmadeoMartell/rx9070-local-llm-benchmarks",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T10:35:00Z"
+    },
+    {
+      "id": "ista-daslab-qwen4-gsq-rco-20261206",
+      "title": "ISTA DASLab annuncia quattro GGUF GSQ-RCO per Qwen4 35B",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Gli autori misurano IQ2_S a 86,03 su GPQA-Diamond e 68,38 su LiveCodeBench v6, contro 88,72 e 70,86 del BF16. Per Q2_K_XL riportano 87,54 e 68,95. Misure xhigh con tabella n-gram BF16.",
+      "why": "Aggiunge misure di perdita da quantizzazione per due tagli che possono interessare chi sperimenta Qwen4 su macchine con memoria limitata.",
+      "limits": "IQ2_S: 13,39 GB file e 11,88 GB pesi GPU dichiarati prima del margine runtime. Tabella separata BF16 40,96 GB o Q8_0 21,76 GB. Nessun test indipendente su 12 GB / 32 GB né disponibilità diretta dei file verificata.",
+      "test": "Prima di scegliere la variante misurare memoria, tempo e accuratezza sullo stesso replay del modello base.",
+      "sources": [
+        {
+          "title": "Annuncio originale ISTA DASLab",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ye58hn/release_qwen4_35b_a3b_gsqrco/",
+          "kind": "primary"
+        },
+        {
+          "title": "DASLab: metodologia di valutazione GSQ-RCO",
+          "url": "https://github.com/IST-DASLab/GSQ-RCO-eval",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T09:35:00Z"
+    },
+    {
+      "id": "harness-leaderboard-qwen4-fp8-0115",
+      "title": "Qwen4 35B FP8 su 20 harness: Hermes a 58,3",
+      "event_date": "2026-12-05",
+      "category": "agents",
+      "evidence": "independent",
+      "summary": "Harness Leaderboard v0.1.15 confronta gli stessi pesi ufficiali e lo stesso effort high su Terminal-Bench 2.1 e DeepSWE 1.1: 198 task, tre tentativi per task e harness. Macro-media: Claude Code 62,1, OpenHands SDK 62,0, Hermes 58,3 e Codex 56,9.",
+      "why": "Aiuta a scegliere quali harness confrontare prima di cambiare o addestrare il modello. Con lo stesso Qwen non tutti ottengono lo stesso risultato.",
+      "limits": "Test su endpoint con RTX PRO 6000 e SGLang, non GGUF sul portatile. Differenze piccole non dimostrano un vantaggio statisticamente significativo.",
+      "test": "Nel replay JarvisOS tenere fissi checkpoint, quantizzazione, effort e budget; registrare patch valida, chiamate e tempo.",
+      "sources": [
+        {
+          "title": "Harness Leaderboard v0.1.15, risultati e impostazioni",
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md#v0115-2026-12-05",
+          "kind": "independent"
+        },
+        {
+          "title": "Harness Leaderboard, metodo",
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-06T08:35:00Z"
+    },
     {
       "id": "sglang-v100-paged-experts-upgrade",
       "title": "SGLang 1.0: modelli più grandi su GPU consumer e controlli più rigorosi",
@@ -383,189 +559,6 @@
         {
           "title": "Diff completo 0.23.5–0.23.6",
           "url": "https://github.com/NousResearch/hermes-agent/compare/v0.23.5...v0.23.6",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "nvidia-nemotron35-decision-8b-announcement-20261201",
-      "title": "NVIDIA annuncia Nemotron 3.5 Decision 8B e la famiglia Nemotron 4",
-      "event_date": "2026-12-01",
-      "observed_at": "2026-12-02T07:11:11Z",
-      "category": "models",
-      "evidence": "official",
-      "summary": "NVIDIA annuncia un modello decisionale da 8B per selezionare strumenti, classificare documenti e decidere escalation tra opzioni definite. Rilascio previsto a metà dicembre. Nemotron 4 Super è previsto a inizio 2027, con Ultra e Lightning annunciati come successivi.",
-      "why": "Decision 8B è un candidato per routing locale advisory: circa 4 GB di soli pesi a 4 bit in teoria. I controlli di autorizzazione devono restare deterministici.",
-      "limits": "Annuncio, non disponibilità dei pesi o supporto engine verificati. Quantizzazione, licenza effettiva, memoria runtime e benchmark indipendenti da confermare; 6 GB non garantiscono fit. Il throughput dichiarato per Super non è un test locale.",
-      "test": "Dopo rilascio, fissare hash e licenza; valutare 200 decisioni sintetiche, falsi permessi, escalation, latenza p95 e picco VRAM su 6/12 GB; confrontare con regole e classificatore esistente.",
-      "sources": [
-        {
-          "title": "NVIDIA Newsroom — annuncio e disponibilità",
-          "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries",
-          "kind": "primary"
-        },
-        {
-          "title": "NVIDIA Developer Forums — riepilogo tecnico",
-          "url": "https://forums.developer.nvidia.com/t/nvidia-open-model-updates-nemotron-4-super-nemotron-3-5-decision-and-models-for-industry-workflows/390820",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "stepfun-step5-final-api-20261201",
-      "title": "StepFun Step 5 definitivo: API e benchmark aggiornati",
-      "event_date": "2026-12-01",
-      "observed_at": "2026-12-01T15:56:00Z",
-      "category": "models",
-      "evidence": "independent",
-      "summary": "StepFun annuncia il rilascio definitivo; OpenRouter lo registra dal 30 novembre. MoE da 600B totali e 27B attivi, contesto 1M. Artificial Analysis v5.0.2 misura indice 40 e costo medio ponderato di $2,53/task; tariffa $1 input e $2,70 output per milione di token. I pesi definitivi non risultano pubblicati.",
-      "why": "Candidato per worker agentici cloud a costo controllato; i pesi totali occuperebbero teoricamente 150 GB già a 2 bit, esclusi overhead, quindi non è un'opzione di inferenza locale integrale.",
-      "limits": "Il costo per task riguarda la suite Artificial Analysis, non un repository reale. Il confronto con Preview (29 punti, -36% costo/task) è riportato da StepFun. Nessuna data confermata per i pesi finali; non confondere Preview e definitivo.",
-      "test": "Su 20 task agentici pubblici con stesso harness, limite token e reasoning effort, confrontare con il worker attuale: task risolti, errori strumenti, latenza e costo per successo. Nessun dato riservato; eseguire solo con budget autorizzato.",
-      "sources": [
-        {
-          "title": "Annuncio ufficiale StepFun Step 5",
-          "url": "https://www.stepfun.com/step-5",
-          "kind": "primary"
-        },
-        {
-          "title": "Artificial Analysis — Step 5",
-          "url": "https://artificialanalysis.ai/models/step-5",
-          "kind": "independent"
-        },
-        {
-          "title": "OpenRouter — disponibilità e specifiche API",
-          "url": "https://openrouter.ai/stepfun/step-5",
-          "kind": "primary"
-        },
-        {
-          "title": "StepFun — catalogo ufficiale dei checkpoint",
-          "url": "https://huggingface.co/stepfun-ai/models",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "mistral-clipstral-1b-release-20261130",
-      "title": "Clipstral 1,24B: embedding locale di immagini, video e testo",
-      "event_date": "2026-11-30",
-      "observed_at": "2026-12-01T15:56:00Z",
-      "category": "memory",
-      "evidence": "independent",
-      "summary": "Mistral pubblica pesi e codice Apache 2.0 per un dual encoder da 1,24B con vettori condivisi a 1024 dimensioni. Un test indipendente del 1 dicembre su 48 clip e 20 query trova 15/20 corrispondenze al primo posto con video mode contro 14/20 con frame search (20/20 contro 18/20 nei primi cinque).",
-      "why": "Ricerca semantica multimodale privata su foto e brevi video sperimentali, senza dover descrivere manualmente ogni file. 2,48 GB teorici di soli pesi a 16 bit: candidato da provare anche su GPU piccole.",
-      "limits": "Pilot su CPU Apple M4 Pro con 24 GB, non prova velocità o fit su GPU NVIDIA da 6/12 GB. Video addestrati su clip brevi con 16 frame; documenti OCR e codice fuori scope. Memoria runtime e precisione reale da misurare.",
-      "test": "Revisionare e fissare il codice custom prima del caricamento; test offline su 100 immagini e 20 clip con query italiano/inglese, batch 1. Misurare Recall@1/5, RAM/VRAM, latenza; confrontare ricerca per frame e clip.",
-      "sources": [
-        {
-          "title": "Mistral — rilascio del 30 novembre",
-          "url": "https://mistral.ai/news/mistral-multimodal-embed/",
-          "kind": "primary"
-        },
-        {
-          "title": "Model card e pesi Clipstral",
-          "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
-          "kind": "primary"
-        },
-        {
-          "title": "Kingy AI — pilot indipendente con metodo",
-          "url": "https://kingy.ai/blog/clipstral-video-vs-frame-search/",
-          "kind": "independent"
-        }
-      ]
-    },
-    {
-      "id": "llamacpp-b12857-vulkan-verify-fold",
-      "title": "llama.cpp b12857: folding Vulkan per verifica speculativa",
-      "event_date": "2026-11-30",
-      "observed_at": "2026-11-30T16:00:56.000Z",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #30190 accorpa token di verifica e teste GQA in una tile Flash Attention Vulkan condividendo letture K/V. Su Radeon PRO W7800 48 GB, Qwen3.8-27B Q8_0, MTP massimo 4 e prompt 32768 token, il tempo per step speculativo passa da 74,55 a 70,29 ms (-5,71%).",
-      "why": "Possibile riduzione del costo di verifica con contesti lunghi. È un percorso Vulkan opt-in, non un risultato CUDA o un miglioramento del decode a token singolo.",
-      "limits": "Benchmark dell'autore su AMD 48 GB. A 32k non è dimostrata la neutralità numerica: distanza totale media 0,111 e accordo top-1 0,909; niente misura su GPU laptop 12 GB.",
-      "test": "Su un modello GQA con MTP supportato confrontare Vulkan con GGML_VK_FA_QTOK_FOLD disattivo/attivo, stessi seed, prompt 8k/32k e KV; misurare latenza, accettazione, VRAM e discrepanze numeriche.",
-      "sources": [
-        {
-          "title": "PR #30190: metodo, benchmark e limiti",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/30190",
-          "kind": "primary"
-        },
-        {
-          "title": "Release b12857",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12857",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "llamacpp-b12864-qwen3-asr-prompt",
-      "title": "llama.cpp b12864: correzione del prompt Qwen3-ASR",
-      "event_date": "2026-11-30",
-      "observed_at": "2026-11-30T16:00:56.000Z",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La PR #33135 corregge il posizionamento del testo di condizionamento nell'endpoint /v1/audio/transcriptions: Qwen3-ASR riceve il prompt nel turno system, lasciando audio-only il turno user. Evita che il testo introduttivo venga interpretato come contenuto da trascrivere.",
-      "why": "Rilevante per pipeline di trascrizione locale con glossari e contesto, dove un'eco del prompt può contaminare i dati a valle.",
-      "limits": "Test di regressione sul layout dei messaggi; il controllo indipendente riportato nella PR non riproduceva l'eco sulla macchina usata. Percorso realtime escluso; nessun benchmark di velocità.",
-      "test": "Con lo stesso audio e un glossario contenente parole assenti dalla registrazione confrontare trascrizioni con e senza prompt, prima e dopo b12864; verificare eco, errori e latenza.",
-      "sources": [
-        {
-          "title": "PR #33135 e test",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33135",
-          "kind": "primary"
-        },
-        {
-          "title": "Release b12864",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12864",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "opencode-v2-4-3-codemode-agent-schema",
-      "title": "OpenCode 2.4.3: output strutturati e correzioni del runtime agentico",
-      "event_date": "2026-11-29",
-      "observed_at": "2026-11-30T02:37:50Z",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La release introduce chiamate agent() e llm() in Code Mode con schema JSON opzionale, dietro flag codemode_agents. Corregge inoltre la risoluzione della directory di lavoro in run/mini e diversi problemi di output ed errori dei tool.",
-      "why": "Utile per worker CLI isolati e orchestrazione con validazione deterministica; la directory effettiva evita divergenze fra PWD e filesystem.",
-      "limits": "Funzionalità sperimentale; nessuna prova indipendente di conformità semantica o affidabilità con piccoli modelli locali. Non implica miglioramenti di velocità.",
-      "test": "Confrontare 2.4.2 e 2.4.3 su 20 task in worktree isolati, con PWD volutamente errata e endpoint locale; misurare schema, correttezza semantica, errori tool e scritture fuori directory.",
-      "sources": [
-        {
-          "title": "OpenCode v2.4.3 — release ufficiale",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
-          "kind": "primary"
-        },
-        {
-          "title": "PR Code Mode agent e llm",
-          "url": "https://github.com/anomalyco/opencode/pull/66278",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "hermes-canary-20261129-loop-cas",
-      "title": "Hermes Agent: acquisizione atomica dei tick dei loop",
-      "event_date": "2026-11-29",
-      "observed_at": "2026-11-30T02:37:50Z",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La canary v0.23.5 del 29 novembre modifica la gestione dei tick in coda: un loop fermato o sostituito scarta il tick e l'acquisizione avviene mediante una singola scrittura compare-and-set.",
-      "why": "Riduce una classe di race condition che può provocare esecuzioni obsolete o duplicate negli orchestratori persistenti, senza richiedere più VRAM.",
-      "limits": "Pre-release, non benchmark indipendente; il fix non dimostra l'esecuzione exactly-once di tutti gli strumenti, né sicurezza dopo un crash.",
-      "test": "Avviare due worker concorrenti, fermare o sostituire il loop mentre un tick è in coda e verificare zero esecuzioni obsolete, massimo una acquisizione per tick e log coerenti.",
-      "sources": [
-        {
-          "title": "Hermes Agent — canary del 29 novembre",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261129T161541Z-v0.23.5",
-          "kind": "primary"
-        },
-        {
-          "title": "Commit fix loop e compare-and-set",
-          "url": "https://github.com/NousResearch/hermes-agent/commit/e07b5baf3f4dba3069ad1bcae91c0a2f921361a6",
           "kind": "primary"
         }
       ]
