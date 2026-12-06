@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13024-pipelined-moe-cache-33698",
+      "title": "llama.cpp b13024 sovrappone lettura SSD e caricamento GPU degli esperti MoE",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Gli autori misurano il prefill di 432 token in circa 20,5 s contro 32,3 s con Qwen3.8-Flash-Next IQ4_NL, SSD QLC e RTX PRO 6000, limite RAM del processo a 24 GiB e cache da 8.000 MiB. La generazione resta quasi invariata: circa 2,5 tok/s.",
+      "why": "Filoni A e B: se gli esperti non entrano in RAM, il tempo per iniziare la risposta può scendere senza aumentare la velocità di generazione. È una modifica del motore, non del checkpoint.",
+      "limits": "Pre-release, singolo test degli autori e prompt breve. Nessuna prova del guadagno su Qwen4 35B, WSL2 o con pesi residenti in RAM. La configurazione provata non è un obiettivo di velocità per un portatile.",
+      "test": "A parità di pesi, cache e limiti di RAM, confrontare avvio a freddo e a caldo misurando tempo al primo token, letture SSD e velocità di generazione.",
+      "sources": [
+        {
+          "title": "llama.cpp b13024, note ufficiali della pre-release",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33698: metodo di lettura e risultati prima/dopo",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33698",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
