@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T00:14:26.285Z",
+  "generated_at": "2026-12-06T07:50:05.235Z",
   "window": {
     "since": "2026-12-03T01:37:42.000Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-28T17:07:40.000Z"
+      "oldest": "2026-11-28T20:30:14.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -388,6 +388,171 @@
   ],
   "candidates": [
     {
+      "key": "github:ggml-org/llama.cpp:release:b13024",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13024",
+      "title": "b13024",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
+      "date": "2026-12-06T03:52:57.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16:model-card-or-repo-updated:46fc66b26da987151c54697630c33d3ff4b8b4f9",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
+      "date": "2026-12-06T01:22:43.000Z",
+      "revision": "46fc66b26da987151c54697630c33d3ff4b8b4f9",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8:model-card-or-repo-updated:f97bbf6d2d333296241a5587cb03568f6a0e944a",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
+      "date": "2026-12-06T01:22:42.000Z",
+      "revision": "f97bbf6d2d333296241a5587cb03568f6a0e944a",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4:model-card-or-repo-updated:a0d7c889d6087e293857748b5a18c7ce37ed2f10",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
+      "date": "2026-12-06T01:22:41.000Z",
+      "revision": "a0d7c889d6087e293857748b5a18c7ce37ed2f10",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2:model-card-or-repo-updated:22b79cc558b90af79c259b811a56f28ee52addb3",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
+      "date": "2026-12-06T01:22:40.000Z",
+      "revision": "22b79cc558b90af79c259b811a56f28ee52addb3",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16:model-card-or-repo-updated:82add3b03306c79a5c339a51a8534abd3c96ab37",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
+      "date": "2026-12-06T01:22:39.000Z",
+      "revision": "82add3b03306c79a5c339a51a8534abd3c96ab37",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8:model-card-or-repo-updated:7aba5fd3190b026e21ac7864d27010ac2b4590cd",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
+      "date": "2026-12-06T01:22:38.000Z",
+      "revision": "7aba5fd3190b026e21ac7864d27010ac2b4590cd",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4:model-card-or-repo-updated:c57bed9b80e3630c8f11f7c6e0df80884e9279b3",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
+      "date": "2026-12-06T01:22:37.000Z",
+      "revision": "c57bed9b80e3630c8f11f7c6e0df80884e9279b3",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2:model-card-or-repo-updated:851fe8c57132f57efd2c90e9f0c787558cb47eeb",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
+      "date": "2026-12-06T01:22:36.000Z",
+      "revision": "851fe8c57132f57efd2c90e9f0c787558cb47eeb",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-spec-8B:model-card-or-repo-updated:2127d610bf64316807d120420025f1fdd2db78ae",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "date": "2026-12-06T01:21:38.000Z",
+      "revision": "2127d610bf64316807d120420025f1fdd2db78ae",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-spec-3B:model-card-or-repo-updated:a940bf298d9e3a9674b418a73a14c2447061b5a6",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "date": "2026-12-06T01:21:36.000Z",
+      "revision": "a940bf298d9e3a9674b418a73a14c2447061b5a6",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-8B-instruct:model-card-or-repo-updated:cd032e1bb5e3890d285b0e30ea189ebd1f889f12",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct",
+      "date": "2026-12-06T01:21:01.000Z",
+      "revision": "cd032e1bb5e3890d285b0e30ea189ebd1f889f12",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-8B:model-card-or-repo-updated:1ce07d33fb6af06b6d2bf8a60decd360f114caa8",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-8B",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-8B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B",
+      "date": "2026-12-06T01:20:58.000Z",
+      "revision": "1ce07d33fb6af06b6d2bf8a60decd360f114caa8",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-3B-instruct:model-card-or-repo-updated:82ec3a7ae90ae4b9d50311ae9cc055202b7d0f30",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B-instruct",
+      "date": "2026-12-06T01:20:56.000Z",
+      "revision": "82ec3a7ae90ae4b9d50311ae9cc055202b7d0f30",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-3B:model-card-or-repo-updated:a1ce62ecb9fcc25e5cfba7eff81e3e6ee5173ebd",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-3B",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B",
+      "date": "2026-12-06T01:20:54.000Z",
+      "revision": "a1ce62ecb9fcc25e5cfba7eff81e3e6ee5173ebd",
+      "prerelease": null
+    },
+    {
       "key": "github:ggml-org/llama.cpp:release:b13023",
       "kind": "github",
       "id": "ggml-org/llama.cpp",
@@ -528,160 +693,6 @@
       "url": "https://huggingface.co/tencent/WeMM-Decision-4B",
       "date": "2026-12-05T09:38:22.000Z",
       "revision": "6327091474d52cc51f22f747bf26ab67d71842b3",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16:model-card-or-repo-updated:f81bb4772578df3899b3f3727d4c00d25457759c",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
-      "date": "2026-12-05T09:32:20.000Z",
-      "revision": "f81bb4772578df3899b3f3727d4c00d25457759c",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8:model-card-or-repo-updated:d803314ccba19fadd7b48fddca9e127b75ad3c7c",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
-      "date": "2026-12-05T09:32:19.000Z",
-      "revision": "d803314ccba19fadd7b48fddca9e127b75ad3c7c",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4:model-card-or-repo-updated:790c3cce5c802db8123f8cfe9c44a98c85a84662",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
-      "date": "2026-12-05T09:32:18.000Z",
-      "revision": "790c3cce5c802db8123f8cfe9c44a98c85a84662",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2:model-card-or-repo-updated:1b046c494833e552bb259ee7e5722414cf6476b8",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
-      "date": "2026-12-05T09:32:17.000Z",
-      "revision": "1b046c494833e552bb259ee7e5722414cf6476b8",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16:model-card-or-repo-updated:4b37cdc580746931536c5d76856bddd518bd7975",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
-      "date": "2026-12-05T09:32:16.000Z",
-      "revision": "4b37cdc580746931536c5d76856bddd518bd7975",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8:model-card-or-repo-updated:acccc259d6628fba589754444ba95e70a2d6d4a0",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
-      "date": "2026-12-05T09:32:15.000Z",
-      "revision": "acccc259d6628fba589754444ba95e70a2d6d4a0",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4:model-card-or-repo-updated:09c48123f86198992277409f433fb1a6c19fccff",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
-      "date": "2026-12-05T09:32:14.000Z",
-      "revision": "09c48123f86198992277409f433fb1a6c19fccff",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2:model-card-or-repo-updated:f5589db3d533c74e9696db6f4291ea8705e4fb1b",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
-      "date": "2026-12-05T09:32:12.000Z",
-      "revision": "f5589db3d533c74e9696db6f4291ea8705e4fb1b",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-spec-8B:model-card-or-repo-updated:8138dc99c0b75177e8bfebc2423b2d5dcec0ddbb",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
-      "date": "2026-12-05T09:31:22.000Z",
-      "revision": "8138dc99c0b75177e8bfebc2423b2d5dcec0ddbb",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-spec-3B:model-card-or-repo-updated:e859a2f8c8db311ca3616adc7948ab559fcdc0cd",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
-      "date": "2026-12-05T09:31:20.000Z",
-      "revision": "e859a2f8c8db311ca3616adc7948ab559fcdc0cd",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-8B-instruct:model-card-or-repo-updated:464f55dc9600e3264fc6475d9c05d62d975bb18f",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct",
-      "date": "2026-12-05T09:31:19.000Z",
-      "revision": "464f55dc9600e3264fc6475d9c05d62d975bb18f",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-3B-instruct:model-card-or-repo-updated:a291d85d0043eccf8d9e5526085abe898c4ffc5d",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B-instruct",
-      "date": "2026-12-05T09:31:18.000Z",
-      "revision": "a291d85d0043eccf8d9e5526085abe898c4ffc5d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-8B:model-card-or-repo-updated:3371109334eefa32badda18b095b0d02bc20c638",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-8B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-8B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B",
-      "date": "2026-12-05T09:31:17.000Z",
-      "revision": "3371109334eefa32badda18b095b0d02bc20c638",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-3B:model-card-or-repo-updated:0a02a4e90e3fd4fce5d8b301596fc630212d8b21",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-3B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-3B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B",
-      "date": "2026-12-05T09:31:15.000Z",
-      "revision": "0a02a4e90e3fd4fce5d8b301596fc630212d8b21",
       "prerelease": null
     },
     {
