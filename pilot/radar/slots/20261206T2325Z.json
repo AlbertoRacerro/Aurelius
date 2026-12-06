@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T23:25:00Z",
+  "started_at": "2026-12-06T23:26:39.491646Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, modelli e memoria; verificati tag, PR e test upstream. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 40 previous slots",
+    "numbers checked against primary PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13036-qwen4exp-cuda-fusion-33707",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "llama.cpp b13036 elimina lanci GPU superflui su Qwen4 sperimentale",
+      "summary": "La pre-release fonde tre operazioni su checkpoint qwen4exp convertiti con w_down_inject unificato. L’autore riporta 160 lanci di kernel evitati per token su Qwen4-35B-A3B e 19/19 test dell’operazione passati su AMD MI308X, ROCm 7.2.3.",
+      "why": "A parità di pesi, può ridurre l’overhead del backend: da isolare con lo stesso GGUF e impostazioni prima e dopo l’aggiornamento.",
+      "limits": "La patch tocca il codice condiviso CUDA/HIP, ma la verifica riportata è solo su AMD. Nessun dato end-to-end di throughput o latenza, né confronto indipendente su NVIDIA.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13036",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33707",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
