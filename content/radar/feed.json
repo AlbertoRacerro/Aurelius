@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-06T15:35:00Z",
-  "last_success_at": "2026-12-06T15:35:00Z",
+  "last_attempt_at": "2026-12-06T16:35:00Z",
+  "last_success_at": "2026-12-06T16:35:00Z",
   "new_ids": [
-    "llamacpp-b13024-pipelined-moe-cache-33698"
+    "strata-qwen4-engine-01751-rtx5070"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-engine-01751-rtx5070",
+      "title": "Strata 0.2.28: con Qwen4 Compact raddoppia il prefill nel test su RTX 5070",
+      "event_date": "2026-12-05",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Con il motore strata-q4-lite 0.1.75.1 gli autori misurano sulla RTX 5070 12 GB un prefill a 16K di 1.981 contro 984 tok/s e una generazione di 112 contro 85 tok/s con Compact. Con Balanced i guadagni sono minori: prefill 285→416 e generazione 27→29 tok/s.",
+      "why": "Filoni A e B: il nuovo motore rende utile riprovare il tempo al primo token con Compact e Balanced prima di cambiare checkpoint o introdurre altro offload.",
+      "limits": "Dati degli autori a immagini spente. Non sono misure sulla RTX 5070 Ti Laptop in WSL2, a 30–60K, o sulla qualità delle risposte. È un aggiornamento del motore, non un fine-tune.",
+      "test": "Confrontare due versioni del motore a parità di pesi, cache e drafting. Misurare separatamente prefill, generazione, RAM/VRAM ed esiti a 16K/30K/60K.",
+      "sources": [
+        {
+          "title": "Strata 0.2.28, aggiornamento del motore e benchmark ufficiali",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.28#engine-update-control-01751",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-06T16:35:00Z"
+    },
     {
       "id": "llamacpp-b13024-pipelined-moe-cache-33698",
       "title": "llama.cpp b13024 sovrappone lettura SSD e caricamento GPU degli esperti MoE",
@@ -535,30 +554,6 @@
         {
           "title": "Release b12916",
           "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12916",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "hermes-agent-v0236-stable",
-      "title": "Hermes Agent 0.23.6 stabile: cambiamenti dei plugin e della memoria",
-      "event_date": "2026-12-02",
-      "observed_at": "2026-12-02T07:11:11Z",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "Il tag stabile, pubblicato su GitHub il 2 dicembre UTC con note datate 1 dicembre, consolida 586 PR dalla 0.23.5. Rimuove i provider memoria ByteRover e RetainDB; sposta diversi gateway in plugin. Introduce anche indicazioni sulla cache dei prompt e una inbox cron.",
-      "why": "Prima di aggiornare un harness persistente, verificare migrazione dei provider e dei gateway; il monitoraggio della cache può aiutare a diagnosticare costi e latenza.",
-      "limits": "Non è un benchmark indipendente; note complete rinviate alla 0.24.0. Il tag stabile consolida anche modifiche già disponibili nelle canary. Alcuni installer desktop non cambiano.",
-      "test": "In profilo isolato con copia sintetica della memoria, eseguire 20 task con strumenti, riavvio e job pianificati prima/dopo; confrontare errori, persistenza, duplicati, cache e regressioni dei gateway.",
-      "sources": [
-        {
-          "title": "Release stabile 0.23.6",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6",
-          "kind": "primary"
-        },
-        {
-          "title": "Diff completo 0.23.5–0.23.6",
-          "url": "https://github.com/NousResearch/hermes-agent/compare/v0.23.5...v0.23.6",
           "kind": "primary"
         }
       ]
