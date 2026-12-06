@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T17:15:22.551Z",
+  "generated_at": "2026-12-06T23:28:01.615Z",
   "window": {
     "since": "2026-12-03T01:37:42.000Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-29T13:30:00.000Z"
+      "oldest": "2026-11-30T00:21:53.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -387,6 +387,61 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13037",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13037",
+      "title": "b13037",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13037",
+      "date": "2026-12-06T22:48:30.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13036",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13036",
+      "title": "b13036",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13036",
+      "date": "2026-12-06T22:33:37.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13035",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13035",
+      "title": "b13035",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13035",
+      "date": "2026-12-06T22:16:10.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13034",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13034",
+      "title": "b13034",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13034",
+      "date": "2026-12-06T19:13:04.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13033",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13033",
+      "title": "b13033",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13033",
+      "date": "2026-12-06T18:53:07.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "hf-updated:tencent/WeMM-Decision-35B-A3B:model-card-or-repo-updated:d662b90b1e3280bcd365059fdad4c9b76eb6d268",
       "kind": "hf-updated",
