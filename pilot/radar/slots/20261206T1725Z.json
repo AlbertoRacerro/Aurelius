@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T17:25:00Z",
+  "started_at": "2026-12-06T17:25:17.885441+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e ricerca: individuato uno studio sul costo del routing non già schedato.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "numbers checked against primary abstract",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "control-flow-tax-specialized-routing-2611-32365",
+      "event_date": "2026-11-24",
+      "category": "agents",
+      "title": "Un router specializzato può evitare chiamate costose nei workflow agentici",
+      "summary": "In un preprint su quattro compiti software, un modello specializzato (Jev) sceglie fra azioni finite mentre Sol scrive i documenti. Gli autori riportano 40/40 run con routing specializzato completate; nel primo compito costo di riferimento −49,6% e tempo −33,2%, ma delegare al router una sola decisione fa risparmiare solo l'1,8%.",
+      "why": "Il guadagno dipende dal numero di chiamate realmente evitate: un modello economico che allunga la sequenza può costare più di un router assente.",
+      "limits": "Risultati degli autori su quattro compiti e uno spazio di azioni chiuso. Non prova vantaggi su cataloghi dinamici, solver, modelli locali o hardware consumer.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2611.32365",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
