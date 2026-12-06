@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T16:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-engine-01751-rtx5070",
+      "title": "Strata 0.2.28: con Qwen4 Compact raddoppia il prefill nel test su RTX 5070",
+      "event_date": "2026-12-05",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Con il motore strata-q4-lite 0.1.75.1 gli autori misurano sulla RTX 5070 12 GB un prefill a 16K di 1.981 contro 984 tok/s e una generazione di 112 contro 85 tok/s con Compact. Con Balanced i guadagni sono minori: prefill 285→416 e generazione 27→29 tok/s.",
+      "why": "Filoni A e B: il nuovo motore rende utile riprovare il tempo al primo token con Compact e Balanced prima di cambiare checkpoint o introdurre altro offload.",
+      "limits": "Dati degli autori a immagini spente. Non sono misure sulla RTX 5070 Ti Laptop in WSL2, a 30–60K, o sulla qualità delle risposte. È un aggiornamento del motore, non un fine-tune.",
+      "test": "Confrontare due versioni del motore a parità di pesi, cache e drafting. Misurare separatamente prefill, generazione, RAM/VRAM ed esiti a 16K/30K/60K.",
+      "sources": [
+        {
+          "title": "Strata 0.2.28, aggiornamento del motore e benchmark ufficiali",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.28#engine-update-control-01751",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
