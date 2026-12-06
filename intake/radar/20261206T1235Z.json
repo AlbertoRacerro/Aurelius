@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "polystrata-poly11-qwen4-long-context-cuda-20261206",
+      "title": "PolyStrata poly.11: correzioni Qwen4 a contesto lungo e cache opzionale per Inkling",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La release del fork corregge crash e output corrotti di Qwen4 a contesto lungo. Gli autori riportano 13 turni fino a 106.524 token senza crash su RTX 4090 D, con UD-Q4_K_XL, BasinKV e picco di 13.541 MiB. Aggiunge BasinKV per Inkling 2, verificato dagli autori per parità degli output su RTX 4070 e RTX 4090 D.",
+      "why": "Filoni A e B: conversazioni ingegneristiche e sessioni di coding lunghe vanno misurate su più turni, non con un solo prefill. La cache in RAM è una pista separata dagli adattatori ricorrenti.",
+      "limits": "Dati degli autori. Il caso Qwen4 provato supera 12 GiB; nessun risultato equivalente su RTX 5070 Ti Laptop con 32 GB di RAM e WSL2. Il recupero esatto di un'informazione non misura né ragionamento né correttezza dell'uso degli strumenti.",
+      "test": "Confrontare 30K/60K con e senza BasinKV, stessa quantizzazione e stesso ramo del motore. Misurare RAM, VRAM, latenza e correttezza su turni successivi.",
+      "sources": [
+        {
+          "title": "PolyStrata v0.2.20-poly.11: note di rilascio e misure degli autori",
+          "url": "https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.11",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #444: correzione Qwen4 per sessioni lunghe",
+          "url": "https://github.com/simplexai-labs/PolyStrata/pull/444",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
