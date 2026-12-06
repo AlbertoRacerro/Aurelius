@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T00:25:00Z",
+  "started_at": "2026-12-06T00:22:59.172409+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrata la nuova valutazione dell’adattatore, distinta dal confronto stock Qwen4/Inkling già nel pilota; nessuna novità distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "measurement checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [
+    "gvoix-qwen4-inkling-strata-suite-20261205"
+  ],
+  "candidates": [
+    {
+      "id": "gvoix-qwen4-japanese-lora-phase4-20261206",
+      "event_date": "2026-12-06",
+      "category": "models",
+      "title": "Qwen4 35B: nuovo adattatore mirato alla scrittura giapponese",
+      "summary": "Gli autori di GvoiX hanno provato un adattatore GGUF da 23,1 MB su UD-Q4_K_XL con llama.cpp b13004. Nella loro suite le intrusioni di cinese semplificato o hangul scendono da 2 a 0 e il test di manipolazione caratteri passa da 39 a 41 su 50; restano due intrusioni in inglese nell’assetto di default.",
+      "why": "È un esempio di adattamento mirato con verifiche collaterali su coding e uso di strumenti, non un miglioramento generale. Aiuta a progettare un confronto base/adattatore con misure specifiche.",
+      "limits": "Test degli autori, su due GPU e 93 GiB di RAM; nessuna replica indipendente, nessuna evidenza di vantaggio in italiano o nel ragionamento scientifico e nessun dato sulla configurazione di Jarvis.",
+      "sources": [
+        {
+          "url": "https://www.gvoix.com/strata/models-en.html",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
