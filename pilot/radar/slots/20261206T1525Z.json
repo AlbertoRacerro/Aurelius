@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T15:25:00Z",
+  "started_at": "2026-12-06T15:21:02.135422+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e memoria. Verificata la pre-release upstream sulla cache degli esperti.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "numbers checked against author PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13024-pipelined-moe-cache-33698",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "llama.cpp b13024 sovrappone lettura SSD e caricamento GPU degli esperti MoE",
+      "summary": "Gli autori misurano il prefill di un prompt da 432 token in circa 20,5 s contro 32,3 s con Qwen3.8-Flash-Next IQ4_NL, SSD QLC e RTX PRO 6000, limite RAM del processo a 24 GiB e cache da 8.000 MiB. La generazione resta quasi invariata: circa 2,5 tok/s.",
+      "why": "Utile per distinguere i ritardi dovuti al caricamento degli esperti da SSD da quelli della generazione quando la RAM non basta.",
+      "limits": "Pre-release; singola configurazione degli autori e prompt breve. Non prova vantaggi su Qwen4 35B, su WSL2 o con pesi già residenti in RAM.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33698",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
