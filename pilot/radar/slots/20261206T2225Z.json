@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T22:25:00Z",
+  "started_at": "2026-12-06T22:21:52.456673+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e memoria; verificata una modifica del backend AMD con microbenchmark upstream.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and previous slots",
+    "numbers checked against primary PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13035-hip-prefix-sum-32867",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "llama.cpp b13035 accelera un’operazione del backend AMD HIP",
+      "summary": "La pre-release aggiunge un percorso ottimizzato per la somma cumulativa. Su RX 9060 XT l’autore riporta 83,06→64,88 µs per un vettore da 131.072 valori FP32; sui vettori da 1.024 il risultato resta invariato. La PR mostra anche miglioramenti su MI50.",
+      "why": "È un miglioramento di un’operazione interna su AMD, utile per decidere quali configurazioni confrontare quando si misura lo stesso modello su più backend.",
+      "limits": "Microbenchmark, non velocità del modello o esito di un task. Non dimostra guadagni su Qwen4, Inkling o NVIDIA.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13035",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32867",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
