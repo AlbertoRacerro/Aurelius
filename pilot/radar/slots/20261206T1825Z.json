@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T18:25:00Z",
+  "started_at": "2026-12-06T18:23:07.427476+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e memoria; verificati file e risultati dichiarati nella scheda della quantizzazione.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "numbers checked against primary model card",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "xylolabs-qwen4-vram-q8e-presets-20261205",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "Xylolabs separa la precisione della tabella PLE da quella dei pesi di Qwen4",
+      "summary": "Il preset GGUF 12GB-VRAM-Q8E pesa 32,10 GB, di cui 21,76 GB per la tabella PLE Q8_0 da collocare in RAM. La scheda dichiara il 77,96% di concordanza top-1 con BF16 sul set non usato per la calibrazione; il Q4_K_M Xylolabs arriva al 91,85%.",
+      "why": "Una PLE più precisa in RAM può lasciare margine per i pesi in GPU, ma non compensa automaticamente la perdita dovuta a comprimere il resto. È quantizzazione e collocazione, non fine-tune.",
+      "limits": "La dimensione del file non è il picco di RAM/VRAM. Top-1 è accordo sul prossimo token, non percentuale di problemi risolti. La raccomandazione 32K della scheda non dimostra prestazioni o affidabilità su WSL2.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/Xylolabs/Qwen4-35B-A3B-GGUF#vram-offload-presets",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
