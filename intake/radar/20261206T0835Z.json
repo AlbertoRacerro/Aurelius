@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "harness-leaderboard-qwen4-fp8-0115",
+      "title": "Qwen4 35B FP8 su 20 harness: Hermes a 58,3",
+      "event_date": "2026-12-05",
+      "category": "agents",
+      "evidence": "independent",
+      "summary": "Harness Leaderboard v0.1.15 confronta gli stessi pesi ufficiali e lo stesso effort high su Terminal-Bench 2.1 e DeepSWE 1.1: 198 task, tre tentativi per task e harness. Macro-media: Claude Code 62,1, OpenHands SDK 62,0, Hermes 58,3 e Codex 56,9.",
+      "why": "Aiuta a scegliere quali harness confrontare prima di cambiare o addestrare il modello. Con lo stesso Qwen non tutti ottengono lo stesso risultato.",
+      "limits": "Test su endpoint con RTX PRO 6000 e SGLang, non GGUF sul portatile. Differenze piccole non dimostrano un vantaggio statisticamente significativo.",
+      "test": "Nel replay JarvisOS tenere fissi checkpoint, quantizzazione, effort e budget; registrare patch valida, chiamate e tempo.",
+      "sources": [
+        {
+          "title": "Harness Leaderboard v0.1.15, risultati e impostazioni",
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md#v0115-2026-12-05",
+          "kind": "independent"
+        },
+        {
+          "title": "Harness Leaderboard, metodo",
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
