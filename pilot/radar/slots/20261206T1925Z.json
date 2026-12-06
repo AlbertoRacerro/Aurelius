@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T19:25:00Z",
+  "started_at": "2026-12-06T19:21:00.234226+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e memoria; verificati release e test riportati nella PR upstream.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "numbers checked against primary PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13033-cuda-moe-skipped-slots-33618",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "llama.cpp b13033 allinea CUDA al comportamento atteso per gli slot MoE saltati",
+      "summary": "La pre-release integra una correzione di correttezza nei kernel CUDA che elaborano gli esperti. Nei test degli autori Qwen3.5-35B-A3B Q8_0 su RTX PRO 6000 passa da 269,9 a 269,5 tok/s in generazione; è una correzione, non un'accelerazione.",
+      "why": "Distingue una modifica di affidabilità del motore da un motivo per cambiare quantizzazione o checkpoint.",
+      "limits": "Test GPU degli autori su RTX PRO 6000 e DGX Spark. Il benchmark numerico è Qwen3.5, non Qwen4 o Inkling; HIP e MUSA non sono stati compilati per la PR.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13033",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33618",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
