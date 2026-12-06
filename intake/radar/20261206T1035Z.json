@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T10:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-rx9070-32gb-450k-20261206",
+      "title": "Qwen4 35B su RX 9070 16 GB e 32 GB RAM: test Strata fino a 450K",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Un tester Linux misura generazione/prefill di 88/4.560 tok/s a 16K, 92/4.300 a 120K e 77/3.460 a 450K. Setup: Strata 0.2.27 percorso GGUF, Unsloth UD-Q4_K_XL, KV int8 e MTP a tre token.",
+      "why": "Filoni A/B: separa lettura del prompt e generazione con 32 GB di RAM. Utile come riferimento per misurare l’offload su contesti realistici.",
+      "limits": "Un solo tester, RX 9070 16 GB/Linux nativo. Il confronto storico con Gyro usa una cache diversa. Nessuna replica a 12 GB su WSL2 né valutazione scientifica.",
+      "test": "Replicare a 30K/60K con stesso checkpoint, MTP e cache, misurando picchi RAM/VRAM, latenza e correttezza degli output.",
+      "sources": [
+        {
+          "title": "Report originale del tester",
+          "url": "https://www.reddit.com/r/LocalLLM/comments/1ye4vw5/rx_9070_nonxt_16_gb_32_gb_ram_qwen435ba3b_at_512k/",
+          "kind": "independent"
+        },
+        {
+          "title": "Configurazione e risultati",
+          "url": "https://github.com/AmadeoMartell/rx9070-local-llm-benchmarks",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
