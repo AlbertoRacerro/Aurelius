@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T12:25:00Z",
+  "started_at": "2026-12-06T12:24:24.640489+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime locali e memoria. Verificata una release del fork PolyStrata con prove su conversazioni lunghe.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "numbers checked against release author",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "polystrata-poly11-qwen4-long-context-cuda-20261206",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "PolyStrata poly.11 corregge crash e output corrotti di Qwen4 a contesto lungo",
+      "summary": "Gli autori riportano una prova su RTX 4090 D con UD-Q4_K_XL e BasinKV: 13 turni fino a 106.524 token senza crash, a 13.541 MiB di VRAM e con recupero esatto di un'informazione inserita nel contesto. La release offre anche un adattatore ricorrente Qwen4 opzionale, separato dai pesi base.",
+      "why": "Con la stessa quantizzazione, testare stabilità su più turni e RAM/VRAM effettive prima di confrontare le velocità. La correzione è del fork, non una conferma per Strata upstream.",
+      "limits": "Misura degli autori. L'esempio supera 12 GiB; hardware e impostazioni differiscono da un portatile WSL2. Il recupero di un fatto non misura l'affidabilità di un agente o la correttezza scientifica.",
+      "sources": [
+        {
+          "url": "https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.11",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/simplexai-labs/PolyStrata/pull/444",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
