@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T01:25:00Z",
+  "started_at": "2026-12-06T01:28:30.901826+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il recupero della release LocalAI; nessuna novità distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "release checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "localai-v520-paged-experts-agent-workflows",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "LocalAI 5.2 aggiunge caricamento degli esperti e flussi agentici a più passi",
+      "summary": "La release introduce controlli per adattare la generazione speculativa al carico e caricare gli esperti dei modelli MoE quando la VRAM è stretta. I flussi degli agenti possono partire da un evento o da un file, mostrare l’esito di ogni passaggio e fermarsi per un’approvazione prima di inviare il risultato.",
+      "why": "Da valutare separatamente come runtime per GPU con memoria limitata e come esempio di flusso con passaggi verificabili e approvazioni.",
+      "limits": "Release del 5 dicembre recuperata ora, non novità dell’ultima ora. Note del progetto, senza misura indipendente per Qwen4 o Inkling su 12 GB.",
+      "sources": [
+        {
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
