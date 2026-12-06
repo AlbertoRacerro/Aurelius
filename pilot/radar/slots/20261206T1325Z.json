@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T13:25:00Z",
+  "started_at": "2026-12-06T13:25:51.788682+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime locali e memoria. Verificato un preprint sulle procedure riutilizzabili da agenti a modelli misti.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and study compared against production and previous slots",
+    "numbers checked against primary abstract",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "intervention-to-skill-arxiv-2612-05100",
+      "event_date": "2026-12-03",
+      "category": "memory",
+      "title": "Intervention-to-Skill salva come procedure riusabili gli interventi del modello più grande",
+      "summary": "Gli autori usano il riscontro dell'ambiente per trasformare correzioni di un modello più forte in procedure riutilizzabili da Qwen3-8B senza aggiornare i pesi. Su ALFWorld, WebShop e ScienceWorld riportano, rispetto a SkillGen, fino a 27,1 punti in più di qualità e fino al 63,2% in meno di token ponderati.",
+      "why": "È un'alternativa non parametrica per migliorare routing e procedure ripetute con memoria esterna, versionabile e verificabile.",
+      "limits": "Massimi dichiarati dagli autori su ambienti simulati, non una media né una prova su solver o repository reali. I token ponderati non equivalgono a latenza o a RAM/VRAM misurate.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.05100",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
