@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T21:25:00Z",
+  "started_at": "2026-12-06T21:25:18.238057+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime, modelli e memoria; verificata una PR sulla compatibilità della cache KV FP8.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and previous slots",
+    "proposal status checked upstream",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-qwen4-fp8-kv-pr33912",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "llama.cpp: proposta di cache KV FP8 per l’architettura Qwen4Exp",
+      "summary": "Una PR propone di abilitare la cache dell’attenzione FP8 per Qwen4Exp, includendo il trattamento dei fattori di scala per l’indice dell’attenzione sparsa. Riguarda la memoria del contesto, non la precisione dei pesi del checkpoint.",
+      "why": "Potrebbe liberare memoria per contesti più lunghi su GPU consumer; è utile verificare questa opzione prima di comprimere ulteriormente i pesi.",
+      "limits": "PR aperta. Non ci sono misure isolate e comparabili di risparmio, latenza o qualità su Qwen4-35B. I dati del processo di sviluppo non sono un benchmark della patch.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33912",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
