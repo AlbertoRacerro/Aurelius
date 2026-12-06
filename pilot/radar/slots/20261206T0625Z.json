@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T06:25:00Z",
+  "started_at": "2026-12-06T06:25:17.740950+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il recupero del confronto su iGPU; nessuna novità distinta sulla memoria persistente verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "novel ID compared against production and previous slots",
+    "measurement checked against primary source",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "polystrata-qwen4-radeon780m-489",
+      "event_date": "2026-12-05",
+      "category": "local-inference",
+      "title": "Qwen4 35B gira su una Radeon 780M integrata con 22 GiB di RAM visibili",
+      "summary": "In un test community su Fedora, PolyStrata 0.2.20-poly.10 con Qwen4 UD-IQ2_XS arriva a 14,5–17,3 tok/s in risposte brevi con MTP; la build llama.cpp confrontata raggiunge 12,8–16,1. Con prompt da 38K si misurano 232 contro 194 tok/s di lettura. La tabella PLE da 11,52 GB viene letta da SSD.",
+      "why": "Dà un ordine di grandezza per un nodo senza scheda dedicata e mostra il ruolo dello storage nel contenere la RAM.",
+      "limits": "Report del 5 dicembre recuperato in questa fascia. Una sola macchina, build e metodi speculativi diversi, 20 GiB di swap configurati. Non valuta qualità agentica; non trasferibile a Windows o all’MSI con 16 GB.",
+      "sources": [
+        {
+          "url": "https://github.com/simplexai-labs/PolyStrata/issues/489",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
