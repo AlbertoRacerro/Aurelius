@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13035-hip-prefix-sum-32867",
+      "title": "llama.cpp b13035: somma cumulativa più veloce sul backend AMD",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La pre-release ottimizza la somma cumulativa su HIP. Su RX 9060 XT l’autore misura 83,06→64,88 µs per un vettore da 131.072 valori FP32; sui vettori da 1.024 il tempo resta invariato. La PR mostra guadagni anche su MI50.",
+      "why": "Filoni A e B, solo per hardware AMD: è una modifica del motore da isolare nei confronti tra configurazioni, non un motivo per cambiare modello.",
+      "limits": "Microbenchmark di un’operazione, non velocità di inferenza end-to-end. Nessuna evidenza di guadagni su Qwen4, Inkling o RTX 5070 Ti Laptop.",
+      "test": "Su AMD, se le tracce mostrano che l’operazione è usata, confrontare i due build con le stesse impostazioni, misurando tempo al primo token e generazione.",
+      "sources": [
+        {
+          "title": "llama.cpp b13035, note della pre-release",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13035",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #32867: microbenchmark su RX 9060 XT e MI50",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32867",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
