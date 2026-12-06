@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T10:25:00Z",
+  "started_at": "2026-12-06T10:25:38.212744+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, runtime e modelli. Registrato il test originale su RX 9070; nessun risultato distinto sulla memoria verificato.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "numbers checked against original tester",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-rx9070-32gb-450k-20261206",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "Qwen4 35B su RX 9070 16 GB e 32 GB RAM: test Strata fino a 450K",
+      "summary": "Un tester Linux misura 88 tok/s in generazione e 4.560 tok/s in prefill a 16K, 92/4.300 a 120K e 77/3.460 a 450K con Strata 0.2.27 percorso GGUF, Unsloth UD-Q4_K_XL, KV int8 e MTP a tre token.",
+      "why": "Misura separatamente la lettura del prompt e la generazione con 32 GB di RAM e GPU non interamente residente; offre una traccia per ripetere una prova realistica.",
+      "limits": "Singolo report, AMD 16 GB e Linux nativo, non RTX laptop 12 GB o WSL2. I punti estremi misurano throughput/recall, non correttezza scientifica o una suite agentica a parità di setup.",
+      "sources": [
+        {
+          "url": "https://www.reddit.com/r/LocalLLM/comments/1ye4vw5/rx_9070_nonxt_16_gb_32_gb_ram_qwen435ba3b_at_512k/",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
