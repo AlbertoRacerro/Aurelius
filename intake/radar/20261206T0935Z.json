@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "ista-daslab-qwen4-gsq-rco-20261206",
+      "title": "ISTA DASLab annuncia quattro GGUF GSQ-RCO per Qwen4 35B",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Gli autori misurano IQ2_S a 86,03 su GPQA-Diamond e 68,38 su LiveCodeBench v6, contro 88,72 e 70,86 del BF16. Per Q2_K_XL riportano 87,54 e 68,95. Misure xhigh con tabella n-gram BF16.",
+      "why": "Aggiunge misure di perdita da quantizzazione per due tagli che possono interessare chi sperimenta Qwen4 su macchine con memoria limitata.",
+      "limits": "IQ2_S: 13,39 GB file e 11,88 GB pesi GPU dichiarati prima del margine runtime. Tabella separata BF16 40,96 GB o Q8_0 21,76 GB. Nessun test indipendente su 12 GB / 32 GB né disponibilità diretta dei file verificata.",
+      "test": "Prima di scegliere la variante misurare memoria, tempo e accuratezza sullo stesso replay del modello base.",
+      "sources": [
+        {
+          "title": "Annuncio originale ISTA DASLab",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ye58hn/release_qwen4_35b_a3b_gsqrco/",
+          "kind": "primary"
+        },
+        {
+          "title": "DASLab: metodologia di valutazione GSQ-RCO",
+          "url": "https://github.com/IST-DASLab/GSQ-RCO-eval",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
