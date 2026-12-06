@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-06T08:25:00Z",
+  "started_at": "2026-12-06T08:29:20.135636+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release, Hermes, llama.cpp e modelli locali. Registrato il benchmark multi-harness del 5 dicembre; nessuna novità distinta sulla memoria verificata.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and benchmark compared against production and previous slots",
+    "measurement checked against benchmark author's primary sources",
+    "no production feed changed"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "harness-leaderboard-qwen4-fp8-0115",
+      "event_date": "2026-12-05",
+      "category": "agents",
+      "title": "Qwen4 FP8 confrontato su 20 harness: 58,3 per Hermes",
+      "summary": "Harness Leaderboard v0.1.15 prova Qwen4 35B FP8 a effort high su Terminal-Bench 2.1 e DeepSWE 1.1: 198 task, tre tentativi per task e harness. Macro-media: Claude Code 62,1, OpenHands SDK 62,0, Hermes 58,3, Codex 56,9.",
+      "why": "Stessi pesi, diverso harness: utile per scegliere quali configurazioni di Qwen4 confrontare prima di un fine-tune.",
+      "limits": "Pubblicato il 5 dicembre e recuperato in questa fascia. Endpoint RTX PRO 6000 con SGLang e FP8, non GGUF locale. La vicinanza dei punteggi non implica differenze significative; nessuna prova con JarvisOS.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md#v0115-2026-12-05",
+          "kind": "primary"
+        },
+        {
+          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
