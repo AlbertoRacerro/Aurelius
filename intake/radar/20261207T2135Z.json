@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13053-vulkan-mla-split-k-33267",
+      "title": "llama.cpp aggiorna Flash Attention e MLA nel backend Vulkan",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13053 modifica la ripartizione del lavoro nei kernel Vulkan. In un test di 64 token a 16k di contesto, la PR riporta +13,8% per GLM-4.7-Flash e +10,9% per Moonlight-16B-A3B su RTX 5090; Moonlight fa +2,1% su RTX 4070.",
+      "why": "Filone A: il guadagno varia per GPU e modello. Una generazione breve più veloce non garantisce un tempo minore per completare il compito.",
+      "limits": "Dati degli autori. Nessuna misura a 30–60k, di qualità scientifica o su WSL2; non riguarda il backend CUDA.",
+      "test": "Con lo stesso modello e backend, confrontare latenza iniziale e generazione a più profondità del contesto prima e dopo b13053.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13053",
+          "kind": "primary",
+          "title": "llama.cpp: release b13053"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33267",
+          "kind": "primary",
+          "title": "PR #33267: ottimizzazioni e misure Vulkan"
+        }
+      ]
+    }
+  ]
+}
