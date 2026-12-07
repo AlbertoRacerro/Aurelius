@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T16:35:00Z",
-  "last_success_at": "2026-12-07T16:35:00Z",
+  "last_attempt_at": "2026-12-07T17:35:00Z",
+  "last_success_at": "2026-12-07T17:35:00Z",
   "new_ids": [
-    "llamacpp-qwen4-ple-hot-rows-ram-cache-pr33976"
+    "llamacpp-b13046-metal-fp8-lightning-indexer-33911"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13046-metal-fp8-lightning-indexer-33911",
+      "title": "llama.cpp abilita chiavi FP8 nell’indicizzatore di attenzione su Metal",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13046 abilita F8_E4M3 per le chiavi dell’operatore Lightning Indexer su Metal e aggiunge copertura nei test del backend. Il kernel riusa la dequantizzazione FP8 già presente.",
+      "why": "Filone A: amplia le opzioni del backend Apple per un componente dell’attenzione sparsa. Non equivale a supportare tutta la cache KV in FP8.",
+      "limits": "Nessuna misura di memoria o velocità per un compito completo allegata; non estende la stessa funzione a CUDA e non dimostra supporto FP8 end-to-end del modello.",
+      "test": "Verificare su Apple il tipo di cache effettivo e misurare memoria, latenza e precisione con la stessa sequenza a contesto lungo.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13046",
+          "kind": "primary",
+          "title": "llama.cpp: release b13046"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33911",
+          "kind": "primary",
+          "title": "PR #33911: supporto e copertura Metal"
+        }
+      ],
+      "observed_at": "2026-12-07T17:35:00Z"
+    },
     {
       "id": "llamacpp-qwen4-ple-hot-rows-ram-cache-pr33976",
       "title": "llama.cpp prova una piccola cache RAM per la tabella n-gram di Qwen4",
@@ -508,25 +532,6 @@
         }
       ],
       "observed_at": "2026-12-06T17:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-engine-01751-rtx5070",
-      "title": "Strata 0.2.28: con Qwen4 Compact raddoppia il prefill nel test su RTX 5070",
-      "event_date": "2026-12-05",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "Con il motore strata-q4-lite 0.1.75.1 gli autori misurano sulla RTX 5070 12 GB un prefill a 16K di 1.981 contro 984 tok/s e una generazione di 112 contro 85 tok/s con Compact. Con Balanced i guadagni sono minori: prefill 285→416 e generazione 27→29 tok/s.",
-      "why": "Filoni A e B: il nuovo motore rende utile riprovare il tempo al primo token con Compact e Balanced prima di cambiare checkpoint o introdurre altro offload.",
-      "limits": "Dati degli autori a immagini spente. Non sono misure sulla RTX 5070 Ti Laptop in WSL2, a 30–60K, o sulla qualità delle risposte. È un aggiornamento del motore, non un fine-tune.",
-      "test": "Confrontare due versioni del motore a parità di pesi, cache e drafting. Misurare separatamente prefill, generazione, RAM/VRAM ed esiti a 16K/30K/60K.",
-      "sources": [
-        {
-          "title": "Strata 0.2.28, aggiornamento del motore e benchmark ufficiali",
-          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.28#engine-update-control-01751",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T16:35:00Z"
     }
   ]
 }
