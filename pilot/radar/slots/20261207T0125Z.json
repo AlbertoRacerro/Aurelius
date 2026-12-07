@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T01:25:00Z",
+  "started_at": "2026-12-07T01:29:49.329400+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, modelli e memoria; verificati release, modifica del server e regressioni previste. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 42 previous slots",
+    "server implementation and cases checked in primary patch",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13041-server-mm-template-marker-33933",
+      "event_date": "2026-12-07",
+      "category": "local-inference",
+      "title": "llama.cpp b13041 corregge gli allegati immagine con alcuni template Jinja",
+      "summary": "Il server ritrova il segnaposto multimediale anche se operazioni come replace o join rimuovono l’annotazione interna del template. La PR aggiunge quattro casi di regressione su richiesta multimodale e conteggio dei token.",
+      "why": "Chi usa template custom con modelli vision locali può distinguere un problema di formattazione della richiesta da una capacità mancante del modello.",
+      "limits": "Pre-release, nessuna misura di velocità o qualità visiva. Verificati patch e casi aggiunti, non eseguiti localmente; serve comunque un modello multimodale supportato.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13041",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33933",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
