@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-oculink-12gb-32gb-prefill-8393",
+      "title": "Qwen4 su 12 GB: test Strata riduce l'attesa iniziale a 60k",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Con Qwen4-35B-A3B UD-Q4_K_XL, Strata 0.2.27 e RTX 5070 12 GB via OCuLink su Windows con 32 GB di RAM, un utente misura il primo token a 60k in 23,4 s con prefill automatico contro 40,1 s a chunk 4096. Decodifica mediana di circa 87 tok/s nella configurazione di base.",
+      "why": "Filoni A/B: riduce l’attesa per prompt lunghi senza cambiare modello. A finestra 131k l’autore riporta 10,6 GB di VRAM occupata e 1,8–3,5 GB di RAM libera.",
+      "limits": "Una macchina, due ripetizioni per braccio, Windows nativo e GPU via OCuLink; non WSL2. KV int8, senza MTP. Non valuta correttezza scientifica o selezione dei tool.",
+      "test": "Replicare a 30k/60k con stessi pesi e prompt; confrontare latenza iniziale, velocità di generazione e picchi RAM/VRAM.",
+      "sources": [
+        {
+          "title": "Test diretto di Amost su Strata, issue #8393",
+          "url": "https://github.com/Niko1221/Strata/issues/8393",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
