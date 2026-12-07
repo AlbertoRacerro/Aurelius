@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T02:25:00Z",
+  "started_at": "2026-12-07T02:28:12.563361+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, modelli e memoria; verificati tag, PR e benchmark riportati. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 43 previous slots",
+    "numbers checked against primary PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13037-cuda-qwen4-ple-im2col-33791",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "llama.cpp b13037 velocizza il prefill di Qwen4 nel test su RTX 5090",
+      "summary": "llama.cpp raggruppa più posizioni nello stesso blocco CUDA per convoluzioni piccole. Su RTX 5090 l’autore riporta 12.297→12.847 tok/s (+4,5%) a 32.768 token di prefill, con Qwen4-35B-A3B UD-Q4_K_M e perplexity invariata. Il solo im2col PLE passa da 7,9 a 0,39 ms per microbatch da 2.048 token.",
+      "why": "Il vantaggio riguarda la lettura del contesto, non il ragionamento. I due numeri mostrano perché un kernel molto più veloce non rende il modello altrettanto più veloce.",
+      "limits": "Misura degli autori su una GPU e quantizzazione; nessun risultato sulla RTX 5070 Ti, in offload o sulla generazione token per token.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13037",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33791",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
