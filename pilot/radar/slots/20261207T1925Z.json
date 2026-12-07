@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T19:25:00Z",
+  "started_at": "2026-12-07T19:21:11.398062Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes e llama.cpp; verificato il rilascio del supporto CUDA, distinto dal precedente annuncio Metal. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 60 prior slots",
+    "merge and public release checked upstream",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13047-cuda-fp8-lightning-indexer-33913",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "llama.cpp estende a CUDA le chiavi FP8 dell’indicizzatore di attenzione",
+      "summary": "La build b13047 abilita chiavi F8_E4M3 per l’operatore Lightning Indexer su CUDA. La patch aggiunge il tipo alle varianti dei kernel e riutilizza la dequantizzazione già presente.",
+      "why": "È l’estensione NVIDIA del supporto Metal pubblicato nella build precedente. Riguarda le chiavi dell’indicizzatore, non l’intera cache KV.",
+      "limits": "La PR non fornisce misure di memoria, qualità o latenza end-to-end su Qwen4; nessuna prova di un guadagno su laptop o WSL2.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13047",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33913",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
