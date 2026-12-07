@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T07:25:00Z",
+  "started_at": "2026-12-07T07:26:18.505152+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, modelli e ricerca; verificata fonte primaria e distinto preprint già pubblicato da novità emersa in questa revisione. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 48 previous slots",
+    "scope and numbers checked against primary abstract",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "small-tool-agents-corrupted-results-arxiv-2612-04866",
+      "event_date": "2026-12-03",
+      "category": "agents",
+      "title": "Agenti piccoli: riconoscere un risultato errato non basta a scartarlo",
+      "summary": "In un preprint su quattro modelli fino a 8B, tre famiglie di compiti e 6.073 casi aggregati, 11 delle 12 combinazioni superano la soglia preregistrata del 10% per l’uso di un output già riconosciuto come alterato. Il divario è più evidente sulle tabelle; non emerge allo stesso modo nell’aritmetica.",
+      "why": "Un avviso nel testo non dimostra che l’agente abbia escluso il dato dal passo successivo. Conviene verificare l’azione effettiva oltre al giudizio dichiarato.",
+      "limits": "Preprint degli autori, non replica indipendente. Risultati su tabelle, SQL e aritmetica; non misurano il comportamento specifico di solver scientifici o di Qwen4/Inkling.",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.04866v1",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
