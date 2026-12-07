@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T17:25:00Z",
+  "started_at": "2026-12-07T17:20:19.206236Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp e ricerca; verificata release e PR collegata. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 58 prior slots",
+    "merge and public release checked upstream",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13046-metal-fp8-lightning-indexer-33911",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "llama.cpp abilita chiavi FP8 nell’indicizzatore di attenzione su Metal",
+      "summary": "La build b13046 abilita F8_E4M3 per le chiavi dell’operatore Lightning Indexer su Metal e aggiunge copertura nei test del backend. Il kernel riusa la dequantizzazione FP8 già presente.",
+      "why": "Aggiunge una configurazione a precisione ridotta per un componente dell’attenzione sparsa su Apple, distinta dal supporto dell’intera cache KV.",
+      "limits": "Nessuna misura di memoria o velocità per un compito completo allegata; non estende la stessa funzione a CUDA e non dimostra supporto FP8 end-to-end del modello.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13046",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33911",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
