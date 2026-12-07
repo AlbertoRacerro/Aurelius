@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13044-qwen-empty-tool-argument-33772",
+      "title": "llama.cpp corregge gli argomenti vuoti nelle chiamate tool di Qwen",
+      "event_date": "2026-12-07",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La build b13044 corregge un parser condiviso da Qwen3-Coder, Qwen3.5 e Qwen4 che poteva perdere l’argomento successivo quando quello precedente era una stringa vuota. La PR aggiunge tre test; l’autore riporta 1/5 chiamate corrette prima e 8/8 dopo, con Qwen4 35B su Vulkan.",
+      "why": "Filoni A/B: separa un errore del parser da una regressione del modello. Una stringa vuota è valida, per esempio per rimuovere testo con un tool di editing.",
+      "limits": "Confronto dell’autore su un caso e pochi tentativi, non aumento generale di affidabilità o velocità.",
+      "test": "Verificare che un argomento vuoto nel mezzo o alla fine non faccia perdere gli altri parametri, separando validità sintattica ed esito del tool.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13044",
+          "kind": "primary",
+          "title": "llama.cpp: release b13044"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33772",
+          "kind": "primary",
+          "title": "PR #33772: correzione e misure del parser"
+        }
+      ]
+    }
+  ]
+}
