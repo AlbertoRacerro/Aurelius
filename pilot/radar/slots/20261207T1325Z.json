@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T13:25:00Z",
+  "started_at": "2026-12-07T13:24:34.721636Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria runtime, Hermes e studi agentici; verificati release e dettaglio upstream. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 54 prior slots",
+    "merge, release and validation checked upstream",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13044-qwen-empty-tool-argument-33772",
+      "event_date": "2026-12-07",
+      "category": "agents",
+      "title": "llama.cpp corregge gli argomenti vuoti nelle chiamate tool di Qwen",
+      "summary": "La build b13044 corregge un parser condiviso da Qwen3-Coder, Qwen3.5 e Qwen4 che poteva perdere l’argomento successivo quando quello precedente era una stringa vuota. La PR aggiunge tre test; l’autore riporta 1/5 chiamate corrette prima e 8/8 dopo, con Qwen4 35B su Vulkan.",
+      "why": "Distingue un errore del parser da una regressione del modello: una stringa vuota è un valore valido, per esempio quando un editor deve rimuovere testo.",
+      "limits": "Confronto dell’autore su un caso e pochi tentativi, non aumento generale di affidabilità o velocità.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13044",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33772",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
