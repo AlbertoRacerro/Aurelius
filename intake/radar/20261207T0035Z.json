@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T00:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-anthropic-named-tool-33931",
+      "title": "llama.cpp preserva il nome del tool richiesto via API Anthropic",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #33931 modifica la conversione per il server compatibile: una richiesta che nomina un tool viene tradotta in scelta di quella funzione, non più in un generico obbligo di usarne una. La scelta «any» resta generica.",
+      "why": "Filoni A e B: se un harness ha già scelto un tool, può trasmettere il vincolo al runtime anziché lasciargli scegliere fra più alternative.",
+      "limits": "Modifica di compatibilità API, non migliora la selezione semantica dei tool o la correttezza degli argomenti. Verificata la patch upstream, non eseguito il server; nessun benchmark o requisito hardware nuovo dichiarato.",
+      "test": "Con due strumenti di prova innocui, verificare che una richiesta per nome esegua solo quello richiesto e che la scelta «any» conservi il comportamento precedente.",
+      "sources": [
+        {
+          "title": "PR 33931: scelta esplicita di un tool nella conversione Anthropic",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33931",
+          "kind": "primary"
+        },
+        {
+          "title": "Commit integrato nel server llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp/commit/0c602eb629d974b6aa6642bb83a98a49a2a172c3",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
