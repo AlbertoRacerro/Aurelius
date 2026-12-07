@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T20:25:00Z",
+  "started_at": "2026-12-07T20:29:09.344084Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria release: verificata una correzione per Inkling e i dati riportati dall’autore. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 61 prior slots",
+    "merge, public release and benchmark scope checked upstream",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13050-sycl-inkling-long-prompt-33657",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "llama.cpp corregge un errore di Inkling 2 Mini a contesto lungo su Intel",
+      "summary": "La build b13050 suddivide in blocchi un’operazione SYCL che prima poteva superare il limite del contatore. Su Arc Pro B70 l’autore riporta circa 135 tok/s in lettura e 20 in generazione a 40k, dove prima i prompt lunghi non completavano.",
+      "why": "Rende possibile valutare Inkling a contesto lungo su un backend Intel che poteva bloccarsi prima del benchmark.",
+      "limits": "Misura di un autore su Arc Pro B70, non confronto di qualità, né test su CUDA o WSL2. La soglia dipende dal batch.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13050",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33657",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
