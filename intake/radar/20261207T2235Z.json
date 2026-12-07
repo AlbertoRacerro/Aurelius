@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13054-vulkan-iq4nl-mmq-31764",
+      "title": "llama.cpp accelera la lettura dei prompt IQ4_NL su alcune GPU Vulkan",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13054 aggiunge un percorso di moltiplicazione quantizzata per schede con prodotto scalare intero ma senza matrici cooperative. Su RX 6600M, Qwen3.5-9B IQ4_NL legge prompt da 512 token il 18–20% più velocemente in cinque ripetizioni; la generazione non cambia.",
+      "why": "Filone A: può accorciare l’attesa iniziale sulle GPU meno recenti senza cambiare modello o quantizzazione.",
+      "limits": "Una GPU AMD e un modello, misure dell’autore. Le schede con matrici cooperative avevano già un percorso dedicato; nessun risultato Qwen4 o WSL2.",
+      "test": "Sulla stessa GPU Vulkan, confrontare latenza iniziale e decode prima e dopo b13054 con gli stessi pesi IQ4_NL.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13054",
+          "kind": "primary",
+          "title": "llama.cpp: release b13054"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/31764",
+          "kind": "primary",
+          "title": "PR #31764: test, configurazione e risultati"
+        }
+      ]
+    }
+  ]
+}
