@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T06:25:00Z",
+  "started_at": "2026-12-07T06:21:13.623917+00:00",
+  "coverage": "partial",
+  "outcome": "ok_no_news",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, Strata, modelli e memoria. Le ultime release con novità pertinenti risultano già registrate; gli aggiornamenti recenti verificati di Hermes riguardano soprattutto l’interfaccia Desktop.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "recent material compared against production and previous slots",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [
+    "llamacpp-b13043-schema-properties-tool-33927",
+    "llamacpp-b13042-cuda-windows-moe-expert-pinning-33612"
+  ],
+  "candidates": []
+}
