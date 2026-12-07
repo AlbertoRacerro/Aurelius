@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T15:35:00Z",
-  "last_success_at": "2026-12-07T15:35:00Z",
+  "last_attempt_at": "2026-12-07T16:35:00Z",
+  "last_success_at": "2026-12-07T16:35:00Z",
   "new_ids": [
-    "strata-qwen4-loop4hc-cuda-8347-50b4006c2"
+    "llamacpp-qwen4-ple-hot-rows-ram-cache-pr33976"
   ],
   "items": [
+    {
+      "id": "llamacpp-qwen4-ple-hot-rows-ram-cache-pr33976",
+      "title": "llama.cpp prova una piccola cache RAM per la tabella n-gram di Qwen4",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #33976 conserva in 36 MiB di RAM le righe n-gram quantizzate di uso frequente. L’autore riporta 13,2→17,4 tok/s in lettura e 20,5→23,5 in generazione con Qwen4 UD-Q3_K_XL su RTX 4070 Laptop 8 GB e 32 GB RAM, con 64 token greedy identici.",
+      "why": "Filone A: riduce accessi ripetuti alla tabella n-gram mappata su disco senza caricarla interamente in RAM o spostarla in VRAM.",
+      "limits": "Un solo prompt breve, contesto configurato a 4k, Windows nativo, PLE IQ4_NL. PR aperta: nessuna prova su WSL2, contesti 30–60k o altri tipi di quantizzazione PLE.",
+      "test": "Con gli stessi pesi, misurare cache attiva/spenta su prompt 30–60k: tempo al primo token, generazione, RAM e parità degli output.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #33976: patch e confronto dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33976",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-07T16:35:00Z"
+    },
     {
       "id": "strata-qwen4-loop4hc-cuda-8347-50b4006c2",
       "title": "Loop4-HC su Qwen4: primo riscontro CUDA per il port Strata",
@@ -508,30 +527,6 @@
         }
       ],
       "observed_at": "2026-12-06T16:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13024-pipelined-moe-cache-33698",
-      "title": "llama.cpp b13024 sovrappone lettura SSD e caricamento GPU degli esperti MoE",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "Gli autori misurano il prefill di 432 token in circa 20,5 s contro 32,3 s con Qwen3.8-Flash-Next IQ4_NL, SSD QLC e RTX PRO 6000, limite RAM del processo a 24 GiB e cache da 8.000 MiB. La generazione resta quasi invariata: circa 2,5 tok/s.",
-      "why": "Filoni A e B: se gli esperti non entrano in RAM, il tempo per iniziare la risposta può scendere senza aumentare la velocità di generazione. È una modifica del motore, non del checkpoint.",
-      "limits": "Pre-release, singolo test degli autori e prompt breve. Nessuna prova del guadagno su Qwen4 35B, WSL2 o con pesi residenti in RAM. La configurazione provata non è un obiettivo di velocità per un portatile.",
-      "test": "A parità di pesi, cache e limiti di RAM, confrontare avvio a freddo e a caldo misurando tempo al primo token, letture SSD e velocità di generazione.",
-      "sources": [
-        {
-          "title": "llama.cpp b13024, note ufficiali della pre-release",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #33698: metodo di lettura e risultati prima/dopo",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33698",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T15:35:00Z"
     }
   ]
 }
