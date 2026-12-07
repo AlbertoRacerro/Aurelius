@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-ista-r9700-mtp-pr8499",
+      "title": "Qwen4 ISTA su Radeon: MTP accelera la generazione ma rallenta la lettura",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "In un test comunitario su Radeon R9700 32 GB, Qwen4 IQ2_S passa da 85,9 a 128,9 tok/s di generazione breve con MTP e tutti gli esperti residenti. Con cache di 1.024 esperti passa da 67 a 90 tok/s; in quest'ultimo caso la lettura del prompt rallenta del 27–30%.",
+      "why": "Filoni A/B: MTP può dare più token al secondo senza ridurre il tempo del compito. La cache fa spazio in VRAM ma non elimina i pesi residenti in RAM.",
+      "limits": "Una scheda AMD, build Strata 0.1.75.2 con patch, prompt fino a 32k. Con cache ridotta non è dimostrata l'identità delle risposte. Nessuna misura CUDA/WSL2 o del vantaggio a parità di compito completo.",
+      "test": "Con lo stesso modello e gli stessi prompt, confrontare MTP on/off su 30k e 60k: tempo al primo token, tempo totale e memoria; verificare anche la correttezza degli output.",
+      "sources": [
+        {
+          "title": "PR #8499: benchmark diretto e configurazioni ROCm",
+          "url": "https://github.com/Niko1221/Strata/pull/8499",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
