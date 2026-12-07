@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "ista-daslab-qwen4-gsq-rco-agentic-benchmarks-59927ab",
+      "title": "ISTA pubblica i GGUF Qwen4 e il confronto sui benchmark di coding agentico",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Gli autori riportano Terminal-Bench 2.1 / DeepSWE: BF16 61,8 / 62,8; IQ2_S 57,3 / 57,5; IQ3_XXS 62,9 / 63,7. Tutti a xhigh con tabella n-gram BF16. I file GGUF sono disponibili.",
+      "why": "Filone B: a differenza dei risultati generici annunciati prima, qui gli autori misurano il coding agentico. IQ2_S perde 4–5 punti; IQ3_XXS è vicina alla base, non dimostrata superiore.",
+      "limits": "Una seed (89 e 113 task), xhigh, n-gram BF16. 11,88/14,03 GB sono pesi GPU in llama.cpp, senza cache e buffer. Nessuna prova del fit su 12 GB / 32 GB né confronto con n-gram Q8_0.",
+      "test": "Replicare a parità di harness e budget, misurando riuscita, tempo end-to-end e picco RAM/VRAM, prima di scegliere il taglio.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/blob/59927ab1c064e8e822557d052bc92023ec7e26c3/README.md",
+          "kind": "primary",
+          "title": "ISTA DASLab: risultati a revisione 59927ab"
+        },
+        {
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/tree/59927ab1c064e8e822557d052bc92023ec7e26c3",
+          "kind": "primary",
+          "title": "Hugging Face: file GGUF pubblicati"
+        }
+      ]
+    }
+  ]
+}
