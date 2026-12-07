@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T15:25:00Z",
+  "started_at": "2026-12-07T15:24:30.071705Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di runtime, agenti e ricerca; verificata misura CUDA su un port sperimentale di un adattatore ricorrente. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 56 prior slots",
+    "runtime revision, memory and benchmark conditions checked upstream",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-loop4hc-cuda-8347-50b4006c2",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "Loop4-HC su Qwen4: primo riscontro CUDA per il port Strata",
+      "summary": "Su RTX 5090 Laptop 24 GB, un tester riporta 33/33 controlli di parità dei kernel per il fork Strata 50b4006c2 e Loop4-HC v3. A 205k, generazione a 19 tok/s con tre passaggi uniformi e 15,8 con prefill a un passaggio. Picco VRAM 23,5 GB.",
+      "why": "Conferma la fattibilità del port su CUDA, non un guadagno di ragionamento. Il costo dei passaggi e il picco di memoria vanno misurati separatamente.",
+      "limits": "Un test sintetico per contesto, due percorsi di avvio diversi, Balanced con PLE Q8_0, nessuna misura scientifica o su 12 GB. Non è un rilascio upstream.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/issues/8347#issuecomment-7482968331",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/aiordanescu/Strata/commit/50b4006c2",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
