@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13043-schema-properties-tool-33927",
+      "title": "llama.cpp b13043 corregge chiamate ai tool senza argomenti",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Gli schemi con properties e oneOf o anyOf alla radice potevano perdere i campi nel parser usato da Qwen4 e Qwen3-Coder. La correzione mantiene properties; l’autore riporta 64 test e 206 asserzioni, senza errori.",
+      "why": "Filoni A e B: una chiamata vuota può dipendere dal parser, non dal modello. Vale la pena riprovare con lo stesso checkpoint prima di attribuire il problema al tool use.",
+      "limits": "Il test riguarda la costruzione dello schema, non la scelta del tool o il rispetto integrale delle alternative. La correzione dà precedenza a properties, non sostituisce la convalida degli argomenti.",
+      "test": "A parità di modello e template, provare uno schema con proprietà esplicite e uno con alternative; verificare presenza e validità degli argomenti.",
+      "sources": [
+        {
+          "title": "llama.cpp b13043",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13043",
+          "kind": "primary"
+        },
+        {
+          "title": "PR 33927: correzione dello schema JSON e test",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33927",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
