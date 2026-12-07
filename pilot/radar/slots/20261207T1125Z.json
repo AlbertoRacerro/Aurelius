@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T11:25:00Z",
+  "started_at": "2026-12-07T11:27:35.085489Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp e ricerca. Verificata una segnalazione tecnica upstream sul contesto locale. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 52 prior slots",
+    "configuration and symptom checked on upstream issue",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "hermes-local-probe-context-fallback-165237",
+      "event_date": "2026-12-07",
+      "category": "agents",
+      "title": "Hermes: timeout del server locale può anticipare la compressione",
+      "summary": "In WSL2 con NInfer, un utente segnala che un mancato rilevamento iniziale e l'assenza di una misura in cache fanno ripiegare Hermes su 131.072 token per l'alias generico qwen. Con soglia 0,8 il compattamento parte intorno a 105k anche quando il server ne offre 512k.",
+      "why": "Nei confronti tra motori locali conviene separare il limite del server dalla finestra che l’agente ha effettivamente rilevato.",
+      "limits": "Issue upstream, ambiente Hermes 4ea8d23cc9 e una configurazione riportata, non frequenza misurata o fix rilasciato.",
+      "sources": [
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/issues/165237",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
