@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T16:25:00Z",
+  "started_at": "2026-12-07T16:26:54.627648Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp e ricerca; verificata PR con controllo cache attiva/spenta. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 57 prior slots",
+    "configuration, A/B and unchanged status checked upstream",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-qwen4-ple-hot-rows-ram-cache-pr33976",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "llama.cpp prova una piccola cache RAM per la tabella n-gram di Qwen4",
+      "summary": "La PR #33976 conserva in 36 MiB di RAM le righe n-gram quantizzate di uso frequente. L’autore riporta 13,2→17,4 tok/s in lettura e 20,5→23,5 in generazione con Qwen4 UD-Q3_K_XL su RTX 4070 Laptop 8 GB e 32 GB RAM, con 64 token greedy identici.",
+      "why": "Riduce accessi ripetuti alla tabella mappata su disco senza caricarla tutta in RAM o spostarla in VRAM.",
+      "limits": "Un solo prompt breve, contesto configurato a 4k, Windows nativo, PLE IQ4_NL. PR aperta: nessuna prova su WSL2, contesti 30–60k o altri tipi di quantizzazione PLE.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33976",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
