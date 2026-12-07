@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T18:35:00Z",
-  "last_success_at": "2026-12-07T18:35:00Z",
+  "last_attempt_at": "2026-12-07T19:35:00Z",
+  "last_success_at": "2026-12-07T19:35:00Z",
   "new_ids": [
-    "google-commitment-tuning-garl-arxiv-2604-25907v3"
+    "llamacpp-b13047-cuda-fp8-lightning-indexer-33913"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13047-cuda-fp8-lightning-indexer-33913",
+      "title": "llama.cpp estende a CUDA le chiavi FP8 dell’indicizzatore di attenzione",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13047 abilita chiavi F8_E4M3 per l’operatore Lightning Indexer su CUDA. La patch aggiunge il tipo alle varianti dei kernel e riutilizza la dequantizzazione già presente.",
+      "why": "Filone A: estende a NVIDIA il supporto per un componente dell’attenzione sparsa. Non equivale a usare FP8 per tutta la cache KV.",
+      "limits": "La PR non fornisce misure di memoria, qualità o latenza end-to-end su Qwen4; nessuna prova di un guadagno su laptop o WSL2.",
+      "test": "Verificare il tipo scelto dal runtime, poi confrontare memoria, latenza e accuratezza su prompt lunghi con la stessa revisione e lo stesso modello.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13047",
+          "kind": "primary",
+          "title": "llama.cpp: release b13047"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33913",
+          "kind": "primary",
+          "title": "PR #33913: supporto CUDA"
+        }
+      ],
+      "observed_at": "2026-12-07T19:35:00Z"
+    },
     {
       "id": "google-commitment-tuning-garl-arxiv-2604-25907v3",
       "title": "Google presenta un metodo per allenare il ragionamento senza annotare i passaggi",
@@ -518,25 +542,6 @@
         }
       ],
       "observed_at": "2026-12-06T19:35:00Z"
-    },
-    {
-      "id": "xylolabs-qwen4-vram-q8e-presets-20261205",
-      "title": "Xylolabs separa la precisione della tabella PLE da quella dei pesi di Qwen4",
-      "event_date": "2026-12-05",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Il GGUF 12GB-VRAM-Q8E pesa 32,10 GB, di cui 21,76 GB per la tabella PLE Q8_0 da collocare in RAM. La scheda dichiara il 77,96% di concordanza top-1 con BF16 sul set non usato per la calibrazione; il Q4_K_M Xylolabs arriva al 91,85%.",
-      "why": "Filoni A e B: una tabella in RAM a maggiore precisione può liberare VRAM, ma non compensa automaticamente la perdita dovuta alla compressione del resto. È quantizzazione e collocazione, non fine-tune.",
-      "limits": "La dimensione di un file non è il picco di RAM/VRAM. Top-1 è accordo sul prossimo token, non percentuale di problemi risolti. La raccomandazione 32K della scheda non dimostra prestazioni o affidabilità su WSL2.",
-      "test": "Confrontare le due precisioni della tabella con lo stesso corpo del modello. Misurare RAM/VRAM, latenza e correttezza degli strumenti a 30K/60K; poi isolare l'effetto della quantizzazione del corpo.",
-      "sources": [
-        {
-          "title": "Xylolabs, scheda dei preset GGUF e benchmark dichiarati",
-          "url": "https://huggingface.co/Xylolabs/Qwen4-35B-A3B-GGUF",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T18:35:00Z"
     }
   ]
 }
