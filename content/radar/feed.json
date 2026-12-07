@@ -1,12 +1,108 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-06T23:35:00Z",
-  "last_success_at": "2026-12-06T23:35:00Z",
+  "last_attempt_at": "2026-12-07T03:35:00Z",
+  "last_success_at": "2026-12-07T03:35:00Z",
   "new_ids": [
-    "llamacpp-b13036-qwen4exp-cuda-fusion-33707"
+    "llamacpp-b13042-cuda-windows-moe-expert-pinning-33612"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13042-cuda-windows-moe-expert-pinning-33612",
+      "title": "llama.cpp b13042 accelera i trasferimenti degli esperti MoE su Windows",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Con cache MoE e -lm auto, la pre-release blocca in RAM le pagine mmap degli esperti senza copiarle, per trasferirle più in fretta alla GPU. Il tetto è metà RAM meno 4 GiB (12 GiB su 32 GiB). L’autore riporta circa +40% in decode per Qwen3.8-Flash-Next su RTX 5090.",
+      "why": "Filoni A e B: può ridurre la penalità quando un esperto serve alla GPU ma è in RAM. Non rende residenti in VRAM più pesi.",
+      "limits": "Solo CUDA su Windows nativo nel codice integrato; niente Linux/WSL2 in questa PR. Singola misura dell’autore, senza dettagli sufficienti su quantizzazione, contesto e tasso di cache hit.",
+      "test": "Su Windows nativo confrontare stesso GGUF, cache e contesto prima/dopo; misurare decode, RAM non liberabile e, se disponibile, tasso di cache hit.",
+      "sources": [
+        {
+          "title": "llama.cpp b13042",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13042",
+          "kind": "primary"
+        },
+        {
+          "title": "PR 33612: memoria bloccata e misura su RTX 5090",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33612",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-07T03:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13037-cuda-qwen4-ple-im2col-33791",
+      "title": "llama.cpp b13037 velocizza il prefill di Qwen4 nel test su RTX 5090",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "llama.cpp raggruppa più posizioni nello stesso blocco CUDA per convoluzioni piccole. Su RTX 5090 l’autore riporta 12.297→12.847 tok/s (+4,5%) a 32.768 token di prefill, con Qwen4-35B-A3B UD-Q4_K_M e perplexity invariata. Il solo im2col PLE passa da 7,9 a 0,39 ms per microbatch da 2.048 token.",
+      "why": "Filoni A e B: impatto sulla lettura del contesto, non sui pesi o sul ragionamento. Il miglioramento del kernel è molto più grande di quello del prefill complessivo.",
+      "limits": "Misura degli autori su una GPU e quantizzazione; nessun risultato sulla RTX 5070 Ti, in offload o sulla generazione token per token.",
+      "test": "A parità di GGUF, batch e offload, confrontare prefill, latenza al primo token e generazione con contesti brevi e da 32k.",
+      "sources": [
+        {
+          "title": "llama.cpp b13037",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13037",
+          "kind": "primary"
+        },
+        {
+          "title": "PR 33791: modifica CUDA e benchmark su RTX 5090",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33791",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-07T02:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13041-server-mm-template-marker-33933",
+      "title": "llama.cpp b13041 corregge gli allegati immagine con alcuni template Jinja",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Il server ritrova il segnaposto multimediale anche se operazioni come replace o join rimuovono l’annotazione interna del template. La PR aggiunge quattro casi di regressione su richiesta multimodale e conteggio dei token.",
+      "why": "Filone A: chi usa template custom con modelli vision locali può distinguere un problema di formattazione della richiesta da una capacità mancante del modello.",
+      "limits": "Pre-release, nessuna misura di velocità o qualità visiva. Verificati patch e casi aggiunti, non eseguiti localmente. Serve un modello multimodale supportato.",
+      "test": "Con lo stesso modello vision e lo stesso allegato, confrontare template stock e template che riscrive il testo su b13041 e sulla build precedente.",
+      "sources": [
+        {
+          "title": "llama.cpp b13041",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13041",
+          "kind": "primary"
+        },
+        {
+          "title": "PR 33933: correzione e casi di regressione multimodali",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33933",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-07T01:35:00Z"
+    },
+    {
+      "id": "llamacpp-anthropic-named-tool-33931",
+      "title": "llama.cpp preserva il nome del tool richiesto via API Anthropic",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #33931 modifica la conversione per il server compatibile: una richiesta che nomina un tool viene tradotta in scelta di quella funzione, non più in un generico obbligo di usarne una. La scelta «any» resta generica.",
+      "why": "Filoni A e B: se un harness ha già scelto un tool, può trasmettere il vincolo al runtime anziché lasciargli scegliere fra più alternative.",
+      "limits": "Modifica di compatibilità API, non migliora la selezione semantica dei tool o la correttezza degli argomenti. Verificata la patch upstream, non eseguito il server; nessun benchmark o requisito hardware nuovo dichiarato.",
+      "test": "Con due strumenti di prova innocui, verificare che una richiesta per nome esegua solo quello richiesto e che la scelta «any» conservi il comportamento precedente.",
+      "sources": [
+        {
+          "title": "PR 33931: scelta esplicita di un tool nella conversione Anthropic",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33931",
+          "kind": "primary"
+        },
+        {
+          "title": "Commit integrato nel server llama.cpp",
+          "url": "https://github.com/ggml-org/llama.cpp/commit/0c602eb629d974b6aa6642bb83a98a49a2a172c3",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-07T00:35:00Z"
+    },
     {
       "id": "llamacpp-b13036-qwen4exp-cuda-fusion-33707",
       "title": "llama.cpp b13036 riduce i lanci GPU di Qwen4 sperimentale",
@@ -438,92 +534,6 @@
         {
           "title": "Vercel: disponibilità dal 3 dicembre",
           "url": "https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "pi-v180-stateless-mcp-local-models",
-      "title": "Pi 1.8.0: selezione dei modelli locali e connessioni agli strumenti",
-      "event_date": "2026-12-03",
-      "observed_at": "2026-12-04T02:32:56.868Z",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La versione pubblicata di Pi può elencare modelli llama.cpp non ancora caricati, se il router supporta il caricamento automatico. Supporta inoltre la revisione senza stato del Model Context Protocol (MCP), il protocollo di collegamento agli strumenti, e permette alle estensioni di contabilizzare il consumo dei sottoagenti.",
-      "why": "Utile per chi alterna modelli locali o usa estensioni con sottoagenti. Nessun vantaggio diretto sulla qualità del modello o sulla velocità di generazione.",
-      "limits": "Cambia il modo in cui le estensioni avviano Git Bash su Windows e cambia il nome di una configurazione OpenRouter per immagini. Nessuna misura indipendente di affidabilità.",
-      "test": "Aggiornare in ambiente isolato, verificare selezione di un modello non caricato, connessione MCP e conteggio dei token di un sottoagente. Su Windows controllare anche le estensioni shell.",
-      "sources": [
-        {
-          "title": "Pi 1.8.0: note della versione",
-          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "allenai-molmoweb2-weights-20261202",
-      "title": "MolmoWeb 2: agenti aperti per navigare sul web, da 4 a 27 miliardi di parametri",
-      "event_date": "2026-12-02",
-      "observed_at": "2026-12-03T13:39:00Z",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Ai2 rende disponibili pesi, dati e codice di addestramento per agenti che navigano tramite schermate e controlli dei siti. Nei test degli autori il modello 4B completa il 60,3% dei compiti Online-Mind2Web; il 27B raggiunge il 75,3% e completa perfettamente il 46% dei compiti complessi Odysseys.",
-      "why": "Utile per automatizzare siti privi di interfacce programmabili e studiare agenti visuali locali. Non sostituisce le integrazioni dirette quando queste sono più affidabili.",
-      "limits": "Risultati degli autori, non replica indipendente. Il 27B richiede molta memoria; compatibilità e velocità delle versioni quantizzate non dimostrate. I siti cambiano e il successo non garantisce sicurezza.",
-      "test": "Provare il 4B su 20 compiti di navigazione in sola lettura, misurando successo, azioni errate, memoria e latenza. Confrontare con un agente basato su strumenti strutturati.",
-      "sources": [
-        {
-          "title": "Ai2: annuncio, risultati e collegamenti a pesi e codice",
-          "url": "https://huggingface.co/blog/allenai/molmoweb2",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "llamacpp-b12938-ergo-gguf-support",
-      "title": "llama.cpp b12938: supporto GGUF per Amazon Ergo 1,1T",
-      "event_date": "2026-12-02",
-      "observed_at": "2026-12-03T08:38:01Z",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La build b12938 integra il supporto Ergo. La PR #33485 documenta conversione MXFP4 in GGUF da 622 GB, esecuzione su otto RTX PRO 6000 e decode di 23,3 tok/s nel test tg128; gli autori riportano confronto dei logits su una porzione del modello.",
-      "why": "Nuovo backend locale per un modello open-weight già annunciato: utile per valutare infrastrutture multi-GPU e portabilità, non per inferenza su laptop.",
-      "limits": "Test degli autori, non indipendente. Il file da 622 GB esclude il caricamento integrale su macchine da 32 GB RAM e 12 GB VRAM. Nessuna prova di qualità generale o tool use affidabile.",
-      "test": "Su hardware con memoria sufficiente confrontare GGUF e riferimento PyTorch, misurare perplexity, pp512, pp4096 e tg128; verificare separazione reasoning/content e chiamate tool con schema.",
-      "sources": [
-        {
-          "title": "PR #33485: conversione e test",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33485",
-          "kind": "primary"
-        },
-        {
-          "title": "Release b12938",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12938",
-          "kind": "primary"
-        }
-      ]
-    },
-    {
-      "id": "openclaw-v2026121-code-mode-reliability",
-      "title": "OpenClaw 2026.12.1: richieste utente più affidabili in Code Mode",
-      "event_date": "2026-12-02",
-      "observed_at": "2026-12-03T08:38:01Z",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La release corregge le domande ask_user annullate alla chiusura del turno dopo la breve finestra di attesa della cella. Espone operazioni e scadenze pendenti del bridge Code Mode nelle diagnostiche del watchdog e ripristina gli argomenti obbligatori negli hint compatti.",
-      "why": "Delta operativo per chi usa un harness in cui un passo può dover aspettare l'utente: aiuta a distinguere una richiesta ancora pendente da una cella davvero bloccata.",
-      "limits": "Modifiche riportate dal progetto. Nessuna misura indipendente della riduzione degli stalli o dei token; non è un aggiornamento del modello.",
-      "test": "Confrontare con la release precedente: lasciare attendere una domanda oltre la finestra breve e verificare che resti rispondibile; ripetere con uno schema strumento largo e controllare che tutti i campi obbligatori restino visibili.",
-      "sources": [
-        {
-          "title": "Tag ufficiale v2026.12.1",
-          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.1",
-          "kind": "primary"
-        },
-        {
-          "title": "Note ufficiali: Code Mode and tool ergonomics",
-          "url": "https://docs.openclaw.ai/releases/2026.12.1",
           "kind": "primary"
         }
       ]
