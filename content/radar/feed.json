@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T08:35:00Z",
-  "last_success_at": "2026-12-07T08:35:00Z",
+  "last_attempt_at": "2026-12-07T09:35:00Z",
+  "last_success_at": "2026-12-07T09:35:00Z",
   "new_ids": [
-    "ista-daslab-qwen4-gsq-rco-agentic-benchmarks-59927ab"
+    "strata-qwen4-oculink-12gb-32gb-prefill-8393"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-oculink-12gb-32gb-prefill-8393",
+      "title": "Qwen4 su 12 GB: test Strata riduce l'attesa iniziale a 60k",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Con Qwen4-35B-A3B UD-Q4_K_XL, Strata 0.2.27 e RTX 5070 12 GB via OCuLink su Windows con 32 GB di RAM, un utente misura il primo token a 60k in 23,4 s con prefill automatico contro 40,1 s a chunk 4096. Decodifica mediana di circa 87 tok/s nella configurazione di base.",
+      "why": "Filoni A/B: riduce l’attesa per prompt lunghi senza cambiare modello. A finestra 131k l’autore riporta 10,6 GB di VRAM occupata e 1,8–3,5 GB di RAM libera.",
+      "limits": "Una macchina, due ripetizioni per braccio, Windows nativo e GPU via OCuLink; non WSL2. KV int8, senza MTP. Non valuta correttezza scientifica o selezione dei tool.",
+      "test": "Replicare a 30k/60k con stessi pesi e prompt; confrontare latenza iniziale, velocità di generazione e picchi RAM/VRAM.",
+      "sources": [
+        {
+          "title": "Test diretto di Amost su Strata, issue #8393",
+          "url": "https://github.com/Niko1221/Strata/issues/8393",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-07T09:35:00Z"
+    },
     {
       "id": "ista-daslab-qwen4-gsq-rco-agentic-benchmarks-59927ab",
       "title": "ISTA pubblica i GGUF Qwen4 e il confronto sui benchmark di coding agentico",
@@ -513,30 +532,6 @@
         }
       ],
       "observed_at": "2026-12-06T09:35:00Z"
-    },
-    {
-      "id": "harness-leaderboard-qwen4-fp8-0115",
-      "title": "Qwen4 35B FP8 su 20 harness: Hermes a 58,3",
-      "event_date": "2026-12-05",
-      "category": "agents",
-      "evidence": "independent",
-      "summary": "Harness Leaderboard v0.1.15 confronta gli stessi pesi ufficiali e lo stesso effort high su Terminal-Bench 2.1 e DeepSWE 1.1: 198 task, tre tentativi per task e harness. Macro-media: Claude Code 62,1, OpenHands SDK 62,0, Hermes 58,3 e Codex 56,9.",
-      "why": "Aiuta a scegliere quali harness confrontare prima di cambiare o addestrare il modello. Con lo stesso Qwen non tutti ottengono lo stesso risultato.",
-      "limits": "Test su endpoint con RTX PRO 6000 e SGLang, non GGUF sul portatile. Differenze piccole non dimostrano un vantaggio statisticamente significativo.",
-      "test": "Nel replay JarvisOS tenere fissi checkpoint, quantizzazione, effort e budget; registrare patch valida, chiamate e tempo.",
-      "sources": [
-        {
-          "title": "Harness Leaderboard v0.1.15, risultati e impostazioni",
-          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/CHANGELOG.md#v0115-2026-12-05",
-          "kind": "independent"
-        },
-        {
-          "title": "Harness Leaderboard, metodo",
-          "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard/blob/main/README.md",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-06T08:35:00Z"
     }
   ]
 }
