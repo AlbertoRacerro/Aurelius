@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13041-server-mm-template-marker-33933",
+      "title": "llama.cpp b13041 corregge gli allegati immagine con alcuni template Jinja",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Il server ritrova il segnaposto multimediale anche se operazioni come replace o join rimuovono l’annotazione interna del template. La PR aggiunge quattro casi di regressione su richiesta multimodale e conteggio dei token.",
+      "why": "Filone A: chi usa template custom con modelli vision locali può distinguere un problema di formattazione della richiesta da una capacità mancante del modello.",
+      "limits": "Pre-release, nessuna misura di velocità o qualità visiva. Verificati patch e casi aggiunti, non eseguiti localmente. Serve un modello multimodale supportato.",
+      "test": "Con lo stesso modello vision e lo stesso allegato, confrontare template stock e template che riscrive il testo su b13041 e sulla build precedente.",
+      "sources": [
+        {
+          "title": "llama.cpp b13041",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13041",
+          "kind": "primary"
+        },
+        {
+          "title": "PR 33933: correzione e casi di regressione multimodali",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33933",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
