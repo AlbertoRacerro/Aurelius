@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T10:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-gsq-rco-int8-prefill-pr8473",
+      "title": "Strata prova il prefill int8 dei GGUF ISTA a precisione mista",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In una PR in bozza, l’autore misura Qwen4 GSQ-RCO IQ3_XXS su RTX 3090 Windows: da 2.156 a 2.326 tok/s in lettura a 379k (+8%), da 3.236 a 3.310 a 22k, con il percorso fuso spento e i tipi IQ2 aggiunti separatamente.",
+      "why": "Filoni A/B: la compatibilità con un GGUF misto dipende dai tipi di tensore supportati dall’engine; questa patch accelera il percorso int8 non fuso.",
+      "limits": "Patch sperimentale, dipendenza #8211 per caricare IQ3_XXS; misure dell’autore, non un rilascio o un test su 12 GB/WSL2. Il confronto non misura il tempo end-to-end.",
+      "test": "Attendere supporto upstream; confrontare caricamento, lettura 30/60k e picchi RAM/VRAM sulla stessa revisione e con le stesse impostazioni.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8473",
+          "kind": "primary",
+          "title": "Strata PR #8473: kernel prefill int8"
+        },
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8211",
+          "kind": "primary",
+          "title": "Strata PR #8211: tipi IQ2 e percorso CUDA"
+        }
+      ]
+    }
+  ]
+}
