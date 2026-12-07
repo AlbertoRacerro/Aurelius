@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T12:25:00Z",
+  "started_at": "2026-12-07T12:30:08.542491Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp e Strata; verificato il confronto sperimentale diretto tra MTP acceso e spento. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 53 prior slots",
+    "configuration, tradeoff and limits checked on primary benchmark",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-ista-r9700-mtp-pr8499",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "title": "Qwen4 ISTA su Radeon: MTP accelera la generazione ma rallenta la lettura",
+      "summary": "In un test comunitario su Radeon R9700 32 GB, Qwen4 IQ2_S passa da 85,9 a 128,9 tok/s di generazione breve con MTP e tutti gli esperti residenti. Con cache di 1.024 esperti passa da 67 a 90 tok/s; in quest'ultimo caso la lettura del prompt rallenta del 27–30%.",
+      "why": "La cache riduce la VRAM usata dal motore, ma gli esperti restano anche in RAM; per sessioni lunghe contano tanto la lettura quanto la generazione.",
+      "limits": "Una scheda AMD, build Strata 0.1.75.2 con patch, prompt fino a 32k. Con cache ridotta non è dimostrata l'identità delle risposte. Nessuna misura CUDA/WSL2 o del vantaggio a parità di compito completo.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8499",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
