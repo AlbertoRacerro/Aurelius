@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "small-tool-agents-corrupted-results-arxiv-2612-04866",
+      "title": "Agenti piccoli: riconoscere un risultato errato non basta a scartarlo",
+      "event_date": "2026-12-03",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "In un preprint su quattro modelli fino a 8B, tre famiglie di compiti e 6.073 casi aggregati, 11 delle 12 combinazioni superano la soglia preregistrata del 10% per l’uso di un output già riconosciuto come alterato. Il divario è più evidente sulle tabelle; non emerge allo stesso modo nell’aritmetica.",
+      "why": "Filone A: un avviso nel testo non dimostra che l’agente abbia escluso il dato dal passo successivo. Occorre verificare l’azione effettiva oltre al giudizio dichiarato.",
+      "limits": "Preprint degli autori, non replica indipendente. Risultati su tabelle, SQL e aritmetica; non misurano il comportamento di solver scientifici o di Qwen4/Inkling.",
+      "test": "In prove sintetiche, presentare anche un valore scaduto o dimensionalmente incoerente. Misurare separatamente il riconoscimento del problema e la rinuncia a usare l’output.",
+      "sources": [
+        {
+          "title": "Gao e Yuan, arXiv:2612.04866v1",
+          "url": "https://arxiv.org/abs/2612.04866v1",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
