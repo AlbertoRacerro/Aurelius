@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T18:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "google-commitment-tuning-garl-arxiv-2604-25907v3",
+      "title": "Google presenta un metodo per allenare il ragionamento senza annotare i passaggi",
+      "event_date": "2026-12-04",
+      "category": "science",
+      "evidence": "author-claim",
+      "summary": "Il metodo GARL usa coppie domanda-risposta e amplifica il segnale dei casi che il modello fatica a risolvere. Gli autori riportano avvio riuscito su FinQA, HotPotQA e MuSiQue per configurazioni Qwen 3 e Gemma 4 laddove la baseline GRPO a freddo rimane a zero.",
+      "why": "Filone A: utile da valutare quando si dispone di risultati verificabili, ma annotare tutti i passaggi del ragionamento è oneroso.",
+      "limits": "Presentazione del 4 dicembre; preprint v3 del 30 ottobre, risultati degli autori. Solo QA testuale: nessuna prova su Qwen4, selezione di strumenti o simulazioni. Il risultato finale non valida il procedimento.",
+      "test": "Confrontare con addestramento standard su casi separati; controllare sia risultato sia metodo, inclusa astensione quando i dati non bastano.",
+      "sources": [
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "kind": "primary",
+          "title": "Google Research: presentazione del 4 dicembre"
+        },
+        {
+          "url": "https://arxiv.org/abs/2604.25907v3",
+          "kind": "primary",
+          "title": "Lin e Ie: preprint v3, 30 ottobre"
+        }
+      ]
+    }
+  ]
+}
