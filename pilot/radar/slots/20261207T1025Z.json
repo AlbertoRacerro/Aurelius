@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T10:25:00Z",
+  "started_at": "2026-12-07T10:29:11.173199Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp e Strata; novità verificata in una PR upstream. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 51 prior slots",
+    "benchmark and dependency checked on upstream PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-gsq-rco-int8-prefill-pr8473",
+      "event_date": "2026-12-06",
+      "category": "inference",
+      "title": "Strata prova il prefill int8 dei GGUF ISTA a precisione mista",
+      "summary": "In una PR in bozza, l’autore misura Qwen4 GSQ-RCO IQ3_XXS su RTX 3090 Windows: da 2.156 a 2.326 tok/s in lettura a 379k (+8%), da 3.236 a 3.310 a 22k, con il percorso fuso spento e i tipi IQ2 aggiunti separatamente.",
+      "why": "Compatibilità del runtime distinta dalla qualità della quantizzazione: il formato GGUF da solo non garantisce che l’engine carichi tutti i tipi di tensore.",
+      "limits": "Patch sperimentale, dipendenza #8211 per caricare IQ3_XXS; misure dell’autore, non un rilascio o un test su 12 GB/WSL2. Il confronto non misura il tempo end-to-end.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8473",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8211",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
