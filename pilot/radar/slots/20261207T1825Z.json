@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T18:25:00Z",
+  "started_at": "2026-12-07T18:25:05.687048Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp e ricerca. La notizia è la presentazione del 4 dicembre, ripresa pubblicamente il 7, non un nuovo preprint. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 59 prior slots",
+    "paper revision and benchmarks checked against primary sources",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "google-commitment-tuning-garl-arxiv-2604-25907v3",
+      "event_date": "2026-12-04",
+      "category": "science",
+      "title": "Google presenta un metodo per allenare il ragionamento senza annotare i passaggi",
+      "summary": "Il metodo GARL usa coppie domanda-risposta e amplifica il segnale dei casi che il modello fatica a risolvere. Gli autori riportano avvio riuscito su FinQA, HotPotQA e MuSiQue per configurazioni Qwen 3 e Gemma 4 laddove la baseline GRPO a freddo rimane a zero.",
+      "why": "Una pista per specializzazione futura quando il risultato è verificabile ma annotare ogni ragionamento sarebbe oneroso.",
+      "limits": "Presentazione del 4 dicembre; preprint v3 del 30 ottobre, risultati degli autori. Solo QA testuale: nessuna prova su Qwen4, selezione di strumenti o simulazioni. Il risultato finale non valida il procedimento.",
+      "sources": [
+        {
+          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
+          "kind": "primary"
+        },
+        {
+          "url": "https://arxiv.org/abs/2604.25907v3",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
