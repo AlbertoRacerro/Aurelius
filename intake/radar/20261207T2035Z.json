@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T20:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13050-sycl-inkling-long-prompt-33657",
+      "title": "llama.cpp corregge un errore di Inkling 2 Mini a contesto lungo su Intel",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13050 suddivide in blocchi un’operazione SYCL che prima poteva superare il limite del contatore. Su Arc Pro B70 l’autore riporta circa 135 tok/s in lettura e 20 in generazione a 40k, dove prima i prompt lunghi non completavano.",
+      "why": "Filone A: rende valutabile Inkling a contesto lungo sul backend Intel senza confondere un errore del runtime con un limite del modello.",
+      "limits": "Misura di un autore su Arc Pro B70, non confronto di qualità, né test su CUDA o WSL2. La soglia dipende dal batch.",
+      "test": "Su Intel Arc, verificare completamento e memoria agli stessi context e batch prima e dopo l’aggiornamento; misurare separatamente prompt e generazione.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13050",
+          "kind": "primary",
+          "title": "llama.cpp: release b13050"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33657",
+          "kind": "primary",
+          "title": "PR #33657: correzione SYCL e misura su Arc"
+        }
+      ]
+    }
+  ]
+}
