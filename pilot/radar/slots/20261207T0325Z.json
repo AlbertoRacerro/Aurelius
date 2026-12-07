@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T03:25:00Z",
+  "started_at": "2026-12-07T03:22:47.122795+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, modelli e memoria; verificati tag, PR, limiti di piattaforma e benchmark riportato. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 44 previous slots",
+    "numbers checked against primary PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13042-cuda-windows-moe-expert-pinning-33612",
+      "event_date": "2026-12-07",
+      "category": "local-inference",
+      "title": "llama.cpp b13042 accelera i trasferimenti degli esperti MoE su Windows",
+      "summary": "Con cache MoE e -lm auto, la pre-release blocca in RAM le pagine mmap degli esperti senza copiarle, per trasferirle più in fretta alla GPU. Il tetto è metà RAM meno 4 GiB (12 GiB su 32 GiB). L’autore riporta circa +40% in decode per Qwen3.8-Flash-Next su RTX 5090.",
+      "why": "Può ridurre la penalità quando un esperto serve alla GPU ma è in RAM. Non rende residenti in VRAM più pesi.",
+      "limits": "Solo CUDA su Windows nativo nel codice integrato; niente Linux/WSL2 in questa PR. Singola misura dell’autore, senza dettagli sufficienti su quantizzazione, contesto e tasso di cache hit.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13042",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33612",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
