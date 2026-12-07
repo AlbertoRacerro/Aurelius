@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T21:35:00Z",
-  "last_success_at": "2026-12-07T21:35:00Z",
+  "last_attempt_at": "2026-12-07T22:35:00Z",
+  "last_success_at": "2026-12-07T22:35:00Z",
   "new_ids": [
-    "llamacpp-b13053-vulkan-mla-split-k-33267"
+    "llamacpp-b13054-vulkan-iq4nl-mmq-31764"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13054-vulkan-iq4nl-mmq-31764",
+      "title": "llama.cpp accelera la lettura dei prompt IQ4_NL su alcune GPU Vulkan",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13054 aggiunge un percorso di moltiplicazione quantizzata per schede con prodotto scalare intero ma senza matrici cooperative. Su RX 6600M, Qwen3.5-9B IQ4_NL legge prompt da 512 token il 18–20% più velocemente in cinque ripetizioni; la generazione non cambia.",
+      "why": "Filone A: può accorciare l’attesa iniziale sulle GPU meno recenti senza cambiare modello o quantizzazione.",
+      "limits": "Una GPU AMD e un modello, misure dell’autore. Le schede con matrici cooperative avevano già un percorso dedicato; nessun risultato Qwen4 o WSL2.",
+      "test": "Sulla stessa GPU Vulkan, confrontare latenza iniziale e decode prima e dopo b13054 con gli stessi pesi IQ4_NL.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13054",
+          "kind": "primary",
+          "title": "llama.cpp: release b13054"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/31764",
+          "kind": "primary",
+          "title": "PR #31764: test, configurazione e risultati"
+        }
+      ],
+      "observed_at": "2026-12-07T22:35:00Z"
+    },
     {
       "id": "llamacpp-b13053-vulkan-mla-split-k-33267",
       "title": "llama.cpp aggiorna Flash Attention e MLA nel backend Vulkan",
@@ -528,25 +552,6 @@
         }
       ],
       "observed_at": "2026-12-06T22:35:00Z"
-    },
-    {
-      "id": "llamacpp-qwen4-fp8-kv-pr33912",
-      "title": "llama.cpp: proposta di cache KV FP8 per Qwen4Exp",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Una PR propone di abilitare la cache dell’attenzione FP8 per Qwen4Exp. La modifica riguarda la memoria del contesto, non la precisione dei pesi del modello.",
-      "why": "Filoni A e B: se confermata, la riduzione della memoria occupata dal contesto può lasciare più VRAM agli esperti senza comprimere ancora il checkpoint.",
-      "limits": "PR aperta. Non ci sono benchmark comparabili della patch su Qwen4-35B: niente misure isolate di risparmio, latenza o qualità. I dati del processo di sviluppo non sono un benchmark.",
-      "test": "Una volta integrata, confrontare con la cache predefinita mantenendo checkpoint, runtime e contesto fissi. Misurare picchi di RAM/VRAM, latenza e precisione su dialoghi a 30K/60K.",
-      "sources": [
-        {
-          "title": "PR #33912: proposta di cache KV FP8 per Qwen4Exp",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33912",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T21:35:00Z"
     }
   ]
 }
