@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T08:32:12.763Z",
+  "generated_at": "2026-12-07T23:00:11.125Z",
   "window": {
     "since": "2026-12-03T01:37:42.000Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-30T08:27:19.000Z"
+      "oldest": "2026-12-01T12:18:28.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -71,7 +71,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2025-04-05T20:07:09.000Z"
+      "oldest": "2025-04-08T09:23:42.000Z"
     },
     {
       "source": "gh:kvcache-ai/ktransformers",
@@ -207,7 +207,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-05T04:42:02.000Z"
+      "oldest": "2026-10-05T15:33:00.000Z"
     },
     {
       "source": "hf-created:Qwen",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-10T05:38:20.000Z"
+      "oldest": "2026-11-10T22:11:32.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -380,13 +380,244 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 464,
+      "records": 470,
       "invalid": 26,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Super-Text2Image-4Step:model-card-or-repo-updated:c8050ccdefc9a3e3e2acd5c7b9c0a6d5627cb113",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Super-Text2Image-4Step",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Super-Text2Image-4Step",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image-4Step",
+      "date": "2026-12-07T21:57:25.000Z",
+      "revision": "c8050ccdefc9a3e3e2acd5c7b9c0a6d5627cb113",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Super-Text2Image:model-card-or-repo-updated:2e48e513de38ea29adf9b58b6b1ac87fa7c0e2a2",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Super-Text2Image",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Super-Text2Image",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image",
+      "date": "2026-12-07T21:57:23.000Z",
+      "revision": "2e48e513de38ea29adf9b58b6b1ac87fa7c0e2a2",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Super-Image2Video-4Step:model-card-or-repo-updated:c4f5f565601602ca9f5a0d43494d416e96e94333",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Super-Image2Video-4Step",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Super-Image2Video-4Step",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video-4Step",
+      "date": "2026-12-07T21:57:22.000Z",
+      "revision": "c4f5f565601602ca9f5a0d43494d416e96e94333",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Super-Image2Video:model-card-or-repo-updated:b313528eaef3bf6dddcdb069062211782dba150e",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Super-Image2Video",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Super-Image2Video",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video",
+      "date": "2026-12-07T21:57:21.000Z",
+      "revision": "b313528eaef3bf6dddcdb069062211782dba150e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Nano-Policy-DROID:model-card-or-repo-updated:c119c87dc4cca33ddb6b904db93c1348d51db31f",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Nano-Policy-DROID",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Nano-Policy-DROID",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Policy-DROID",
+      "date": "2026-12-07T21:57:19.000Z",
+      "revision": "c119c87dc4cca33ddb6b904db93c1348d51db31f",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Edge-Policy-DROID:model-card-or-repo-updated:acdc72b2dec7057255a43b9a9c35f8e1d5bd69ab",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Edge-Policy-DROID",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Edge-Policy-DROID",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Edge-Policy-DROID",
+      "date": "2026-12-07T21:57:18.000Z",
+      "revision": "acdc72b2dec7057255a43b9a9c35f8e1d5bd69ab",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13056",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13056",
+      "title": "b13056",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13056",
+      "date": "2026-12-07T21:54:10.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13054",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13054",
+      "title": "b13054",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13054",
+      "date": "2026-12-07T21:15:55.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13053",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13053",
+      "title": "b13053",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13053",
+      "date": "2026-12-07T20:52:38.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13051",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13051",
+      "title": "b13051",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13051",
+      "date": "2026-12-07T20:10:04.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13050",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13050",
+      "title": "b13050",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13050",
+      "date": "2026-12-07T19:54:18.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13048",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13048",
+      "title": "b13048",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13048",
+      "date": "2026-12-07T19:48:34.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Halos-Safety-Reasoner:model-card-or-repo-updated:5f2669f10539f2b15cf39f10f3ce8d37b59db2ce",
+      "kind": "hf-updated",
+      "id": "nvidia/Halos-Safety-Reasoner",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Halos-Safety-Reasoner",
+      "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+      "date": "2026-12-07T19:47:31.000Z",
+      "revision": "5f2669f10539f2b15cf39f10f3ce8d37b59db2ce",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13047",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13047",
+      "title": "b13047",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13047",
+      "date": "2026-12-07T18:56:06.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:huggingface/transformers:release:v5.27.0",
+      "kind": "github",
+      "id": "huggingface/transformers",
+      "event": "release:v5.27.0",
+      "title": "Release v5.27.0",
+      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.0",
+      "date": "2026-12-07T17:05:26.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "hf-updated:google/magenta-realtime-2:model-card-or-repo-updated:696c73aabc7e667da01503ed99fa93be70a3b97e",
+      "kind": "hf-updated",
+      "id": "google/magenta-realtime-2",
+      "event": "model-card-or-repo-updated",
+      "title": "google/magenta-realtime-2",
+      "url": "https://huggingface.co/google/magenta-realtime-2",
+      "date": "2026-12-07T16:31:55.000Z",
+      "revision": "696c73aabc7e667da01503ed99fa93be70a3b97e",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13046",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13046",
+      "title": "b13046",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13046",
+      "date": "2026-12-07T16:06:43.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:Qwen/Qwen4-35B-A3B:model-card-or-repo-updated:e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+      "kind": "hf-updated",
+      "id": "Qwen/Qwen4-35B-A3B",
+      "event": "model-card-or-repo-updated",
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "date": "2026-12-07T12:22:50.000Z",
+      "revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:Qwen/Qwen4-35B-A3B-FP8:model-card-or-repo-updated:aeea6b313e3ce2b4df043194bcb0aa3a5a25ec9c",
+      "kind": "hf-updated",
+      "id": "Qwen/Qwen4-35B-A3B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "Qwen/Qwen4-35B-A3B-FP8",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "date": "2026-12-07T12:20:51.000Z",
+      "revision": "aeea6b313e3ce2b4df043194bcb0aa3a5a25ec9c",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13045",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13045",
+      "title": "b13045",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13045",
+      "date": "2026-12-07T12:01:28.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13044",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13044",
+      "title": "b13044",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13044",
+      "date": "2026-12-07T10:40:44.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "hf-updated:microsoft/Sico-GUI-9B:model-card-or-repo-updated:8c59be47808e93a8b3eda960c1691d2eb5b00d84",
       "kind": "hf-updated",
@@ -1290,28 +1521,6 @@
       "prerelease": true
     },
     {
-      "key": "hf-updated:Qwen/Qwen4-35B-A3B-FP8:model-card-or-repo-updated:4d35041fcd017a5608bd83bb65388757919d029c",
-      "kind": "hf-updated",
-      "id": "Qwen/Qwen4-35B-A3B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "Qwen/Qwen4-35B-A3B-FP8",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
-      "date": "2026-12-04T04:11:19.000Z",
-      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:Qwen/Qwen4-35B-A3B:model-card-or-repo-updated:849378c8db0d4537b7c6731738147378729d8920",
-      "kind": "hf-updated",
-      "id": "Qwen/Qwen4-35B-A3B",
-      "event": "model-card-or-repo-updated",
-      "title": "Qwen/Qwen4-35B-A3B",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "date": "2026-12-04T04:11:15.000Z",
-      "revision": "849378c8db0d4537b7c6731738147378729d8920",
-      "prerelease": null
-    },
-    {
       "key": "github:ollama/ollama:release:v0.40.21",
       "kind": "github",
       "id": "ollama/ollama",
@@ -1340,6 +1549,17 @@
       "event": "provider-listing",
       "title": "Qwen: Qwen4 35B A3B",
       "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "date": "2026-12-04T02:21:08.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "catalog:qwen/qwen4-35b-a3b:tee:provider-listing",
+      "kind": "catalog",
+      "id": "qwen/qwen4-35b-a3b:tee",
+      "event": "provider-listing",
+      "title": "Qwen: Qwen4 35B A3B (TEE)",
+      "url": "https://openrouter.ai/qwen/qwen4-35b-a3b%3Atee",
       "date": "2026-12-04T02:21:08.000Z",
       "revision": null,
       "prerelease": null
@@ -1704,7 +1924,7 @@
       "title": "Qwen/Qwen4-35B-A3B-FP8",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
       "date": "2026-12-03T02:46:44.000Z",
-      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+      "revision": "aeea6b313e3ce2b4df043194bcb0aa3a5a25ec9c",
       "prerelease": null
     },
     {
@@ -1715,7 +1935,7 @@
       "title": "Qwen/Qwen4-35B-A3B",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "date": "2026-12-03T02:45:46.000Z",
-      "revision": "849378c8db0d4537b7c6731738147378729d8920",
+      "revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
       "prerelease": null
     },
     {
