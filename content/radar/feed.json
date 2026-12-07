@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T19:35:00Z",
-  "last_success_at": "2026-12-07T19:35:00Z",
+  "last_attempt_at": "2026-12-07T20:35:00Z",
+  "last_success_at": "2026-12-07T20:35:00Z",
   "new_ids": [
-    "llamacpp-b13047-cuda-fp8-lightning-indexer-33913"
+    "llamacpp-b13050-sycl-inkling-long-prompt-33657"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13050-sycl-inkling-long-prompt-33657",
+      "title": "llama.cpp corregge un errore di Inkling 2 Mini a contesto lungo su Intel",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13050 suddivide in blocchi un’operazione SYCL che prima poteva superare il limite del contatore. Su Arc Pro B70 l’autore riporta circa 135 tok/s in lettura e 20 in generazione a 40k, dove prima i prompt lunghi non completavano.",
+      "why": "Filone A: rende valutabile Inkling a contesto lungo sul backend Intel senza confondere un errore del runtime con un limite del modello.",
+      "limits": "Misura di un autore su Arc Pro B70, non confronto di qualità, né test su CUDA o WSL2. La soglia dipende dal batch.",
+      "test": "Su Intel Arc, verificare completamento e memoria agli stessi context e batch prima e dopo l’aggiornamento; misurare separatamente prompt e generazione.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13050",
+          "kind": "primary",
+          "title": "llama.cpp: release b13050"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33657",
+          "kind": "primary",
+          "title": "PR #33657: correzione SYCL e misura su Arc"
+        }
+      ],
+      "observed_at": "2026-12-07T20:35:00Z"
+    },
     {
       "id": "llamacpp-b13047-cuda-fp8-lightning-indexer-33913",
       "title": "llama.cpp estende a CUDA le chiavi FP8 dell’indicizzatore di attenzione",
@@ -518,30 +542,6 @@
         }
       ],
       "observed_at": "2026-12-06T20:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13033-cuda-moe-skipped-slots-33618",
-      "title": "llama.cpp b13033 corregge la gestione degli esperti saltati su CUDA",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La pre-release integra una correzione di correttezza nei kernel CUDA che elaborano gli esperti. Nel benchmark degli autori Qwen3.5-35B-A3B Q8_0 su RTX PRO 6000 passa da 269,9 a 269,5 tok/s in generazione: non è un'accelerazione.",
-      "why": "Filoni A e B: se si aggiorna il motore per questa correzione, ha senso misurare la stabilità dell'inferenza prima di cambiare checkpoint o quantizzazione.",
-      "limits": "Test GPU degli autori su RTX PRO 6000 e DGX Spark. Il benchmark numerico è Qwen3.5, non Qwen4 o Inkling; HIP e MUSA non sono stati compilati per la PR.",
-      "test": "A parità di modello e runtime, confrontare completamenti brevi e multi-turno, output non validi e velocità. Non attribuire differenze di qualità al modello se si è cambiato motore.",
-      "sources": [
-        {
-          "title": "llama.cpp b13033, note ufficiali della pre-release",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13033",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #33618: casi verificati e benchmark",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33618",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T19:35:00Z"
     }
   ]
 }
