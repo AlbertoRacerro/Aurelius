@@ -1,0 +1,546 @@
+{
+  "schema": 1,
+  "date": "2026-12-07",
+  "cards": [
+    {
+      "id": "20261207-barreleye",
+      "topic": "Natura",
+      "title": "Il pesce che guarda dentro il proprio casco",
+      "hook": "Gli occhi verdi non sono dove guarderesti.",
+      "paragraphs": [
+        "Il barreleye ha occhi tubulari sotto una cupola trasparente. Di solito li orienta verso l’alto, dove una sagoma può tradire una preda in controluce. Le riprese di MBARI mostrano che li può ruotare in avanti: la posizione adatta ad avvistare qualcosa non è quella più comoda per afferrarlo."
+      ],
+      "takeaway": "La cupola permette agli occhi di cambiare direzione restando protetti.",
+      "basis": "Osservazioni in situ e immagini pubblicate dai ricercatori di MBARI.",
+      "tone": "blue",
+      "sources": [
+        {
+          "title": "MBARI · Barreleye fish",
+          "url": "https://www.mbari.org/animal/barreleye-fish/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-barreleye.svg",
+        "alt": "Pesce di profilo con due posizioni dello stesso occhio, sotto la cupola trasparente.",
+        "caption": "L’occhio può passare dalla ricerca verso l’alto alla visione frontale.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://www.mbari.org/animal/barreleye-fish/"
+      }
+    },
+    {
+      "id": "20261207-fitzroy",
+      "topic": "Storia",
+      "title": "Il meteo issato sopra il porto",
+      "hook": "Un avviso doveva raggiungere chi era già in acqua.",
+      "paragraphs": [
+        "Per gli avvisi di tempesta di Robert FitzRoy, le osservazioni costiere viaggiavano per telegrafo fino a Londra. Ma l’ultimo tratto non aveva fili: per parlare alle navi, i porti issavano coni e cilindri di tela. Il messaggio cambiava supporto proprio dove la rete elettrica smetteva di essere utile."
+      ],
+      "takeaway": "I segnali visivi raggiungevano le navi senza radio.",
+      "basis": "Storia del servizio meteorologico e dei segnali costieri documentata dal Met Office.",
+      "tone": "clay",
+      "sources": [
+        {
+          "title": "Met Office · Origins of the Shipping Forecast",
+          "url": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-fitzroy.svg",
+        "alt": "Una stazione a terra, un collegamento telegrafico, due sagome di segnali e una nave.",
+        "caption": "Dal telegrafo al segnale visibile in mare; le sagome sono esempi, non un codice.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://www.metoffice.gov.uk/about-us/who-we-are/our-history/tragedy-and-warnings-the-origins-of-the-shipping-forecast"
+      }
+    },
+    {
+      "id": "20261207-leidenfrost",
+      "topic": "Fisica",
+      "title": "La goccia che non tocca la padella",
+      "hook": "Una superficie più calda può far durare più a lungo una goccia.",
+      "paragraphs": [
+        "Su una superficie abbastanza calda, l’acqua che sfiora la piastra evapora rapidamente. Il vapore separa la goccia dalla superficie e ostacola il passaggio di calore verso la parte liquida. Per questo la goccia scivola e può durare più a lungo che su una piastra meno calda, dove il contatto è diretto."
+      ],
+      "takeaway": "Lo strato di vapore cambia il modo in cui passa il calore.",
+      "basis": "Dimostrazione didattica dell’effetto Leidenfrost di Stony Brook University.",
+      "tone": "clay",
+      "sources": [
+        {
+          "title": "Stony Brook University · Leidenfrost Phenomenon",
+          "url": "https://labdemos.physics.sunysb.edu/i.-thermodynamics/i2.-transfer-of-heat/leidenfrost_phenomenon.php"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-leidenfrost.svg",
+        "alt": "Sezione di una goccia sopra una piastra calda con una fascia di vapore interposta.",
+        "caption": "Strato di vapore evidenziato ed esagerato per renderlo visibile.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://labdemos.physics.sunysb.edu/i.-thermodynamics/i2.-transfer-of-heat/leidenfrost_phenomenon.php"
+      }
+    },
+    {
+      "id": "20261207-saturno",
+      "topic": "Spazio",
+      "title": "Il vento a sei lati di Saturno",
+      "hook": "Una corrente può seguire un poligono senza incontrare pareti.",
+      "paragraphs": [
+        "Vicino al polo nord di Saturno, Cassini ha osservato una corrente a getto che disegna un esagono. I lati sono il percorso ondulato di aria in rapido movimento, non confini solidi. Nella stessa regione c’è anche un vortice polare: occupa il centro, ma non coincide con la corrente che disegna il perimetro."
+      ],
+      "takeaway": "La linea esagonale è il tracciato del getto, non una parete.",
+      "basis": "Immagini e interpretazione della missione Cassini, NASA/JPL.",
+      "tone": "plum",
+      "sources": [
+        {
+          "title": "NASA · Wavy Polar Jet",
+          "url": "https://science.nasa.gov/photojournal/wavy-polar-jet/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-saturno.svg",
+        "alt": "Vista polare schematica con getto esagonale attorno a un vortice centrale.",
+        "caption": "Il getto e il vortice occupano zone diverse della regione polare.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://science.nasa.gov/photojournal/wavy-polar-jet/"
+      }
+    },
+    {
+      "id": "20261207-sutton",
+      "topic": "Storia",
+      "title": "Un elmo ricostruito due volte",
+      "hook": "A volte demolire una ricostruzione è il modo per migliorarla.",
+      "paragraphs": [
+        "L’elmo di Sutton Hoo era schiacciato in centinaia di pezzi. Il restauratore Nigel Williams smontò la prima ricostruzione e riesaminò profili, colori e bordi dei frammenti, anche di quelli rimasti fuori. I pezzi non erano cambiati: guardati di nuovo, potevano sostenere un’ipotesi diversa sulla forma dell’oggetto."
+      ],
+      "takeaway": "Ogni ricostruzione è anche una proposta su come i pezzi si incastrano.",
+      "basis": "Resoconto professionale di conservazione, con testimonianza del collega di Williams.",
+      "tone": "clay",
+      "sources": [
+        {
+          "title": "Institute of Conservation · Nigel Williams and Sutton Hoo",
+          "url": "https://www.icon.org.uk/resource/digging-deeper-nigel-williams-and-sutton-hoo.html"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-sutton.svg",
+        "alt": "Sagoma di un elmo altomedievale con frammenti illustrativi e bordi di congiunzione.",
+        "caption": "Schema concettuale: le divisioni non riproducono il restauro reale.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://www.icon.org.uk/resource/digging-deeper-nigel-williams-and-sutton-hoo.html"
+      }
+    },
+    {
+      "id": "20261207-larvacea",
+      "topic": "Natura",
+      "title": "Un animale che abita il proprio filtro",
+      "hook": "La casa serve a mangiare, e si può cambiare quando si intasa.",
+      "paragraphs": [
+        "Un’appendicolaria gigante costruisce intorno a sé una struttura di muco. Il filtro esterno trattiene le particelle più grosse; quello interno concentra quelle più fini da portare alla bocca. Quando la casa si intasa, l’animale può abbandonarla e produrne un’altra. Quel che affonda è il filtro usato, non l’animale."
+      ],
+      "takeaway": "La stessa struttura ospita un sistema di filtrazione a due stadi.",
+      "basis": "Osservazioni e descrizione di biologi del Monterey Bay Aquarium.",
+      "tone": "blue",
+      "sources": [
+        {
+          "title": "Monterey Bay Aquarium · Blue-tailed giant larvacean",
+          "url": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/blue-tailed-giant-larvacean"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-larvacea.svg",
+        "alt": "Appendicolarìa circondata da due involucri con particelle più grandi fermate all’esterno.",
+        "caption": "Due filtri concentrici, rappresentati senza scala anatomica.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/blue-tailed-giant-larvacean"
+      }
+    },
+    {
+      "id": "20261207-rupert",
+      "topic": "Materiali",
+      "title": "La goccia di vetro forte dalla parte sbagliata",
+      "hook": "Una piccola crepa in coda cambia tutto.",
+      "paragraphs": [
+        "In una lacrima di Rupert, la superficie della testa è in compressione. Una piccola crepa lì fatica quindi ad aprirsi. La coda, invece, è sottile: se si rompe e la frattura raggiunge il vetro in tensione all’interno, la stessa energia immagazzinata nel pezzo fa propagare la rottura."
+      ],
+      "takeaway": "La resistenza dipende da dove la crepa incontra le tensioni.",
+      "basis": "Studio fotoelastico dei ricercatori citati da Purdue University.",
+      "tone": "plum",
+      "sources": [
+        {
+          "title": "Purdue University · Prince Rupert’s drops",
+          "url": "https://www.purdue.edu/newsroom/archive/releases/2017/Q2/research-solves-centuries-old-riddle-of-prince-ruperts-drops.html"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-rupert.svg",
+        "alt": "Sezione a goccia con un guscio in compressione e il nucleo in tensione; coda sottile a destra.",
+        "caption": "Distribuzione concettuale delle tensioni, non un grafico misurato.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://www.purdue.edu/newsroom/archive/releases/2017/Q2/research-solves-centuries-old-riddle-of-prince-ruperts-drops.html"
+      }
+    },
+    {
+      "id": "20261207-erratico",
+      "topic": "Geologia",
+      "title": "Un masso che non appartiene alla collina",
+      "hook": "Una roccia può raccontare uno spostamento, non la nascita del terreno.",
+      "paragraphs": [
+        "Un masso erratico è un blocco trasportato dal ghiaccio e lasciato dove il ghiaccio si è sciolto. Se la sua roccia non assomiglia a quella del luogo, confrontarla con gli affioramenti più lontani può suggerire da dove arrivi. Il masso è fermo; il suo materiale aiuta a ricostruire il movimento."
+      ],
+      "takeaway": "La composizione del blocco può conservare un indizio sulla provenienza.",
+      "basis": "Definizione glaciologica e interpretazione illustrativa basate sul glossario USGS.",
+      "tone": "sage",
+      "sources": [
+        {
+          "title": "USGS · Glossary of Glacier Terminology",
+          "url": "https://pubs.usgs.gov/of/2004/1216/text.html"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-erratico.svg",
+        "alt": "Ghiacciaio con un masso in viaggio e lo stesso masso depositato a valle.",
+        "caption": "Il disegno mostra un trasporto e un deposito, non un itinerario reale.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://pubs.usgs.gov/of/2004/1216/text.html"
+      }
+    },
+    {
+      "id": "20261207-venere",
+      "topic": "Spazio",
+      "title": "La falce tradì il modello sbagliato",
+      "hook": "La forma di Venere contava quanto la sua posizione.",
+      "paragraphs": [
+        "Al telescopio Galileo vide Venere passare da una falce a forme quasi completamente illuminate. Nel modello tolemaico classico Venere non si trovava mai dalla parte lontana del Sole come richiesto da quelle fasi. Il risultato non bastò, da solo, a provare che la Terra si muovesse: anche altri modelli potevano spiegarlo."
+      ],
+      "takeaway": "Una misura può eliminare un modello senza scegliere da sola il suo sostituto.",
+      "basis": "Osservazioni telescopiche e confronto storico fra modelli, sintesi NASA.",
+      "tone": "plum",
+      "sources": [
+        {
+          "title": "NASA · Galileo’s phases of Venus",
+          "url": "https://science.nasa.gov/resource/galileos-phases-of-venus-and-other-planets/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-venere.svg",
+        "alt": "Confronto fra Venere vicina e lontana lungo la linea Terra-Sole, con falce e fase quasi piena.",
+        "caption": "Geometria qualitativa: la falce è vicina, la fase quasi piena lontana.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://science.nasa.gov/resource/galileos-phases-of-venus-and-other-planets/"
+      }
+    },
+    {
+      "id": "20261207-antikythera",
+      "topic": "Storia",
+      "title": "Una macchina in cui il cielo gira con gli ingranaggi",
+      "hook": "Una manovella non guarda il cielo: ripete un calcolo.",
+      "paragraphs": [
+        "Il meccanismo di Anticitera collegava ruote dentate per rappresentare cicli del cielo. Il numero di denti stabilisce quanto una ruota gira quando ne fai girare un’altra. È così che una relazione fra tempi diversi può entrare in un oggetto: non sotto forma di formula scritta, ma di rotazione."
+      ],
+      "takeaway": "Il rapporto fra i denti è una relazione numerica resa meccanica.",
+      "basis": "Scheda di una replica dello strumento conservata allo Smithsonian.",
+      "tone": "clay",
+      "sources": [
+        {
+          "title": "Smithsonian · Antikythera mechanism replica",
+          "url": "https://americanhistory.si.edu/collections/object/nmah_1818245"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-antikythera.svg",
+        "alt": "Due ruote dentate di dimensioni differenti e i loro versi di rotazione.",
+        "caption": "Coppia di ingranaggi esemplificativa, non schema della macchina antica.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://americanhistory.si.edu/collections/object/nmah_1818245"
+      }
+    },
+    {
+      "id": "20261207-nautilus",
+      "topic": "Natura",
+      "title": "Il nautilo abita soltanto l’ultima stanza",
+      "hook": "Le stanze vuote della conchiglia gli sono ancora utili.",
+      "paragraphs": [
+        "Crescendo, il nautilo sposta il corpo nella camera più esterna e lascia dietro di sé una serie di camere separate da pareti. Un sottile cordone di tessuto attraversa i divisori e contribuisce a regolare il liquido nelle camere. La parte della conchiglia che non abita più gli serve per il galleggiamento."
+      ],
+      "takeaway": "Le camere vecchie restano utili perché cambiano densità media e galleggiamento.",
+      "basis": "Sezioni di conchiglia e spiegazioni del sifuncolo, Smithsonian Ocean.",
+      "tone": "sage",
+      "sources": [
+        {
+          "title": "Smithsonian Ocean · Chambered Shells",
+          "url": "https://ocean.si.edu/ocean-life/invertebrates/chambered-shells"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-nautilus.svg",
+        "alt": "Sezione stilizzata di nautilo con camere separate e sifuncolo che le attraversa.",
+        "caption": "Il corpo occupa l’ultima camera; la linea attraversa le camere più vecchie.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://ocean.si.edu/ocean-life/invertebrates/chambered-shells"
+      }
+    },
+    {
+      "id": "20261207-principi",
+      "topic": "Fisica",
+      "title": "La tazza che si svuota se esageri",
+      "hook": "Ne basta una goccia in più, non una goccia in meno.",
+      "paragraphs": [
+        "Nella coppa di Pitagora c’è un sifone nascosto. Finché il livello dell’acqua resta sotto il punto più alto del condotto, il fondo non scarica. Quando l’acqua supera quel punto e riempie il passaggio, si innesca il flusso verso l’uscita più bassa. A quel punto non esce solo l’eccesso."
+      ],
+      "takeaway": "Superare la soglia mette in moto lo scarico del resto della coppa.",
+      "basis": "Dimostrazione universitaria della Pythagorean Cup e del suo sifone.",
+      "tone": "blue",
+      "sources": [
+        {
+          "title": "UC Santa Cruz · Pythagorean Cup",
+          "url": "https://ucscphysicsdemo.sites.ucsc.edu/physics-5b6b-demos/fluids-pressure-and-heat/pythagorean-cup/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-principi.svg",
+        "alt": "Due sezioni della coppa mostrano livello basso e condotto pieno in scarico.",
+        "caption": "Il tratto alto del sifone è la soglia; l’uscita sta più in basso.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://ucscphysicsdemo.sites.ucsc.edu/physics-5b6b-demos/fluids-pressure-and-heat/pythagorean-cup/"
+      }
+    },
+    {
+      "id": "20261207-cyrus",
+      "topic": "Storia",
+      "title": "Un testo scritto per stare sotto un muro",
+      "hook": "Un’iscrizione antica non doveva per forza farsi leggere dai passanti.",
+      "paragraphs": [
+        "Il Cilindro di Ciro non era una targa da affiggere in piazza. Questo oggetto di argilla inciso in cuneiforme babilonese fu sepolto come deposito di fondazione. Racconta la conquista di Babilonia dal punto di vista del nuovo sovrano. Per leggerlo bisogna considerare sia le parole sia il luogo per cui furono scritte."
+      ],
+      "takeaway": "Il luogo del deposito fa parte del significato dell’oggetto.",
+      "basis": "Catalogo curatoriale del Metropolitan Museum per l’esposizione del reperto.",
+      "tone": "clay",
+      "sources": [
+        {
+          "title": "The Met · The Cyrus Cylinder and Ancient Persia",
+          "url": "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-cyrus.svg",
+        "alt": "Sezione illustrativa di un muro di mattoni con un cilindro interrato sotto la fondazione.",
+        "caption": "Il cilindro viene mostrato come deposito, non come insegna.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://www.metmuseum.org/exhibitions/listings/2013/cyrus-cylinder"
+      }
+    },
+    {
+      "id": "20261207-wasp",
+      "topic": "Natura",
+      "title": "Carta fabbricata con la mandibola",
+      "hook": "Una vespa raccoglie il materiale anche da un recinto di legno.",
+      "paragraphs": [
+        "Le vespe cartonaie possono raschiare fibre dal legno, masticarle e stendere la pasta in strati sottili. La sostanza non nasce come una pellicola già pronta: sono le fibre ridistribuite a formare le pareti. Una parete del nido finito sembra continua, ma conserva il lavoro di molte piccole aggiunte."
+      ],
+      "takeaway": "Il legno non viene scavato: viene disfatto in fibre e riassemblato.",
+      "basis": "Osservazioni naturalistiche sulla costruzione di nidi cartacei nelle collezioni Smithsonian.",
+      "tone": "sage",
+      "sources": [
+        {
+          "title": "Smithsonian · Biosystematic Studies of Ceylonese Wasps",
+          "url": "https://repository.si.edu/server/api/core/bitstreams/7ec2e517-97bd-4804-b46c-da67ced6f12a/content#page=21"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-wasp.svg",
+        "alt": "Fibre strappate a una superficie di legno e riposizionate in lamelle sovrapposte.",
+        "caption": "Dal legno alle fibre alla parete; non è lo schema di tutte le vespe.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://repository.si.edu/server/api/core/bitstreams/7ec2e517-97bd-4804-b46c-da67ced6f12a/content#page=21"
+      }
+    },
+    {
+      "id": "20261207-webb",
+      "topic": "Spazio",
+      "title": "Webb gira attorno a un punto vuoto",
+      "hook": "L’orbita serve anche a tenere il telescopio fuori dall’ombra.",
+      "paragraphs": [
+        "Il telescopio Webb segue la Terra attorno al Sole, ma non rimane fermo nel punto L2. Descrive un’orbita attorno a quella regione, a circa un milione e mezzo di chilometri dalla Terra. Così resta fuori dall’ombra della Terra e della Luna, continuando a ricevere luce dai pannelli solari."
+      ],
+      "takeaway": "L2 serve da riferimento: il telescopio non ci sta inchiodato sopra.",
+      "basis": "Descrizione ufficiale dell’orbita del telescopio NASA/ESA/CSA.",
+      "tone": "plum",
+      "sources": [
+        {
+          "title": "NASA · Webb’s orbit",
+          "url": "https://science.nasa.gov/asset/webb/webbs-orbit/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-webb.svg",
+        "alt": "Sole, Terra, punto L2 ed ellisse indicativa dell’orbita attorno a L2.",
+        "caption": "Distanze e dimensioni non in scala; le frecce indicano il riferimento del moto.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://science.nasa.gov/asset/webb/webbs-orbit/"
+      }
+    },
+    {
+      "id": "20261207-triple",
+      "topic": "Fisica",
+      "title": "Ghiaccio, acqua e vapore nello stesso equilibrio",
+      "hook": "Tre stati della stessa sostanza possono restare insieme.",
+      "paragraphs": [
+        "In una cella di riferimento, acqua pura, ghiaccio e vapore possono coesistere in equilibrio vicino a 0,01 °C e 611 pascal. Non basta mettere ghiaccio in un bicchiere a pressione ambiente. La cella controlla anche la pressione: è la coppia di condizioni a rendere possibile quel punto preciso."
+      ],
+      "takeaway": "Il punto triplo specifica una temperatura e una pressione.",
+      "basis": "NIST: cella di riferimento e trattazione metrologica del punto triplo dell’acqua.",
+      "tone": "blue",
+      "sources": [
+        {
+          "title": "NIST · Triple-Point Cell",
+          "url": "https://www.nist.gov/video/triple-point-cell"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-triple.svg",
+        "alt": "Cella chiusa con zone di vapore, acqua e ghiaccio e indicazione di temperatura e pressione.",
+        "caption": "Sezione qualitativa; 0,01 °C e 611 Pa sono valori approssimati.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://www.nist.gov/video/triple-point-cell"
+      }
+    },
+    {
+      "id": "20261207-iron",
+      "topic": "Geologia",
+      "title": "La pietra che alterna ferro e silice",
+      "hook": "Le righe sono cambi di materiale, non soltanto di colore.",
+      "paragraphs": [
+        "Nelle formazioni ferrifere a bande si alternano livelli ricchi di minerali di ferro e livelli più ricchi di silice. Alcune di queste rocce risalgono a quando chimica marina e disponibilità di ossigeno erano molto diverse da oggi. La presenza delle bande è osservabile; la causa precisa della loro alternanza resta studiata."
+      ],
+      "takeaway": "La roccia registra due materiali, ma non spiega da sola perché si alternino.",
+      "basis": "Ricerca geochimica e documentazione fotografica dell’Università del Wisconsin–Madison.",
+      "tone": "clay",
+      "sources": [
+        {
+          "title": "UW–Madison · Banded rocks reveal early Earth conditions",
+          "url": "https://news.wisc.edu/banded-rocks-reveal-early-earth-conditions-changes/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-iron.svg",
+        "alt": "Sezione di roccia con fasce scure ricche di ferro e fasce rossastre ricche di silice.",
+        "caption": "Colori illustrativi e riferiti a un tipo di affioramento, non universali.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://news.wisc.edu/banded-rocks-reveal-early-earth-conditions-changes/"
+      }
+    },
+    {
+      "id": "20261207-woodpecker",
+      "topic": "Natura",
+      "title": "La lingua ha una riserva dietro la testa",
+      "hook": "L’apparato che la muove segue un percorso che non ti aspetti.",
+      "paragraphs": [
+        "In alcuni picchi l’apparato ioideo, che sostiene e muove la lingua, si prolunga all’indietro e risale intorno al cranio. Una parte del meccanismo è quindi ripiegata dietro la testa. Questo permette alla lingua di spingersi fuori dal becco per raggiungere il cibo senza dover occupare tutta la cavità della bocca."
+      ],
+      "takeaway": "Il percorso ripiegato fa spazio a una lingua estensibile.",
+      "basis": "Studio anatomico mediante microtomografia e analisi strutturale dell’apparato ioideo.",
+      "tone": "sage",
+      "sources": [
+        {
+          "title": "Jung et al. · Woodpecker tongue and hyoid apparatus",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5063634/"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-woodpecker.svg",
+        "alt": "Testa di picchio di profilo con il percorso ricurvo dell’apparato ioideo attorno al cranio.",
+        "caption": "La linea segue l’apparato di sostegno, non una lingua stesa sulla superficie.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5063634/"
+      }
+    },
+    {
+      "id": "20261207-iceair",
+      "topic": "Clima",
+      "title": "In quel ghiaccio c’è ancora dell’aria",
+      "hook": "La bolla è il campione, non solo il segno da leggere.",
+      "paragraphs": [
+        "La neve appena caduta lascia passare l’aria tra i granuli. Man mano che si accumula e si compatta, parte di quegli spazi smette di comunicare con la superficie. Restano bolle isolate: estraendone il gas si può misurare la composizione di atmosfere passate. L’aria può essere più giovane del ghiaccio attorno."
+      ],
+      "takeaway": "La chiusura dei pori avviene dopo che la neve è caduta.",
+      "basis": "Serie e spiegazione dei campioni d’aria intrappolata nei ghiacci, NOAA.",
+      "tone": "blue",
+      "sources": [
+        {
+          "title": "NOAA · Carbon Dioxide and Ice Cores",
+          "url": "https://prod-01-asg-www-climate.woc.noaa.gov/news-features/understanding-climate/carbon-dioxide-earths-hottest-topic-just-warming"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-iceair.svg",
+        "alt": "Colonna con neve porosa in alto, pori via via più stretti e bolle isolate in basso.",
+        "caption": "La porosità si chiude con la profondità; scala qualitativa.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://prod-01-asg-www-climate.woc.noaa.gov/news-features/understanding-climate/carbon-dioxide-earths-hottest-topic-just-warming"
+      }
+    },
+    {
+      "id": "20261207-dodeca",
+      "topic": "Archeologia",
+      "title": "Dodici facce: l’uso è ancora un mistero",
+      "hook": "Descrivere bene un oggetto non equivale a saperlo usare.",
+      "paragraphs": [
+        "Il dodecaedro romano trovato a Norton Disney ha facce pentagonali forate e piccoli rilievi ai vertici. I fori non sono tutti uguali. Si possono misurare e confrontare con altri reperti, ma non c’è un testo romano noto che ne spieghi l’uso. Con forma e contesto solidi, lo scopo può restare aperto."
+      ],
+      "takeaway": "Caratteristiche osservate e interpretazione sono due cose diverse.",
+      "basis": "Resoconto del gruppo archeologico che ha scavato il reperto a Norton Disney.",
+      "tone": "plum",
+      "sources": [
+        {
+          "title": "Norton Disney History and Archaeology Group · The dodecahedron",
+          "url": "https://nortondisneyhag.org/?page_id=2406"
+        }
+      ],
+      "visual": {
+        "kind": "image",
+        "src": "content/microlearning/media/20261207-dodeca.svg",
+        "alt": "Tre facce pentagonali illustrative, ognuna con un foro di diametro diverso e rilievi ai vertici.",
+        "caption": "Dettagli schematici del reperto: tre delle dodici facce, non misure reali.",
+        "credit": "Aurelius · illustrazione originale",
+        "license": "CC BY 4.0",
+        "source": "https://nortondisneyhag.org/?page_id=2406"
+      }
+    }
+  ]
+}
