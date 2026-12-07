@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T14:35:00Z",
-  "last_success_at": "2026-12-07T14:35:00Z",
+  "last_attempt_at": "2026-12-07T15:35:00Z",
+  "last_success_at": "2026-12-07T15:35:00Z",
   "new_ids": [
-    "strata-qwen4-ampere-windows-prefill-regression-8546"
+    "strata-qwen4-loop4hc-cuda-8347-50b4006c2"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-loop4hc-cuda-8347-50b4006c2",
+      "title": "Loop4-HC su Qwen4: primo riscontro CUDA per il port Strata",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Su RTX 5090 Laptop 24 GB, un tester riporta 33/33 controlli di parità dei kernel per il fork Strata 50b4006c2 e Loop4-HC v3. A 205k, generazione a 19 tok/s con tre passaggi uniformi e 15,8 con prefill a un passaggio. Picco VRAM 23,5 GB.",
+      "why": "Filone A: conferma che il port funziona su una GPU CUDA, non che migliori il ragionamento. I passaggi extra e la memoria vanno valutati rispetto al modello stock.",
+      "limits": "Un test sintetico per contesto, due percorsi di avvio diversi, Balanced con PLE Q8_0, nessuna misura scientifica o su 12 GB. Non è un rilascio upstream.",
+      "test": "Con lo stesso percorso di avvio e gli stessi prompt, confrontare stock e Loop a 30–60k, misurando correttezza, latenza e picchi RAM/VRAM.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/issues/8347#issuecomment-7482968331",
+          "kind": "independent",
+          "title": "Risultati CUDA del tester su Strata #8347"
+        },
+        {
+          "url": "https://github.com/aiordanescu/Strata/commit/50b4006c2",
+          "kind": "primary",
+          "title": "Fork Strata: revisione testata"
+        }
+      ],
+      "observed_at": "2026-12-07T15:35:00Z"
+    },
     {
       "id": "strata-qwen4-ampere-windows-prefill-regression-8546",
       "title": "Strata su RTX 3090: un aggiornamento rallenta la lettura di Qwen4",
@@ -508,25 +532,6 @@
         }
       ],
       "observed_at": "2026-12-06T15:35:00Z"
-    },
-    {
-      "id": "kv-eviction-shared-prefix-agents-arxiv-2612-00909",
-      "title": "Cache degli agenti: preservare le istruzioni condivise migliora il formato dei comandi",
-      "event_date": "2026-12-01",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "In replay di sessioni SWE-agent, gli autori confrontano sette politiche di rimozione dalla cache su quattro modelli Qwen2.5/Llama 3.1 da 1,5 a 14B. Conservare il prefisso condiviso migliora l'aderenza al formato dei comandi di 10–22 punti percentuali su tre modelli, senza costo marginale per sessione se il motore condivide davvero il prefisso.",
-      "why": "Filone B (coding) e ipotesi per A (assistente ingegneristico): proteggere le specifiche dei tool nella cache può essere più utile che aumentare il budget di generazione o riaddestrare il modello.",
-      "limits": "Preprint su replay. Non misura la scelta del tool corretto o il successo end-to-end. Il prefisso occupa memoria almeno una volta; il costo marginale nullo vale solo con condivisione reale tra sessioni.",
-      "test": "A 30K/60K con pressione comparabile sulla cache, confrontare rimozione uniforme e prefisso protetto. Misurare separatamente formato, validità degli argomenti, correttezza semantica, RAM/VRAM e latenza.",
-      "sources": [
-        {
-          "title": "Evaluating KV-Cache Eviction Policies for LLM Agents, preprint",
-          "url": "https://arxiv.org/abs/2612.00909",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T14:35:00Z"
     }
   ]
 }
