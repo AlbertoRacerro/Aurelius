@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T00:25:00Z",
+  "started_at": "2026-12-07T00:22:58.379290+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, modelli e memoria; verificato il delta del server upstream. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 41 previous slots",
+    "server implementation checked in primary patch",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-anthropic-named-tool-33931",
+      "event_date": "2026-12-06",
+      "category": "local-inference",
+      "title": "llama.cpp preserva il nome del tool richiesto via API Anthropic",
+      "summary": "La PR #33931 modifica la conversione per il server compatibile: una richiesta che nomina un tool viene tradotta in scelta di quella funzione, non più in un generico obbligo di usarne una. La scelta «any» resta generica.",
+      "why": "Un harness che ha già scelto un tool può trasmettere il vincolo al runtime invece di lasciargli scegliere fra più alternative.",
+      "limits": "Modifica di compatibilità API, non migliora la selezione semantica dei tool o la correttezza degli argomenti. Verificata la patch upstream, non eseguito il server; nessun benchmark o requisito hardware nuovo dichiarato.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33931",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/commit/0c602eb629d974b6aa6642bb83a98a49a2a172c3",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
