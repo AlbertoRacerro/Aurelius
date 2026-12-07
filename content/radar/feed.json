@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T20:35:00Z",
-  "last_success_at": "2026-12-07T20:35:00Z",
+  "last_attempt_at": "2026-12-07T21:35:00Z",
+  "last_success_at": "2026-12-07T21:35:00Z",
   "new_ids": [
-    "llamacpp-b13050-sycl-inkling-long-prompt-33657"
+    "llamacpp-b13053-vulkan-mla-split-k-33267"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13053-vulkan-mla-split-k-33267",
+      "title": "llama.cpp aggiorna Flash Attention e MLA nel backend Vulkan",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13053 modifica la ripartizione del lavoro nei kernel Vulkan. In un test di 64 token a 16k di contesto, la PR riporta +13,8% per GLM-4.7-Flash e +10,9% per Moonlight-16B-A3B su RTX 5090; Moonlight fa +2,1% su RTX 4070.",
+      "why": "Filone A: il guadagno varia per GPU e modello. Una generazione breve più veloce non garantisce un tempo minore per completare il compito.",
+      "limits": "Dati degli autori. Nessuna misura a 30–60k, di qualità scientifica o su WSL2; non riguarda il backend CUDA.",
+      "test": "Con lo stesso modello e backend, confrontare latenza iniziale e generazione a più profondità del contesto prima e dopo b13053.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13053",
+          "kind": "primary",
+          "title": "llama.cpp: release b13053"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33267",
+          "kind": "primary",
+          "title": "PR #33267: ottimizzazioni e misure Vulkan"
+        }
+      ],
+      "observed_at": "2026-12-07T21:35:00Z"
+    },
     {
       "id": "llamacpp-b13050-sycl-inkling-long-prompt-33657",
       "title": "llama.cpp corregge un errore di Inkling 2 Mini a contesto lungo su Intel",
@@ -523,25 +547,6 @@
         }
       ],
       "observed_at": "2026-12-06T21:35:00Z"
-    },
-    {
-      "id": "llamacpp-qwen4-qsa-short-prefix-pr33873",
-      "title": "llama.cpp: proposta per velocizzare Qwen4 a contesto breve senza cambiare i pesi",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Quando tutti i blocchi della cache sono già entro la selezione, la PR evita di ricalcolarne la graduatoria. Con Qwen4 UD-Q4_K_XL su Snapdragon X2 Elite Linux l'autore riporta 24,34→30,69 tok/s in generazione e 75,25→89,11 tok/s in prefill, con parità in 64 token greedy.",
-      "why": "Filoni A e B: è una possibile riduzione della latenza per richieste brevi, senza cambiare quantizzazione o checkpoint.",
-      "limits": "PR aperta e test dell'autore. 64 token uguali non dimostrano equivalenza generale. Su RTX 5090 è riportata parità, non un guadagno isolato; niente misure a 30–60K, WSL2 o su RTX 5070 Ti Laptop.",
-      "test": "Una volta integrata, confrontare stessa quantizzazione e stesso hardware con contesti brevi e lunghi; misurare latenza, prefill, generazione e parità degli output.",
-      "sources": [
-        {
-          "title": "PR #33873: ottimizzazione del prefisso e verifica dell'autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33873",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T20:35:00Z"
     }
   ]
 }
