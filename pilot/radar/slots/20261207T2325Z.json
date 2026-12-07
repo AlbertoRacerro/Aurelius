@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T23:25:00Z",
+  "started_at": "2026-12-07T23:25:32.224099Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di release e ottimizzazioni. Verificata la card ISTA aggiornata; non verificato direttamente il diff del checkpoint Qwen. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and update compared against production and 64 prior slots",
+    "patch and benchmark scope checked on ISTA card",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "ista-qwen4-gsq-rco-mtp-refresh-20261207",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "ISTA aggiorna il draft speculativo dei GGUF Qwen4 senza riscaricare il modello",
+      "summary": "ISTA documenta un aggiornamento del solo draft MTP da 0,49 GB e una patch SHA-256 per i file già scaricati compatibili. Su un H200, con IQ3_XXS, i tre prompt greedy hanno accettazione 42–76% e generazione da 0,9× a 1,5× rispetto a MTP spento.",
+      "why": "Il vantaggio non è garantito; ha senso confrontare on/off con gli stessi pesi e lo stesso carico.",
+      "limits": "Tre prompt, GPU server e risultati degli autori. Nessuna prova per 30–60k su RTX da 12 GB o WSL2. Non è un nuovo fine-tune.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF#speculative-decoding",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
