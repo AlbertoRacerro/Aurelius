@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T05:25:00Z",
+  "started_at": "2026-12-07T05:26:36.069560+00:00",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes, llama.cpp, modelli e memoria; verificati tag, PR e test riportati. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 46 previous slots",
+    "scope and numbers checked against primary PR",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "llamacpp-b13043-schema-properties-tool-33927",
+      "event_date": "2026-12-07",
+      "category": "local-inference",
+      "title": "llama.cpp b13043 corregge chiamate ai tool senza argomenti",
+      "summary": "Gli schemi con properties e oneOf o anyOf alla radice potevano perdere i campi nel parser usato da Qwen4 e Qwen3-Coder. La correzione mantiene properties; l’autore riporta 64 test e 206 asserzioni, senza errori.",
+      "why": "Una chiamata vuota può dipendere dal parser, non dal modello. Vale la pena riprovare con lo stesso checkpoint prima di attribuire il problema al tool use.",
+      "limits": "Il test riguarda la costruzione dello schema, non la scelta del tool o il rispetto integrale delle alternative. La correzione dà precedenza a properties, non sostituisce la convalida degli argomenti.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13043",
+          "kind": "primary"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33927",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
