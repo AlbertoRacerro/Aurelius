@@ -1,0 +1,11 @@
+name: Aurelius Radar intake relay
+on:
+  push:
+    branches: [aurelius-intake-v2]
+    paths:
+      - 'intake/radar/*.json'
+permissions:
+  contents: write
+jobs:
+  publish-shadow:
+    uses: AlbertoRacerro/Aurelius/.github/workflows/aurelius-publisher.yml@main
