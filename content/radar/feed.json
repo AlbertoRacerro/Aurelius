@@ -1,12 +1,55 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T12:35:00Z",
-  "last_success_at": "2026-12-07T12:35:00Z",
+  "last_attempt_at": "2026-12-07T14:35:00Z",
+  "last_success_at": "2026-12-07T14:35:00Z",
   "new_ids": [
-    "strata-qwen4-ista-r9700-mtp-pr8499"
+    "strata-qwen4-ampere-windows-prefill-regression-8546"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-ampere-windows-prefill-regression-8546",
+      "title": "Strata su RTX 3090: un aggiornamento rallenta la lettura di Qwen4",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Su Windows, a parità di UD-IQ4_XS e chunk 512, un utente misura con q4-lite 0.1.75.1 circa 1.152 tok/s in lettura a 35–40k contro 2.033 con 0.1.74. La generazione accelera del 4–7% a seconda della configurazione.",
+      "why": "Filoni A/B: scegliere una release solo per la velocità di generazione rischia di allungare i compiti con prompt lunghi.",
+      "limits": "Un solo utente, RTX 3090 24 GB, Windows nativo, CUDA 13, MTP e KV int8. Il prefill automatico riduce il divario; nessuna verifica su Blackwell o WSL2.",
+      "test": "Confrontare le due versioni sullo stesso modello e sugli stessi prompt da 30–60k, registrando latenza iniziale e tempo totale oltre al decode.",
+      "sources": [
+        {
+          "title": "Strata #8546: confronto diretto di due versioni",
+          "url": "https://github.com/Niko1221/Strata/issues/8546",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-07T14:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13044-qwen-empty-tool-argument-33772",
+      "title": "llama.cpp corregge gli argomenti vuoti nelle chiamate tool di Qwen",
+      "event_date": "2026-12-07",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La build b13044 corregge un parser condiviso da Qwen3-Coder, Qwen3.5 e Qwen4 che poteva perdere l’argomento successivo quando quello precedente era una stringa vuota. La PR aggiunge tre test; l’autore riporta 1/5 chiamate corrette prima e 8/8 dopo, con Qwen4 35B su Vulkan.",
+      "why": "Filoni A/B: separa un errore del parser da una regressione del modello. Una stringa vuota è valida, per esempio per rimuovere testo con un tool di editing.",
+      "limits": "Confronto dell’autore su un caso e pochi tentativi, non aumento generale di affidabilità o velocità.",
+      "test": "Verificare che un argomento vuoto nel mezzo o alla fine non faccia perdere gli altri parametri, separando validità sintattica ed esito del tool.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13044",
+          "kind": "primary",
+          "title": "llama.cpp: release b13044"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33772",
+          "kind": "primary",
+          "title": "PR #33772: correzione e misure del parser"
+        }
+      ],
+      "observed_at": "2026-12-07T13:35:00Z"
+    },
     {
       "id": "strata-qwen4-ista-r9700-mtp-pr8499",
       "title": "Qwen4 ISTA su Radeon: MTP accelera la generazione ma rallenta la lettura",
@@ -484,49 +527,6 @@
         }
       ],
       "observed_at": "2026-12-06T14:35:00Z"
-    },
-    {
-      "id": "intervention-to-skill-arxiv-2612-05100",
-      "title": "Intervention-to-Skill: procedure riutilizzabili senza cambiare i pesi",
-      "event_date": "2026-12-03",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Quando Qwen3-8B ricorre a un modello più forte, il metodo usa il riscontro dell’ambiente per ricavare una procedura da riutilizzare. Su ALFWorld, WebShop e ScienceWorld gli autori riportano, rispetto a SkillGen, fino a 27,1 punti in più di qualità e fino al 63,2% in meno di token ponderati.",
-      "why": "Filone A (assistente ingegneristico) e B (coding): le correzioni già verificate possono diventare procedure esterne versionabili, senza riaddestrare i modelli né vincolare la conoscenza a un solo checkpoint.",
-      "limits": "Massimi, non medie, dichiarati dagli autori in ambienti simulati. La metrica ponderata non è latenza reale; non ci sono prove su solver, repository di produzione o hardware locale equivalente.",
-      "test": "Su compiti ripetibili confrontare routing semplice, retrieval di procedure curate e procedure ricavate da correzioni. Tenere separati casi nuovi e ripetuti; misurare successo, errori, riuso, escalation e latenza.",
-      "sources": [
-        {
-          "title": "From Intervention to Skill, preprint degli autori",
-          "url": "https://arxiv.org/abs/2612.05100",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T13:35:00Z"
-    },
-    {
-      "id": "polystrata-poly11-qwen4-long-context-cuda-20261206",
-      "title": "PolyStrata poly.11: correzioni Qwen4 a contesto lungo e cache opzionale per Inkling",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La release del fork corregge crash e output corrotti di Qwen4 a contesto lungo. Gli autori riportano 13 turni fino a 106.524 token senza crash su RTX 4090 D, con UD-Q4_K_XL, BasinKV e picco di 13.541 MiB. Aggiunge BasinKV per Inkling 2, verificato dagli autori per parità degli output su RTX 4070 e RTX 4090 D.",
-      "why": "Filoni A e B: conversazioni ingegneristiche e sessioni di coding lunghe vanno misurate su più turni, non con un solo prefill. La cache in RAM è una pista separata dagli adattatori ricorrenti.",
-      "limits": "Dati degli autori. Il caso Qwen4 provato supera 12 GiB; nessun risultato equivalente su RTX 5070 Ti Laptop con 32 GB di RAM e WSL2. Il recupero esatto di un'informazione non misura né ragionamento né correttezza dell'uso degli strumenti.",
-      "test": "Confrontare 30K/60K con e senza BasinKV, stessa quantizzazione e stesso ramo del motore. Misurare RAM, VRAM, latenza e correttezza su turni successivi.",
-      "sources": [
-        {
-          "title": "PolyStrata v0.2.20-poly.11: note di rilascio e misure degli autori",
-          "url": "https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.11",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #444: correzione Qwen4 per sessioni lunghe",
-          "url": "https://github.com/simplexai-labs/PolyStrata/pull/444",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T12:35:00Z"
     }
   ]
 }
