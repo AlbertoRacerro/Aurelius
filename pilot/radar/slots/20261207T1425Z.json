@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-07T14:25:00Z",
+  "started_at": "2026-12-07T14:22:02.869369Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria runtime, Hermes e studi agentici; verificata misura comparativa documentata su Strata. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 55 prior slots",
+    "configurations and timing checked upstream",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-ampere-windows-prefill-regression-8546",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "Strata su RTX 3090: un aggiornamento rallenta la lettura di Qwen4",
+      "summary": "Su Windows, a parità di UD-IQ4_XS e chunk 512, un utente misura con q4-lite 0.1.75.1 circa 1.152 tok/s in lettura a 35–40k contro 2.033 con 0.1.74. La generazione accelera del 4–7% a seconda della configurazione.",
+      "why": "Un aumento di velocità in generazione non compensa necessariamente un prefill più lento, specie in sessioni con prompt lunghi.",
+      "limits": "Un solo utente, RTX 3090 24 GB, Windows nativo, CUDA 13, MTP e KV int8. Il prefill automatico riduce il divario; nessuna verifica su Blackwell o WSL2.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/issues/8546",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
