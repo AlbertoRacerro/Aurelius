@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T04:35:00Z",
-  "last_success_at": "2026-12-08T04:35:00Z",
+  "last_attempt_at": "2026-12-08T05:35:00Z",
+  "last_success_at": "2026-12-08T05:35:00Z",
   "new_ids": [
-    "strata-qwen4-kv-resident-5070ti-8659"
+    "strata-qwen4-alternating-chat-cache-8617"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-alternating-chat-cache-8617",
+      "title": "Strata prova a conservare la cache di Qwen4 tra chat alternate",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8617 usa slot distinti per non perdere la cache tra richieste alternate. Su Qwen4 Balanced con quattro slot, Linux/CUDA e RTX 8000, l’autore riporta 99% di token riusati contro zero su quattro follow-up: preparazione del prompt da 2,82–3,50 a 0,157–0,206 s. Nessun vantaggio misurato nel controllo a chat singola.",
+      "why": "Filoni A/B: su un server condiviso, la latenza può dipendere dal riuso della cache tra sessioni più che dalla velocità di generazione.",
+      "limits": "PR in bozza, opzione disattivata di default, quattro follow-up. Il test separato a 38k token non ha baseline; non verificati WSL2, MTP/Loop o throughput di generazione.",
+      "test": "Alternare due chat e confrontare con una sola a modello, contesto e runtime fissi; misurare cache hit, latenza al primo token e memoria per numero di slot.",
+      "sources": [
+        {
+          "title": "PR Strata #8617 e test comparativo dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/8617",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T05:35:00Z"
+    },
     {
       "id": "strata-qwen4-kv-resident-5070ti-8659",
       "title": "Qwen4 35B: Strata prova la cache KV residente su una 5070 Ti desktop",
@@ -503,30 +522,6 @@
         }
       ],
       "observed_at": "2026-12-07T05:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13039-intel-xmx-sycl-compat-32728",
-      "title": "llama.cpp b13039 aggiunge emulazione XMX per test su Intel",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "Il backend SYCL introduce uno strato di compatibilità per operazioni XMX, con emulazione opzionale in compilazione e disattivata di default. L’autore la usa su Arc Pro B60 per confrontare percorsi diversi, non per aumentarne la velocità.",
-      "why": "Filoni A e B: permette di verificare la correttezza dei kernel su configurazioni Intel differenti senza poterle provare tutte fisicamente. È il primo passo di una serie.",
-      "limits": "Non è un miglioramento prestazionale. Le misure in emulazione non stimano le prestazioni native di una Arc A770; il test sul 35B segnala divergenza dopo 25 token per ordine di arrotondamento FP16, secondo l’autore.",
-      "test": "Se serve validare Intel, usare input identici e confrontare gli output numerici del percorso nativo e di quello emulato prima di misurare il throughput.",
-      "sources": [
-        {
-          "title": "llama.cpp b13039",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13039",
-          "kind": "primary"
-        },
-        {
-          "title": "PR 32728: compatibilità XMX e prove su Intel Arc Pro B60",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/32728",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-07T04:35:00Z"
     }
   ]
 }
