@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T01:25:00Z",
+  "started_at": "2026-12-08T01:26:49.990520Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Hermes e llama.cpp. Verificata una proposta upstream sul recupero del contesto originale. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 66 prior slots",
+    "open status and test scope verified at source",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "hermes-compaction-verbatim-recovery-pr165529",
+      "event_date": "2026-12-07",
+      "category": "memory",
+      "title": "Hermes propone di recuperare i dettagli originali dopo la compressione",
+      "summary": "La PR #165529 suggerisce all’agente di recuperare i messaggi archiviati con session_search prima di fidarsi di numeri, citazioni o decisioni riportati nella sintesi. Non cambia la memorizzazione della cronologia.",
+      "why": "Distingue riassunto per orientarsi e fonte originale per i dettagli che devono essere esatti.",
+      "limits": "PR aperta; tre test riportati verificano il testo e la compatibilità dei riepiloghi, non un miglioramento misurato su casi reali.",
+      "sources": [
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/pull/165529",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
