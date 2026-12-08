@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T03:25:00Z",
+  "started_at": "2026-12-08T03:29:24.915200Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Strata e llama.cpp; verificata una proposta upstream per un nuovo backend. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 68 prior slots",
+    "open status and test scope verified at source",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-inkling-vulkan-port-8630",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "Inkling 2 Mini: port Vulkan proposto per Strata",
+      "summary": "La PR #8630 propone un backend Vulkan per Inkling 2 Mini. Su Linux con SQ-15 l’autore riporta 152,5→158,5 tok/s su RX 9070 e 137,9→150,8 su Arc Pro B60 attivando il drafting. Il test RX 9070 usa contesto 1024.",
+      "why": "Apre una via per confrontare la stessa quantizzazione su GPU AMD e Intel, ma la velocità non è portabile tra driver.",
+      "limits": "PR aperta, revisione bc632d16, test dell’autore non replicati. RTX 5060 Ti eGPU su ARM ~10 tok/s Vulkan contro >99 CUDA; blocco prolungato su RADV e visione non supportata. Non misura memoria, qualità o WSL2 sul laptop target.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8630",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
