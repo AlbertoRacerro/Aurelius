@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T23:00:11.125Z",
+  "generated_at": "2026-12-08T08:18:26.823Z",
   "window": {
     "since": "2026-12-03T01:37:42.000Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-05-20T21:44:11.000Z"
+      "oldest": "2026-05-21T15:51:28.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-01T12:18:28.000Z"
+      "oldest": "2026-12-01T20:13:09.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 63,
+      "records": 62,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -380,7 +380,7 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 470,
+      "records": 471,
       "invalid": 26,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
@@ -388,14 +388,377 @@
   ],
   "candidates": [
     {
-      "key": "hf-updated:nvidia/Cosmos3-Super-Text2Image-4Step:model-card-or-repo-updated:c8050ccdefc9a3e3e2acd5c7b9c0a6d5627cb113",
+      "key": "github:ggml-org/llama.cpp:release:b13069",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13069",
+      "title": "b13069",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13069",
+      "date": "2026-12-08T07:28:04.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13068",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13068",
+      "title": "b13068",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13068",
+      "date": "2026-12-08T07:02:06.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13067",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13067",
+      "title": "b13067",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13067",
+      "date": "2026-12-08T06:44:05.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:Qwen/Qwen4-35B-A3B-FP8:model-card-or-repo-updated:96ea0a8503cae69ab63ba4710bce595e50d2998e",
+      "kind": "hf-updated",
+      "id": "Qwen/Qwen4-35B-A3B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "Qwen/Qwen4-35B-A3B-FP8",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "date": "2026-12-08T06:26:25.000Z",
+      "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:Qwen/Qwen4-35B-A3B:model-card-or-repo-updated:c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "kind": "hf-updated",
+      "id": "Qwen/Qwen4-35B-A3B",
+      "event": "model-card-or-repo-updated",
+      "title": "Qwen/Qwen4-35B-A3B",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "date": "2026-12-08T06:25:25.000Z",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "prerelease": null
+    },
+    {
+      "key": "github:anomalyco/opencode:release:v2.4.6",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:v2.4.6",
+      "title": "v2.4.6",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
+      "date": "2026-12-08T06:21:40.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13065",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13065",
+      "title": "b13065",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13065",
+      "date": "2026-12-08T05:40:16.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13059",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13059",
+      "title": "b13059",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13059",
+      "date": "2026-12-08T04:58:41.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Super-Text2Image-4Step:model-card-or-repo-updated:9bd20f4d5a59a90c43a26acbf94806555c0ca885",
       "kind": "hf-updated",
       "id": "nvidia/Cosmos3-Super-Text2Image-4Step",
       "event": "model-card-or-repo-updated",
       "title": "nvidia/Cosmos3-Super-Text2Image-4Step",
       "url": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image-4Step",
-      "date": "2026-12-07T21:57:25.000Z",
-      "revision": "c8050ccdefc9a3e3e2acd5c7b9c0a6d5627cb113",
+      "date": "2026-12-08T04:34:50.000Z",
+      "revision": "9bd20f4d5a59a90c43a26acbf94806555c0ca885",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Super-Image2Video-4Step:model-card-or-repo-updated:a92356b72a2f252056ffa3366f4d3c93d93c06ed",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Super-Image2Video-4Step",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Super-Image2Video-4Step",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video-4Step",
+      "date": "2026-12-08T04:34:48.000Z",
+      "revision": "a92356b72a2f252056ffa3366f4d3c93d93c06ed",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Nano-Sim-Transfer:model-card-or-repo-updated:3af18a4b0fd3dad879b7010c6145f01f5e25723e",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Nano-Sim-Transfer",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Nano-Sim-Transfer",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Transfer",
+      "date": "2026-12-08T04:34:46.000Z",
+      "revision": "3af18a4b0fd3dad879b7010c6145f01f5e25723e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Nano-Sim-Bimanual:model-card-or-repo-updated:4c7a39edfaca8f5572286690d78a093238745c26",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Nano-Sim-Bimanual",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Nano-Sim-Bimanual",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual",
+      "date": "2026-12-08T04:34:45.000Z",
+      "revision": "4c7a39edfaca8f5572286690d78a093238745c26",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Nano-Transfer-Auto:model-card-or-repo-updated:c97cc14de8d87ba1e8aa72e6221165a894ef5fac",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Nano-Transfer-Auto",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Nano-Transfer-Auto",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Transfer-Auto",
+      "date": "2026-12-08T04:34:43.000Z",
+      "revision": "c97cc14de8d87ba1e8aa72e6221165a894ef5fac",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-Nano-Sim-Auto:model-card-or-repo-updated:c08cb0d15eeb09629bf1b8721fbb601cde38627c",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-Nano-Sim-Auto",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-Nano-Sim-Auto",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto",
+      "date": "2026-12-08T04:34:42.000Z",
+      "revision": "c08cb0d15eeb09629bf1b8721fbb601cde38627c",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-35BA3B-NVFP4:model-card-or-repo-updated:9aa3057a8df58d48cb1910175cb0ce7f35b7afbc",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-35BA3B-NVFP4",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-35BA3B-NVFP4",
+      "url": "https://huggingface.co/tencent/WeMM-Video-35BA3B-NVFP4",
+      "date": "2026-12-08T04:32:46.000Z",
+      "revision": "9aa3057a8df58d48cb1910175cb0ce7f35b7afbc",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-35BA3B-AWQ:model-card-or-repo-updated:43d4a2d7aa0831995b833b9b8fddd619f3e353cc",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-35BA3B-AWQ",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-35BA3B-AWQ",
+      "url": "https://huggingface.co/tencent/WeMM-Video-35BA3B-AWQ",
+      "date": "2026-12-08T04:32:43.000Z",
+      "revision": "43d4a2d7aa0831995b833b9b8fddd619f3e353cc",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-35BA3B-GGUF:model-card-or-repo-updated:1291e077045cb30f64b3ec77c63789ec60113f4a",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-35BA3B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-35BA3B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Video-35BA3B-GGUF",
+      "date": "2026-12-08T04:32:43.000Z",
+      "revision": "1291e077045cb30f64b3ec77c63789ec60113f4a",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-35BA3B-FP8:model-card-or-repo-updated:350f5628ed93a229584bec18e8f6170aaad214fb",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-35BA3B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-35BA3B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Video-35BA3B-FP8",
+      "date": "2026-12-08T04:32:41.000Z",
+      "revision": "350f5628ed93a229584bec18e8f6170aaad214fb",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-35BA3B:model-card-or-repo-updated:39451f402ac8f81db404bcc951ac2b2d25ae8d6a",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-35BA3B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-35BA3B",
+      "url": "https://huggingface.co/tencent/WeMM-Video-35BA3B",
+      "date": "2026-12-08T04:32:40.000Z",
+      "revision": "39451f402ac8f81db404bcc951ac2b2d25ae8d6a",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-9B-NVFP4:model-card-or-repo-updated:527aeeb6e0f22e5e0353c40df2e869f703c10cb3",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-9B-NVFP4",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-9B-NVFP4",
+      "url": "https://huggingface.co/tencent/WeMM-Video-9B-NVFP4",
+      "date": "2026-12-08T04:32:38.000Z",
+      "revision": "527aeeb6e0f22e5e0353c40df2e869f703c10cb3",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-9B-AWQ:model-card-or-repo-updated:c81a4474ba2e5e7369a44e4e7680a829b8c487e6",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-9B-AWQ",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-9B-AWQ",
+      "url": "https://huggingface.co/tencent/WeMM-Video-9B-AWQ",
+      "date": "2026-12-08T04:32:36.000Z",
+      "revision": "c81a4474ba2e5e7369a44e4e7680a829b8c487e6",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-9B-GGUF:model-card-or-repo-updated:0722bd9d5819e7ab70ec9fcd9db5133180ee10b6",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-9B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-9B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Video-9B-GGUF",
+      "date": "2026-12-08T04:32:36.000Z",
+      "revision": "0722bd9d5819e7ab70ec9fcd9db5133180ee10b6",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-9B-FP8:model-card-or-repo-updated:871d38cf73c8b353274d937221c34875e97c5281",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-9B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-9B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Video-9B-FP8",
+      "date": "2026-12-08T04:32:34.000Z",
+      "revision": "871d38cf73c8b353274d937221c34875e97c5281",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-9B:model-card-or-repo-updated:27b8237c2fee14cd89545891bf712b6729a258a7",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-9B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-9B",
+      "url": "https://huggingface.co/tencent/WeMM-Video-9B",
+      "date": "2026-12-08T04:32:32.000Z",
+      "revision": "27b8237c2fee14cd89545891bf712b6729a258a7",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-4B-NVFP4:model-card-or-repo-updated:611a9e01b40650114d6aece3f64ed779ed1927e9",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-4B-NVFP4",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-4B-NVFP4",
+      "url": "https://huggingface.co/tencent/WeMM-Video-4B-NVFP4",
+      "date": "2026-12-08T04:32:31.000Z",
+      "revision": "611a9e01b40650114d6aece3f64ed779ed1927e9",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-4B-GGUF:model-card-or-repo-updated:0104b562555132575e0a967a873717778cd99dee",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-4B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-4B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Video-4B-GGUF",
+      "date": "2026-12-08T04:32:30.000Z",
+      "revision": "0104b562555132575e0a967a873717778cd99dee",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-4B-AWQ:model-card-or-repo-updated:0b9a6e665d18d7bc28a0d50d8282284b5e70679d",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-4B-AWQ",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-4B-AWQ",
+      "url": "https://huggingface.co/tencent/WeMM-Video-4B-AWQ",
+      "date": "2026-12-08T04:32:27.000Z",
+      "revision": "0b9a6e665d18d7bc28a0d50d8282284b5e70679d",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-4B-FP8:model-card-or-repo-updated:2f5cc9de562563e4f233534558eda88e37419fb3",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-4B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-4B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Video-4B-FP8",
+      "date": "2026-12-08T04:32:26.000Z",
+      "revision": "2f5cc9de562563e4f233534558eda88e37419fb3",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-4B:model-card-or-repo-updated:1395220576a271d7440d0167036cb969eb776b36",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-4B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-4B",
+      "url": "https://huggingface.co/tencent/WeMM-Video-4B",
+      "date": "2026-12-08T04:32:25.000Z",
+      "revision": "1395220576a271d7440d0167036cb969eb776b36",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-2B-NVFP4:model-card-or-repo-updated:93b9c059c8dfb3052442bde0dae40309e1a414b6",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-2B-NVFP4",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-2B-NVFP4",
+      "url": "https://huggingface.co/tencent/WeMM-Video-2B-NVFP4",
+      "date": "2026-12-08T04:32:24.000Z",
+      "revision": "93b9c059c8dfb3052442bde0dae40309e1a414b6",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-2B-AWQ:model-card-or-repo-updated:0ca8516fb61d7bd9288be0b436d1e7116c87bd54",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-2B-AWQ",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-2B-AWQ",
+      "url": "https://huggingface.co/tencent/WeMM-Video-2B-AWQ",
+      "date": "2026-12-08T04:32:20.000Z",
+      "revision": "0ca8516fb61d7bd9288be0b436d1e7116c87bd54",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-2B-FP8:model-card-or-repo-updated:c3ddddf0639fdcfa2e1fe131d7cc0a7de2ebabf8",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-2B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-2B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Video-2B-FP8",
+      "date": "2026-12-08T04:32:20.000Z",
+      "revision": "c3ddddf0639fdcfa2e1fe131d7cc0a7de2ebabf8",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-2B-GGUF:model-card-or-repo-updated:0f56c419206d9ac9a360730e32986821784fe0e7",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-2B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-2B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Video-2B-GGUF",
+      "date": "2026-12-08T04:32:19.000Z",
+      "revision": "0f56c419206d9ac9a360730e32986821784fe0e7",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Video-2B:model-card-or-repo-updated:f569414674a7452f60352c2981ee68f7c548e7f8",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Video-2B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Video-2B",
+      "url": "https://huggingface.co/tencent/WeMM-Video-2B",
+      "date": "2026-12-08T04:32:19.000Z",
+      "revision": "f569414674a7452f60352c2981ee68f7c548e7f8",
       "prerelease": null
     },
     {
@@ -407,17 +770,6 @@
       "url": "https://huggingface.co/nvidia/Cosmos3-Super-Text2Image",
       "date": "2026-12-07T21:57:23.000Z",
       "revision": "2e48e513de38ea29adf9b58b6b1ac87fa7c0e2a2",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Cosmos3-Super-Image2Video-4Step:model-card-or-repo-updated:c4f5f565601602ca9f5a0d43494d416e96e94333",
-      "kind": "hf-updated",
-      "id": "nvidia/Cosmos3-Super-Image2Video-4Step",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Cosmos3-Super-Image2Video-4Step",
-      "url": "https://huggingface.co/nvidia/Cosmos3-Super-Image2Video-4Step",
-      "date": "2026-12-07T21:57:22.000Z",
-      "revision": "c4f5f565601602ca9f5a0d43494d416e96e94333",
       "prerelease": null
     },
     {
@@ -575,28 +927,6 @@
       "prerelease": true
     },
     {
-      "key": "hf-updated:Qwen/Qwen4-35B-A3B:model-card-or-repo-updated:e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
-      "kind": "hf-updated",
-      "id": "Qwen/Qwen4-35B-A3B",
-      "event": "model-card-or-repo-updated",
-      "title": "Qwen/Qwen4-35B-A3B",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "date": "2026-12-07T12:22:50.000Z",
-      "revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:Qwen/Qwen4-35B-A3B-FP8:model-card-or-repo-updated:aeea6b313e3ce2b4df043194bcb0aa3a5a25ec9c",
-      "kind": "hf-updated",
-      "id": "Qwen/Qwen4-35B-A3B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "Qwen/Qwen4-35B-A3B-FP8",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
-      "date": "2026-12-07T12:20:51.000Z",
-      "revision": "aeea6b313e3ce2b4df043194bcb0aa3a5a25ec9c",
-      "prerelease": null
-    },
-    {
       "key": "github:ggml-org/llama.cpp:release:b13045",
       "kind": "github",
       "id": "ggml-org/llama.cpp",
@@ -727,50 +1057,6 @@
       "date": "2026-12-07T03:12:32.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/Cosmos3-Nano-Sim-Transfer:model-card-or-repo-updated:8d6c392ea43e45f045872f854c81a0d48c7bc6bd",
-      "kind": "hf-updated",
-      "id": "nvidia/Cosmos3-Nano-Sim-Transfer",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Cosmos3-Nano-Sim-Transfer",
-      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Transfer",
-      "date": "2026-12-07T02:37:35.000Z",
-      "revision": "8d6c392ea43e45f045872f854c81a0d48c7bc6bd",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Cosmos3-Nano-Sim-Auto:model-card-or-repo-updated:cd916351e56c6417afe80bf5ea272a600e5f7d7d",
-      "kind": "hf-updated",
-      "id": "nvidia/Cosmos3-Nano-Sim-Auto",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Cosmos3-Nano-Sim-Auto",
-      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Auto",
-      "date": "2026-12-07T02:37:33.000Z",
-      "revision": "cd916351e56c6417afe80bf5ea272a600e5f7d7d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Cosmos3-Nano-Transfer-Auto:model-card-or-repo-updated:b8f13bb50086287251feb988df2c1a04a9085654",
-      "kind": "hf-updated",
-      "id": "nvidia/Cosmos3-Nano-Transfer-Auto",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Cosmos3-Nano-Transfer-Auto",
-      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Transfer-Auto",
-      "date": "2026-12-07T02:37:32.000Z",
-      "revision": "b8f13bb50086287251feb988df2c1a04a9085654",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Cosmos3-Nano-Sim-Bimanual:model-card-or-repo-updated:4604603850e3c666494a6ad9528168c664e52e48",
-      "kind": "hf-updated",
-      "id": "nvidia/Cosmos3-Nano-Sim-Bimanual",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Cosmos3-Nano-Sim-Bimanual",
-      "url": "https://huggingface.co/nvidia/Cosmos3-Nano-Sim-Bimanual",
-      "date": "2026-12-07T02:37:30.000Z",
-      "revision": "4604603850e3c666494a6ad9528168c664e52e48",
-      "prerelease": null
     },
     {
       "key": "github:ggml-org/llama.cpp:release:b13041",
@@ -1924,7 +2210,7 @@
       "title": "Qwen/Qwen4-35B-A3B-FP8",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
       "date": "2026-12-03T02:46:44.000Z",
-      "revision": "aeea6b313e3ce2b4df043194bcb0aa3a5a25ec9c",
+      "revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
       "prerelease": null
     },
     {
@@ -1935,7 +2221,7 @@
       "title": "Qwen/Qwen4-35B-A3B",
       "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "date": "2026-12-03T02:45:46.000Z",
-      "revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+      "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
       "prerelease": null
     },
     {
