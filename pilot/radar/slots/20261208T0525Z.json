@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T05:25:00Z",
+  "started_at": "2026-12-08T05:20:36.344426Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria di proposte Strata per modelli locali. Verificato un test upstream in chat alternate; nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 70 prior slots",
+    "open status and test scope verified at source",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-alternating-chat-cache-8617",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "Strata prova a conservare la cache di Qwen4 tra chat alternate",
+      "summary": "La PR #8617 propone che conversazioni alternate su un server condiviso mantengano cache separate. Su Linux/CUDA con RTX 8000, Qwen4 Balanced e quattro slot, quattro risposte successive passano da zero token riusati a oltre il 99%; preparazione del prompt da 2,82–3,50 a 0,157–0,206 s.",
+      "why": "Può ridurre la latenza quando due utenti si alternano anche senza richieste simultanee; il controllo con una sola chat non cambia.",
+      "limits": "PR aperta in bozza, opzione disattivata di default, test dell’autore su un server e quattro risposte. Nessun confronto A/B a 38k token, su WSL2, con MTP/Loop o sulla velocità di generazione.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8617",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
