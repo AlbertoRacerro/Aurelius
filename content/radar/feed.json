@@ -1,12 +1,50 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T05:35:00Z",
-  "last_success_at": "2026-12-08T05:35:00Z",
+  "last_attempt_at": "2026-12-08T07:35:00Z",
+  "last_success_at": "2026-12-08T07:35:00Z",
   "new_ids": [
-    "strata-qwen4-alternating-chat-cache-8617"
+    "strata-qwen4-ple-mmap-forward-8655"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-ple-mmap-forward-8655",
+      "title": "Qwen4 Compact: Strata propone di rispettare l’opzione mmap della memoria PLE",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8655 corregge il server standalone CUDA/HIP, che eliminava l’opzione mmap prima di avviare il motore. Nel confronto Linux su RTX 3060 12 GB, Qwen4 Compact e PLE-Q4, la tabella da 10,7 GiB è stata mappata senza blocco in RAM; circa 26 MB residenti dopo una singola richiesta breve.",
+      "why": "Filoni A/B: la dimensione della tabella mappata non equivale alla RAM residente. La correzione aiuta a misurare la pressione reale sulla memoria, senza promettere maggiore velocità.",
+      "limits": "PR aperta; test dell’autore su CUDA, engine 0.1.75.2, 8k di contesto ma 30 token di prompt. Windows testato solo sul parser; niente inferenza HIP/WSL2, né conclusioni sui GGUF o sul carico prolungato.",
+      "test": "Con lo stesso modello nativo, verificare nei log che il motore applichi mmap; misurare RAM, fault di pagina e latenza con prompt lunghi, distinguendo partenza a freddo e cache calda.",
+      "sources": [
+        {
+          "title": "PR Strata #8655 e confronto Linux",
+          "url": "https://github.com/Niko1221/Strata/pull/8655",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T07:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-turing-fused-prefill-8661",
+      "title": "Strata propone prefill più veloce per Qwen4 35B su GPU Turing",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8661 estende i kernel fusi a due GGUF Unsloth. In quattro prompt freddi da circa 16,5k token, l’autore riporta 1.258→1.364 tok/s su T4 con UD-IQ3_XXS (+8,5%) e 2.624→3.459 su Quadro RTX 6000 con UD-Q4_K_XL (+31,8%), rispetto all’opzione Turing precedente.",
+      "why": "Filoni A/B: su GPU Turing meno recenti può ridurre l’attesa prima della risposta quando il prompt è lungo. Non è un miglioramento misurato della generazione.",
+      "limits": "PR aperta, opzione non predefinita nelle build standard; due schede e due quantizzazioni. Qualità verificata dall’autore solo su T4 con confronto token, non agentico. Nessun dato su Blackwell o WSL2.",
+      "test": "Su Turing confrontare stessa build, quant e prompt freddi con la fusione attiva e disattiva; registrare tempo al primo token e verificare anche la correttezza delle risposte.",
+      "sources": [
+        {
+          "title": "PR Strata #8661 e misure dei tre confronti",
+          "url": "https://github.com/Niko1221/Strata/pull/8661",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T06:35:00Z"
+    },
     {
       "id": "strata-qwen4-alternating-chat-cache-8617",
       "title": "Strata prova a conservare la cache di Qwen4 tra chat alternate",
@@ -479,49 +517,6 @@
         }
       ],
       "observed_at": "2026-12-07T08:35:00Z"
-    },
-    {
-      "id": "small-tool-agents-corrupted-results-arxiv-2612-04866",
-      "title": "Agenti piccoli: riconoscere un risultato errato non basta a scartarlo",
-      "event_date": "2026-12-03",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "In un preprint su quattro modelli fino a 8B, tre famiglie di compiti e 6.073 casi aggregati, 11 delle 12 combinazioni superano la soglia preregistrata del 10% per l’uso di un output già riconosciuto come alterato. Il divario è più evidente sulle tabelle; non emerge allo stesso modo nell’aritmetica.",
-      "why": "Filone A: un avviso nel testo non dimostra che l’agente abbia escluso il dato dal passo successivo. Occorre verificare l’azione effettiva oltre al giudizio dichiarato.",
-      "limits": "Preprint degli autori, non replica indipendente. Risultati su tabelle, SQL e aritmetica; non misurano il comportamento di solver scientifici o di Qwen4/Inkling.",
-      "test": "In prove sintetiche, presentare anche un valore scaduto o dimensionalmente incoerente. Misurare separatamente il riconoscimento del problema e la rinuncia a usare l’output.",
-      "sources": [
-        {
-          "title": "Gao e Yuan, arXiv:2612.04866v1",
-          "url": "https://arxiv.org/abs/2612.04866v1",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-07T07:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13043-schema-properties-tool-33927",
-      "title": "llama.cpp b13043 corregge chiamate ai tool senza argomenti",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "Gli schemi con properties e oneOf o anyOf alla radice potevano perdere i campi nel parser usato da Qwen4 e Qwen3-Coder. La correzione mantiene properties; l’autore riporta 64 test e 206 asserzioni, senza errori.",
-      "why": "Filoni A e B: una chiamata vuota può dipendere dal parser, non dal modello. Vale la pena riprovare con lo stesso checkpoint prima di attribuire il problema al tool use.",
-      "limits": "Il test riguarda la costruzione dello schema, non la scelta del tool o il rispetto integrale delle alternative. La correzione dà precedenza a properties, non sostituisce la convalida degli argomenti.",
-      "test": "A parità di modello e template, provare uno schema con proprietà esplicite e uno con alternative; verificare presenza e validità degli argomenti.",
-      "sources": [
-        {
-          "title": "llama.cpp b13043",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13043",
-          "kind": "primary"
-        },
-        {
-          "title": "PR 33927: correzione dello schema JSON e test",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33927",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-07T05:35:00Z"
     }
   ]
 }
