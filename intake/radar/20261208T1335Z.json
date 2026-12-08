@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-agent-v100-olympus-20261208",
+      "title": "Hermes Agent 1.0: recupero degli agenti delegati e controllo MCP in un’unica vista",
+      "event_date": "2026-12-08",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Nous Research ha pubblicato Hermes Agent 1.0. Gli agenti delegati interrotti possono riprendere nel proprio contesto e nella propria cartella; la ripresa automatica va abilitata. MCP aggiunge controlli per singolo strumento e riconnessione. Le routine avviate in background bloccano per impostazione predefinita merge, release e push su main.",
+      "why": "Filone B: ripresa e riconnessione possono ridurre il lavoro perso nei task lunghi su repository. Il blocco delle pubblicazioni non presidiate è un cambiamento da verificare nei flussi esistenti.",
+      "limits": "Le note consolidano anche cambi delle patch 0.23.x. Le firme webhook generiche precedenti non sono più accettate; alcune verifiche e2e e di aggiornamento Windows sono state derogate. Nessun benchmark indipendente di affidabilità.",
+      "test": "In un profilo isolato con repo sintetico verificare ripresa di un task innocuo dopo riavvio controllato, assenza di doppie modifiche e rispetto dei limiti di pubblicazione, senza cambiare le autorizzazioni.",
+      "sources": [
+        {
+          "title": "Hermes Agent 1.0.0: release e guida alla migrazione",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #154163: ripresa del lavoro delegato",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/154163",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
