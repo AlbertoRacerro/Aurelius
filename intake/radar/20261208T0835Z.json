@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "opencode-v246-classify-decision-models-68644",
+      "title": "OpenCode 2.4.6 aggiunge classify per i modelli decisionali",
+      "event_date": "2026-12-08",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Quando il catalogo offre un modello decisionale, lo strumento classify può restituire probabilità, scelte tra opzioni o punteggi invece di una risposta libera. È scopribile da Code Mode. La PR documenta un test live con vercel/liquid/d1.3-ultra.",
+      "why": "Filoni A/B: separare il primo smistamento dalla chiamata effettiva al tool può ridurre il contesto, mantenendo la validazione della scelta fuori dal classificatore.",
+      "limits": "Il test mostra che l’interfaccia funziona con il modello provato, non misura accuratezza, astensione o latenza su tool scientifici. Non conferma compatibilità con checkpoint locali.",
+      "test": "Confrontare con shortlist lessicale sui medesimi casi, includendo nessun tool adatto e richiesta ambigua. Contare scelte corrette, astensioni, chiamate errate e latenza totale.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.6",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
+          "kind": "primary"
+        },
+        {
+          "title": "PR OpenCode #68644: interfaccia e prova",
+          "url": "https://github.com/anomalyco/opencode/pull/68644",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-b13068-pinned-experts-direct-io-33966",
+      "title": "llama.cpp b13068 evita di rileggere da disco gli esperti MoE già bloccati in RAM",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La release integra un percorso ibrido: gli esperti già bloccati in RAM non passano più dall’I/O diretto, mentre quelli non residenti possono essere letti da disco. Su Windows la patch ripartisce anche il budget di blocco della memoria fra le GPU attive.",
+      "why": "Filoni A/B: con un modello MoE oltre la VRAM disponibile, misurare distintamente trasferimenti da RAM e letture SSD aiuta a capire il costo dell’offload.",
+      "limits": "Comportamento del runtime, non modifica dei pesi o della quantizzazione. Nessun guadagno end-to-end o requisito minimo verificato sugli assetti da 12 GiB VRAM e 32 GB RAM.",
+      "test": "Con stesso GGUF e impostazioni, confrontare I/O disco, RAM di picco e latenza al primo token; separare avvio a freddo e cache calda.",
+      "sources": [
+        {
+          "title": "llama.cpp b13068",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13068",
+          "kind": "primary"
+        },
+        {
+          "title": "PR llama.cpp #33966: policy della cache MoE",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33966",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
