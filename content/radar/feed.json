@@ -1,12 +1,50 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T01:35:00Z",
-  "last_success_at": "2026-12-08T01:35:00Z",
+  "last_attempt_at": "2026-12-08T03:35:00Z",
+  "last_success_at": "2026-12-08T03:35:00Z",
   "new_ids": [
-    "hermes-compaction-verbatim-recovery-pr165529"
+    "strata-inkling-vulkan-port-8630"
   ],
   "items": [
+    {
+      "id": "strata-inkling-vulkan-port-8630",
+      "title": "Inkling 2 Mini: port Vulkan proposto per Strata",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8630 propone un backend Vulkan per Inkling 2 Mini. Su Linux con SQ-15 l’autore riporta 152,5→158,5 tok/s su RX 9070 (contesto 1024) e 137,9→150,8 su Arc Pro B60 attivando il drafting.",
+      "why": "Filoni A/B: possibile alternativa per far girare la stessa quantizzazione su AMD e Intel. Il vantaggio varia con GPU e driver; non è un motivo per passare da CUDA a Vulkan.",
+      "limits": "PR aperta, revisione bc632d16, test dell’autore. RTX 5060 Ti eGPU su ARM ~10 tok/s Vulkan contro >99 CUDA; blocco sotto carico su RADV e visione assente. Nessuna prova sulla 5070 Ti Laptop in WSL2, né confronto di qualità.",
+      "test": "Se integrato, confrontare con il backend nativo usando stessa build, quantizzazione e contesto; misurare latenza, memoria e stabilità sotto carico, non solo il decode.",
+      "sources": [
+        {
+          "title": "PR Strata #8630 e risultati dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/8630",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T03:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-mtp-plan-8631",
+      "title": "Strata: una patch distingue MTP richiesto da MTP disponibile per Qwen4",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8631 corregge il riepilogo di lancio: prima poteva indicare MTP attivo anche con l’opzione disattivata. Il nuovo testo distingue disattivato, richiesto e automatico; in automatico il modello può partire senza il componente di drafting.",
+      "why": "Filoni A/B: per confrontare velocità e memoria con e senza decodifica speculativa bisogna sapere se il runtime ha davvero usato MTP. Il piano da solo non lo dimostra.",
+      "limits": "PR aperta, revisione 4f4b3bab9. L’autore ha verificato il piano su Linux e Windows nativo con shard parziali Unsloth 85a51187; nessuna inferenza, misura di memoria o replica WSL2. La modifica riguarda solo il testo.",
+      "test": "A parità di modello, quantizzazione e contesto, verificare nei log del runtime se parte il drafting prima di confrontare latenza, tok/s e memoria.",
+      "sources": [
+        {
+          "title": "PR Strata #8631 e prove del launcher",
+          "url": "https://github.com/Niko1221/Strata/pull/8631",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T02:35:00Z"
+    },
     {
       "id": "hermes-compaction-verbatim-recovery-pr165529",
       "title": "Hermes propone di recuperare i dettagli originali dopo la compressione",
@@ -494,54 +532,6 @@
         }
       ],
       "observed_at": "2026-12-07T03:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13037-cuda-qwen4-ple-im2col-33791",
-      "title": "llama.cpp b13037 velocizza il prefill di Qwen4 nel test su RTX 5090",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "llama.cpp raggruppa più posizioni nello stesso blocco CUDA per convoluzioni piccole. Su RTX 5090 l’autore riporta 12.297→12.847 tok/s (+4,5%) a 32.768 token di prefill, con Qwen4-35B-A3B UD-Q4_K_M e perplexity invariata. Il solo im2col PLE passa da 7,9 a 0,39 ms per microbatch da 2.048 token.",
-      "why": "Filoni A e B: impatto sulla lettura del contesto, non sui pesi o sul ragionamento. Il miglioramento del kernel è molto più grande di quello del prefill complessivo.",
-      "limits": "Misura degli autori su una GPU e quantizzazione; nessun risultato sulla RTX 5070 Ti, in offload o sulla generazione token per token.",
-      "test": "A parità di GGUF, batch e offload, confrontare prefill, latenza al primo token e generazione con contesti brevi e da 32k.",
-      "sources": [
-        {
-          "title": "llama.cpp b13037",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13037",
-          "kind": "primary"
-        },
-        {
-          "title": "PR 33791: modifica CUDA e benchmark su RTX 5090",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33791",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-07T02:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13041-server-mm-template-marker-33933",
-      "title": "llama.cpp b13041 corregge gli allegati immagine con alcuni template Jinja",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "Il server ritrova il segnaposto multimediale anche se operazioni come replace o join rimuovono l’annotazione interna del template. La PR aggiunge quattro casi di regressione su richiesta multimodale e conteggio dei token.",
-      "why": "Filone A: chi usa template custom con modelli vision locali può distinguere un problema di formattazione della richiesta da una capacità mancante del modello.",
-      "limits": "Pre-release, nessuna misura di velocità o qualità visiva. Verificati patch e casi aggiunti, non eseguiti localmente. Serve un modello multimodale supportato.",
-      "test": "Con lo stesso modello vision e lo stesso allegato, confrontare template stock e template che riscrive il testo su b13041 e sulla build precedente.",
-      "sources": [
-        {
-          "title": "llama.cpp b13041",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13041",
-          "kind": "primary"
-        },
-        {
-          "title": "PR 33933: correzione e casi di regressione multimodali",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33933",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-07T01:35:00Z"
     }
   ]
 }
