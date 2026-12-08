@@ -1,0 +1,7 @@
+name = "aurelius-editorial-fallback"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+[[d1_databases]]
+binding = "EDITORIAL_DB"
+database_name = "aurelius-editorial-fallback"
+database_id = "REPLACE_WITH_SEPARATE_D1_ID"

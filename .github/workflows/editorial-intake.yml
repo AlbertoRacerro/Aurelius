@@ -1,0 +1,62 @@
+name: Publish editorial delivery
+on:
+  schedule:
+    - cron: '13,43 5-10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: aurelius-public-editorial-intake
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate delivery, publish atomically and verify origin
+        run: |
+          set -euo pipefail
+          day=$(TZ=Europe/Rome date +%F)
+          file="intake/editorial/ready/$day.json"
+          public="content/editions/$day.json"
+          tmp=$(mktemp)
+          git config user.name 'Aurelius Editorial'
+          git config user.email 'aurelius-editorial@users.noreply.github.com'
+          git fetch --no-tags origin refs/heads/aurelius-editorial-intake
+          intake=$(git rev-parse FETCH_HEAD)
+          if ! git cat-file -e "$intake:$file"; then
+            echo "::notice::No completed delivery for $day. Nothing published."
+            exit 0
+          fi
+          git show "$intake:$file" > "$tmp"
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin refs/heads/main
+            git reset --hard FETCH_HEAD
+            result=$(node tools/publish-editorial-intake.mjs "$tmp" "$day")
+            if [ "$result" = already_published ]; then
+              echo "Remote main already contains the exact delivery for $day"
+              exit 0
+            fi
+            test "$result" = ready_to_commit
+            node tools/validate-content.mjs
+            git add -- "$public" content/manifest.json
+            git commit -m "editorial: publish verified delivery for $day"
+            if git push origin HEAD:refs/heads/main; then
+              git fetch --no-tags origin refs/heads/main
+              [ "$(git rev-parse "FETCH_HEAD:$public")" = "$(git rev-parse "HEAD:$public")" ]
+              git show FETCH_HEAD:content/manifest.json | jq -e --arg d "$day" '.editions | index($d) != null'
+              echo "Verified remote main for $day"
+              exit 0
+            fi
+            sleep "$((attempt * 4))"
+          done
+          echo "::error::Valid edition remains in intake; main push did not succeed"
+          exit 1

@@ -4,13 +4,15 @@ export const CACHE_KEY='aurelius.editions.v1', FEEDBACK_KEY='aurelius.feedback.l
 export const romeDate=(now=Date.now())=>partsAt(now,'Europe/Rome').date;
 export function readFeedback(storage) {try {const o=JSON.parse(storage.getItem(FEEDBACK_KEY)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{};}catch{return {};} }
 export function cachedEditions(storage) {try {return JSON.parse(storage.getItem(CACHE_KEY)||'[]').map(validateEdition);}catch{return [];} }
-export async function loadEdition(storage,base,date=romeDate(),fetchImpl=fetch) {
+export async function loadEdition(storage,base,date=romeDate(),fetchImpl=fetch,fallbackBase=null) {
  if(!validDate(date))throw Error('Data non valida');
  const cached=cachedEditions(storage);
- const get=async path=>{const r=await fetchImpl(new URL(path,base),{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error('Edizione assente');const t=await r.text();if(t.length>500000)throw Error('File troppo grande');return JSON.parse(t);};
+ const get=async (path,origin=base)=>{const r=await fetchImpl(new URL(path,origin),{cache:'no-store',signal:AbortSignal.timeout(6000)});if(!r.ok)throw Error('Edizione assente');const t=await r.text();if(t.length>500000)throw Error('File troppo grande');return JSON.parse(t);};
  let e;
  try {e=validateEdition(await get(`editions/${date}.json`));if(e.date!==date)throw Error('Data diversa');}
- catch {e=null;try {const m=await get('manifest.json');if(!validDate(m.latest)||m.latest>date)throw Error('Manifest non valido');e=validateEdition(await get(`editions/${m.latest}.json`));if(e.date!==m.latest)throw Error('Manifest incoerente');}catch{e=cached.filter(x=>x.date<=date).sort((a,b)=>b.date.localeCompare(a.date))[0];}}
+ catch {e=null;}
+ if(!e&&fallbackBase){try{e=validateEdition(await get(`editions/${date}.json`,fallbackBase));if(e.date!==date)e=null;}catch{e=null;}}
+ if(!e){try {const m=await get('manifest.json');if(!validDate(m.latest)||m.latest>date)throw Error('Manifest non valido');e=validateEdition(await get(`editions/${m.latest}.json`));if(e.date!==m.latest)throw Error('Manifest incoerente');}catch{e=cached.filter(x=>x.date<=date).sort((a,b)=>b.date.localeCompare(a.date))[0];}}
  if(!e)return {edition:null,stale:true};
  try {storage.setItem(CACHE_KEY,JSON.stringify([e,...cached.filter(x=>x.date!==e.date)].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7)));}catch{/* storage full: reader still works */}
  return {edition:e,stale:e.date!==date};
