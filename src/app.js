@@ -29,7 +29,7 @@ import { validateCatalog, mergeShopping } from './ideas.js';
 import { renderIdeas, renderShopping } from './ideas-view.js';
 import { loadEdition, romeDate, queueRating, syncFeedback, AUTH_KEY } from './editorial.js';
 import { renderEditorial } from './editorial-view.js';
-import { CONTENT_BASE } from './config.js';
+import { CONTENT_BASE, EDITORIAL_FALLBACK_BASE } from './config.js';
 import { APP_VERSION } from './config.js';
 import { PUSH_API } from './config.js';
 import { addNote, applyResult, undoResult, pollIds, personalRequest, PERSONAL_AUTH } from './inbox.js';
@@ -49,7 +49,7 @@ const ideas=()=>state.ideaCatalog||defaultIdeas;
 let editorial=null, editorialDate=null, articleSelection=null, ratingScore=null, editorialRequest=0;
 async function refreshEditorial(date=romeDate()) {
  const request=++editorialRequest; editorialDate=date;
- let result=await loadEdition(localStorage,new URL(CONTENT_BASE,location.href),date);
+ let result=await loadEdition(localStorage,new URL(CONTENT_BASE,location.href),date,fetch,EDITORIAL_FALLBACK_BASE);
  if(!result.edition&&CONTENT_BASE!=='./content/')result=await loadEdition(localStorage,new URL('./content/',location.href),date);
  if(request!==editorialRequest)return;
  editorial=result;

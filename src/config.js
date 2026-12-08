@@ -8,3 +8,7 @@ export const VAPID_PUBLIC = 'BJBx7D6coDykgoTrTjMFlakT2TsrvUOC4Vdrx61SylKb2d24rKk
 // Move to a separate public content repository by changing only this URL.
 export const CONTENT_BASE = ['localhost','127.0.0.1'].includes(globalThis.location?.hostname)
   ? './content/' : 'https://raw.githubusercontent.com/AlbertoRacerro/Aurelius/main/content/';
+
+// Emergency editorial read source only. Keep disabled until the separate D1
+// Worker has an exact verified edition and an explicit activation decision.
+export const EDITORIAL_FALLBACK_BASE = null;
