@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T02:25:00Z",
+  "started_at": "2026-12-08T02:20:53.118603Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Strata, Hermes e llama.cpp; verificata una proposta Strata di diagnostica dell'inferenza. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 67 prior slots",
+    "open status and test scope verified at source",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-mtp-plan-8631",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "Strata propone di chiarire se il piano di Qwen4 richiede MTP",
+      "summary": "La PR #8631 separa MTP disattivato, richiesto e automatico nel riepilogo di lancio. La modalità automatica può eseguire il modello senza il componente di drafting se questo non è disponibile.",
+      "why": "Evita di attribuire a MTP un risultato ottenuto senza decodifica speculativa; nei benchmark conta la modalità osservata a runtime, non solo il riepilogo.",
+      "limits": "PR aperta; test del launcher su Linux e Windows riportati dall’autore. Nessun caricamento del modello, nessun benchmark o misura di memoria.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8631",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
