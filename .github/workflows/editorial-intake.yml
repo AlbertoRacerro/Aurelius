@@ -3,6 +3,7 @@ on:
   schedule:
     - cron: '13,43 5-10 * * *'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
@@ -10,13 +11,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'AlbertoRacerro/Aurelius' &&
+      ((github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) ||
+       (github.ref == 'refs/heads/aurelius-editorial-intake' && github.event_name == 'push'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
@@ -32,6 +37,10 @@ jobs:
           git config user.email 'aurelius-editorial@users.noreply.github.com'
           git fetch --no-tags origin refs/heads/aurelius-editorial-intake
           intake=$(git rev-parse FETCH_HEAD)
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            git merge-base --is-ancestor "$GITHUB_SHA" "$intake"
+            intake="$GITHUB_SHA"
+          fi
           if ! git cat-file -e "$intake:$file"; then
             echo "::notice::No completed delivery for $day. Nothing published."
             exit 0
