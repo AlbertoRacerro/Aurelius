@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T13:35:00Z",
-  "last_success_at": "2026-12-08T13:35:00Z",
+  "last_attempt_at": "2026-12-08T14:35:00Z",
+  "last_success_at": "2026-12-08T14:35:00Z",
   "new_ids": [
-    "hermes-agent-v100-olympus-20261208"
+    "strata-qwen4-dflash2-mtp-resident-experts-8805"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-dflash2-mtp-resident-experts-8805",
+      "title": "Strata: il drafter più veloce per Qwen4 cambia quando gli esperti non entrano in VRAM",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In Strata 0.1.77 su RTX 3090 24 GiB, Qwen4 UD-Q6_K_XL tiene più esperti in VRAM con DFlash2 selq4 (7.170 contro 6.942 con MTP) e passa da 230,9 a 240,7 token/s nella mediana breve. Con UD-IQ4_XS, interamente residente in quel test, MTP vince su codice senza thinking (307,9 contro 285,0); DFlash2 vince con thinking.",
+      "why": "Filoni A/B: il drafter non è solo costo aggiuntivo. Se è più piccolo può lasciare memoria per più esperti e ridurre i trasferimenti. La scelta va pesata sul carico e sulla quota di esperti residenti.",
+      "limits": "PR aperta, benchmark del tester su una RTX 3090 singola, pannello di sei prompt, decoding greedy, KV int8 e memoria n-gram Q8_0 in RAM. Nessun dato su 12 GB laptop, WSL2 o qualità scientifica.",
+      "test": "A parità di quantizzazione, prompt e budget, confrontare MTP e DFlash2 con esperti in parte fuori dalla GPU. Misurare VRAM, quota residente, tempo al primo token e tempo per un risultato valido.",
+      "sources": [
+        {
+          "title": "PR Strata #8805: benchmark e configurazioni RTX 3090",
+          "url": "https://github.com/Niko1221/Strata/pull/8805",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T14:35:00Z"
+    },
     {
       "id": "hermes-agent-v100-olympus-20261208",
       "title": "Hermes Agent 1.0: recupero degli agenti delegati e controllo MCP in un’unica vista",
@@ -513,30 +532,6 @@
         }
       ],
       "observed_at": "2026-12-07T16:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-loop4hc-cuda-8347-50b4006c2",
-      "title": "Loop4-HC su Qwen4: primo riscontro CUDA per il port Strata",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Su RTX 5090 Laptop 24 GB, un tester riporta 33/33 controlli di parità dei kernel per il fork Strata 50b4006c2 e Loop4-HC v3. A 205k, generazione a 19 tok/s con tre passaggi uniformi e 15,8 con prefill a un passaggio. Picco VRAM 23,5 GB.",
-      "why": "Filone A: conferma che il port funziona su una GPU CUDA, non che migliori il ragionamento. I passaggi extra e la memoria vanno valutati rispetto al modello stock.",
-      "limits": "Un test sintetico per contesto, due percorsi di avvio diversi, Balanced con PLE Q8_0, nessuna misura scientifica o su 12 GB. Non è un rilascio upstream.",
-      "test": "Con lo stesso percorso di avvio e gli stessi prompt, confrontare stock e Loop a 30–60k, misurando correttezza, latenza e picchi RAM/VRAM.",
-      "sources": [
-        {
-          "url": "https://github.com/Niko1221/Strata/issues/8347#issuecomment-7482968331",
-          "kind": "independent",
-          "title": "Risultati CUDA del tester su Strata #8347"
-        },
-        {
-          "url": "https://github.com/aiordanescu/Strata/commit/50b4006c2",
-          "kind": "primary",
-          "title": "Fork Strata: revisione testata"
-        }
-      ],
-      "observed_at": "2026-12-07T15:35:00Z"
     }
   ]
 }
