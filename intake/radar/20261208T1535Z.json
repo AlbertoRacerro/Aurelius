@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13077-cuda-sparse-q8-kv-33682",
+      "title": "llama.cpp usa l’attenzione sparsa CUDA anche con la cache Q8_0 di Qwen4",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13077 evita di leggere tutta la cache K/V durante la generazione quando Qwen4 seleziona un sottoinsieme di righe: con Q8_0 converte solo quelle richieste. A 128k token, nel test degli autori Qwen4-35B-A3B IQ4_XS passa da 67,9 a 121,9 token/s su RTX 5090 Laptop, con tutti i layer sulla GPU.",
+      "why": "Filoni A/B: Q8_0 occupa circa metà della memoria KV di FP16 e ora si avvicina alla sua velocità nel caso misurato. È una modifica del runtime, non della quantizzazione dei pesi.",
+      "limits": "Confronto sulla stessa build con nuovo percorso acceso o spento, tg128 con due ripetizioni. Q4_0 non ottiene lo stesso percorso. Nessuna prova del guadagno su laptop con 12 GB e offload CPU; non è una misura del tempo dell’intera richiesta.",
+      "test": "A parità di pesi, cache e offload, confrontare build precedente e b13077 a 16k e 64k; misurare tempo al primo token, generazione, memoria e stabilità del risultato.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13077",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13077",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33682: percorso CUDA e confronto a contesto lungo",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33682",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
