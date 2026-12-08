@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T11:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13071-sycl-weight-scales-33385",
+      "title": "llama.cpp esegue su GPU Intel le moltiplicazioni con pesi scalati",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13071 abilita in SYCL le scale dei pesi di MUL_MAT e MUL_MAT_ID. Prima, alcune operazioni con pesi scalati tornavano alla CPU, anche in modelli come Inkling 2 Mini. Su Gemma 4 26B-A4B Q8_0 con MTP a contesto configurato di 256k, l’autore riporta 62→3 suddivisioni del grafo e prefill 453→1.722 token/s.",
+      "why": "Filoni A/B: meno passaggi CPU–GPU possono migliorare l’inferenza su Intel Arc; è una modifica del runtime, non dei modelli.",
+      "limits": "Confronto dell’autore su due Arc Pro B70: cambiano anche split e posizionamento di MTP, quindi il guadagno non è attribuibile alla sola patch. Non è una misura su Inkling né sulle GPU NVIDIA laptop; buffer split e scale non F32 restano esclusi.",
+      "test": "Su Intel Arc confrontare prima/dopo con gli stessi pesi e la stessa configurazione dove supportata. Verificare fallback CPU, errori numerici, latenza e throughput.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13071",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13071",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33385 con configurazioni e misure Intel Arc Pro",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33385",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
