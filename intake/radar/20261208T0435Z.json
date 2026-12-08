@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-kv-resident-5070ti-8659",
+      "title": "Qwen4 35B: Strata prova la cache KV residente su una 5070 Ti desktop",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8659 documenta Strata 0.2.28, q4-lite 0.1.75.1, Windows nativo, RTX 5070 Ti 16 GiB e RAM 47,1 GiB. Su UD-IQ4_XS a contesto 32k la cache KV residente ha migliorato il prefill 16K del 10–34% in tre confronti. Senza modifica: 11,3 tok/s nel test chat a una GPU.",
+      "why": "Filoni A/B: la cache KV può aiutare soprattutto nella lettura del prompt. Su questo sistema, aggiungere una RTX 4070 ha invece rallentato il decode di entrambi i GGUF provati.",
+      "limits": "PR aperta, revisione be8bac0b. Un solo PC; anche ripetendo configurazioni identiche, variazioni fino al 30%. Nessuna misura di qualità o prova su WSL2 con 12 GiB VRAM e 32 GB RAM.",
+      "test": "Replicare su una sola scheda con stessa quant, ripetizioni alternate, latenza al primo token e memoria di picco. Verificare che il runtime scelto supporti l’opzione.",
+      "sources": [
+        {
+          "title": "PR Strata #8659, benchmark e risultati grezzi",
+          "url": "https://github.com/Niko1221/Strata/pull/8659",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
