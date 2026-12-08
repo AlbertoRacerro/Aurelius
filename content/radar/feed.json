@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T19:35:00Z",
-  "last_success_at": "2026-12-08T19:35:00Z",
+  "last_attempt_at": "2026-12-08T20:35:00Z",
+  "last_success_at": "2026-12-08T20:35:00Z",
   "new_ids": [
-    "strata-qwen4-shared-kv-pool-8727"
+    "llamacpp-b13081-metal-fp8-kv-rows-34025"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13081-metal-fp8-kv-rows-34025",
+      "title": "llama.cpp su Apple Silicon seleziona le righe della cache KV anche in FP8",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13081 consente a Flash Attention su Metal di recuperare direttamente le righe richieste dal chiamante in una cache KV F8_E4M3, anziché leggere l’intera cache unificata. Su M1 Max 32 GiB passano 10 nuovi casi contro il riferimento CPU. Nei microbenchmark degli autori l’operazione è 7,5–48,6× più rapida del percorso denso di ripiego, secondo la forma dei dati.",
+      "why": "Filoni A/B: su Apple Silicon una cache quantizzata e condivisa fra sessioni può evitare letture inutili. È una modifica del runtime, non una tecnica per quantizzare i pesi.",
+      "limits": "Una macchina, un microbenchmark intercalato con 16 forme; nessuna misura di token/s del modello, latenza completa o qualità delle risposte. È Metal, non CUDA o WSL2. I controlli F16/BF16/Q8_0 restano vicini alla baseline.",
+      "test": "Su Apple Silicon confrontare b13081 e la build precedente con cache FP8 e più sessioni; misurare latenza, memoria e stabilità del risultato a parità di modello e prompt.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13081",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #34025: test Metal e confronto con il percorso denso",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34025",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T20:35:00Z"
+    },
     {
       "id": "strata-qwen4-shared-kv-pool-8727",
       "title": "Strata prova un pool di cache KV condiviso per più conversazioni sulla stessa GPU",
@@ -493,30 +517,6 @@
         }
       ],
       "observed_at": "2026-12-07T22:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13053-vulkan-mla-split-k-33267",
-      "title": "llama.cpp aggiorna Flash Attention e MLA nel backend Vulkan",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La build b13053 modifica la ripartizione del lavoro nei kernel Vulkan. In un test di 64 token a 16k di contesto, la PR riporta +13,8% per GLM-4.7-Flash e +10,9% per Moonlight-16B-A3B su RTX 5090; Moonlight fa +2,1% su RTX 4070.",
-      "why": "Filone A: il guadagno varia per GPU e modello. Una generazione breve più veloce non garantisce un tempo minore per completare il compito.",
-      "limits": "Dati degli autori. Nessuna misura a 30–60k, di qualità scientifica o su WSL2; non riguarda il backend CUDA.",
-      "test": "Con lo stesso modello e backend, confrontare latenza iniziale e generazione a più profondità del contesto prima e dopo b13053.",
-      "sources": [
-        {
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13053",
-          "kind": "primary",
-          "title": "llama.cpp: release b13053"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33267",
-          "kind": "primary",
-          "title": "PR #33267: ottimizzazioni e misure Vulkan"
-        }
-      ],
-      "observed_at": "2026-12-07T21:35:00Z"
     }
   ]
 }
