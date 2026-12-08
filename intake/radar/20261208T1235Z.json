@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-stager-cpu-affinity-8801",
+      "title": "Strata prova a separare i thread che caricano gli esperti su WSL2",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8801 assegna a core separati i thread che trasferiscono gli esperti MoE verso la GPU, quando il thread principale è vincolato a un solo core. Su RTX 4070 Laptop 8 GiB, WSL2, Qwen4-35B-A3B UD-IQ4_XS, KV INT8 e DFlash2, l’autore riporta a 64k un tempo al primo token di 46,89→37,93 s e prefill di 1.369→1.693 token/s.",
+      "why": "Filoni A/B: su laptop che caricano molti esperti a richiesta, il collo di bottiglia può essere la contesa tra thread CPU invece di memoria o calcolo GPU. La misura del tempo al primo token è più vicina all’esperienza d’uso del solo throughput.",
+      "limits": "PR aperta, revisione 4943fa1, test dell’autore su un portatile. È un’opzione Linux/WSL2, non una release né una misura su RTX 5070 Ti Laptop. Il beneficio dipende dall’affinità iniziale e dai trasferimenti effettivi.",
+      "test": "Su WSL2 confrontare l’opzione spenta e accesa a parità di modello, cache e prompt lunghi. Misurare tempo al primo token, tempo totale e RAM/VRAM; verificare se i thread di trasferimento contendono davvero il core principale.",
+      "sources": [
+        {
+          "title": "PR Strata #8801: affinità dei thread e misure appaiate",
+          "url": "https://github.com/Niko1221/Strata/pull/8801",
+          "kind": "primary"
+        },
+        {
+          "title": "Log e script pubblicati dal tester",
+          "url": "https://github.com/Sisyphbaous-DT-Project/qwen4-35b-a3b-strata-4070laptop",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
