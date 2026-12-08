@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T09:35:00Z",
-  "last_success_at": "2026-12-08T09:35:00Z",
+  "last_attempt_at": "2026-12-08T10:35:00Z",
+  "last_success_at": "2026-12-08T10:35:00Z",
   "new_ids": [
-    "looped-qwen4-v22-controlled-20261207"
+    "llamacpp-b13069-vulkan-round-33528"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13069-vulkan-round-33528",
+      "title": "llama.cpp corregge due casi limite di arrotondamento su Vulkan",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13069 include una correzione per l’operatore ROUND in Vulkan: alcuni float appena sotto 0,5 e alcuni interi dispari grandi potevano essere arrotondati al valore successivo. La modifica allinea questi casi alla funzione usata dal backend CPU.",
+      "why": "Filone A: utile per la coerenza numerica tra backend nelle operazioni che usano ROUND; non cambia i pesi e non è un miglioramento di velocità o ragionamento.",
+      "limits": "L’autore ha verificato i valori limite su RTX 2060 e Windows. Il test aggiuntivo non è entrato nella PR; WebGPU ed ExecuTorch non sono modificati. Nessun impatto end-to-end misurato su modelli o workflow.",
+      "test": "Nel proprio backend Vulkan confrontare con CPU gli arrotondamenti intorno a ±0,5 e sugli interi dispari tra 2²³ e 2²⁴; misurare separatamente gli eventuali effetti sul workflow.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13069",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13069",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33528: modifica al kernel e test dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33528",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T10:35:00Z"
+    },
     {
       "id": "looped-qwen4-v22-controlled-20261207",
       "title": "Looped Qwen4 v2.2 dimezza i token nella pianificazione, non alza l’accuratezza media",
@@ -503,25 +527,6 @@
         }
       ],
       "observed_at": "2026-12-07T12:35:00Z"
-    },
-    {
-      "id": "hermes-local-probe-context-fallback-165237",
-      "title": "Hermes: timeout del server locale può anticipare la compressione",
-      "event_date": "2026-12-07",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "In WSL2 con NInfer, un utente segnala che un mancato rilevamento iniziale e l'assenza di una misura in cache fanno ripiegare Hermes su 131.072 token per l'alias generico qwen. Con soglia 0,8 il compattamento parte intorno a 105k anche quando il server ne offre 512k.",
-      "why": "Filoni A/B: la finestra effettiva usata dall’harness può essere più corta di quella dichiarata dal runtime; misurarla separatamente nei test lunghi.",
-      "limits": "Issue upstream, ambiente Hermes 4ea8d23cc9 e una configurazione riportata, non frequenza misurata o fix rilasciato.",
-      "test": "Confrontare il limite risolto a server locale disponibile e dopo avvio a freddo, verificando se l’harness ricorre al valore di catalogo.",
-      "sources": [
-        {
-          "title": "Hermes Agent issue #165237: segnalazione e configurazione",
-          "url": "https://github.com/NousResearch/hermes-agent/issues/165237",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-07T11:35:00Z"
     }
   ]
 }
