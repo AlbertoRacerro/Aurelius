@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T16:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-manifoldkv-2b-4b-8855",
+      "title": "Strata sperimenta una cache KV da 2 e 4 bit per i contesti lunghi",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8855 aggiunge ManifoldKV come opzione sperimentale. Per teste da 256 dimensioni, usa 68 byte per testa a 2 bit e 132 a 4 bit, contro 144 del Q4_0 attuale. L’autore riporta parità tra kernel e riferimento CPU su RTX 3060 e Intel Arc Pro B70, non tra le risposte dei modelli.",
+      "why": "Filoni A/B: una cache KV più piccola può lasciare memoria agli esperti quando cresce il contesto. Non riduce la dimensione dei pesi del modello.",
+      "limits": "PR aperta, revisione c74e2dc. Non testati generazione end-to-end, perplexity e HIP; Metal non supportato. Il prefill usa il percorso generico. Lo spazio per testa non equivale al risparmio di VRAM totale.",
+      "test": "Confrontare 2/4 bit contro Q4_0 e FP16 a parità di modello e offload. Misurare qualità dei richiami e delle chiamate ai tool, tempo al primo token e picco VRAM.",
+      "sources": [
+        {
+          "title": "PR Strata #8855: formati KV e test di parità",
+          "url": "https://github.com/Niko1221/Strata/pull/8855",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
