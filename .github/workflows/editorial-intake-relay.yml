@@ -1,0 +1,12 @@
+name: Aurelius editorial ready relay
+on:
+  push:
+    branches: [aurelius-editorial-intake]
+    paths:
+      - 'intake/editorial/ready/*.json'
+      - '.github/workflows/editorial-intake-relay.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    uses: AlbertoRacerro/Aurelius/.github/workflows/editorial-intake.yml@main
