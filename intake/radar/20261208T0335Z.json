@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-inkling-vulkan-port-8630",
+      "title": "Inkling 2 Mini: port Vulkan proposto per Strata",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8630 propone un backend Vulkan per Inkling 2 Mini. Su Linux con SQ-15 l’autore riporta 152,5→158,5 tok/s su RX 9070 (contesto 1024) e 137,9→150,8 su Arc Pro B60 attivando il drafting.",
+      "why": "Filoni A/B: possibile alternativa per far girare la stessa quantizzazione su AMD e Intel. Il vantaggio varia con GPU e driver; non è un motivo per passare da CUDA a Vulkan.",
+      "limits": "PR aperta, revisione bc632d16, test dell’autore. RTX 5060 Ti eGPU su ARM ~10 tok/s Vulkan contro >99 CUDA; blocco sotto carico su RADV e visione assente. Nessuna prova sulla 5070 Ti Laptop in WSL2, né confronto di qualità.",
+      "test": "Se integrato, confrontare con il backend nativo usando stessa build, quantizzazione e contesto; misurare latenza, memoria e stabilità sotto carico, non solo il decode.",
+      "sources": [
+        {
+          "title": "PR Strata #8630 e risultati dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/8630",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
