@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13083-ggml-view-buffer-reuse-34030",
+      "title": "llama.cpp recupera memoria di lavoro riusando buffer già allocati",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13083 corregge un caso in cui l’allocatore creava un nuovo buffer per operazioni su viste rimodellate. Sul caso sintetico DeepSeek V4.1 a 768k token e microbatch 512, gli autori riportano che il buffer di calcolo torna da 5.003 a 3.467 MiB su CUDA e Metal.",
+      "why": "Filoni A/B: recupera margine di memoria a contesti grandi senza cambiare pesi o precisione. È distinto dalla riduzione della cache KV.",
+      "limits": "La misura riguarda il buffer di calcolo del caso sintetico, non la VRAM totale. Nessuna variazione di throughput rilevata dagli autori su Qwen4-35B-A3B e Qwen3.8-27B. Nessuna prova diretta su laptop da 12 GB.",
+      "test": "Con lo stesso modello, batch e contesto, confrontare memoria di lavoro e contesto massimo stabile tra b13083 e la build precedente.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13083",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #34030 con misura e controlli",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34030",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "opencode-native-rust-preview3-20261208",
+      "title": "OpenCode prova un client terminale in Rust per sessioni molto lunghe",
+      "event_date": "2026-12-08",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La preview.3 di opencode-native usa il server OpenCode 2.4.6 e carica la cronologia a finestre. Scarica dalla memoria trascrizioni e schede non visibili e riduce i ridisegni in background. Le note riportano meno di 100 MB a riposo in un carico con molte schede.",
+      "why": "Filone B: può rendere più reattiva la consultazione delle sessioni lunghe senza cambiare il modello. Il vantaggio atteso riguarda il client, non la qualità del coding o la velocità di inferenza.",
+      "limits": "Preview provata dagli autori su Linux x64; pacchetti macOS, Windows e Linux ARM non provati per questa release. Alternare client con server di versioni diverse può riavviare il server e ripetere un passo in corso.",
+      "test": "In un profilo isolato confrontare client standard e Rust sulla stessa sessione lunga con server 2.4.6, misurando memoria a riposo e latenza di navigazione.",
+      "sources": [
+        {
+          "title": "Note ufficiali OpenCode Native 0.1.0-preview.3",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.3",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
