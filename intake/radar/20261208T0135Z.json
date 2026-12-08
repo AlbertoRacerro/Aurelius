@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-compaction-verbatim-recovery-pr165529",
+      "title": "Hermes propone di recuperare i dettagli originali dopo la compressione",
+      "event_date": "2026-12-07",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR #165529 suggerisce all’agente di recuperare i messaggi archiviati con session_search prima di fidarsi di numeri, citazioni o decisioni riportati nella sintesi. Non cambia la memorizzazione della cronologia.",
+      "why": "Filone A/B: usare la sintesi per orientarsi e il messaggio originale per numeri, citazioni o istruzioni che devono essere esatti.",
+      "limits": "PR aperta; tre test riportati verificano il testo e la compatibilità dei riepiloghi, non un miglioramento misurato su casi reali.",
+      "test": "Confrontare con e senza il richiamo al recupero su sessioni già compresse; verificare citazioni, numeri e latenza aggiuntiva.",
+      "sources": [
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/pull/165529",
+          "kind": "primary",
+          "title": "Hermes PR #165529: proposta e test del prefisso"
+        }
+      ]
+    }
+  ]
+}
