@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T08:18:26.823Z",
+  "generated_at": "2026-12-08T21:27:32.413Z",
   "window": {
     "since": "2026-12-03T01:37:42.000Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-05-21T15:51:28.000Z"
+      "oldest": "2026-05-27T04:01:13.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-01T20:13:09.000Z"
+      "oldest": "2026-12-02T03:55:08.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 62,
+      "records": 63,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -119,7 +119,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2023-10-17T16:31:52.000Z"
+      "oldest": "2023-11-19T05:58:18.000Z"
     },
     {
       "source": "hf-created:deepseek-ai",
@@ -135,7 +135,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2025-07-16T00:54:29.000Z"
+      "oldest": "2025-07-17T19:53:55.000Z"
     },
     {
       "source": "hf-created:HuggingFaceTB",
@@ -207,7 +207,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-05T15:33:00.000Z"
+      "oldest": "2026-10-05T17:47:03.000Z"
     },
     {
       "source": "hf-created:Qwen",
@@ -263,7 +263,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2025-09-12T15:14:03.000Z"
+      "oldest": "2025-09-16T23:34:17.000Z"
     },
     {
       "source": "hf-updated:HuggingFaceTB",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-10T22:11:32.000Z"
+      "oldest": "2026-11-10T22:11:45.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -380,13 +380,266 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 471,
+      "records": 476,
       "invalid": 26,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13083",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13083",
+      "title": "b13083",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13083",
+      "date": "2026-12-08T21:04:54.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13082",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13082",
+      "title": "b13082",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
+      "date": "2026-12-08T20:47:38.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13081",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13081",
+      "title": "b13081",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
+      "date": "2026-12-08T20:18:13.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.3",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:cli-rs-v0.1.0-preview.3",
+      "title": "opencode-native 0.1.0-preview.3",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.3",
+      "date": "2026-12-08T20:11:09.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13079",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13079",
+      "title": "b13079",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13079",
+      "date": "2026-12-08T20:01:13.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-created:nvidia/EgoHand-v2-EA:model-created",
+      "kind": "hf-created",
+      "id": "nvidia/EgoHand-v2-EA",
+      "event": "model-created",
+      "title": "nvidia/EgoHand-v2-EA",
+      "url": "https://huggingface.co/nvidia/EgoHand-v2-EA",
+      "date": "2026-12-08T18:50:50.000Z",
+      "revision": "55c9422c5639d23d92c1bb831277761b8da7028a",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/EgoHand-v2-EA:model-card-or-repo-updated:55c9422c5639d23d92c1bb831277761b8da7028a",
+      "kind": "hf-updated",
+      "id": "nvidia/EgoHand-v2-EA",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/EgoHand-v2-EA",
+      "url": "https://huggingface.co/nvidia/EgoHand-v2-EA",
+      "date": "2026-12-08T18:50:50.000Z",
+      "revision": "55c9422c5639d23d92c1bb831277761b8da7028a",
+      "prerelease": null
+    },
+    {
+      "key": "catalog:google/gemini-nano-banana-3:provider-listing",
+      "kind": "catalog",
+      "id": "google/gemini-nano-banana-3",
+      "event": "provider-listing",
+      "title": "Google: Nano Banana 3",
+      "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+      "date": "2026-12-08T17:02:46.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13077",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13077",
+      "title": "b13077",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13077",
+      "date": "2026-12-08T15:26:17.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Kumo-Labs-Tabular-Language-Predictor:model-card-or-repo-updated:7845444f9c737d1110c06168ed271625f50e6290",
+      "kind": "hf-updated",
+      "id": "nvidia/Kumo-Labs-Tabular-Language-Predictor",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Kumo-Labs-Tabular-Language-Predictor",
+      "url": "https://huggingface.co/nvidia/Kumo-Labs-Tabular-Language-Predictor",
+      "date": "2026-12-08T15:13:30.000Z",
+      "revision": "7845444f9c737d1110c06168ed271625f50e6290",
+      "prerelease": null
+    },
+    {
+      "key": "catalog:meta/muse-ember-1.1:free:provider-listing",
+      "kind": "catalog",
+      "id": "meta/muse-ember-1.1:free",
+      "event": "provider-listing",
+      "title": "Meta: Muse Ember 1.1 (free)",
+      "url": "https://openrouter.ai/meta/muse-ember-1.1%3Afree",
+      "date": "2026-12-08T14:53:55.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.2",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:cli-rs-v0.1.0-preview.2",
+      "title": "opencode-native 0.1.0-preview.2",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.2",
+      "date": "2026-12-08T14:17:09.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.1",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:cli-rs-v0.1.0-preview.1",
+      "title": "opencode-native 0.1.0-preview.1",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.1",
+      "date": "2026-12-08T13:33:27.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13075",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13075",
+      "title": "b13075",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13075",
+      "date": "2026-12-08T12:50:36.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13074",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13074",
+      "title": "b13074",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13074",
+      "date": "2026-12-08T12:29:40.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:v1.0.0",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:v1.0.0",
+      "title": "Hermes Agent v1.0.0 — The Olympus Release",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
+      "date": "2026-12-08T12:23:18.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13072",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13072",
+      "title": "b13072",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13072",
+      "date": "2026-12-08T11:58:43.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:vllm-project/vllm:release:v0.35.0",
+      "kind": "github",
+      "id": "vllm-project/vllm",
+      "event": "release:v0.35.0",
+      "title": "v0.35.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "date": "2026-12-08T11:07:57.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13071",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13071",
+      "title": "b13071",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13071",
+      "date": "2026-12-08T10:52:45.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Llama-3.2-1B-Qwen3.8-27B-Draft:model-card-or-repo-updated:597dd04860493b50c33de8624c9feb8898581cd3",
+      "kind": "hf-updated",
+      "id": "nvidia/Llama-3.2-1B-Qwen3.8-27B-Draft",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Llama-3.2-1B-Qwen3.8-27B-Draft",
+      "url": "https://huggingface.co/nvidia/Llama-3.2-1B-Qwen3.8-27B-Draft",
+      "date": "2026-12-08T10:16:57.000Z",
+      "revision": "597dd04860493b50c33de8624c9feb8898581cd3",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft:model-card-or-repo-updated:c72163cc6673628381e68d893a8d7df451395918",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft",
+      "url": "https://huggingface.co/nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft",
+      "date": "2026-12-08T10:16:55.000Z",
+      "revision": "c72163cc6673628381e68d893a8d7df451395918",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft:model-card-or-repo-updated:a283f85adef35b560fc95f3f50185a8784b9ff0c",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft",
+      "url": "https://huggingface.co/nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft",
+      "date": "2026-12-08T10:16:53.000Z",
+      "revision": "a283f85adef35b560fc95f3f50185a8784b9ff0c",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13070",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13070",
+      "title": "b13070",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13070",
+      "date": "2026-12-08T08:29:20.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13069",
       "kind": "github",
@@ -894,6 +1147,17 @@
       "prerelease": true
     },
     {
+      "key": "hf-updated:google/magenta-realtime-3:model-card-or-repo-updated:d432ee581d834114ee99e1b11cca1b1d91f5b61b",
+      "kind": "hf-updated",
+      "id": "google/magenta-realtime-3",
+      "event": "model-card-or-repo-updated",
+      "title": "google/magenta-realtime-3",
+      "url": "https://huggingface.co/google/magenta-realtime-3",
+      "date": "2026-12-07T17:06:51.000Z",
+      "revision": "d432ee581d834114ee99e1b11cca1b1d91f5b61b",
+      "prerelease": null
+    },
+    {
       "key": "github:huggingface/transformers:release:v5.27.0",
       "kind": "github",
       "id": "huggingface/transformers",
@@ -913,6 +1177,17 @@
       "url": "https://huggingface.co/google/magenta-realtime-2",
       "date": "2026-12-07T16:31:55.000Z",
       "revision": "696c73aabc7e667da01503ed99fa93be70a3b97e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:google/magenta-realtime-3:model-created",
+      "kind": "hf-created",
+      "id": "google/magenta-realtime-3",
+      "event": "model-created",
+      "title": "google/magenta-realtime-3",
+      "url": "https://huggingface.co/google/magenta-realtime-3",
+      "date": "2026-12-07T16:20:48.000Z",
+      "revision": "d432ee581d834114ee99e1b11cca1b1d91f5b61b",
       "prerelease": null
     },
     {
@@ -1411,12 +1686,12 @@
       "prerelease": true
     },
     {
-      "key": "github:ollama/ollama:release:v0.40.22-rc0",
+      "key": "github:ollama/ollama:release:v0.40.22-rc1",
       "kind": "github",
       "id": "ollama/ollama",
-      "event": "release:v0.40.22-rc0",
+      "event": "release:v0.40.22-rc1",
       "title": "v0.40.22",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc0",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22-rc1",
       "date": "2026-12-05T16:41:42.000Z",
       "revision": null,
       "prerelease": true
@@ -1816,17 +2091,6 @@
       "date": "2026-12-04T03:20:31.000Z",
       "revision": null,
       "prerelease": false
-    },
-    {
-      "key": "catalog:stealth/tinsel-alpha:provider-listing",
-      "kind": "catalog",
-      "id": "stealth/tinsel-alpha",
-      "event": "provider-listing",
-      "title": "Tinsel Alpha",
-      "url": "https://openrouter.ai/stealth/tinsel-alpha",
-      "date": "2026-12-04T02:40:12.000Z",
-      "revision": null,
-      "prerelease": null
     },
     {
       "key": "catalog:qwen/qwen4-35b-a3b:provider-listing",
