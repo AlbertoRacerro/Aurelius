@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-rx6800xt-qwen4-fp16-vs-q4kv-8909",
+      "title": "Su una Radeon RX 6800 XT, la cache FP16 di Qwen4 batte la Q4_0 in un test Strata",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In un confronto separato su RX 6800 XT 16 GB, il tester riporta 57,3 token/s con cache FP16 residente contro 39,5 con Q4_0 su risposte da 2.000 token. La stessa PR registra 21/21 richieste completate nel protocollo standard su Strata 0.1.76, Qwen4-35B-A3B UD-IQ4_XS, effort xhigh e decode senza MTP.",
+      "why": "Filoni A/B: su una GPU dove il contesto entra in memoria, comprimere la cache non garantisce più velocità. Il costo dei kernel e la quantità di cache mantenuta sulla GPU contano.",
+      "limits": "Una sola macchina RDNA2 con Ubuntu e ROCm 6.4; l’A/B non isola necessariamente la precisione dalla residenza. MTP non è entrato in funzione per incompatibilità del drafter. Verifica formale 10/12 per JSON non rigoroso; nessun dato su 12 GB.",
+      "test": "Con lo stesso modello, contesto e quota di cache residente confrontare FP16 e Q4_0. Misurare memoria, tempo al primo token e latenza totale separatamente dalla qualità del formato.",
+      "sources": [
+        {
+          "title": "PR Strata #8909: benchmark e configurazione RX 6800 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/8909",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
