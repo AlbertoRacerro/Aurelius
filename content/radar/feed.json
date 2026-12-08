@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T16:35:00Z",
-  "last_success_at": "2026-12-08T16:35:00Z",
+  "last_attempt_at": "2026-12-08T17:35:00Z",
+  "last_success_at": "2026-12-08T17:35:00Z",
   "new_ids": [
-    "strata-manifoldkv-2b-4b-8855"
+    "strata-qwen4-fast-pcie-auto-8859"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-fast-pcie-auto-8859",
+      "title": "Strata prova a spostare sulla GPU gli esperti non residenti quando PCIe è veloce",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8859 prova un’opzione che, su collegamenti PCIe misurati come veloci rispetto al pool CPU, trasferisce alla GPU gli esperti mancanti invece di calcolarne una parte su CPU. Su RTX 5080 16 GB (28,9 GB/s), Qwen4 con DFlash2 e KV Q4_0 migliora del 36–47% in decode con GSQ-RCO-IQ3_S e del 18–57% con UD-Q4_K_XL (mediane di 3).",
+      "why": "Filoni A/B: conservare i pesi in RAM non obbliga a calcolarli sulla CPU. L’alternativa dipende dal costo misurato dei trasferimenti e dalla sincronizzazione tra CPU e GPU.",
+      "limits": "PR aperta, revisione df7911e. Confronti dell’autore su desktop e profili fino a circa 16k di contesto. Sulla 4060 Ti del test con link da 3,2 GB/s il comportamento è invariato. Nessuna evidenza di pari beneficio su laptop 12 GB o WSL2.",
+      "test": "Misurare la banda CPU→GPU prima del confronto; poi confrontare opzione spenta/accesa su identici pesi e prompt. Registrare tempo al risultato, esperti trasferiti e picchi RAM/VRAM.",
+      "sources": [
+        {
+          "title": "PR Strata #8859: regola PCIe e confronti appaiati",
+          "url": "https://github.com/Niko1221/Strata/pull/8859",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T17:35:00Z"
+    },
     {
       "id": "strata-manifoldkv-2b-4b-8855",
       "title": "Strata sperimenta una cache KV da 2 e 4 bit per i contesti lunghi",
@@ -508,30 +527,6 @@
         }
       ],
       "observed_at": "2026-12-07T19:35:00Z"
-    },
-    {
-      "id": "google-commitment-tuning-garl-arxiv-2604-25907v3",
-      "title": "Google presenta un metodo per allenare il ragionamento senza annotare i passaggi",
-      "event_date": "2026-12-04",
-      "category": "science",
-      "evidence": "author-claim",
-      "summary": "Il metodo GARL usa coppie domanda-risposta e amplifica il segnale dei casi che il modello fatica a risolvere. Gli autori riportano avvio riuscito su FinQA, HotPotQA e MuSiQue per configurazioni Qwen 3 e Gemma 4 laddove la baseline GRPO a freddo rimane a zero.",
-      "why": "Filone A: utile da valutare quando si dispone di risultati verificabili, ma annotare tutti i passaggi del ragionamento è oneroso.",
-      "limits": "Presentazione del 4 dicembre; preprint v3 del 30 ottobre, risultati degli autori. Solo QA testuale: nessuna prova su Qwen4, selezione di strumenti o simulazioni. Il risultato finale non valida il procedimento.",
-      "test": "Confrontare con addestramento standard su casi separati; controllare sia risultato sia metodo, inclusa astensione quando i dati non bastano.",
-      "sources": [
-        {
-          "url": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/",
-          "kind": "primary",
-          "title": "Google Research: presentazione del 4 dicembre"
-        },
-        {
-          "url": "https://arxiv.org/abs/2604.25907v3",
-          "kind": "primary",
-          "title": "Lin e Ie: preprint v3, 30 ottobre"
-        }
-      ],
-      "observed_at": "2026-12-07T18:35:00Z"
     }
   ]
 }
