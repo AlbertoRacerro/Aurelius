@@ -1,12 +1,61 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T07:35:00Z",
-  "last_success_at": "2026-12-08T07:35:00Z",
+  "last_attempt_at": "2026-12-08T08:35:00Z",
+  "last_success_at": "2026-12-08T08:35:00Z",
   "new_ids": [
-    "strata-qwen4-ple-mmap-forward-8655"
+    "opencode-v246-classify-decision-models-68644",
+    "llamacpp-b13068-pinned-experts-direct-io-33966"
   ],
   "items": [
+    {
+      "id": "opencode-v246-classify-decision-models-68644",
+      "title": "OpenCode 2.4.6 aggiunge classify per i modelli decisionali",
+      "event_date": "2026-12-08",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Quando il catalogo offre un modello decisionale, lo strumento classify può restituire probabilità, scelte tra opzioni o punteggi invece di una risposta libera. È scopribile da Code Mode. La PR documenta un test live con vercel/liquid/d1.3-ultra.",
+      "why": "Filoni A/B: separare il primo smistamento dalla chiamata effettiva al tool può ridurre il contesto, mantenendo la validazione della scelta fuori dal classificatore.",
+      "limits": "Il test mostra che l’interfaccia funziona con il modello provato, non misura accuratezza, astensione o latenza su tool scientifici. Non conferma compatibilità con checkpoint locali.",
+      "test": "Confrontare con shortlist lessicale sui medesimi casi, includendo nessun tool adatto e richiesta ambigua. Contare scelte corrette, astensioni, chiamate errate e latenza totale.",
+      "sources": [
+        {
+          "title": "OpenCode v2.4.6",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
+          "kind": "primary"
+        },
+        {
+          "title": "PR OpenCode #68644: interfaccia e prova",
+          "url": "https://github.com/anomalyco/opencode/pull/68644",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T08:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13068-pinned-experts-direct-io-33966",
+      "title": "llama.cpp b13068 evita di rileggere da disco gli esperti MoE già bloccati in RAM",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La release integra un percorso ibrido: gli esperti già bloccati in RAM non passano più dall’I/O diretto, mentre quelli non residenti possono essere letti da disco. Su Windows la patch ripartisce anche il budget di blocco della memoria fra le GPU attive.",
+      "why": "Filoni A/B: con un modello MoE oltre la VRAM disponibile, misurare distintamente trasferimenti da RAM e letture SSD aiuta a capire il costo dell’offload.",
+      "limits": "Comportamento del runtime, non modifica dei pesi o della quantizzazione. Nessun guadagno end-to-end o requisito minimo verificato sugli assetti da 12 GiB VRAM e 32 GB RAM.",
+      "test": "Con stesso GGUF e impostazioni, confrontare I/O disco, RAM di picco e latenza al primo token; separare avvio a freddo e cache calda.",
+      "sources": [
+        {
+          "title": "llama.cpp b13068",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13068",
+          "kind": "primary"
+        },
+        {
+          "title": "PR llama.cpp #33966: policy della cache MoE",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33966",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T08:35:00Z"
+    },
     {
       "id": "strata-qwen4-ple-mmap-forward-8655",
       "title": "Qwen4 Compact: Strata propone di rispettare l’opzione mmap della memoria PLE",
@@ -474,49 +523,6 @@
         }
       ],
       "observed_at": "2026-12-07T10:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-oculink-12gb-32gb-prefill-8393",
-      "title": "Qwen4 su 12 GB: test Strata riduce l'attesa iniziale a 60k",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Con Qwen4-35B-A3B UD-Q4_K_XL, Strata 0.2.27 e RTX 5070 12 GB via OCuLink su Windows con 32 GB di RAM, un utente misura il primo token a 60k in 23,4 s con prefill automatico contro 40,1 s a chunk 4096. Decodifica mediana di circa 87 tok/s nella configurazione di base.",
-      "why": "Filoni A/B: riduce l’attesa per prompt lunghi senza cambiare modello. A finestra 131k l’autore riporta 10,6 GB di VRAM occupata e 1,8–3,5 GB di RAM libera.",
-      "limits": "Una macchina, due ripetizioni per braccio, Windows nativo e GPU via OCuLink; non WSL2. KV int8, senza MTP. Non valuta correttezza scientifica o selezione dei tool.",
-      "test": "Replicare a 30k/60k con stessi pesi e prompt; confrontare latenza iniziale, velocità di generazione e picchi RAM/VRAM.",
-      "sources": [
-        {
-          "title": "Test diretto di Amost su Strata, issue #8393",
-          "url": "https://github.com/Niko1221/Strata/issues/8393",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-07T09:35:00Z"
-    },
-    {
-      "id": "ista-daslab-qwen4-gsq-rco-agentic-benchmarks-59927ab",
-      "title": "ISTA pubblica i GGUF Qwen4 e il confronto sui benchmark di coding agentico",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Gli autori riportano Terminal-Bench 2.1 / DeepSWE: BF16 61,8 / 62,8; IQ2_S 57,3 / 57,5; IQ3_XXS 62,9 / 63,7. Tutti a xhigh con tabella n-gram BF16. I file GGUF sono disponibili.",
-      "why": "Filone B: a differenza dei risultati generici annunciati prima, qui gli autori misurano il coding agentico. IQ2_S perde 4–5 punti; IQ3_XXS è vicina alla base, non dimostrata superiore.",
-      "limits": "Una seed (89 e 113 task), xhigh, n-gram BF16. 11,88/14,03 GB sono pesi GPU in llama.cpp, senza cache e buffer. Nessuna prova del fit su 12 GB / 32 GB né confronto con n-gram Q8_0.",
-      "test": "Replicare a parità di harness e budget, misurando riuscita, tempo end-to-end e picco RAM/VRAM, prima di scegliere il taglio.",
-      "sources": [
-        {
-          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/blob/59927ab1c064e8e822557d052bc92023ec7e26c3/README.md",
-          "kind": "primary",
-          "title": "ISTA DASLab: risultati a revisione 59927ab"
-        },
-        {
-          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/tree/59927ab1c064e8e822557d052bc92023ec7e26c3",
-          "kind": "primary",
-          "title": "Hugging Face: file GGUF pubblicati"
-        }
-      ],
-      "observed_at": "2026-12-07T08:35:00Z"
     }
   ]
 }
