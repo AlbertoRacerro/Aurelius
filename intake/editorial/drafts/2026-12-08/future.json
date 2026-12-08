@@ -1,0 +1,41 @@
+{
+  "slot": "future",
+  "id": "future-20261208-llamacpp-cache-dopo-errore",
+  "title": "La prossima richiesta non deve pagare per quella fallita",
+  "kind": "news",
+  "event_date": "2026-12-07",
+  "publication_date": "2026-12-08",
+  "basis": "La correzione è stata unita il 7 dicembre e compare nella build b13070 di llama.cpp, pubblicata l’8 dicembre alle 08:29 UTC. La nota ufficiale e la modifica al codice delimitano ciò che cambia.",
+  "sources": [
+    {
+      "title": "llama.cpp, build b13070",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13070",
+      "accessed": "2026-12-08",
+      "edition": "Note ufficiali della build, 8 dicembre 2026"
+    },
+    {
+      "title": "llama.cpp, PR #33777",
+      "url": "https://github.com/ggml-org/llama.cpp/pull/33777",
+      "accessed": "2026-12-08",
+      "edition": "Patch e descrizione del caso, unita il 7 dicembre 2026"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "Quel che resta dopo l’errore",
+      "paragraphs": [
+        "Un server che esegue un modello in locale può riutilizzare il lavoro già fatto se due richieste iniziano allo stesso modo. Per esempio, un assistente che riceve sempre lo stesso manuale prima di ogni domanda non deve necessariamente rielaborarlo da capo. Ma il riuso funziona solo se il server tiene d’accordo due cose: quali parole pensa di avere già elaborato e quali stati sono effettivamente rimasti in memoria. La build b13070 di llama.cpp, pubblicata l’8 dicembre, include una correzione per un caso in cui, dopo un errore, questi due conti non tornavano.",
+        "La modifica nasce da un problema descritto nella PR. In alcuni casi il server smetteva di elaborare una richiesta e restituiva l’errore al chiamante, ma liberava il suo posto di lavorazione conservando una traccia del prompt. Il gruppo di token appena fallito poteva non essere mai arrivato in memoria. A quel punto una nuova richiesta con un inizio simile poteva essere dirottata proprio verso quel posto, perché sembrava offrire lavoro già fatto. Scoprendo che lo stato richiesto non era disponibile, il processo poteva arrestarsi. Una prima richiesta non riuscita finiva dunque per compromettere anche la successiva.",
+        "La correzione è piccola: quando questo percorso del server annulla un lavoro, scarta anche il prompt e la sequenza associati, invece di prestarli alla richiesta seguente. Il nuovo lavoro può così dover rielaborare il testo, ma non parte da uno stato che il server presume erroneamente esistente. È importante distinguere due risultati: la modifica non impedisce il problema iniziale che ha causato l’annullamento e non aggiunge memoria alla macchina. Mira a evitare che dall’errore iniziale ne discenda un altro al riuso della cache."
+      ]
+    },
+    {
+      "heading": "Una misura migliore dei token al secondo",
+      "paragraphs": [
+        "La conseguenza pratica riguarda chi lascia un modello locale acceso e gli invia molte richieste durante la giornata. Se una richiesta lunga o un errore di calcolo può contaminare il lavoro di chi arriva dopo, la velocità media delle risposte riuscite trascura un costo importante. Un processo da riavviare, una richiesta da inviare di nuovo o uno stato da ricaricare occupano tempo anche se non producono token. Una correzione che scarta dati incerti potrebbe risultare un poco più lenta nella singola richiesta successiva e al tempo stesso rendere il servizio più affidabile.",
+        "Le note della build e la PR documentano la modifica, non quantificano quanto spesso si incontri questo caso né quanto tempo si risparmi su una macchina specifica. Non è un nuovo modello, un aggiornamento della quantizzazione o un miglioramento del ragionamento. Se si deve decidere se aggiornare un’installazione stabile, il confronto utile è con la propria versione: a parità di modello e carico ordinario, controllare che una richiesta fallita non impedisca a quella successiva di terminare, e distinguere il tempo del primo errore dal tempo per tornare a un risultato utilizzabile. Il punto interessante di questa build non è un numero più alto sul cronometro. È che, in questo caso, il server rinuncia al lavoro precedente quando non può più garantirne l’integrità.",
+        "Un buon resoconto di questo confronto conterebbe anche le richieste che non giungono a termine, invece di escluderle dal calcolo della media. Servono due righe separate: quanto rapidamente il sistema risponde quando tutto va bene, e quanto tempo impiega a tornare utile quando qualcosa si interrompe. Le due misure descrivono esperienze d’uso diverse."
+      ]
+    }
+  ]
+}
