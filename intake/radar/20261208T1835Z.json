@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T18:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-two-replicas-8871",
+      "title": "Strata: due copie di Qwen4 su due schede servono due agenti in parallelo",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows 11 con due RTX 5070 Ti desktop da 16 GB, Strata 0.2.29 (q4_lite 0.1.77), Qwen4-35B-A3B UD-IQ4_XS e MTP, il tester riporta 471,5 token/s aggregati per quattro richieste su due slot (mediana di tre run). Il decode singolo con prompt breve è 263,9 token/s.",
+      "why": "Filone B: una copia per scheda aumenta la capacità di servire più agenti, anziché dividere il modello per accelerare una sola richiesta. I due numeri non misurano la stessa cosa.",
+      "limits": "Una macchina, PR aperta, revisione dei pesi del modello non fissata. Nessun test su laptop da 12 GB. Il controllo formale ha dato 9–11/12: valori JSON corretti ma racchiusi in blocchi Markdown, rilevante per client rigidi.",
+      "test": "Se disponibili due schede, confrontare replica e split a parità di pesi e hardware. Contare lavori terminati, tempo per richiesta e validità del JSON senza pulizia manuale.",
+      "sources": [
+        {
+          "title": "PR Strata #8871: tre run, configurazioni e log",
+          "url": "https://github.com/Niko1221/Strata/pull/8871",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
