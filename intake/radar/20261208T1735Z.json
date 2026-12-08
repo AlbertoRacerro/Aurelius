@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T17:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-fast-pcie-auto-8859",
+      "title": "Strata prova a spostare sulla GPU gli esperti non residenti quando PCIe è veloce",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8859 prova un’opzione che, su collegamenti PCIe misurati come veloci rispetto al pool CPU, trasferisce alla GPU gli esperti mancanti invece di calcolarne una parte su CPU. Su RTX 5080 16 GB (28,9 GB/s), Qwen4 con DFlash2 e KV Q4_0 migliora del 36–47% in decode con GSQ-RCO-IQ3_S e del 18–57% con UD-Q4_K_XL (mediane di 3).",
+      "why": "Filoni A/B: conservare i pesi in RAM non obbliga a calcolarli sulla CPU. L’alternativa dipende dal costo misurato dei trasferimenti e dalla sincronizzazione tra CPU e GPU.",
+      "limits": "PR aperta, revisione df7911e. Confronti dell’autore su desktop e profili fino a circa 16k di contesto. Sulla 4060 Ti del test con link da 3,2 GB/s il comportamento è invariato. Nessuna evidenza di pari beneficio su laptop 12 GB o WSL2.",
+      "test": "Misurare la banda CPU→GPU prima del confronto; poi confrontare opzione spenta/accesa su identici pesi e prompt. Registrare tempo al risultato, esperti trasferiti e picchi RAM/VRAM.",
+      "sources": [
+        {
+          "title": "PR Strata #8859: regola PCIe e confronti appaiati",
+          "url": "https://github.com/Niko1221/Strata/pull/8859",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
