@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-ple-mmap-forward-8655",
+      "title": "Qwen4 Compact: Strata propone di rispettare l’opzione mmap della memoria PLE",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8655 corregge il server standalone CUDA/HIP, che eliminava l’opzione mmap prima di avviare il motore. Nel confronto Linux su RTX 3060 12 GB, Qwen4 Compact e PLE-Q4, la tabella da 10,7 GiB è stata mappata senza blocco in RAM; circa 26 MB residenti dopo una singola richiesta breve.",
+      "why": "Filoni A/B: la dimensione della tabella mappata non equivale alla RAM residente. La correzione aiuta a misurare la pressione reale sulla memoria, senza promettere maggiore velocità.",
+      "limits": "PR aperta; test dell’autore su CUDA, engine 0.1.75.2, 8k di contesto ma 30 token di prompt. Windows testato solo sul parser; niente inferenza HIP/WSL2, né conclusioni sui GGUF o sul carico prolungato.",
+      "test": "Con lo stesso modello nativo, verificare nei log che il motore applichi mmap; misurare RAM, fault di pagina e latenza con prompt lunghi, distinguendo partenza a freddo e cache calda.",
+      "sources": [
+        {
+          "title": "PR Strata #8655 e confronto Linux",
+          "url": "https://github.com/Niko1221/Strata/pull/8655",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
