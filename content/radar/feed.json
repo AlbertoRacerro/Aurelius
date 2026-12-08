@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T10:35:00Z",
-  "last_success_at": "2026-12-08T10:35:00Z",
+  "last_attempt_at": "2026-12-08T11:35:00Z",
+  "last_success_at": "2026-12-08T11:35:00Z",
   "new_ids": [
-    "llamacpp-b13069-vulkan-round-33528"
+    "llamacpp-b13071-sycl-weight-scales-33385"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13071-sycl-weight-scales-33385",
+      "title": "llama.cpp esegue su GPU Intel le moltiplicazioni con pesi scalati",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13071 abilita in SYCL le scale dei pesi di MUL_MAT e MUL_MAT_ID. Prima, alcune operazioni con pesi scalati tornavano alla CPU, anche in modelli come Inkling 2 Mini. Su Gemma 4 26B-A4B Q8_0 con MTP a contesto configurato di 256k, l’autore riporta 62→3 suddivisioni del grafo e prefill 453→1.722 token/s.",
+      "why": "Filoni A/B: meno passaggi CPU–GPU possono migliorare l’inferenza su Intel Arc; è una modifica del runtime, non dei modelli.",
+      "limits": "Confronto dell’autore su due Arc Pro B70: cambiano anche split e posizionamento di MTP, quindi il guadagno non è attribuibile alla sola patch. Non è una misura su Inkling né sulle GPU NVIDIA laptop; buffer split e scale non F32 restano esclusi.",
+      "test": "Su Intel Arc confrontare prima/dopo con gli stessi pesi e la stessa configurazione dove supportata. Verificare fallback CPU, errori numerici, latenza e throughput.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13071",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13071",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33385 con configurazioni e misure Intel Arc Pro",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33385",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T11:35:00Z"
+    },
     {
       "id": "llamacpp-b13069-vulkan-round-33528",
       "title": "llama.cpp corregge due casi limite di arrotondamento su Vulkan",
@@ -508,25 +532,6 @@
         }
       ],
       "observed_at": "2026-12-07T13:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-ista-r9700-mtp-pr8499",
-      "title": "Qwen4 ISTA su Radeon: MTP accelera la generazione ma rallenta la lettura",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "In un test comunitario su Radeon R9700 32 GB, Qwen4 IQ2_S passa da 85,9 a 128,9 tok/s di generazione breve con MTP e tutti gli esperti residenti. Con cache di 1.024 esperti passa da 67 a 90 tok/s; in quest'ultimo caso la lettura del prompt rallenta del 27–30%.",
-      "why": "Filoni A/B: MTP può dare più token al secondo senza ridurre il tempo del compito. La cache fa spazio in VRAM ma non elimina i pesi residenti in RAM.",
-      "limits": "Una scheda AMD, build Strata 0.1.75.2 con patch, prompt fino a 32k. Con cache ridotta non è dimostrata l'identità delle risposte. Nessuna misura CUDA/WSL2 o del vantaggio a parità di compito completo.",
-      "test": "Con lo stesso modello e gli stessi prompt, confrontare MTP on/off su 30k e 60k: tempo al primo token, tempo totale e memoria; verificare anche la correttezza degli output.",
-      "sources": [
-        {
-          "title": "PR #8499: benchmark diretto e configurazioni ROCm",
-          "url": "https://github.com/Niko1221/Strata/pull/8499",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-07T12:35:00Z"
     }
   ]
 }
