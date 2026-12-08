@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "date": "2026-12-08",
+  "updated_at": "2026-12-08T09:47:10.723Z",
+  "articles": [
+    {
+      "slot": "philosophy",
+      "id": "philosophy-20261208-seneca-polvere",
+      "kind": "synthesis",
+      "title": "Prima di chiamarla una tempesta",
+      "basis": "Riflessione originale a partire da Seneca, Lettere a Lucilio XIII, §§4–6 e 8–13, nell’edizione Gummere. La scena del messaggio e la distinzione pratica tra prepararsi e rimuginare sono elaborazioni editoriali, non citazioni.",
+      "sections": [
+        {
+          "heading": "La polvere all’orizzonte",
+          "paragraphs": [
+            "Una sentinella vede alzarsi della polvere. Potrebbe essere un reparto in marcia, ma potrebbe essere anche una mandria. Se grida al nemico prima di aver guardato meglio, nel campo accadrà comunque qualcosa di reale: uomini svegliati, ordini contraddittori, gente che corre. Seneca ricorre a un’immagine di questo genere scrivendo a Lucilio. Il dettaglio più interessante non è che la sentinella abbia paura. È che la polvere esiste davvero. L’errore sta nel salto da ciò che vede alla storia che ha già cominciato a vivere.",
+            "Capita anche senza armature. Arriva un messaggio: «Domani, quando hai un momento, dobbiamo parlare». Lo schermo mostra una riga. Mezz’ora dopo abbiamo già provato la conversazione, scelto le parole per difenderci e immaginato come sarà il giorno seguente se tutto andrà male. La paura che proviamo è reale quanto la polvere. La conversazione che abbiamo immaginato, invece, non è ancora avvenuta. Se confondiamo le due cose, rischiamo persino di rispondere con durezza a una persona che voleva soltanto chiederci un favore."
+          ]
+        },
+        {
+          "heading": "Prepararsi non significa subirlo prima",
+          "paragraphs": [
+            "Seneca non ti chiede di dimostrare che non succederà nulla. Non lo sa lui, non lo sai tu. Chiede piuttosto su quali indizi poggi la paura e che cosa cambia, adesso, se le dai ragione. A volte la risposta è concreta: hai promesso un lavoro che non è pronto, una scadenza si avvicina, qualcuno aspetta una notizia. Puoi controllare a che punto sei o dire per tempo che servirà un giorno in più. Il pensiero ha fatto il suo mestiere: ti ha indicato un gesto che puoi compiere.",
+            "Altre volte, finito il controllo, il pensiero torna nello stesso punto. Ti fa immaginare una frase più tagliente o provare ancora una spiegazione che avevi già trovato. Se il secondo giro non porta un fatto o una decisione nuova, non ti sta preparando meglio. Ti sta facendo pagare oggi una parte del prezzo di domani, senza dirti neppure se ci sarà qualcosa da pagare. Puoi lasciare una nota con la domanda che vuoi porre e tornare a ciò che hai davanti. Non è indifferenza. È aver fatto la parte di lavoro che appartiene a quest’ora.",
+            "C’è anche una differenza fra aspettare e restare in ascolto di ogni rumore. Se sai che la risposta arriverà domani, puoi scegliere quando rileggere il messaggio. Aprirlo ogni cinque minuti non aggiunge una parola alla riga che hai ricevuto. Al contrario, una domanda semplice come «Di che cosa si tratta?» può sciogliere un’incertezza reale, se è il momento adatto per porla."
+          ]
+        },
+        {
+          "heading": "Quello che resta da fare stasera",
+          "paragraphs": [
+            "La lettera dà un nome sorprendentemente semplice a ciò che si recupera così: tempo. Non la certezza che tutto andrà bene; il tempo fra il momento in cui temi qualcosa e quello in cui saprai come stanno le cose. Una cena non deve diventare l’anticamera di una discussione soltanto perché la discussione è possibile. Se il timore torna mentre apparecchi, non c’è bisogno di rimproverarti. Puoi riconoscerlo e ricordare che cosa hai deciso di fare, o che cosa aspetti di sapere.",
+            "Quando qualcosa ti mette in allarme, prova a separare tre frasi: questo l’ho visto; questo lo sto supponendo; questo posso farlo oggi. A volte l’ultima frase sarà «posso chiedere». Altre volte sarà «posso aspettare la risposta». La serenità, qui, non è guardare la polvere e dire che non c’è. È evitare di dare l’ordine di abbandonare il campo prima di sapere chi sta arrivando."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Seneca, Lettere a Lucilio XIII, §§4–6 e 8–13",
+          "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13",
+          "accessed": "2026-12-08",
+          "edition": "Ad Lucilium epistulae morales, I, trad. Richard M. Gummere, Loeb Classical Library, 1917"
+        }
+      ]
+    },
+    {
+      "slot": "books",
+      "id": "books-20261208-fabre-indirizzo",
+      "title": "L’indirizzo dell’ape",
+      "kind": "synthesis",
+      "basis": "Rielaborazione originale dei capitoli II e III di The Mason-Bees, in cui Jean-Henri Fabre sposta i nidi, li scambia e mette alla prova le spiegazioni che gli sembravano più ovvie.",
+      "sources": [
+        {
+          "title": "J.-H. Fabre, The Mason-Bees, II: Experiments",
+          "url": "https://en.e-fabre.com/virtual_library/mason-bees/chap02.htm",
+          "accessed": "2026-12-08",
+          "edition": "Traduzione inglese di Alexander Teixeira de Mattos, 1914; testo in pubblico dominio"
+        },
+        {
+          "title": "J.-H. Fabre, The Mason-Bees, III: Exchanging the Nests",
+          "url": "https://en.e-fabre.com/virtual_library/mason-bees/chap03.htm",
+          "accessed": "2026-12-08",
+          "edition": "Traduzione inglese di Alexander Teixeira de Mattos, 1914; testo in pubblico dominio"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "La casa che si può sollevare",
+          "paragraphs": [
+            "Una casa di terra ha un vantaggio inatteso, se sei Jean-Henri Fabre e la casa appartiene a un’ape: puoi prenderla in mano. Non occorre staccarne il tetto, spezzare le celle o raschiare via le provviste. L’ape muratrice dei muri può costruire su un ciottolo; basta spostare il ciottolo. La casa rimane quella di prima, ma non è più dove stava. Per l’osservatore, tenere insieme queste due frasi è elementare. Per capire che cosa riconosca l’ape, invece, bisogna fare in modo che le due frasi smettano di coincidere.",
+            "Quando Fabre racconta le sue prove, si vede il passaggio da naturalista a sperimentatore. Guardare l’ape che rientra normalmente gli ha insegnato quanto sia puntuale. Non gli ha detto che cosa la renda puntuale. Durante un rientro normale il posto, il supporto di pietra, la costruzione, le provviste e perfino la direzione da cui l’animale arriva possono confermare la stessa scelta. È una situazione comoda per un’ape e scomoda per chi la studia: tutte le cose che si vorrebbero distinguere vanno d’accordo. Non se ne ricava una risposta osservando lo stesso tragitto con maggiore concentrazione.",
+            "Fabre prende il sasso mentre la proprietaria è fuori e lo posa a circa due iarde di distanza, ancora bene in vista. Vale la pena soffermarsi sulla modestia della modifica. Non c’è un labirinto in cui la bestiola debba indovinare una serie di svolte. Non cambia la forma del tetto, non viene svuotata una cella. Sul terreno ci sono soltanto due posti che ora pongono una domanda: al primo manca la casa, al secondo manca la storia. A quale dei due va attribuita la parola ritorno?"
+          ]
+        },
+        {
+          "heading": "Due metri e un mondo",
+          "paragraphs": [
+            "L’ape torna prima al posto vuoto. Si trattiene sopra la zona, si posa, cammina sul punto da cui è stato tolto il sasso. Riparte e torna a ispezionarlo. Fabre descrive alcuni passaggi a poca distanza dalla casa spostata, che pure non riprende a occupare. Dire che l’ape «deve averla vista» è un passo ulteriore: noi sappiamo che l’oggetto era esposto e che il suo volo gli è passato vicino; non sappiamo come quello scorcio si presentasse al suo sistema visivo. La cautela non rende la scena meno interessante. Aiuta a non aggiungere al verbale quello che c’è solo nella testa di chi guarda.",
+            "Quando la distanza è più breve, circa una iarda, Fabre racconta che l’ape può posarsi anche sul sasso rimosso. Esamina la costruzione, mette la testa nella cella con cui era alle prese, si aggira sulla superficie. Eppure riprende a cercare dove la casa stava prima. Il fatto più importante non è che la visita sembri esitante; è che il lavoro non ricominci. Fabre torna a controllare dopo alcuni giorni. Una cella aperta e parzialmente rifornita è ancora aperta, esposta alle formiche. Alla parete in costruzione non è stato aggiunto altro. Una visita non è ancora una ripresa.",
+            "Questo controllo tardivo fa un lavoro che l’osservazione del volo non può fare. Se Fabre avesse classificato come riuscita quella singola sosta sul sasso, avrebbe concluso che l’animale aveva riconosciuto e ritrovato il nido. Se avesse concluso subito per l’abbandono, gli sarebbe sfuggita la possibilità che il lavoro riprendesse lontano dai suoi occhi. Confrontando invece lo stato della cella prima e dopo, chiede al nido di conservare una traccia dell’azione. È un modo pratico per non far dipendere la risposta dal significato attribuito a un gesto fugace.",
+            "Resta una stranezza. Nel capitolo precedente Fabre racconta prove di ritorno da distanze molto maggiori. Ma non è paradossale che lo stesso animale ritorni da lontano e non riprenda il lavoro a pochi passi? Lo sarebbe se la difficoltà fosse una funzione della sola distanza. Qui i due esercizi chiedono cose diverse. Il volo lungo permette di arrivare al vecchio indirizzo; il sasso spostato richiede di scegliere un altro indirizzo per lo stesso oggetto. Una prestazione eccezionale nel primo compito non garantisce affatto una risposta al secondo. A noi sembrano due versioni di ritrovare casa perché usiamo le stesse parole per descriverli. Il contrasto rivela ciò che il verbo nasconde."
+          ]
+        },
+        {
+          "heading": "Una casa estranea, al posto giusto",
+          "paragraphs": [
+            "Il passo decisivo consiste nel rovesciare la prova. Fin qui era rimasto uguale il nido, ed era cambiato il posto. Ora Fabre cambia il nido e lascia il posto. Sceglie dapprima una sostituzione discreta: se l’ape stava costruendo, trova una cella in costruzione; se stava facendo provviste, ne trova una già in parte rifornita. Al rientro riprende. La cella non è quella su cui stava lavorando, ma sul posto c’è qualcosa con cui il lavoro interrotto può continuare. Fabre rimette il nido originale e poi torna a scambiarlo. Non registra un ritorno alla presunta proprietaria legittima: registra la continuità del lavoro attraverso i cambi.",
+            "Come verificare che lo scambio non sia riuscito semplicemente perché i due nidi erano troppo simili? Fabre ripete la prova con due costruzioni molto diverse. Una è vecchia, sotto una cupola bucherellata da otto aperture; l’altra è nuova e ha una cella sola. Sono entrambe in uno stadio in cui una cella può ricevere provviste. L’ape che trova la costruzione semplice ha poco da passare in rassegna. L’altra cala la testa nelle varie aperture finché trova l’inizio di una riserva. Il luogo non decide ogni movimento dell’animale, e sarebbe facile perdere questa sfumatura nella versione breve della storia. Il luogo porta l’ape al nido; lì dentro, prima di scaricare il suo carico, l’ape compie una seconda ricerca.",
+            "Il capitolo fa anche un’osservazione che mette alla prova un’altra spiegazione conveniente. Forse l’ape, tornata con polline e miele, ha solo fretta di liberarsene. Ma quella che sbocca davanti alla sola cella torna con un nuovo carico e lo aggiunge allo stesso deposito. Un gesto isolato si può liquidare come sfogo o sbaglio. Una sequenza di viaggi che si lascia seguire, e che a volte arriva fino alla deposizione e alla chiusura della cella, richiede una descrizione diversa. Non occorre attribuirle un pensiero sulla proprietà per riconoscere che ha adottato, nel comportamento osservato, un altro supporto.",
+            "Perché funzionasse, peraltro, non bastava gettare una pietra qualunque nel punto giusto. Fabre si era assicurato che la cella offrisse qualcosa di compatibile con il lavoro già avviato. È una condizione del risultato, non una parola da mettere a margine. Non sappiamo che cosa farebbe la stessa ape ogni volta davanti a un nido che presenta soltanto celle sigillate, o a una superficie priva di costruzione che avesse odori identici. Quando un esperimento rende un indizio più importante di un altro, non lo trasforma per questo nell’unico indizio possibile."
+          ]
+        },
+        {
+          "heading": "Lo spessore dell’aria",
+          "paragraphs": [
+            "Fabre aveva già trovato nel capitolo precedente una differenza di questo tipo, osservando non il rientro ma l’uscita. Réaumur aveva riferito il caso di certe api che, dopo aver forato la malta del proprio nido sotto un imbuto di vetro, non erano uscite attraverso la garza che chiudeva l’imbuto. Fabre fa una distinzione concreta: un attrezzo che scava nella malta può funzionare male sulla garza. Inoltre il vetro è trasparente; la luce dall’altra parte può indirizzare il tentativo nel posto sbagliato. Queste sono ipotesi alternative, non correzioni a posteriori della cronaca. Per separarle, gli occorre un ostacolo diverso e prima ancora la prova che l’ape riesca a superarlo.",
+            "Prepara delle cellette usando segmenti di canna, con l’apertura chiusa rispettivamente da argilla, midollo di sorgo o carta marrone. Le api riemergono forando non soltanto l’argilla: Fabre vede fori netti anche attraverso le altre chiusure. Poi mette a confronto due nidi intatti. Sul primo la carta è a contatto con la malta. Sul secondo è modellata a cono e resta discosta. Sul primo le api attraversano entrambi gli strati; nell’altro, dopo aver attraversato la malta, non tentano di forare il cono. Stessa carta, altra disposizione. Tra i due ostacoli Fabre non ha aggiunto una parete più dura: ha aggiunto uno spazio in cui è possibile comportarsi come se ci si fosse già liberati.",
+            "La struttura della prova si capisce meglio se non si comincia dalla conclusione. La prima domanda era: l’ape è fisicamente capace di fare un foro in quel materiale? Solo dopo aver visto il foro ha senso chiedersi perché, in una configurazione differente, non ne faccia uno. Invertire l’ordine ci consegnerebbe un risultato indecifrabile. Un foglio intatto potrebbe indicare mandìbole inadatte, oppure che l’azione non viene innescata in quella situazione. Il piccolo controllo nella canna impedisce che una spiegazione apparentemente ovvia si prenda tutto lo spazio.",
+            "L’esperimento ebbe un costo: le api rimaste sotto il cono morirono. È parte del racconto storico, non una ragione per imitarlo. È anche un caso in cui non conviene adottare tutta la sicurezza dell’autore. Fabre vede nell’interruzione dell’azione un limite radicale dell’intelligenza animale. Le sue osservazioni sostengono qualcosa di più stretto: nelle condizioni descritte, la ripresa della perforazione dipendeva dalla disposizione delle barriere. Per distinguere l’effetto dell’intervallo da quello della geometria, della luce o del contatto con la carta servirebbero altri confronti. Si può essere debitori a uno sperimentatore per la domanda che ha reso possibile e dissentire dalla sentenza che ne ha tratto."
+          ]
+        },
+        {
+          "heading": "Il gesto, l’indizio, il risultato",
+          "paragraphs": [
+            "In queste pagine il merito meno vistoso di Fabre è che lascia al lettore qualcosa da smentire. Potremmo osservare un’ape che riprende a nutrire proprio il nido spostato e contare quante ne fanno altrettanto. Potremmo variare la distanza mantenendo il più possibile uguale la scena circostante, e mettere in conto un disturbo prodotto dalla semplice manipolazione. Potremmo paragonare celle uguali per forma con contenuto diverso, e viceversa. Le prove ottocentesche non sono una risposta completa a queste domande: sono un modo per formularle senza dire soltanto che l’ape ci è sembrata intelligente o sciocca.",
+            "Una distinzione più sottile riguarda il significato di un indizio quando cambia la scala. Un riferimento del paesaggio potrebbe essere utile per raggiungere la zona, la tessitura del suolo per fermarsi, uno stimolo nella cella per proseguire le provviste. Non è ciò che Fabre dimostra, ma è compatibile con il fatto che l’ape sembri precisa da lontano e selettiva al momento di entrare in una delle otto aperture. Parlare di una sola facoltà, buona o cattiva, ci farebbe cercare una singola misura. La prova ci invita invece a chiedere dove inizia un’azione, cosa la fa avanzare e da che cosa riconosciamo che è finita.",
+            "Si consideri un esempio ordinario, lontano dagli insetti. Se ci si chiede se un archivio è ben organizzato, far cercare a qualcuno un documento che ha già aperto ieri è un primo tentativo. Ma la persona potrebbe ricordare il nome esatto, la cartella, o semplicemente quale riga del menu ha cliccato. Se il documento cambia nome e resta nello stesso posto, la ricerca mette alla prova una cosa; se mantiene il nome ma si sposta, ne mette alla prova un’altra. Se dopo il clic non controlliamo che il documento sia quello giusto, abbiamo inoltre scambiato il gesto per il risultato. Non occorre trasformare il lavoro di Fabre in una morale: basta prendere a prestito il suo modo di creare una piccola discordanza.",
+            "Si potrebbe obiettare che l’archivio andrebbe giudicato, alla fine, da quanto bene funziona così com’è e non da una perturbazione artificiale. È vero: l’esperimento non sostituisce il comportamento ordinario. La sua utilità è un’altra. Quando il sistema smette di funzionare, ciò che era invisibile nella buona routine diventa una dipendenza che sappiamo cercare. Se nei casi facili basta un indirizzo, nei casi di migrazione potrebbe servire un’identità stabile. La prova ha valore se il disaccordo è utile a capire l’errore che ci interessa, non se sorprende semplicemente chi la legge.",
+            "C’è infine un dettaglio nel disegno degli scambi che merita di essere distinto dagli altri: Fabre non lascia semplicemente la casa estranea al suo posto e se ne va. Rimette la prima, poi inverte ancora. Così un singolo rientro fortunato conta meno, e conta di più il fatto che l’effetto accompagni il cambio. Non è una serie di individui indipendenti, e ripetere la prova con lo stesso esemplare non moltiplica il campione. Ma il ritorno alle condizioni iniziali gli offre una difesa contro una spiegazione diversa: che proprio a quell’ora, per una ragione che non aveva annotato, l’ape fosse comunque sul punto di smettere. La restaurazione del nido serve anche a capire quali effetti del gesto dello sperimentatore durino quando il gesto viene annullato."
+          ]
+        },
+        {
+          "heading": "Dove finisce quello che sappiamo",
+          "paragraphs": [
+            "Il libro conserva qualcosa del piacere di guardare un animale senza aspettarsi che illustri una lezione. Passano minuti fra il volo, la sosta, il ritorno e il successivo tentativo. La prosa rallenta sui pochi centimetri che separano una cella chiusa da una aperta, o sul gesto di mettere il capo dentro una cavità che dall’alto sembra indistinguibile. In quei momenti l’ape compie un’attività che per lei ha una posta in gioco; per l’uomo sul terreno diventa anche la misura di quanto facilmente si può formulare una cattiva domanda su ciò che si osserva.",
+            "La lettura lascia aperte due curiosità diverse. Una riguarda l’ape: quali segnali cambia davvero quando ricomincia a lavorare? L’altra riguarda chi guarda: perché una pausa su un sasso ci sembra subito una decisione, o un mancato foro una prova di incapacità? È più facile togliere il ciottolo di quanto lo sia togliere queste interpretazioni dal racconto. Fabre, a volte, non ci riesce; altre volte si corregge da solo allestendo una nuova prova. La parte preziosa è poter vedere i due movimenti nella stessa pagina.",
+            "Alla fine rimane l’immagine di un punto di terra vuoto, ancora capace di richiamare l’ape. Poco più in là c’è la costruzione, intera. Qualche giorno dopo, la parete che nessuno ha rialzato è ancora bassa e la cella aperta conserva l’esito di cui l’osservatore aveva bisogno. Non dimostra che cosa significhi casa per un insetto; mostra un comportamento che avrebbe potuto essere diverso. Sul terreno c’è spazio per un’altra domanda, e Fabre ce ne lascia abbastanza per farla."
+          ]
+        }
+      ]
+    },
+    {
+      "slot": "future",
+      "id": "future-20261208-llamacpp-cache-dopo-errore",
+      "title": "La prossima richiesta non deve pagare per quella fallita",
+      "kind": "news",
+      "event_date": "2026-12-07",
+      "publication_date": "2026-12-08",
+      "basis": "La correzione è stata unita il 7 dicembre e compare nella build b13070 di llama.cpp, pubblicata l’8 dicembre alle 08:29 UTC. La nota ufficiale e la modifica al codice delimitano ciò che cambia.",
+      "sources": [
+        {
+          "title": "llama.cpp, build b13070",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13070",
+          "accessed": "2026-12-08",
+          "edition": "Note ufficiali della build, 8 dicembre 2026"
+        },
+        {
+          "title": "llama.cpp, PR #33777",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33777",
+          "accessed": "2026-12-08",
+          "edition": "Patch e descrizione del caso, unita il 7 dicembre 2026"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Quel che resta dopo l’errore",
+          "paragraphs": [
+            "Un server che esegue un modello in locale può riutilizzare il lavoro già fatto se due richieste iniziano allo stesso modo. Per esempio, un assistente che riceve sempre lo stesso manuale prima di ogni domanda non deve necessariamente rielaborarlo da capo. Ma il riuso funziona solo se il server tiene d’accordo due cose: quali parole pensa di avere già elaborato e quali stati sono effettivamente rimasti in memoria. La build b13070 di llama.cpp, pubblicata l’8 dicembre, include una correzione per un caso in cui, dopo un errore, questi due conti non tornavano.",
+            "La modifica nasce da un problema descritto nella PR. In alcuni casi il server smetteva di elaborare una richiesta e restituiva l’errore al chiamante, ma liberava il suo posto di lavorazione conservando una traccia del prompt. Il gruppo di token appena fallito poteva non essere mai arrivato in memoria. A quel punto una nuova richiesta con un inizio simile poteva essere dirottata proprio verso quel posto, perché sembrava offrire lavoro già fatto. Scoprendo che lo stato richiesto non era disponibile, il processo poteva arrestarsi. Una prima richiesta non riuscita finiva dunque per compromettere anche la successiva.",
+            "La correzione è piccola: quando questo percorso del server annulla un lavoro, scarta anche il prompt e la sequenza associati, invece di prestarli alla richiesta seguente. Il nuovo lavoro può così dover rielaborare il testo, ma non parte da uno stato che il server presume erroneamente esistente. È importante distinguere due risultati: la modifica non impedisce il problema iniziale che ha causato l’annullamento e non aggiunge memoria alla macchina. Mira a evitare che dall’errore iniziale ne discenda un altro al riuso della cache."
+          ]
+        },
+        {
+          "heading": "Una misura migliore dei token al secondo",
+          "paragraphs": [
+            "La conseguenza pratica riguarda chi lascia un modello locale acceso e gli invia molte richieste durante la giornata. Se una richiesta lunga o un errore di calcolo può contaminare il lavoro di chi arriva dopo, la velocità media delle risposte riuscite trascura un costo importante. Un processo da riavviare, una richiesta da inviare di nuovo o uno stato da ricaricare occupano tempo anche se non producono token. Una correzione che scarta dati incerti potrebbe risultare un poco più lenta nella singola richiesta successiva e al tempo stesso rendere il servizio più affidabile.",
+            "Le note della build e la PR documentano la modifica, non quantificano quanto spesso si incontri questo caso né quanto tempo si risparmi su una macchina specifica. Non è un nuovo modello, un aggiornamento della quantizzazione o un miglioramento del ragionamento. Se si deve decidere se aggiornare un’installazione stabile, il confronto utile è con la propria versione: a parità di modello e carico ordinario, controllare che una richiesta fallita non impedisca a quella successiva di terminare, e distinguere il tempo del primo errore dal tempo per tornare a un risultato utilizzabile. Il punto interessante di questa build non è un numero più alto sul cronometro. È che, in questo caso, il server rinuncia al lavoro precedente quando non può più garantirne l’integrità.",
+            "Un buon resoconto di questo confronto conterebbe anche le richieste che non giungono a termine, invece di escluderle dal calcolo della media. Servono due righe separate: quanto rapidamente il sistema risponde quando tutto va bene, e quanto tempo impiega a tornare utile quando qualcosa si interrompe. Le due misure descrivono esperienze d’uso diverse."
+          ]
+        }
+      ]
+    }
+  ]
+}
