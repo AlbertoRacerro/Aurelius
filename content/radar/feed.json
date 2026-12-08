@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T03:35:00Z",
-  "last_success_at": "2026-12-08T03:35:00Z",
+  "last_attempt_at": "2026-12-08T04:35:00Z",
+  "last_success_at": "2026-12-08T04:35:00Z",
   "new_ids": [
-    "strata-inkling-vulkan-port-8630"
+    "strata-qwen4-kv-resident-5070ti-8659"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-kv-resident-5070ti-8659",
+      "title": "Qwen4 35B: Strata prova la cache KV residente su una 5070 Ti desktop",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8659 documenta Strata 0.2.28, q4-lite 0.1.75.1, Windows nativo, RTX 5070 Ti 16 GiB e RAM 47,1 GiB. Su UD-IQ4_XS a contesto 32k la cache KV residente ha migliorato il prefill 16K del 10–34% in tre confronti. Senza modifica: 11,3 tok/s nel test chat a una GPU.",
+      "why": "Filoni A/B: la cache KV può aiutare soprattutto nella lettura del prompt. Su questo sistema, aggiungere una RTX 4070 ha invece rallentato il decode di entrambi i GGUF provati.",
+      "limits": "PR aperta, revisione be8bac0b. Un solo PC; anche ripetendo configurazioni identiche, variazioni fino al 30%. Nessuna misura di qualità o prova su WSL2 con 12 GiB VRAM e 32 GB RAM.",
+      "test": "Replicare su una sola scheda con stessa quant, ripetizioni alternate, latenza al primo token e memoria di picco. Verificare che il runtime scelto supporti l’opzione.",
+      "sources": [
+        {
+          "title": "PR Strata #8659, benchmark e risultati grezzi",
+          "url": "https://github.com/Niko1221/Strata/pull/8659",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T04:35:00Z"
+    },
     {
       "id": "strata-inkling-vulkan-port-8630",
       "title": "Inkling 2 Mini: port Vulkan proposto per Strata",
@@ -508,30 +527,6 @@
         }
       ],
       "observed_at": "2026-12-07T04:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13042-cuda-windows-moe-expert-pinning-33612",
-      "title": "llama.cpp b13042 accelera i trasferimenti degli esperti MoE su Windows",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "Con cache MoE e -lm auto, la pre-release blocca in RAM le pagine mmap degli esperti senza copiarle, per trasferirle più in fretta alla GPU. Il tetto è metà RAM meno 4 GiB (12 GiB su 32 GiB). L’autore riporta circa +40% in decode per Qwen3.8-Flash-Next su RTX 5090.",
-      "why": "Filoni A e B: può ridurre la penalità quando un esperto serve alla GPU ma è in RAM. Non rende residenti in VRAM più pesi.",
-      "limits": "Solo CUDA su Windows nativo nel codice integrato; niente Linux/WSL2 in questa PR. Singola misura dell’autore, senza dettagli sufficienti su quantizzazione, contesto e tasso di cache hit.",
-      "test": "Su Windows nativo confrontare stesso GGUF, cache e contesto prima/dopo; misurare decode, RAM non liberabile e, se disponibile, tasso di cache hit.",
-      "sources": [
-        {
-          "title": "llama.cpp b13042",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13042",
-          "kind": "primary"
-        },
-        {
-          "title": "PR 33612: memoria bloccata e misura su RTX 5090",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33612",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-07T03:35:00Z"
     }
   ]
 }
