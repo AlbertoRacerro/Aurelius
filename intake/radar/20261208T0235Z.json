@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T02:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-mtp-plan-8631",
+      "title": "Strata: una patch distingue MTP richiesto da MTP disponibile per Qwen4",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8631 corregge il riepilogo di lancio: prima poteva indicare MTP attivo anche con l’opzione disattivata. Il nuovo testo distingue disattivato, richiesto e automatico; in automatico il modello può partire senza il componente di drafting.",
+      "why": "Filoni A/B: per confrontare velocità e memoria con e senza decodifica speculativa bisogna sapere se il runtime ha davvero usato MTP. Il piano da solo non lo dimostra.",
+      "limits": "PR aperta, revisione 4f4b3bab9. L’autore ha verificato il piano su Linux e Windows nativo con shard parziali Unsloth 85a51187; nessuna inferenza, misura di memoria o replica WSL2. La modifica riguarda solo il testo.",
+      "test": "A parità di modello, quantizzazione e contesto, verificare nei log del runtime se parte il drafting prima di confrontare latenza, tok/s e memoria.",
+      "sources": [
+        {
+          "title": "PR Strata #8631 e prove del launcher",
+          "url": "https://github.com/Niko1221/Strata/pull/8631",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
