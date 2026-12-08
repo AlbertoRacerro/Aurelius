@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "looped-qwen4-v22-controlled-20261207",
+      "title": "Looped Qwen4 v2.2 dimezza i token nella pianificazione, non alza l’accuratezza media",
+      "event_date": "2026-12-07",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Gli autori confrontano la ricorrenza a tre passaggi senza LoRA (adattatore da 24,4 MB) con Qwen4-35B-A3B-FP8 xhigh a pari budget: 82,57% contro 81,98% medio (p=0,795; 4.305 prove su 5 configurazioni). Nel test di pianificazione (80 prove) entrambi fanno 97,5%, con 1.381 contro 2.704 token di ragionamento.",
+      "why": "Filoni A/B: possibile risparmio per pianificazione strutturata o riparazioni circoscritte, non un salto in ragionamento scientifico o coding generale. Gli autori riportano circa il 9% di tempo in meno nei compiti strutturati.",
+      "limits": "Test degli autori con vLLM su NVIDIA Hopper, non replica indipendente né prova su laptop con 12 GB. Matematica e coding competitivo circa 1,8× più lenti; il risultato di pianificazione non dimostra un miglior routing dei tool.",
+      "test": "Confrontare stock xhigh e tre passaggi su selezione degli strumenti con distrattori, a parità di budget. Misurare correttezza, latenza fino al risultato e memoria a contesto uguale.",
+      "sources": [
+        {
+          "title": "Model card e valutazione controllata Looped Qwen4 v2.2",
+          "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+          "kind": "primary"
+        },
+        {
+          "title": "Scorecard dettagliata degli autori",
+          "url": "https://github.com/jasontitus/loopedqwen/blob/main/docs/SCORECARD_QWEN4_35B.md",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
