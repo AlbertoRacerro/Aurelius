@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T00:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13051-sycl-sparse-top-k-mask-33697",
+      "title": "llama.cpp porta su Intel SYCL un kernel per l’attenzione sparsa",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13051 aggiunge il kernel TOP_K_MASK. Su Arc Pro B70 con Qwen4 35B Q5_K_M, l’autore riporta +6,2% nella lettura di 8.192 token a circa 65k di profondità e un tempo complessivo inferiore del 3,6% su nove richieste di decodifica speculativa.",
+      "why": "Filone A: distingue un guadagno del backend su prompt lunghi da una modifica al checkpoint.",
+      "limits": "Un solo hardware, risultato dell’autore. Quasi nessuna differenza su prompt brevi o nel caso da 2.048 token a pari profondità. Nessuna evidenza CUDA o di qualità dei risultati.",
+      "test": "Su Intel Arc, ripetere a 30–60k con stessi pesi e batch. Separare tempo di lettura, generazione e latenza complessiva.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13051",
+          "kind": "primary",
+          "title": "llama.cpp: release b13051"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33697",
+          "kind": "primary",
+          "title": "PR #33697: kernel SYCL e misure Intel"
+        }
+      ]
+    }
+  ]
+}
