@@ -1,12 +1,55 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T23:35:00Z",
-  "last_success_at": "2026-12-07T23:35:00Z",
+  "last_attempt_at": "2026-12-08T01:35:00Z",
+  "last_success_at": "2026-12-08T01:35:00Z",
   "new_ids": [
-    "ista-qwen4-gsq-rco-mtp-refresh-20261207"
+    "hermes-compaction-verbatim-recovery-pr165529"
   ],
   "items": [
+    {
+      "id": "hermes-compaction-verbatim-recovery-pr165529",
+      "title": "Hermes propone di recuperare i dettagli originali dopo la compressione",
+      "event_date": "2026-12-07",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR #165529 suggerisce all’agente di recuperare i messaggi archiviati con session_search prima di fidarsi di numeri, citazioni o decisioni riportati nella sintesi. Non cambia la memorizzazione della cronologia.",
+      "why": "Filone A/B: usare la sintesi per orientarsi e il messaggio originale per numeri, citazioni o istruzioni che devono essere esatti.",
+      "limits": "PR aperta; tre test riportati verificano il testo e la compatibilità dei riepiloghi, non un miglioramento misurato su casi reali.",
+      "test": "Confrontare con e senza il richiamo al recupero su sessioni già compresse; verificare citazioni, numeri e latenza aggiuntiva.",
+      "sources": [
+        {
+          "url": "https://github.com/NousResearch/hermes-agent/pull/165529",
+          "kind": "primary",
+          "title": "Hermes PR #165529: proposta e test del prefisso"
+        }
+      ],
+      "observed_at": "2026-12-08T01:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13051-sycl-sparse-top-k-mask-33697",
+      "title": "llama.cpp porta su Intel SYCL un kernel per l’attenzione sparsa",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La build b13051 aggiunge il kernel TOP_K_MASK. Su Arc Pro B70 con Qwen4 35B Q5_K_M, l’autore riporta +6,2% nella lettura di 8.192 token a circa 65k di profondità e un tempo complessivo inferiore del 3,6% su nove richieste di decodifica speculativa.",
+      "why": "Filone A: distingue un guadagno del backend su prompt lunghi da una modifica al checkpoint.",
+      "limits": "Un solo hardware, risultato dell’autore. Quasi nessuna differenza su prompt brevi o nel caso da 2.048 token a pari profondità. Nessuna evidenza CUDA o di qualità dei risultati.",
+      "test": "Su Intel Arc, ripetere a 30–60k con stessi pesi e batch. Separare tempo di lettura, generazione e latenza complessiva.",
+      "sources": [
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13051",
+          "kind": "primary",
+          "title": "llama.cpp: release b13051"
+        },
+        {
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33697",
+          "kind": "primary",
+          "title": "PR #33697: kernel SYCL e misure Intel"
+        }
+      ],
+      "observed_at": "2026-12-08T00:35:00Z"
+    },
     {
       "id": "ista-qwen4-gsq-rco-mtp-refresh-20261207",
       "title": "ISTA aggiorna il draft speculativo dei GGUF Qwen4 senza riscaricare il modello",
@@ -499,54 +542,6 @@
         }
       ],
       "observed_at": "2026-12-07T01:35:00Z"
-    },
-    {
-      "id": "llamacpp-anthropic-named-tool-33931",
-      "title": "llama.cpp preserva il nome del tool richiesto via API Anthropic",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La PR #33931 modifica la conversione per il server compatibile: una richiesta che nomina un tool viene tradotta in scelta di quella funzione, non più in un generico obbligo di usarne una. La scelta «any» resta generica.",
-      "why": "Filoni A e B: se un harness ha già scelto un tool, può trasmettere il vincolo al runtime anziché lasciargli scegliere fra più alternative.",
-      "limits": "Modifica di compatibilità API, non migliora la selezione semantica dei tool o la correttezza degli argomenti. Verificata la patch upstream, non eseguito il server; nessun benchmark o requisito hardware nuovo dichiarato.",
-      "test": "Con due strumenti di prova innocui, verificare che una richiesta per nome esegua solo quello richiesto e che la scelta «any» conservi il comportamento precedente.",
-      "sources": [
-        {
-          "title": "PR 33931: scelta esplicita di un tool nella conversione Anthropic",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33931",
-          "kind": "primary"
-        },
-        {
-          "title": "Commit integrato nel server llama.cpp",
-          "url": "https://github.com/ggml-org/llama.cpp/commit/0c602eb629d974b6aa6642bb83a98a49a2a172c3",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-07T00:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13036-qwen4exp-cuda-fusion-33707",
-      "title": "llama.cpp b13036 riduce i lanci GPU di Qwen4 sperimentale",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La pre-release fonde tre operazioni su checkpoint qwen4exp convertiti con w_down_inject unificato. L’autore riporta 160 lanci di kernel evitati per token su Qwen4-35B-A3B e 19/19 test dell’operazione passati su AMD MI308X, ROCm 7.2.3.",
-      "why": "Filoni A e B: modifica del runtime, non dei pesi. Può ridurre l’overhead dell’inferenza per lo stesso checkpoint.",
-      "limits": "Codice condiviso CUDA/HIP, verifica riportata solo su AMD. Nessun dato end-to-end di throughput o latenza e nessuna misura indipendente su NVIDIA.",
-      "test": "Confrontare prima e dopo con lo stesso GGUF compatibile, contesto e offload. Misurare prefill, decode e tempo per risposta corretta.",
-      "sources": [
-        {
-          "title": "llama.cpp b13036",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13036",
-          "kind": "primary"
-        },
-        {
-          "title": "PR 33707: fusione CUDA/HIP e verifica su ROCm",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33707",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T23:35:00Z"
     }
   ]
 }
