@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T20:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13081-metal-fp8-kv-rows-34025",
+      "title": "llama.cpp su Apple Silicon seleziona le righe della cache KV anche in FP8",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13081 consente a Flash Attention su Metal di recuperare direttamente le righe richieste dal chiamante in una cache KV F8_E4M3, anziché leggere l’intera cache unificata. Su M1 Max 32 GiB passano 10 nuovi casi contro il riferimento CPU. Nei microbenchmark degli autori l’operazione è 7,5–48,6× più rapida del percorso denso di ripiego, secondo la forma dei dati.",
+      "why": "Filoni A/B: su Apple Silicon una cache quantizzata e condivisa fra sessioni può evitare letture inutili. È una modifica del runtime, non una tecnica per quantizzare i pesi.",
+      "limits": "Una macchina, un microbenchmark intercalato con 16 forme; nessuna misura di token/s del modello, latenza completa o qualità delle risposte. È Metal, non CUDA o WSL2. I controlli F16/BF16/Q8_0 restano vicini alla baseline.",
+      "test": "Su Apple Silicon confrontare b13081 e la build precedente con cache FP8 e più sessioni; misurare latenza, memoria e stabilità del risultato a parità di modello e prompt.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13081",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #34025: test Metal e confronto con il percorso denso",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34025",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
