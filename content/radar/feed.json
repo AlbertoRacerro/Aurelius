@@ -1,12 +1,60 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T11:35:00Z",
-  "last_success_at": "2026-12-08T11:35:00Z",
+  "last_attempt_at": "2026-12-08T13:35:00Z",
+  "last_success_at": "2026-12-08T13:35:00Z",
   "new_ids": [
-    "llamacpp-b13071-sycl-weight-scales-33385"
+    "hermes-agent-v100-olympus-20261208"
   ],
   "items": [
+    {
+      "id": "hermes-agent-v100-olympus-20261208",
+      "title": "Hermes Agent 1.0: recupero degli agenti delegati e controllo MCP in un’unica vista",
+      "event_date": "2026-12-08",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Nous Research ha pubblicato Hermes Agent 1.0. Gli agenti delegati interrotti possono riprendere nel proprio contesto e nella propria cartella; la ripresa automatica va abilitata. MCP aggiunge controlli per singolo strumento e riconnessione. Le routine avviate in background bloccano per impostazione predefinita merge, release e push su main.",
+      "why": "Filone B: ripresa e riconnessione possono ridurre il lavoro perso nei task lunghi su repository. Il blocco delle pubblicazioni non presidiate è un cambiamento da verificare nei flussi esistenti.",
+      "limits": "Le note consolidano anche cambi delle patch 0.23.x. Le firme webhook generiche precedenti non sono più accettate; alcune verifiche e2e e di aggiornamento Windows sono state derogate. Nessun benchmark indipendente di affidabilità.",
+      "test": "In un profilo isolato con repo sintetico verificare ripresa di un task innocuo dopo riavvio controllato, assenza di doppie modifiche e rispetto dei limiti di pubblicazione, senza cambiare le autorizzazioni.",
+      "sources": [
+        {
+          "title": "Hermes Agent 1.0.0: release e guida alla migrazione",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #154163: ripresa del lavoro delegato",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/154163",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T13:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-stager-cpu-affinity-8801",
+      "title": "Strata prova a separare i thread che caricano gli esperti su WSL2",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8801 assegna a core separati i thread che trasferiscono gli esperti MoE verso la GPU, quando il thread principale è vincolato a un solo core. Su RTX 4070 Laptop 8 GiB, WSL2, Qwen4-35B-A3B UD-IQ4_XS, KV INT8 e DFlash2, l’autore riporta a 64k un tempo al primo token di 46,89→37,93 s e prefill di 1.369→1.693 token/s.",
+      "why": "Filoni A/B: su laptop che caricano molti esperti a richiesta, il collo di bottiglia può essere la contesa tra thread CPU invece di memoria o calcolo GPU. La misura del tempo al primo token è più vicina all’esperienza d’uso del solo throughput.",
+      "limits": "PR aperta, revisione 4943fa1, test dell’autore su un portatile. È un’opzione Linux/WSL2, non una release né una misura su RTX 5070 Ti Laptop. Il beneficio dipende dall’affinità iniziale e dai trasferimenti effettivi.",
+      "test": "Su WSL2 confrontare l’opzione spenta e accesa a parità di modello, cache e prompt lunghi. Misurare tempo al primo token, tempo totale e RAM/VRAM; verificare se i thread di trasferimento contendono davvero il core principale.",
+      "sources": [
+        {
+          "title": "PR Strata #8801: affinità dei thread e misure appaiate",
+          "url": "https://github.com/Niko1221/Strata/pull/8801",
+          "kind": "primary"
+        },
+        {
+          "title": "Log e script pubblicati dal tester",
+          "url": "https://github.com/Sisyphbaous-DT-Project/qwen4-35b-a3b-strata-4070laptop",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T12:35:00Z"
+    },
     {
       "id": "llamacpp-b13071-sycl-weight-scales-33385",
       "title": "llama.cpp esegue su GPU Intel le moltiplicazioni con pesi scalati",
@@ -489,49 +537,6 @@
         }
       ],
       "observed_at": "2026-12-07T15:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-ampere-windows-prefill-regression-8546",
-      "title": "Strata su RTX 3090: un aggiornamento rallenta la lettura di Qwen4",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Su Windows, a parità di UD-IQ4_XS e chunk 512, un utente misura con q4-lite 0.1.75.1 circa 1.152 tok/s in lettura a 35–40k contro 2.033 con 0.1.74. La generazione accelera del 4–7% a seconda della configurazione.",
-      "why": "Filoni A/B: scegliere una release solo per la velocità di generazione rischia di allungare i compiti con prompt lunghi.",
-      "limits": "Un solo utente, RTX 3090 24 GB, Windows nativo, CUDA 13, MTP e KV int8. Il prefill automatico riduce il divario; nessuna verifica su Blackwell o WSL2.",
-      "test": "Confrontare le due versioni sullo stesso modello e sugli stessi prompt da 30–60k, registrando latenza iniziale e tempo totale oltre al decode.",
-      "sources": [
-        {
-          "title": "Strata #8546: confronto diretto di due versioni",
-          "url": "https://github.com/Niko1221/Strata/issues/8546",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-07T14:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13044-qwen-empty-tool-argument-33772",
-      "title": "llama.cpp corregge gli argomenti vuoti nelle chiamate tool di Qwen",
-      "event_date": "2026-12-07",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La build b13044 corregge un parser condiviso da Qwen3-Coder, Qwen3.5 e Qwen4 che poteva perdere l’argomento successivo quando quello precedente era una stringa vuota. La PR aggiunge tre test; l’autore riporta 1/5 chiamate corrette prima e 8/8 dopo, con Qwen4 35B su Vulkan.",
-      "why": "Filoni A/B: separa un errore del parser da una regressione del modello. Una stringa vuota è valida, per esempio per rimuovere testo con un tool di editing.",
-      "limits": "Confronto dell’autore su un caso e pochi tentativi, non aumento generale di affidabilità o velocità.",
-      "test": "Verificare che un argomento vuoto nel mezzo o alla fine non faccia perdere gli altri parametri, separando validità sintattica ed esito del tool.",
-      "sources": [
-        {
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13044",
-          "kind": "primary",
-          "title": "llama.cpp: release b13044"
-        },
-        {
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33772",
-          "kind": "primary",
-          "title": "PR #33772: correzione e misure del parser"
-        }
-      ],
-      "observed_at": "2026-12-07T13:35:00Z"
     }
   ]
 }
