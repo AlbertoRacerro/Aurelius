@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13082-metal-fp8-lookup-33999",
+      "title": "llama.cpp accelera la conversione da FP8 a FP16 su Metal",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13082 sostituisce la conversione elemento per elemento di FP8 E4M3 con una tabella di 256 valori. Su M1 Max 32 GiB l’autore riporta 2,04–2,13× per il kernel di attenzione in generazione con teste da 128 o 256 dimensioni, e 1,11–1,27× per le forme più grandi. I 256 codici coincidono bit per bit con il percorso precedente.",
+      "why": "Filoni A/B: usare FP8 per risparmiare cache può costare tempo quando si riconvertono i dati. Questa patch riduce il costo per valore, mentre b13081 riduce il numero di righe lette.",
+      "limits": "Una macchina Apple, misure dei kernel e non dei token/s del modello o del tempo fino alla risposta. I controlli FP16 e Q8_0 restano vicini alla baseline. Nessuna evidenza su CUDA o WSL2.",
+      "test": "Su Apple Silicon confrontare le due build a parità di modello e cache FP8; misurare latenza, memoria e stabilità del testo con prompt brevi e lunghi.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13082",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33999: conversioni esatte e microbenchmark Metal",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33999",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
