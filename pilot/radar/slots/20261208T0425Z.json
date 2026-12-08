@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T04:25:00Z",
+  "started_at": "2026-12-08T04:26:09.720297Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Strata e Hermes; verificato un benchmark comunitario su una GPU desktop. Nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 69 prior slots",
+    "open status and test scope verified at source",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-kv-resident-5070ti-8659",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "Qwen4 35B su RTX 5070 Ti desktop: test A/B della cache KV in Strata",
+      "summary": "La PR #8659 documenta Qwen4 35B a contesto 32k su Windows nativo, RTX 5070 Ti 16 GiB e RAM 47,1 GiB. Su UD-IQ4_XS la cache KV residente ha migliorato il prefill 16K del 10–34% in tre confronti; circa 11,3 tok/s nel test chat base a una GPU.",
+      "why": "Il guadagno osservato è soprattutto nella lettura del prompt; nello stesso setup la seconda GPU ha peggiorato il decode per entrambe le quantizzazioni GGUF provate.",
+      "limits": "Una macchina, PR aperta, engine q4-lite 0.1.75.1. Configurazioni identiche variavano fino al 30%; nessuna misura di qualità, né test con 12 GiB VRAM, 32 GB RAM o WSL2.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8659",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
