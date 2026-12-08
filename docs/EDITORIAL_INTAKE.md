@@ -13,7 +13,12 @@ sola volta; rileggere il commit. Non aggiornare main, aprire PR, toccare
 workflow o aspettare la CI dal task redazionale. Se interrotto, riusare i
 checkpoint già presenti. Un file ready non è una pubblicazione.
 
-Il workflow su main guarda il giorno corrente. Possiede la pubblicazione, non
+Il commit del file `ready` deve avere un messaggio normale, senza `[skip ci]`.
+Il relay sul ramo d’ingresso si avvia quando appare il file `ready`; le bozze
+non lo avviano. Il relay richiama il workflow su main, che usa il commit
+di consegna e non esegue codice dal ramo d’ingresso. Il cron e l’avvio
+manuale su main restano di riserva. Tutti usano lo stesso gruppo di
+concorrenza. Il workflow guarda il giorno corrente e possiede la pubblicazione, non
 i testi: legge solo il file canonico, valida con gli stessi contratti del
 lettore, aggiorna indice e edizione in un commit, riprova al massimo tre push
 senza force e rilegge origin. Non riscrive edizioni esistenti. Se non c’è un
