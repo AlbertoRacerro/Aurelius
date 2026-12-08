@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-07T22:35:00Z",
-  "last_success_at": "2026-12-07T22:35:00Z",
+  "last_attempt_at": "2026-12-07T23:35:00Z",
+  "last_success_at": "2026-12-07T23:35:00Z",
   "new_ids": [
-    "llamacpp-b13054-vulkan-iq4nl-mmq-31764"
+    "ista-qwen4-gsq-rco-mtp-refresh-20261207"
   ],
   "items": [
+    {
+      "id": "ista-qwen4-gsq-rco-mtp-refresh-20261207",
+      "title": "ISTA aggiorna il draft speculativo dei GGUF Qwen4 senza riscaricare il modello",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "ISTA documenta un aggiornamento del solo draft MTP da 0,49 GB e una patch SHA-256 per i file già scaricati compatibili. Su un H200, con IQ3_XXS, i tre prompt greedy hanno accettazione 42–76% e generazione da 0,9× a 1,5× rispetto a MTP spento.",
+      "why": "Filone A: chi possiede già un GGUF ISTA compatibile può provare il draft aggiornato senza scaricare nuovamente tutti i pesi. Il guadagno non è garantito.",
+      "limits": "Tre prompt, GPU server e risultati degli autori. Nessuna prova per 30–60k su RTX da 12 GB o WSL2. Non è un nuovo fine-tune.",
+      "test": "Stesso GGUF, stessi prompt e contesto: alternare draft attivo e spento e misurare tempo end-to-end, accettazione e memoria.",
+      "sources": [
+        {
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF#speculative-decoding",
+          "kind": "primary",
+          "title": "ISTA DASLab: nuova revisione MTP, patch e misure H200"
+        }
+      ],
+      "observed_at": "2026-12-07T23:35:00Z"
+    },
     {
       "id": "llamacpp-b13054-vulkan-iq4nl-mmq-31764",
       "title": "llama.cpp accelera la lettura dei prompt IQ4_NL su alcune GPU Vulkan",
@@ -528,30 +547,6 @@
         }
       ],
       "observed_at": "2026-12-06T23:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13035-hip-prefix-sum-32867",
-      "title": "llama.cpp b13035: somma cumulativa più veloce sul backend AMD",
-      "event_date": "2026-12-06",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La pre-release ottimizza la somma cumulativa su HIP. Su RX 9060 XT l’autore misura 83,06→64,88 µs per un vettore da 131.072 valori FP32; sui vettori da 1.024 il tempo resta invariato. La PR mostra guadagni anche su MI50.",
-      "why": "Filoni A e B, solo per hardware AMD: è una modifica del motore da isolare nei confronti tra configurazioni, non un motivo per cambiare modello.",
-      "limits": "Microbenchmark di un’operazione, non velocità di inferenza end-to-end. Nessuna evidenza di guadagni su Qwen4, Inkling o RTX 5070 Ti Laptop.",
-      "test": "Su AMD, se le tracce mostrano che l’operazione è usata, confrontare i due build con le stesse impostazioni, misurando tempo al primo token e generazione.",
-      "sources": [
-        {
-          "title": "llama.cpp b13035, note della pre-release",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13035",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #32867: microbenchmark su RX 9060 XT e MI50",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/32867",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-06T22:35:00Z"
     }
   ]
 }
