@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-08T06:25:00Z",
+  "started_at": "2026-12-08T06:24:19.099728Z",
+  "coverage": "partial",
+  "outcome": "ok_with_candidates",
+  "coverage_notes": "Scansione campionaria Strata su motori locali. Verificato un benchmark di lettura prompt su due GPU Turing; nessuna anteprima in questa fascia.",
+  "production_last_success_at": "2026-12-05T01:37:42Z",
+  "production_feed_blob": "6fae02454041144d2e48b22a2c6ace40f6eafa58",
+  "production_existing_item_count": 23,
+  "checks": [
+    "production JSON parses",
+    "canonical slot absent",
+    "ID and source compared against production and 71 prior slots",
+    "open status and test scope verified at source",
+    "only pilot branch targeted"
+  ],
+  "overlap_ids": [],
+  "candidates": [
+    {
+      "id": "strata-qwen4-turing-fused-prefill-8661",
+      "event_date": "2026-12-07",
+      "category": "inference",
+      "title": "Strata propone prefill più veloce per Qwen4 35B su GPU Turing",
+      "summary": "La PR #8661 estende i kernel fusi a due GGUF Unsloth. In quattro prompt freddi da circa 16,5k token, l’autore riporta 1.258→1.364 tok/s su T4 con UD-IQ3_XXS (+8,5%) e 2.624→3.459 su Quadro RTX 6000 con UD-Q4_K_XL (+31,8%), rispetto all’opzione Turing precedente.",
+      "why": "Interessa chi usa GPU Turing meno recenti: agisce sulla lettura del prompt, non sulla velocità con cui viene generata la risposta.",
+      "limits": "PR aperta, opzione non predefinita nelle build standard; due schede e due quantizzazioni, test dell’autore. Qualità verificata solo su T4 con confronto token, non agentico; nessun dato laptop Blackwell o WSL2.",
+      "sources": [
+        {
+          "url": "https://github.com/Niko1221/Strata/pull/8661",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
