@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T14:35:00Z",
-  "last_success_at": "2026-12-09T14:35:00Z",
+  "last_attempt_at": "2026-12-09T15:35:00Z",
+  "last_success_at": "2026-12-09T15:35:00Z",
   "new_ids": [
-    "strata-qwen4-replica-cache-affinity-9024"
+    "strata-qwen4-loopmax-dflash2-9029"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-loopmax-dflash2-9029",
+      "title": "Strata sperimenta LoopMax per rendere meno costoso il decode di Qwen4 con loop",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9029 prova a concatenare due blocchi DFlash2 e verificarli alla profondità ricorrente impostata. Su due RTX 3090 Ti, Qwen4 UD-Q8_K_XL con PLE Q8 e tutti gli esperti in VRAM, l’autore riporta 122,3→158,9 token/s su codice a 2 passaggi (+29,9%) e 94,0→121,9 a 3 (+29,7%), rispetto a DFlash2 standard allo stesso numero di passaggi.",
+      "why": "Filoni A/B: accelera la generazione con un adattatore già esistente. Non addestra nuovi loop e non dimostra che la ricorrenza migliori le risposte; il vantaggio va separato da quello del modello.",
+      "limits": "PR in bozza, due giri alternati, decode di 256 token, verifica greedy e una richiesta per volta. Nessuna prova a campionamento stocastico, in batch o su Qwen4 con esperti in RAM, RTX 5070 Ti Laptop e WSL2. Il confronto non è un benchmark scientifico.",
+      "test": "Se disponibile in una build utilizzabile, confrontare DFlash2 con e senza LoopMax a pari pesi, profondità e richiesta. Misurare VRAM, tempo totale e parità degli output; valutare la qualità del loop separatamente.",
+      "sources": [
+        {
+          "title": "PR Strata #9029: implementazione e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9029",
+          "kind": "primary"
+        },
+        {
+          "title": "Preprint LoopMax: decoding speculativo per modelli ricorrenti",
+          "url": "https://arxiv.org/abs/2612.11533",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T15:35:00Z"
+    },
     {
       "id": "strata-qwen4-replica-cache-affinity-9024",
       "title": "Strata corregge il routing verso cache di conversazione non più residenti",
@@ -493,25 +517,6 @@
         }
       ],
       "observed_at": "2026-12-08T19:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-two-replicas-8871",
-      "title": "Strata: due copie di Qwen4 su due schede servono due agenti in parallelo",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Windows 11 con due RTX 5070 Ti desktop da 16 GB, Strata 0.2.29 (q4_lite 0.1.77), Qwen4-35B-A3B UD-IQ4_XS e MTP, il tester riporta 471,5 token/s aggregati per quattro richieste su due slot (mediana di tre run). Il decode singolo con prompt breve è 263,9 token/s.",
-      "why": "Filone B: una copia per scheda aumenta la capacità di servire più agenti, anziché dividere il modello per accelerare una sola richiesta. I due numeri non misurano la stessa cosa.",
-      "limits": "Una macchina, PR aperta, revisione dei pesi del modello non fissata. Nessun test su laptop da 12 GB. Il controllo formale ha dato 9–11/12: valori JSON corretti ma racchiusi in blocchi Markdown, rilevante per client rigidi.",
-      "test": "Se disponibili due schede, confrontare replica e split a parità di pesi e hardware. Contare lavori terminati, tempo per richiesta e validità del JSON senza pulizia manuale.",
-      "sources": [
-        {
-          "title": "PR Strata #8871: tre run, configurazioni e log",
-          "url": "https://github.com/Niko1221/Strata/pull/8871",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T18:35:00Z"
     }
   ]
 }
