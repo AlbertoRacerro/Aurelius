@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T21:27:32.413Z",
+  "generated_at": "2026-12-09T06:49:15.409Z",
   "window": {
     "since": "2026-12-03T01:37:42.000Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-05-27T04:01:13.000Z"
+      "oldest": "2026-05-28T19:34:49.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-02T03:55:08.000Z"
+      "oldest": "2026-12-02T18:10:40.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 63,
+      "records": 62,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -387,6 +387,127 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13097",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13097",
+      "title": "b13097",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13097",
+      "date": "2026-12-09T05:57:47.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:anomalyco/opencode:release:v2.5.0",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:v2.5.0",
+      "title": "v2.5.0",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+      "date": "2026-12-09T05:18:41.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13095",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13095",
+      "title": "b13095",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13095",
+      "date": "2026-12-09T05:16:04.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13093",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13093",
+      "title": "b13093",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13093",
+      "date": "2026-12-09T04:28:50.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13091",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13091",
+      "title": "b13091",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13091",
+      "date": "2026-12-09T03:57:17.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13090",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13090",
+      "title": "b13090",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13090",
+      "date": "2026-12-09T03:36:15.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13089",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13089",
+      "title": "b13089",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13089",
+      "date": "2026-12-09T03:20:04.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13088",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13088",
+      "title": "b13088",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13088",
+      "date": "2026-12-09T03:04:19.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13086",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13086",
+      "title": "b13086",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13086",
+      "date": "2026-12-09T02:42:32.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13085",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13085",
+      "title": "b13085",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13085",
+      "date": "2026-12-09T02:17:28.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13084",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13084",
+      "title": "b13084",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13084",
+      "date": "2026-12-09T00:56:00.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13083",
       "kind": "github",
