@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T06:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-nvfp4-kv-blackwell-8960",
+      "title": "Strata: una cache KV a 4 bit libera VRAM, ma rallenta il prefill su RTX 5080",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8960 ripropone NVFP4-G16 per la cache KV: 576 byte per cella contro 1.056 in INT8. Con Qwen4-35B-A3B GSQ-RCO IQ3_XXS su RTX 5080, Windows e Strata 0.1.77, il tester riporta +602 MiB per la cache degli esperti, ma a 117k token il prefill scende da 7.396 a 5.316 token/s (−28%); decode +5–21%.",
+      "why": "Filoni A/B: buono esempio del compromesso tra spazio per gli esperti, tempo di lettura del prompt e velocità di risposta. Ridurre la cache non significa accelerare l’intera richiesta.",
+      "limits": "PR aperta e modalità opt-in. Prestazioni misurate prima del rebase; sulla build 0.1.78 l’autore riporta test numerici 5/5 e caricamento con limite di contesto a 262k. Nessun dato su RTX 5070 Ti Laptop o WSL2; richiamo 4/4 a 30k e 117k non misura qualità generale.",
+      "test": "Con lo stesso GGUF, confrontare NVFP4 e INT8 a VRAM e prompt equivalenti. Registrare esperti residenti, tempo al primo token e tempo alla risposta completa; verificare anche la correttezza dei tool call.",
+      "sources": [
+        {
+          "title": "PR Strata #8960: memoria, prestazioni e test numerici",
+          "url": "https://github.com/Niko1221/Strata/pull/8960",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
