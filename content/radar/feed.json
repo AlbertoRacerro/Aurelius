@@ -1,13 +1,80 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T03:35:00Z",
-  "last_success_at": "2026-12-09T03:35:00Z",
+  "last_attempt_at": "2026-12-09T05:35:00Z",
+  "last_success_at": "2026-12-09T05:35:00Z",
   "new_ids": [
-    "llamacpp-b13089-inkling2-cuda-loop-in-place-33925",
-    "llamacpp-b13088-cuda-gdn-fusions-33868"
+    "strata-qwen4-5060-laptop-8gb-long-context-8953",
+    "opencode-v250-remote-mcp-pool-68977"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-5060-laptop-8gb-long-context-8953",
+      "title": "Qwen4 35B su un portatile da 8 GB di VRAM: cosa misura la prova Strata",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In Strata 0.2.29, Qwen4-35B-A3B UD-IQ4_XS con DFlash2 Q4-sel gira su RTX 5060 Laptop 8 GB e circa 32 GiB di RAM, Windows 11. Con finestra da 256k e prompt da 16k, l’autore riporta 103,2 token/s in decode; 4/4 chiamate tool, 9/12 verifiche complessive. Il profilo YaRN 1M ha completato la suite con prompt molto più corti della finestra.",
+      "why": "Filoni A/B: prova concreta che questa quantizzazione può girare con 8 GB di VRAM ricorrendo alla RAM. È un punto di partenza per misurare il comportamento su portatili, non un risultato trasferibile direttamente a WSL2.",
+      "limits": "PR aperta, un PC, protocollo custom e quattro configurazioni. Una finestra configurata a 1M non prova inferenza con input da 1M. Il confronto 1M cambia sia i flag sia la RAM libera. Tre verifiche fallite a 256k con effort xhigh e limite di 2.048 token.",
+      "test": "Replicare prima a 16k e 64k con lo stesso GGUF. Registrare VRAM, RAM bloccata, fallback su cache del sistema, tempo al primo token e validità delle chiamate; aumentare il contesto solo dopo.",
+      "sources": [
+        {
+          "title": "PR Strata #8953: configurazioni, report e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/8953",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T05:35:00Z"
+    },
+    {
+      "id": "opencode-v250-remote-mcp-pool-68977",
+      "title": "OpenCode 2.5 riduce le connessioni MCP duplicate tra workspace",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "OpenCode 2.5.0 condivide una connessione a un server MCP remoto fra directory con la stessa configurazione e protocollo MCP 2026-07-28. Prima apriva una connessione per directory. L’impostazione pool: false mantiene le connessioni separate.",
+      "why": "Filone B: può ridurre le connessioni inutili quando si lavora su più repository. È una modifica dell’harness, non un miglioramento della selezione dei tool da parte del modello.",
+      "limits": "La release non quantifica risparmio di RAM o latenza. Non estendere il risultato ai server MCP locali o a configurazioni diverse.",
+      "test": "Con due workspace di prova e un server MCP remoto autorizzato, confrontare connessioni aperte e tempi di inizializzazione con pooling attivo e disattivo.",
+      "sources": [
+        {
+          "title": "Release ufficiale OpenCode v2.5.0",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+          "kind": "primary"
+        },
+        {
+          "title": "PR OpenCode #68977: pooling MCP remoto",
+          "url": "https://github.com/anomalyco/opencode/pull/68977",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T05:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13093-sycl-xmx-quant-moe-32730",
+      "title": "llama.cpp amplia l’uso delle unità XMX per i MoE quantizzati su Intel Arc",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13093 estende i tipi quantizzati gestiti dai kernel SYCL XMX per i MoE. Su Arc B60 l’autore riporta Qwen3.6-35B-A3B UD-IQ4_XS da 60,5 a 72,0 token/s in tg64 (+18,9%; 3 ripetizioni) e +4,4% di prefill a 2.048 token. Su tre B60, Qwen3.8-Flash-Next UD-IQ4_XS cresce del 10,3% in tg32 e del 32,3% in pp2048 (2 ripetizioni).",
+      "why": "Filoni A/B: amplia le opzioni di inferenza locale su Intel Arc. Il dato utile è il confronto a livello di modello: i guadagni sui singoli kernel sono maggiori e non vanno scambiati per velocità dell’intero runtime.",
+      "limits": "Benchmark dell’autore, non repliche indipendenti. Vale per MoE e per le configurazioni Intel testate. Il 35B misurato è Qwen3.6, non Qwen4; nessuna conclusione per NVIDIA, per altri GGUF o per la qualità delle risposte.",
+      "test": "Su Arc, alternare b13093 e la build precedente con lo stesso GGUF e impostazioni SYCL. Misurare prefill, decode e tempo a risposta completa; verificare separatamente il guadagno su Qwen4.",
+      "sources": [
+        {
+          "title": "Build llama.cpp b13093",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13093",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #32730: kernel MoE e benchmark su Arc B60",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32730",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T04:35:00Z"
+    },
     {
       "id": "llamacpp-b13089-inkling2-cuda-loop-in-place-33925",
       "title": "llama.cpp accelera il loop controller CUDA di Inkling 2 Mini",
@@ -461,73 +528,6 @@
         }
       ],
       "observed_at": "2026-12-08T09:35:00Z"
-    },
-    {
-      "id": "opencode-v246-classify-decision-models-68644",
-      "title": "OpenCode 2.4.6 aggiunge classify per i modelli decisionali",
-      "event_date": "2026-12-08",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "Quando il catalogo offre un modello decisionale, lo strumento classify può restituire probabilità, scelte tra opzioni o punteggi invece di una risposta libera. È scopribile da Code Mode. La PR documenta un test live con vercel/liquid/d1.3-ultra.",
-      "why": "Filoni A/B: separare il primo smistamento dalla chiamata effettiva al tool può ridurre il contesto, mantenendo la validazione della scelta fuori dal classificatore.",
-      "limits": "Il test mostra che l’interfaccia funziona con il modello provato, non misura accuratezza, astensione o latenza su tool scientifici. Non conferma compatibilità con checkpoint locali.",
-      "test": "Confrontare con shortlist lessicale sui medesimi casi, includendo nessun tool adatto e richiesta ambigua. Contare scelte corrette, astensioni, chiamate errate e latenza totale.",
-      "sources": [
-        {
-          "title": "OpenCode v2.4.6",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
-          "kind": "primary"
-        },
-        {
-          "title": "PR OpenCode #68644: interfaccia e prova",
-          "url": "https://github.com/anomalyco/opencode/pull/68644",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T08:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13068-pinned-experts-direct-io-33966",
-      "title": "llama.cpp b13068 evita di rileggere da disco gli esperti MoE già bloccati in RAM",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La release integra un percorso ibrido: gli esperti già bloccati in RAM non passano più dall’I/O diretto, mentre quelli non residenti possono essere letti da disco. Su Windows la patch ripartisce anche il budget di blocco della memoria fra le GPU attive.",
-      "why": "Filoni A/B: con un modello MoE oltre la VRAM disponibile, misurare distintamente trasferimenti da RAM e letture SSD aiuta a capire il costo dell’offload.",
-      "limits": "Comportamento del runtime, non modifica dei pesi o della quantizzazione. Nessun guadagno end-to-end o requisito minimo verificato sugli assetti da 12 GiB VRAM e 32 GB RAM.",
-      "test": "Con stesso GGUF e impostazioni, confrontare I/O disco, RAM di picco e latenza al primo token; separare avvio a freddo e cache calda.",
-      "sources": [
-        {
-          "title": "llama.cpp b13068",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13068",
-          "kind": "primary"
-        },
-        {
-          "title": "PR llama.cpp #33966: policy della cache MoE",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33966",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T08:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-ple-mmap-forward-8655",
-      "title": "Qwen4 Compact: Strata propone di rispettare l’opzione mmap della memoria PLE",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8655 corregge il server standalone CUDA/HIP, che eliminava l’opzione mmap prima di avviare il motore. Nel confronto Linux su RTX 3060 12 GB, Qwen4 Compact e PLE-Q4, la tabella da 10,7 GiB è stata mappata senza blocco in RAM; circa 26 MB residenti dopo una singola richiesta breve.",
-      "why": "Filoni A/B: la dimensione della tabella mappata non equivale alla RAM residente. La correzione aiuta a misurare la pressione reale sulla memoria, senza promettere maggiore velocità.",
-      "limits": "PR aperta; test dell’autore su CUDA, engine 0.1.75.2, 8k di contesto ma 30 token di prompt. Windows testato solo sul parser; niente inferenza HIP/WSL2, né conclusioni sui GGUF o sul carico prolungato.",
-      "test": "Con lo stesso modello nativo, verificare nei log che il motore applichi mmap; misurare RAM, fault di pagina e latenza con prompt lunghi, distinguendo partenza a freddo e cache calda.",
-      "sources": [
-        {
-          "title": "PR Strata #8655 e confronto Linux",
-          "url": "https://github.com/Niko1221/Strata/pull/8655",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T07:35:00Z"
     }
   ]
 }
