@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T18:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-tool-parser-diagnostics-9089-9091",
+      "title": "Strata separa due errori dei tool: markup esposto e argomenti obbligatori mancanti",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9089 attiva per Qwen4 il tentativo di recupero quando il markup dei tool rischia di apparire come testo. La #9091 registra le chiamate prive di chiavi obbligatorie, ma non le blocca. Nei test dell’autore su RTX 3090 e Intel Arc 140V, la prima passa 8 task tool e 8 di ragionamento per GPU, senza XML esposto.",
+      "why": "Filoni A/B: aiuta a distinguere guasti del parser da limiti del modello. Il nuovo contatore rende più facile confrontare quantizzazioni e prompt senza scambiare una chiamata leggibile per una chiamata valida.",
+      "limits": "Due PR aperte; 17 test server mirati per modifica, non l’intera suite. Il contatore vede solo le chiavi obbligatorie al primo livello, non tipi o oggetti annidati. La prova Qwen4 usa DFlash2 e una finestra di 65.536, non documenta comportamento sul portatile.",
+      "test": "In un harness isolato usare un tool di sola lettura con argomenti obbligatori. Controllare separatamente markup, errori contati e validazione effettiva del client; ripetere con lo stesso modello senza le patch.",
+      "sources": [
+        {
+          "title": "PR Strata #9089: recupero del markup Qwen4",
+          "url": "https://github.com/Niko1221/Strata/pull/9089",
+          "kind": "primary"
+        },
+        {
+          "title": "PR Strata #9091: contatore degli argomenti mancanti",
+          "url": "https://github.com/Niko1221/Strata/pull/9091",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
