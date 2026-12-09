@@ -1,13 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T20:35:00Z",
-  "last_success_at": "2026-12-09T20:35:00Z",
+  "last_attempt_at": "2026-12-09T21:35:00Z",
+  "last_success_at": "2026-12-09T21:35:00Z",
   "new_ids": [
-    "strata-q4lite-elastic-kv-host-9107",
-    "strata-qwen4-reasoning-repeat-wrap-9103"
+    "strata-qwen4-hidden-state-router-9104"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-hidden-state-router-9104",
+      "title": "Strata prova a esporre uno stato interno di Qwen4 per alimentare un router",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9104 espone, su richiesta, le 8.192 componenti dello stato dell’ultimo token del prompt di Qwen4-35B-A3B Compact. Il client può passarle a un proprio classificatore senza una seconda lettura del prompt. Su RTX 4070 Laptop 8 GB e CUDA, tre coppie sullo stesso prompt danno circa 0,95 s al primo token con o senza export.",
+      "why": "Filoni A/B: possibile ingresso per un piccolo selettore di famiglie di strumenti o di effort. Non c’è un router addestrato, non è memoria parametrica e non dimostra che si scelgano strumenti più adatti.",
+      "limits": "Bozza 4e6643b; q4-lite CUDA a un solo slot, KV INT8, un prompt di 160 token. L’evento pesa circa 44 kB; stato non identico al percorso batch offline. La suite Windows generale non è tutta verde. Nessun test di accuratezza, altri modelli o WSL2.",
+      "test": "Su compiti pubblici con strumenti ambigui e casi senza tool, confrontare un classificatore leggero su questi vettori con retrieval semantico, usando recall delle famiglie, errori e latenza end-to-end. Predisporre un ritorno alla selezione di base se lo stato non è disponibile.",
+      "sources": [
+        {
+          "title": "PR Strata #9104: stato r39, prova su RTX 4070 Laptop e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9104",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T21:35:00Z"
+    },
     {
       "id": "strata-q4lite-elastic-kv-host-9107",
       "title": "Strata prova a rinviare la riserva in RAM per l’offload di Qwen4",
@@ -485,30 +503,6 @@
         {
           "title": "PR #33925: benchmark e controllo numerico",
           "url": "https://github.com/ggml-org/llama.cpp/pull/33925",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T03:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13088-cuda-gdn-fusions-33868",
-      "title": "llama.cpp riduce i lanci CUDA nel decode di Qwen4",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La build b13088 fonde due sequenze di operazioni Gated DeltaNet in CUDA. Su Qwen4-35B-A3B Q4_K_M e RTX PRO 6000 Blackwell l’autore riporta 204,5→211,4 token/s in tg128 (+3,3%, quattro giri alternati), circa +4% con MTP su tre prompt, prefill pp2048 invariato.",
-      "why": "Filoni A/B: meno lanci di kernel nel decode senza alterare pesi o contesto. È una baseline runtime da distinguere da fine-tuning, drafter nuovi e ricorrenza architetturale.",
-      "limits": "Una GPU Blackwell, nessun dato su CUDA con esperti in RAM o sulla latenza complessiva. Test greedy e conteggi MTP identici nei tre prompt; precisione misurata al livello di rumore del confronto master con se stesso.",
-      "test": "Con lo stesso Qwen4 GGUF e identico offload, alternare build prima e dopo b13088 con MTP spento e acceso. Misurare prefill, decode e durata end-to-end a contesto breve e lungo.",
-      "sources": [
-        {
-          "title": "Build llama.cpp b13088",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13088",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #33868: confronto CUDA su Blackwell",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33868",
           "kind": "primary"
         }
       ],
