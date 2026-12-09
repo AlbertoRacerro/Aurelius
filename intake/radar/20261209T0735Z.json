@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13098-cuda-fusions-buffer-reuse-34089",
+      "title": "llama.cpp ripristina fusioni CUDA perse dopo il riuso dei buffer",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13098 corregge una regressione del riuso dei buffer introdotto dalla PR #34030: alcune operazioni prima fuse tornavano separate. Su 32 token generati, l’autore riporta che Qwen4-35B-A3B e Gemma 4 31B ripristinano i lanci di kernel precedenti; Gemma 4 26B-A4B passa da 211,8 a 216,6 token/s rispetto alla build prima del riuso.",
+      "why": "Filoni A/B: per provare il risparmio di memoria del riuso dei buffer su CUDA, partire dalla build che include anche la correzione. Per Qwen4 è un recupero della baseline, non un nuovo guadagno dimostrato.",
+      "limits": "Misura dell’autore su un tratto breve. Output greedy identici nei quattro modelli controllati; non prova parità su tutta la suite. Nessun vantaggio quantificato su RTX 5070 Ti Laptop o con offload su RAM.",
+      "test": "Con lo stesso GGUF, confrontare build prima del riuso, con il riuso e con la correzione. Misurare memoria di picco, prefill e decode con lo stesso offload; controllare la parità su prompt fissi.",
+      "sources": [
+        {
+          "title": "Build llama.cpp b13098",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13098",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #34089: lanci CUDA, misure e controlli di parità",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34089",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
