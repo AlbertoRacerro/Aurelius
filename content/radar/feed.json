@@ -1,13 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T05:35:00Z",
-  "last_success_at": "2026-12-09T05:35:00Z",
+  "last_attempt_at": "2026-12-09T06:35:00Z",
+  "last_success_at": "2026-12-09T06:35:00Z",
   "new_ids": [
-    "strata-qwen4-5060-laptop-8gb-long-context-8953",
-    "opencode-v250-remote-mcp-pool-68977"
+    "strata-qwen4-nvfp4-kv-blackwell-8960"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-nvfp4-kv-blackwell-8960",
+      "title": "Strata: una cache KV a 4 bit libera VRAM, ma rallenta il prefill su RTX 5080",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8960 ripropone NVFP4-G16 per la cache KV: 576 byte per cella contro 1.056 in INT8. Con Qwen4-35B-A3B GSQ-RCO IQ3_XXS su RTX 5080, Windows e Strata 0.1.77, il tester riporta +602 MiB per la cache degli esperti, ma a 117k token il prefill scende da 7.396 a 5.316 token/s (−28%); decode +5–21%.",
+      "why": "Filoni A/B: buono esempio del compromesso tra spazio per gli esperti, tempo di lettura del prompt e velocità di risposta. Ridurre la cache non significa accelerare l’intera richiesta.",
+      "limits": "PR aperta e modalità opt-in. Prestazioni misurate prima del rebase; sulla build 0.1.78 l’autore riporta test numerici 5/5 e caricamento con limite di contesto a 262k. Nessun dato su RTX 5070 Ti Laptop o WSL2; richiamo 4/4 a 30k e 117k non misura qualità generale.",
+      "test": "Con lo stesso GGUF, confrontare NVFP4 e INT8 a VRAM e prompt equivalenti. Registrare esperti residenti, tempo al primo token e tempo alla risposta completa; verificare anche la correttezza dei tool call.",
+      "sources": [
+        {
+          "title": "PR Strata #8960: memoria, prestazioni e test numerici",
+          "url": "https://github.com/Niko1221/Strata/pull/8960",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T06:35:00Z"
+    },
     {
       "id": "strata-qwen4-5060-laptop-8gb-long-context-8953",
       "title": "Qwen4 35B su un portatile da 8 GB di VRAM: cosa misura la prova Strata",
@@ -504,30 +522,6 @@
         }
       ],
       "observed_at": "2026-12-08T10:35:00Z"
-    },
-    {
-      "id": "looped-qwen4-v22-controlled-20261207",
-      "title": "Looped Qwen4 v2.2 dimezza i token nella pianificazione, non alza l’accuratezza media",
-      "event_date": "2026-12-07",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Gli autori confrontano la ricorrenza a tre passaggi senza LoRA (adattatore da 24,4 MB) con Qwen4-35B-A3B-FP8 xhigh a pari budget: 82,57% contro 81,98% medio (p=0,795; 4.305 prove su 5 configurazioni). Nel test di pianificazione (80 prove) entrambi fanno 97,5%, con 1.381 contro 2.704 token di ragionamento.",
-      "why": "Filoni A/B: possibile risparmio per pianificazione strutturata o riparazioni circoscritte, non un salto in ragionamento scientifico o coding generale. Gli autori riportano circa il 9% di tempo in meno nei compiti strutturati.",
-      "limits": "Test degli autori con vLLM su NVIDIA Hopper, non replica indipendente né prova su laptop con 12 GB. Matematica e coding competitivo circa 1,8× più lenti; il risultato di pianificazione non dimostra un miglior routing dei tool.",
-      "test": "Confrontare stock xhigh e tre passaggi su selezione degli strumenti con distrattori, a parità di budget. Misurare correttezza, latenza fino al risultato e memoria a contesto uguale.",
-      "sources": [
-        {
-          "title": "Model card e valutazione controllata Looped Qwen4 v2.2",
-          "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
-          "kind": "primary"
-        },
-        {
-          "title": "Scorecard dettagliata degli autori",
-          "url": "https://github.com/jasontitus/loopedqwen/blob/main/docs/SCORECARD_QWEN4_35B.md",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T09:35:00Z"
     }
   ]
 }
