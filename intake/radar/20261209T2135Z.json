@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-hidden-state-router-9104",
+      "title": "Strata prova a esporre uno stato interno di Qwen4 per alimentare un router",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9104 espone, su richiesta, le 8.192 componenti dello stato dell’ultimo token del prompt di Qwen4-35B-A3B Compact. Il client può passarle a un proprio classificatore senza una seconda lettura del prompt. Su RTX 4070 Laptop 8 GB e CUDA, tre coppie sullo stesso prompt danno circa 0,95 s al primo token con o senza export.",
+      "why": "Filoni A/B: possibile ingresso per un piccolo selettore di famiglie di strumenti o di effort. Non c’è un router addestrato, non è memoria parametrica e non dimostra che si scelgano strumenti più adatti.",
+      "limits": "Bozza 4e6643b; q4-lite CUDA a un solo slot, KV INT8, un prompt di 160 token. L’evento pesa circa 44 kB; stato non identico al percorso batch offline. La suite Windows generale non è tutta verde. Nessun test di accuratezza, altri modelli o WSL2.",
+      "test": "Su compiti pubblici con strumenti ambigui e casi senza tool, confrontare un classificatore leggero su questi vettori con retrieval semantico, usando recall delle famiglie, errori e latenza end-to-end. Predisporre un ritorno alla selezione di base se lo stato non è disponibile.",
+      "sources": [
+        {
+          "title": "PR Strata #9104: stato r39, prova su RTX 4070 Laptop e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9104",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
