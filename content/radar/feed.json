@@ -1,12 +1,50 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T12:35:00Z",
-  "last_success_at": "2026-12-09T12:35:00Z",
+  "last_attempt_at": "2026-12-09T14:35:00Z",
+  "last_success_at": "2026-12-09T14:35:00Z",
   "new_ids": [
-    "hermes-canary-20261209-compaction-multirow"
+    "strata-qwen4-replica-cache-affinity-9024"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-replica-cache-affinity-9024",
+      "title": "Strata corregge il routing verso cache di conversazione non più residenti",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9024 aggiorna l’indice di affinità di una replica Qwen4 a singolo slot quando cambia conversazione. Prima il router poteva inviare un turno a una replica che aveva già scartato i blocchi della chat. La patch aggiorna l’indice dopo un turno confermato e cancella l’indicazione quando lo stato della cache non è certo.",
+      "why": "Filoni A/B: con più repliche, dichiarare correttamente quali prefissi sono ancora in memoria è un prerequisito per evitare prefill ripetuti. Non cambia la capacità del modello né il comportamento del motore in batch.",
+      "limits": "PR in bozza, 103 test e 16 sottotest di routing passati su Linux secondo l’autore. La prova nativa con due GPU è ancora da fare; nessun guadagno end-to-end misurato e nessuna nuova politica di bilanciamento.",
+      "test": "Su due repliche di prova, alternare conversazioni sintetiche e controllare replica scelta, token riusati e latenza al primo token. Confrontare con una sola replica e con la versione precedente.",
+      "sources": [
+        {
+          "title": "PR Strata #9024: indice di affinità e test di routing",
+          "url": "https://github.com/Niko1221/Strata/pull/9024",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T14:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-explicit-dflash2-mtp-off-9008",
+      "title": "Strata: spegnere MTP può disattivare anche DFlash2 senza avviso",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9008 separa due opzioni che Strata trattava come equivalenti. Se si sceglie DFlash2 ma si spegne solo MTP, il motore deve tenere DFlash2. Su Qwen4-35B-A3B UD-IQ3_XXS, RTX 3090 e un prompt di codice da 3,8k, l’autore riporta 155,5 token/s senza i flag contro 289,2 con DFlash2, a loop spento.",
+      "why": "Filoni A/B: il messaggio iniziale diceva DFlash2 attivo anche quando il motore non riceveva i flag. Nei confronti MTP/DFlash2 conta verificare il motore, non solo il profilo selezionato. Diverso dal problema SYCL della PR #8930.",
+      "limits": "PR aperta; stima su un prompt e una GPU, non su RTX 5070 Ti Laptop o WSL2. 127 test mirati passati su Windows. La modifica è di configurazione, non promette accelerazioni se DFlash2 era già attivo.",
+      "test": "A parità di modello e prompt, verificare gli argomenti effettivi del motore e il drafter nei log. Confrontare DFlash2 esplicito, solo MTP spento e spegnimento globale del drafting.",
+      "sources": [
+        {
+          "title": "PR Strata #9008: configurazione effettiva e benchmark",
+          "url": "https://github.com/Niko1221/Strata/pull/9008",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T13:35:00Z"
+    },
     {
       "id": "hermes-canary-20261209-compaction-multirow",
       "title": "Hermes Agent: la canary conserva le risposte in più parti durante la compattazione",
@@ -474,44 +512,6 @@
         }
       ],
       "observed_at": "2026-12-08T18:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-fast-pcie-auto-8859",
-      "title": "Strata prova a spostare sulla GPU gli esperti non residenti quando PCIe è veloce",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8859 prova un’opzione che, su collegamenti PCIe misurati come veloci rispetto al pool CPU, trasferisce alla GPU gli esperti mancanti invece di calcolarne una parte su CPU. Su RTX 5080 16 GB (28,9 GB/s), Qwen4 con DFlash2 e KV Q4_0 migliora del 36–47% in decode con GSQ-RCO-IQ3_S e del 18–57% con UD-Q4_K_XL (mediane di 3).",
-      "why": "Filoni A/B: conservare i pesi in RAM non obbliga a calcolarli sulla CPU. L’alternativa dipende dal costo misurato dei trasferimenti e dalla sincronizzazione tra CPU e GPU.",
-      "limits": "PR aperta, revisione df7911e. Confronti dell’autore su desktop e profili fino a circa 16k di contesto. Sulla 4060 Ti del test con link da 3,2 GB/s il comportamento è invariato. Nessuna evidenza di pari beneficio su laptop 12 GB o WSL2.",
-      "test": "Misurare la banda CPU→GPU prima del confronto; poi confrontare opzione spenta/accesa su identici pesi e prompt. Registrare tempo al risultato, esperti trasferiti e picchi RAM/VRAM.",
-      "sources": [
-        {
-          "title": "PR Strata #8859: regola PCIe e confronti appaiati",
-          "url": "https://github.com/Niko1221/Strata/pull/8859",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T17:35:00Z"
-    },
-    {
-      "id": "strata-manifoldkv-2b-4b-8855",
-      "title": "Strata sperimenta una cache KV da 2 e 4 bit per i contesti lunghi",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8855 aggiunge ManifoldKV come opzione sperimentale. Per teste da 256 dimensioni, usa 68 byte per testa a 2 bit e 132 a 4 bit, contro 144 del Q4_0 attuale. L’autore riporta parità tra kernel e riferimento CPU su RTX 3060 e Intel Arc Pro B70, non tra le risposte dei modelli.",
-      "why": "Filoni A/B: una cache KV più piccola può lasciare memoria agli esperti quando cresce il contesto. Non riduce la dimensione dei pesi del modello.",
-      "limits": "PR aperta, revisione c74e2dc. Non testati generazione end-to-end, perplexity e HIP; Metal non supportato. Il prefill usa il percorso generico. Lo spazio per testa non equivale al risparmio di VRAM totale.",
-      "test": "Confrontare 2/4 bit contro Q4_0 e FP16 a parità di modello e offload. Misurare qualità dei richiami e delle chiamate ai tool, tempo al primo token e picco VRAM.",
-      "sources": [
-        {
-          "title": "PR Strata #8855: formati KV e test di parità",
-          "url": "https://github.com/Niko1221/Strata/pull/8855",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T16:35:00Z"
     }
   ]
 }
