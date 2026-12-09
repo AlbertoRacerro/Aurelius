@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T09:35:00Z",
-  "last_success_at": "2026-12-09T09:35:00Z",
+  "last_attempt_at": "2026-12-09T10:35:00Z",
+  "last_success_at": "2026-12-09T10:35:00Z",
   "new_ids": [
-    "mubit-qwen4-ngram-memory-512-774776d"
+    "strata-qwen4-5070-laptop-wsl2-8981"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-5070-laptop-wsl2-8981",
+      "title": "Qwen4 35B su RTX 5070 Laptop da 8 GB in WSL2: 110 token/s a 32k",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In Strata 0.1.77, con Qwen4-35B-A3B UD-IQ4_XS da 30,6 GiB su RTX 5070 Laptop 8 GB e WSL2, l’autore misura 109,7 e 99,7 token/s in decode a 32k e 65k; prefill 1.928 e 1.787 token/s. A 262k il decode è 93,1; a 524k scende a 58. L’affinità manuale ai core efficienti aiuta sul suo host quando il rilevamento automatico WSL2 fallisce.",
+      "why": "Filoni A/B: rispetto alla prova su Windows nativo, qui è verificato WSL2 e sono misurati contesti vicini a 30–60k. Mostra perché conviene misurare anche la configurazione dei core CPU con l’offload, non solo il modello.",
+      "limits": "Una macchina, PR di benchmark, richieste singole e mediane su 3–4 giri alternati. Il decode oscilla del 10–25%; 10/10 nel recupero di informazioni a 32k e 262k non misura capacità scientifica o agentica. Nessuna prova sulla 5070 Ti Laptop.",
+      "test": "Replicare a 32k e 64k con stesso GGUF, registrando RAM/VRAM, latenza al primo token e correttezza dei tool call. Confrontare affinità predefinita e selezione manuale sulla propria CPU, senza assumere che gli E-core vincano sempre.",
+      "sources": [
+        {
+          "title": "PR Strata #8981: misure WSL2 e affinità della CPU",
+          "url": "https://github.com/Niko1221/Strata/pull/8981",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T10:35:00Z"
+    },
     {
       "id": "mubit-qwen4-ngram-memory-512-774776d",
       "title": "Qwen4: Mubit pubblica una memoria n-gram modificabile da circa 10 MB",
@@ -493,30 +512,6 @@
         }
       ],
       "observed_at": "2026-12-08T14:35:00Z"
-    },
-    {
-      "id": "hermes-agent-v100-olympus-20261208",
-      "title": "Hermes Agent 1.0: recupero degli agenti delegati e controllo MCP in un’unica vista",
-      "event_date": "2026-12-08",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "Nous Research ha pubblicato Hermes Agent 1.0. Gli agenti delegati interrotti possono riprendere nel proprio contesto e nella propria cartella; la ripresa automatica va abilitata. MCP aggiunge controlli per singolo strumento e riconnessione. Le routine avviate in background bloccano per impostazione predefinita merge, release e push su main.",
-      "why": "Filone B: ripresa e riconnessione possono ridurre il lavoro perso nei task lunghi su repository. Il blocco delle pubblicazioni non presidiate è un cambiamento da verificare nei flussi esistenti.",
-      "limits": "Le note consolidano anche cambi delle patch 0.23.x. Le firme webhook generiche precedenti non sono più accettate; alcune verifiche e2e e di aggiornamento Windows sono state derogate. Nessun benchmark indipendente di affidabilità.",
-      "test": "In un profilo isolato con repo sintetico verificare ripresa di un task innocuo dopo riavvio controllato, assenza di doppie modifiche e rispetto dei limiti di pubblicazione, senza cambiare le autorizzazioni.",
-      "sources": [
-        {
-          "title": "Hermes Agent 1.0.0: release e guida alla migrazione",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #154163: ripresa del lavoro delegato",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/154163",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T13:35:00Z"
     }
   ]
 }
