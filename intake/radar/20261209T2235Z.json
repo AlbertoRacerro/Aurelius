@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13129-inkling2-relative-position-33726",
+      "title": "llama.cpp accelera un passaggio dell’attenzione di Inkling 2 Mini su CUDA",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In b13129 la PR #33726 fonde in un kernel CUDA i calcoli del bias di posizione. Con Inkling 2 Mini UD-Q4_K_XL, in 3–4 tornate alternate, su RTX 5090: +3,4% in generazione a 32k e +5,1% nel prefill da 512 token. Su DGX Spark: +1,4% e +7,8% nelle stesse prove.",
+      "why": "Filone A: altra ottimizzazione del runtime, distinta dal kernel del controller ricorrente. Non richiede nuovi pesi e non dimostra un miglioramento del ragionamento.",
+      "limits": "Misure dell’autore, tutti i layer su GPU nei benchmark. I logit non sono identici bit per bit; perplexity invariata in 4 blocchi da 2.048 token. Nessuna misura su RTX 5070 Ti, WSL2 o quantizzazione Q2 con offload.",
+      "test": "Confrontare b13129 e il suo parent sullo stesso GGUF Q2 pubblico e contesto, misurando prefill, generazione, VRAM e comportamento delle chiamate agli strumenti con e senza offload.",
+      "sources": [
+        {
+          "title": "llama.cpp b13129: release con il kernel per Inkling",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13129",
+          "kind": "primary"
+        },
+        {
+          "title": "PR llama.cpp #33726: misure su RTX 5090 e DGX Spark",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33726",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "pi-v190-codemode-tool-discovery",
+      "title": "Pi 1.9.0 rende le specifiche degli strumenti consultabili al bisogno",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Pi 1.9.0 accorcia la descrizione iniziale di Codemode: elenca gli strumenti disponibili, MCP inclusi, e lascia agli script la ricerca per nome o famiglia e il recupero delle firme mediante api(). Rende disponibili anche gli schemi degli output, se dichiarati.",
+      "why": "Filoni A/B: esempio disponibile di selezione progressiva dentro l’harness, senza addestrare un modello decisionale. Il catalogo resta visibile e le specifiche si recuperano quando servono.",
+      "limits": "La nota di rilascio descrive la riduzione del testo introduttivo, non misura token totali di sessione, costo delle chiamate extra o accuratezza su modelli locali. Codemode non è un vincolo semantico sulla scelta dello strumento.",
+      "test": "A parità di modello locale e compiti pubblici, confrontare schemi completi, lookup su richiesta e shortlist semantica. Misurare strumenti selezionati, argomenti corretti, tentativi e latenza end-to-end.",
+      "sources": [
+        {
+          "title": "Pi 1.9.0: note ufficiali su Codemode e discovery",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.9.0",
+          "kind": "primary"
+        },
+        {
+          "title": "Documentazione di Codemode per trovare gli strumenti",
+          "url": "https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/codemode.md#find-tools",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
