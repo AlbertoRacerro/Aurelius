@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T02:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-sycl-dflash2-8930",
+      "title": "Strata: una patch evita di perdere DFlash2 su Intel Arc",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8930 fa arrivare al motore SYCL la scelta di DFlash2 per Qwen4 nel percorso q4_lite. Prima il terminale scartava i flag e ripiegava su un altro drafter. Su Arc 140V, Windows 11 e Qwen4-35B-A3B UD-IQ3_XXS, l’autore riporta 6/6 task in due passaggi, circa 36–44 token/s sui tre casi misurati e accettazione del 76%.",
+      "why": "Filoni A/B: su una GPU Intel, selezionare un drafter non garantiva che venisse usato. La correzione rende verificabile la configurazione prima di confrontare velocità o qualità delle risposte.",
+      "limits": "PR aperta, un solo iGPU e sei task. Anche DFlash2 attivato a mano su main fa 6/6, con flag diversi: i numeri non isolano un guadagno di velocità. Nessuna evidenza su GPU NVIDIA o WSL2.",
+      "test": "Su Intel SYCL confrontare il profilo automatico e l’avvio manuale con gli stessi flag e prompt. Verificare dai log quale drafter è attivo, poi misurare latenza e token/s a parità di configurazione.",
+      "sources": [
+        {
+          "title": "PR Strata #8930: configurazione, test e misure su Arc 140V",
+          "url": "https://github.com/Niko1221/Strata/pull/8930",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
