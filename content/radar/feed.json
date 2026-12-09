@@ -1,13 +1,75 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T17:35:00Z",
-  "last_success_at": "2026-12-09T17:35:00Z",
+  "last_attempt_at": "2026-12-09T19:35:00Z",
+  "last_success_at": "2026-12-09T19:35:00Z",
   "new_ids": [
-    "strata-qwen4-lora-gguf-projections-9065",
-    "strata-inkling-hip-prefill-tail-9062"
+    "strata-windows-cpu-offload-priority-9087",
+    "strata-cuda-green-contexts-prefill-decode-9082"
   ],
   "items": [
+    {
+      "id": "strata-windows-cpu-offload-priority-9087",
+      "title": "Strata prova a rendere più reattivo Windows durante l’offload degli esperti",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9087 abbassa la priorità dei thread CPU che eseguono gli esperti su Windows nativo. Su RTX 3090 e Ryzen 5800X3D, con Qwen4-35B-A3B UD-IQ3_XXS, DFlash2, loop e contesto massimo 65.536, il carico in primo piano passa da 8,46 a 5,74 ms al p50 (5,67 ms a riposo); la generazione da 143,9 a 143,1 tok/s.",
+      "why": "Filoni A/B: l’obiettivo è mantenere il computer reattivo mentre gli esperti fuori VRAM usano la CPU. Non riduce la memoria necessaria né accelera il modello.",
+      "limits": "PR aperta, test autore di 45 s per condizione con carico sintetico. La priorità dei thread è specifica di Windows, non WSL2. Con Qwen3.8-Flash-Next IQ1_M e circa il 48% degli esperti su CPU, il limite all’attesa attiva rallenta la generazione del 15,1%.",
+      "test": "Su Windows nativo misurare con e senza opzione la reattività in primo piano e il tempo di risposta a carichi identici, variando la quota di esperti su CPU. Trattare WSL2 come confronto separato.",
+      "sources": [
+        {
+          "title": "PR Strata #9087: test su Windows e costo con offload pesante",
+          "url": "https://github.com/Niko1221/Strata/pull/9087",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T19:35:00Z"
+    },
+    {
+      "id": "strata-cuda-green-contexts-prefill-decode-9082",
+      "title": "Strata prova a separare lettura dei prompt e generazione sulla stessa GPU",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9082 divide le risorse CUDA fra lettura del prompt e generazione. Su RTX 5090 e Qwen4-35B-A3B UD-IQ4_XS, con tre risposte attive e un nuovo prompt da 16.384 token, il p99 tra token scende da 141,6 a 8,0 ms contro l’esecuzione seriale senza DFlash2, con parità numerica nel test.",
+      "why": "Filoni A/B: riduce le pause percepite quando più utenti condividono una GPU; non è un aumento di qualità o una prova di maggior velocità in chat singola.",
+      "limits": "PR aperta, misure dell’autore su una 5090. Nello stesso caso, il worker persistente senza partizione raggiunge 12,2 ms al p99. Con DFlash2 e grafi CUDA dinamici la stessa partizione peggiora il p99 rispetto al worker persistente (105,9 contro 72,8 ms). Nessuna misura su RTX 5070 Ti o WSL2.",
+      "test": "Confrontare seriale, worker persistente e partizione a parità di modello e carico concorrente, registrando p99 tra token, tempo al primo token e throughput, con DFlash2 acceso e spento.",
+      "sources": [
+        {
+          "title": "PR Strata #9082: concorrenza CUDA e misure dei tre confronti",
+          "url": "https://github.com/Niko1221/Strata/pull/9082",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T19:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-tool-parser-diagnostics-9089-9091",
+      "title": "Strata separa due errori dei tool: markup esposto e argomenti obbligatori mancanti",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9089 attiva per Qwen4 il tentativo di recupero quando il markup dei tool rischia di apparire come testo. La #9091 registra le chiamate prive di chiavi obbligatorie, ma non le blocca. Nei test dell’autore su RTX 3090 e Intel Arc 140V, la prima passa 8 task tool e 8 di ragionamento per GPU, senza XML esposto.",
+      "why": "Filoni A/B: aiuta a distinguere guasti del parser da limiti del modello. Il nuovo contatore rende più facile confrontare quantizzazioni e prompt senza scambiare una chiamata leggibile per una chiamata valida.",
+      "limits": "Due PR aperte; 17 test server mirati per modifica, non l’intera suite. Il contatore vede solo le chiavi obbligatorie al primo livello, non tipi o oggetti annidati. La prova Qwen4 usa DFlash2 e una finestra di 65.536, non documenta comportamento sul portatile.",
+      "test": "In un harness isolato usare un tool di sola lettura con argomenti obbligatori. Controllare separatamente markup, errori contati e validazione effettiva del client; ripetere con lo stesso modello senza le patch.",
+      "sources": [
+        {
+          "title": "PR Strata #9089: recupero del markup Qwen4",
+          "url": "https://github.com/Niko1221/Strata/pull/9089",
+          "kind": "primary"
+        },
+        {
+          "title": "PR Strata #9091: contatore degli argomenti mancanti",
+          "url": "https://github.com/Niko1221/Strata/pull/9091",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T18:35:00Z"
+    },
     {
       "id": "strata-qwen4-lora-gguf-projections-9065",
       "title": "Strata prova a caricare LoRA GGUF per Qwen4 senza modificare il checkpoint",
@@ -451,68 +513,6 @@
         }
       ],
       "observed_at": "2026-12-09T01:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-noborrow-prefill-8919",
-      "title": "Strata prova a evitare di ricaricare gli esperti di Qwen4 dopo ogni prompt",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8919 estende una regola che evita di usare temporaneamente la cache degli esperti come memoria di lavoro, se tutti gli esperti e i buffer entrano già in VRAM. Su RTX 3090 Windows 11 con Qwen4 GSQ-RCO IQ3_XXS, un prompt di 44.604 token scende da 9,79 a 8,85 s, senza cambiamenti nelle otto risposte greedy confrontate.",
-      "why": "Filoni A/B: conservare gli esperti in VRAM può evitare trasferimenti dopo prompt lunghi. È un intervento sul prefill, non un miglioramento dei pesi o della velocità di generazione.",
-      "limits": "PR aperta, revisione 37822ff, una RTX 3090 24 GB, CUDA 12.8; 11,28 GiB di soli esperti più buffer. Non scatta se anche un esperto non entra. Nessuna prova su 12 GB o WSL2; ridurre il margine lascia meno spazio ad altre app.",
-      "test": "Prima misurare se tutti gli esperti e i buffer entrano in VRAM con margine. Solo se sì, confrontare tempo al primo token e picco VRAM con e senza l’opzione.",
-      "sources": [
-        {
-          "title": "PR Strata #8919: tempi, configurazioni e controlli",
-          "url": "https://github.com/Niko1221/Strata/pull/8919",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T00:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13082-metal-fp8-lookup-33999",
-      "title": "llama.cpp accelera la conversione da FP8 a FP16 su Metal",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La build b13082 sostituisce la conversione elemento per elemento di FP8 E4M3 con una tabella di 256 valori. Su M1 Max 32 GiB l’autore riporta 2,04–2,13× per il kernel di attenzione in generazione con teste da 128 o 256 dimensioni, e 1,11–1,27× per le forme più grandi. I 256 codici coincidono bit per bit con il percorso precedente.",
-      "why": "Filoni A/B: usare FP8 per risparmiare cache può costare tempo quando si riconvertono i dati. Questa patch riduce il costo per valore, mentre b13081 riduce il numero di righe lette.",
-      "limits": "Una macchina Apple, misure dei kernel e non dei token/s del modello o del tempo fino alla risposta. I controlli FP16 e Q8_0 restano vicini alla baseline. Nessuna evidenza su CUDA o WSL2.",
-      "test": "Su Apple Silicon confrontare le due build a parità di modello e cache FP8; misurare latenza, memoria e stabilità del testo con prompt brevi e lunghi.",
-      "sources": [
-        {
-          "title": "Build ufficiale llama.cpp b13082",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #33999: conversioni esatte e microbenchmark Metal",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33999",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T23:35:00Z"
-    },
-    {
-      "id": "strata-rx6800xt-qwen4-fp16-vs-q4kv-8909",
-      "title": "Su una Radeon RX 6800 XT, la cache FP16 di Qwen4 batte la Q4_0 in un test Strata",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In un confronto separato su RX 6800 XT 16 GB, il tester riporta 57,3 token/s con cache FP16 residente contro 39,5 con Q4_0 su risposte da 2.000 token. La stessa PR registra 21/21 richieste completate nel protocollo standard su Strata 0.1.76, Qwen4-35B-A3B UD-IQ4_XS, effort xhigh e decode senza MTP.",
-      "why": "Filoni A/B: su una GPU dove il contesto entra in memoria, comprimere la cache non garantisce più velocità. Il costo dei kernel e la quantità di cache mantenuta sulla GPU contano.",
-      "limits": "Una sola macchina RDNA2 con Ubuntu e ROCm 6.4; l’A/B non isola necessariamente la precisione dalla residenza. MTP non è entrato in funzione per incompatibilità del drafter. Verifica formale 10/12 per JSON non rigoroso; nessun dato su 12 GB.",
-      "test": "Con lo stesso modello, contesto e quota di cache residente confrontare FP16 e Q4_0. Misurare memoria, tempo al primo token e latenza totale separatamente dalla qualità del formato.",
-      "sources": [
-        {
-          "title": "PR Strata #8909: benchmark e configurazione RX 6800 XT",
-          "url": "https://github.com/Niko1221/Strata/pull/8909",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T22:35:00Z"
     }
   ]
 }
