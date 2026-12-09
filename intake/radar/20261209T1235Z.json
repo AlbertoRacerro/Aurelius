@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-canary-20261209-compaction-multirow",
+      "title": "Hermes Agent: la canary conserva le risposte in più parti durante la compattazione",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La canary del 9 dicembre corregge un caso in cui, durante la compattazione della cronologia, solo l’ultima parte visibile di una risposta dell’assistente rimaneva fuori dal riassunto. Le note indicano anche che Hermes rinuncia alla compattazione se tutte le vie per produrre il riassunto rispondono con errori HTTP 5xx.",
+      "why": "Filoni A/B: un agente che riprende una sessione lunga deve conservare il significato delle risposte e degli esiti dei tool. È una correzione della gestione del contesto, non un miglioramento del modello.",
+      "limits": "Canary, non aggiornamento stabile. La release non quantifica quanti casi ne beneficiassero né la latenza o il consumo di token. Il comportamento in caso di errori del riassunto non garantisce di poter superare il limite di contesto.",
+      "test": "In un profilo isolato con dati sintetici, comprimere una chat con risposta in più parti e verificare la cronologia risultante. Ripetere con risposte 5xx da un provider simulato e verificare che la compattazione non proceda.",
+      "sources": [
+        {
+          "title": "Hermes Agent: note ufficiali della canary del 9 dicembre",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261209T065445Z-v1.0.0",
+          "kind": "primary"
+        },
+        {
+          "title": "Issue Hermes #166356: perdita di parti visibili durante la compattazione",
+          "url": "https://github.com/NousResearch/hermes-agent/issues/166356",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
