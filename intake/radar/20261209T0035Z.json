@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T00:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-noborrow-prefill-8919",
+      "title": "Strata prova a evitare di ricaricare gli esperti di Qwen4 dopo ogni prompt",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8919 estende una regola che evita di usare temporaneamente la cache degli esperti come memoria di lavoro, se tutti gli esperti e i buffer entrano già in VRAM. Su RTX 3090 Windows 11 con Qwen4 GSQ-RCO IQ3_XXS, un prompt di 44.604 token scende da 9,79 a 8,85 s, senza cambiamenti nelle otto risposte greedy confrontate.",
+      "why": "Filoni A/B: conservare gli esperti in VRAM può evitare trasferimenti dopo prompt lunghi. È un intervento sul prefill, non un miglioramento dei pesi o della velocità di generazione.",
+      "limits": "PR aperta, revisione 37822ff, una RTX 3090 24 GB, CUDA 12.8; 11,28 GiB di soli esperti più buffer. Non scatta se anche un esperto non entra. Nessuna prova su 12 GB o WSL2; ridurre il margine lascia meno spazio ad altre app.",
+      "test": "Prima misurare se tutti gli esperti e i buffer entrano in VRAM con margine. Solo se sì, confrontare tempo al primo token e picco VRAM con e senza l’opzione.",
+      "sources": [
+        {
+          "title": "PR Strata #8919: tempi, configurazioni e controlli",
+          "url": "https://github.com/Niko1221/Strata/pull/8919",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
