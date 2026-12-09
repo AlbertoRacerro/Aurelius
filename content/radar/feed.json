@@ -1,12 +1,55 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T06:35:00Z",
-  "last_success_at": "2026-12-09T06:35:00Z",
+  "last_attempt_at": "2026-12-09T08:35:00Z",
+  "last_success_at": "2026-12-09T08:35:00Z",
   "new_ids": [
-    "strata-qwen4-nvfp4-kv-blackwell-8960"
+    "strata-qwen4-suffix-drafter-reset-8979"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-suffix-drafter-reset-8979",
+      "title": "Strata riduce il tempo di ripresa di una chat con contesto ampio",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8979 evita di azzerare l’intero indice del drafter a suffissi quando la cronologia è corta. Con Qwen4-35B-A3B UD-IQ4_XS, MTP e KV INT8 su RX 7900 XTX, finestra da 256k, l’autore riporta 3,10→0,10 ms tra fine prompt e prima finestra di verifica; il tempo al primo token lato client passa da 155,9 a 149,2 ms.",
+      "why": "Filoni A/B: lavoro CPU evitato anche quando la GPU è veloce. Il risparmio di 3 ms nella fase interna non equivale a rendere la risposta 31 volte più rapida.",
+      "limits": "PR aperta; 36 riprese di sessione per configurazione, una macchina HIP, nessun test CUDA. Oltre 500.000 proposte del drafter risultano identiche nei test isolati, ma non è stata dimostrata parità del testo end-to-end. Nessun vantaggio misurato con cronologie molto lunghe.",
+      "test": "Con stessa finestra e stesso GGUF, alternare turni brevi e lunghi in conversazioni riprese. Misurare il tempo al primo token dal client e confrontare separatamente le proposte del drafter.",
+      "sources": [
+        {
+          "title": "PR Strata #8979: azzeramento selettivo e misure sulla ripresa",
+          "url": "https://github.com/Niko1221/Strata/pull/8979",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T08:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13098-cuda-fusions-buffer-reuse-34089",
+      "title": "llama.cpp ripristina fusioni CUDA perse dopo il riuso dei buffer",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13098 corregge una regressione del riuso dei buffer introdotto dalla PR #34030: alcune operazioni prima fuse tornavano separate. Su 32 token generati, l’autore riporta che Qwen4-35B-A3B e Gemma 4 31B ripristinano i lanci di kernel precedenti; Gemma 4 26B-A4B passa da 211,8 a 216,6 token/s rispetto alla build prima del riuso.",
+      "why": "Filoni A/B: per provare il risparmio di memoria del riuso dei buffer su CUDA, partire dalla build che include anche la correzione. Per Qwen4 è un recupero della baseline, non un nuovo guadagno dimostrato.",
+      "limits": "Misura dell’autore su un tratto breve. Output greedy identici nei quattro modelli controllati; non prova parità su tutta la suite. Nessun vantaggio quantificato su RTX 5070 Ti Laptop o con offload su RAM.",
+      "test": "Con lo stesso GGUF, confrontare build prima del riuso, con il riuso e con la correzione. Misurare memoria di picco, prefill e decode con lo stesso offload; controllare la parità su prompt fissi.",
+      "sources": [
+        {
+          "title": "Build llama.cpp b13098",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13098",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #34089: lanci CUDA, misure e controlli di parità",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34089",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T07:35:00Z"
+    },
     {
       "id": "strata-qwen4-nvfp4-kv-blackwell-8960",
       "title": "Strata: una cache KV a 4 bit libera VRAM, ma rallenta il prefill su RTX 5080",
@@ -474,54 +517,6 @@
         }
       ],
       "observed_at": "2026-12-08T12:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13071-sycl-weight-scales-33385",
-      "title": "llama.cpp esegue su GPU Intel le moltiplicazioni con pesi scalati",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La build b13071 abilita in SYCL le scale dei pesi di MUL_MAT e MUL_MAT_ID. Prima, alcune operazioni con pesi scalati tornavano alla CPU, anche in modelli come Inkling 2 Mini. Su Gemma 4 26B-A4B Q8_0 con MTP a contesto configurato di 256k, l’autore riporta 62→3 suddivisioni del grafo e prefill 453→1.722 token/s.",
-      "why": "Filoni A/B: meno passaggi CPU–GPU possono migliorare l’inferenza su Intel Arc; è una modifica del runtime, non dei modelli.",
-      "limits": "Confronto dell’autore su due Arc Pro B70: cambiano anche split e posizionamento di MTP, quindi il guadagno non è attribuibile alla sola patch. Non è una misura su Inkling né sulle GPU NVIDIA laptop; buffer split e scale non F32 restano esclusi.",
-      "test": "Su Intel Arc confrontare prima/dopo con gli stessi pesi e la stessa configurazione dove supportata. Verificare fallback CPU, errori numerici, latenza e throughput.",
-      "sources": [
-        {
-          "title": "Build ufficiale llama.cpp b13071",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13071",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #33385 con configurazioni e misure Intel Arc Pro",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33385",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T11:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13069-vulkan-round-33528",
-      "title": "llama.cpp corregge due casi limite di arrotondamento su Vulkan",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La build b13069 include una correzione per l’operatore ROUND in Vulkan: alcuni float appena sotto 0,5 e alcuni interi dispari grandi potevano essere arrotondati al valore successivo. La modifica allinea questi casi alla funzione usata dal backend CPU.",
-      "why": "Filone A: utile per la coerenza numerica tra backend nelle operazioni che usano ROUND; non cambia i pesi e non è un miglioramento di velocità o ragionamento.",
-      "limits": "L’autore ha verificato i valori limite su RTX 2060 e Windows. Il test aggiuntivo non è entrato nella PR; WebGPU ed ExecuTorch non sono modificati. Nessun impatto end-to-end misurato su modelli o workflow.",
-      "test": "Nel proprio backend Vulkan confrontare con CPU gli arrotondamenti intorno a ±0,5 e sugli interi dispari tra 2²³ e 2²⁴; misurare separatamente gli eventuali effetti sul workflow.",
-      "sources": [
-        {
-          "title": "Build ufficiale llama.cpp b13069",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13069",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #33528: modifica al kernel e test dell’autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33528",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T10:35:00Z"
     }
   ]
 }
