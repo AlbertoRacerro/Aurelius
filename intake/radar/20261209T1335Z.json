@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-explicit-dflash2-mtp-off-9008",
+      "title": "Strata: spegnere MTP può disattivare anche DFlash2 senza avviso",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9008 separa due opzioni che Strata trattava come equivalenti. Se si sceglie DFlash2 ma si spegne solo MTP, il motore deve tenere DFlash2. Su Qwen4-35B-A3B UD-IQ3_XXS, RTX 3090 e un prompt di codice da 3,8k, l’autore riporta 155,5 token/s senza i flag contro 289,2 con DFlash2, a loop spento.",
+      "why": "Filoni A/B: il messaggio iniziale diceva DFlash2 attivo anche quando il motore non riceveva i flag. Nei confronti MTP/DFlash2 conta verificare il motore, non solo il profilo selezionato. Diverso dal problema SYCL della PR #8930.",
+      "limits": "PR aperta; stima su un prompt e una GPU, non su RTX 5070 Ti Laptop o WSL2. 127 test mirati passati su Windows. La modifica è di configurazione, non promette accelerazioni se DFlash2 era già attivo.",
+      "test": "A parità di modello e prompt, verificare gli argomenti effettivi del motore e il drafter nei log. Confrontare DFlash2 esplicito, solo MTP spento e spegnimento globale del drafting.",
+      "sources": [
+        {
+          "title": "PR Strata #9008: configurazione effettiva e benchmark",
+          "url": "https://github.com/Niko1221/Strata/pull/9008",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
