@@ -1,12 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T15:35:00Z",
-  "last_success_at": "2026-12-09T15:35:00Z",
+  "last_attempt_at": "2026-12-09T16:35:00Z",
+  "last_success_at": "2026-12-09T16:35:00Z",
   "new_ids": [
-    "strata-qwen4-loopmax-dflash2-9029"
+    "strata-tool-casefold-allowlisted-9052",
+    "llamacpp-b13101-thin-recurrent-checkpoints-34101"
   ],
   "items": [
+    {
+      "id": "strata-tool-casefold-allowlisted-9052",
+      "title": "Strata prova a recuperare le chiamate ai tool con maiuscole errate",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9052 aggiunge un’opzione per ricondurre, per esempio, `Read` al tool dichiarato `read`. La correzione avviene solo se c’è un unico nome compatibile; i nomi esatti hanno precedenza e gli ambigui restano rifiutati. Tocca risposte complete e in streaming per le API OpenAI e Anthropic; il default resta invariato.",
+      "why": "Filoni A/B: recupera errori di scrittura del nome, non errori di scelta del tool. L’identità restituita resta quella dichiarata dal client, senza aggiungere strumenti o permessi.",
+      "limits": "PR aperta e opt-in. Secondo l’autore passano 2.756 test server, 90 saltati, con una prova informale su Qwen4 35B e OpenCode. Nessun tasso misurato di errori recuperati, nessun test Windows.",
+      "test": "Con tool di sola lettura provare nomi esatti, nomi univoci con maiuscole diverse e collisioni tra nomi. Contare recuperi corretti e rifiuti, mantenendo separato il controllo sugli argomenti.",
+      "sources": [
+        {
+          "title": "PR Strata #9052: regola e test sul parser",
+          "url": "https://github.com/Niko1221/Strata/pull/9052",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T16:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13101-thin-recurrent-checkpoints-34101",
+      "title": "llama.cpp conserva più conversazioni riducendo i checkpoint di contesto",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13101 dirada gli stati ricorrenti salvati più indietro nella chat, mantenendo quelli recenti. Su M5 Max con Qwen4-35B-A3B UD-Q8_K_XL, 4 slot e cache da 8 GiB, nelle sei conversazioni da otto turni dell’autore il prompt rielaborato scende da 224k a 148k token (162→116 secondi); i riavvii da zero da quattro a nessuno.",
+      "why": "Filoni A/B: su sessioni lunghe e alternate, il tempo perso a rileggere il contesto può pesare più del decode. È una modifica della conservazione degli stati, non dei pesi del modello.",
+      "limits": "Un test dell’autore su Apple, con circa 2.500 token aggiunti per turno. Nel caso di modifica recente verificato, rielaborati 371 token sia prima sia dopo. Nessuna misura su CUDA, WSL2 o sul caso a una sola chat.",
+      "test": "Su sessioni sintetiche, alternare conversazioni con cache e budget identici prima e dopo b13101. Contare token rielaborati, riavvii e latenza al primo token; includere una modifica recente.",
+      "sources": [
+        {
+          "title": "Build llama.cpp b13101",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13101",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #34101: prova su sei conversazioni e controllo di regressione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34101",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T16:35:00Z"
+    },
     {
       "id": "strata-qwen4-loopmax-dflash2-9029",
       "title": "Strata sperimenta LoopMax per rendere meno costoso il decode di Qwen4 con loop",
@@ -474,49 +518,6 @@
         }
       ],
       "observed_at": "2026-12-08T21:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13081-metal-fp8-kv-rows-34025",
-      "title": "llama.cpp su Apple Silicon seleziona le righe della cache KV anche in FP8",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La build b13081 consente a Flash Attention su Metal di recuperare direttamente le righe richieste dal chiamante in una cache KV F8_E4M3, anziché leggere l’intera cache unificata. Su M1 Max 32 GiB passano 10 nuovi casi contro il riferimento CPU. Nei microbenchmark degli autori l’operazione è 7,5–48,6× più rapida del percorso denso di ripiego, secondo la forma dei dati.",
-      "why": "Filoni A/B: su Apple Silicon una cache quantizzata e condivisa fra sessioni può evitare letture inutili. È una modifica del runtime, non una tecnica per quantizzare i pesi.",
-      "limits": "Una macchina, un microbenchmark intercalato con 16 forme; nessuna misura di token/s del modello, latenza completa o qualità delle risposte. È Metal, non CUDA o WSL2. I controlli F16/BF16/Q8_0 restano vicini alla baseline.",
-      "test": "Su Apple Silicon confrontare b13081 e la build precedente con cache FP8 e più sessioni; misurare latenza, memoria e stabilità del risultato a parità di modello e prompt.",
-      "sources": [
-        {
-          "title": "Build ufficiale llama.cpp b13081",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13081",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #34025: test Metal e confronto con il percorso denso",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34025",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T20:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-shared-kv-pool-8727",
-      "title": "Strata prova un pool di cache KV condiviso per più conversazioni sulla stessa GPU",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8727 ripartisce dinamicamente i buffer KV, non il testo delle conversazioni, tra gli slot. Con Qwen4 UD-IQ4_XS, RTX 3090 24 GiB e quattro slot, l’autore riporta 207,6 MiB di VRAM e massimo 2,58 GiB di RAM per il pool KV int8. L’output greedy coincide con quello del percorso precedente sui prompt provati da 2k a 16k.",
-      "why": "Filoni A/B: meno memoria riservata per ciascuna conversazione può lasciare più VRAM agli esperti quando più persone o agenti condividono la stessa GPU.",
-      "limits": "PR aperta, revisione dc5f7dcca, test dell’autore su CUDA Windows e una sola RTX 3090. Richiede CUDA VMM e non si combina con FP8, KV grow o loop adapter. I valori sono del pool, non dell’intero processo.",
-      "test": "Con due e quattro sessioni alternare prompt brevi e lunghi a parità di pesi. Misurare RAM/VRAM, latenza per sessione e verificare che la ripresa non confonda i contesti.",
-      "sources": [
-        {
-          "title": "PR Strata #8727: pool KV, test e limitazioni",
-          "url": "https://github.com/Niko1221/Strata/pull/8727",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T19:35:00Z"
     }
   ]
 }
