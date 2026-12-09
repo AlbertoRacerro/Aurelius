@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T11:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-linux-gguf-cache-drop-8985",
+      "title": "Strata prova a evitare la doppia occupazione della RAM durante il caricamento GGUF",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8985 aggiunge una modalità Linux che chiede al sistema di rilasciare le pagine GGUF già copiate nella memoria riservata agli esperti. Nel test precedente al rebase, con Qwen4 35B Q6_K e RX 6900 XT, la cache file del sistema cresce di circa 30 MiB con l’opzione, contro 6,3 GiB senza; checksum degli esperti invariato.",
+      "why": "Filoni A/B: su macchine con offload, il caricamento può occupare RAM anche con copie temporanee dei pesi. Liberare la cache file non riduce la dimensione del modello né il fabbisogno stabile della memoria degli esperti.",
+      "limits": "PR in bozza, opzione disattivata di default. Misura della cache di sistema su una macchina Ubuntu con 64 GB, non della RAM totale di picco. Misura live su revisione precedente; nessun confronto CUDA o WSL2. Possibile costo nei riavvii con cache calda non misurato.",
+      "test": "Su Linux a RAM limitata, confrontare avvio a freddo e riavvio a caldo con lo stesso GGUF. Registrare picco RAM, cache del sistema, tempo al modello pronto e pagine su disco; replicare separatamente su WSL2.",
+      "sources": [
+        {
+          "title": "PR Strata #8985: caricamento GGUF e dati di memoria",
+          "url": "https://github.com/Niko1221/Strata/pull/8985",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
