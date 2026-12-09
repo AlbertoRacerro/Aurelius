@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-replica-cache-affinity-9024",
+      "title": "Strata corregge il routing verso cache di conversazione non più residenti",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9024 aggiorna l’indice di affinità di una replica Qwen4 a singolo slot quando cambia conversazione. Prima il router poteva inviare un turno a una replica che aveva già scartato i blocchi della chat. La patch aggiorna l’indice dopo un turno confermato e cancella l’indicazione quando lo stato della cache non è certo.",
+      "why": "Filoni A/B: con più repliche, dichiarare correttamente quali prefissi sono ancora in memoria è un prerequisito per evitare prefill ripetuti. Non cambia la capacità del modello né il comportamento del motore in batch.",
+      "limits": "PR in bozza, 103 test e 16 sottotest di routing passati su Linux secondo l’autore. La prova nativa con due GPU è ancora da fare; nessun guadagno end-to-end misurato e nessuna nuova politica di bilanciamento.",
+      "test": "Su due repliche di prova, alternare conversazioni sintetiche e controllare replica scelta, token riusati e latenza al primo token. Confrontare con una sola replica e con la versione precedente.",
+      "sources": [
+        {
+          "title": "PR Strata #9024: indice di affinità e test di routing",
+          "url": "https://github.com/Niko1221/Strata/pull/9024",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
