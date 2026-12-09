@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13093-sycl-xmx-quant-moe-32730",
+      "title": "llama.cpp amplia l’uso delle unità XMX per i MoE quantizzati su Intel Arc",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13093 estende i tipi quantizzati gestiti dai kernel SYCL XMX per i MoE. Su Arc B60 l’autore riporta Qwen3.6-35B-A3B UD-IQ4_XS da 60,5 a 72,0 token/s in tg64 (+18,9%; 3 ripetizioni) e +4,4% di prefill a 2.048 token. Su tre B60, Qwen3.8-Flash-Next UD-IQ4_XS cresce del 10,3% in tg32 e del 32,3% in pp2048 (2 ripetizioni).",
+      "why": "Filoni A/B: amplia le opzioni di inferenza locale su Intel Arc. Il dato utile è il confronto a livello di modello: i guadagni sui singoli kernel sono maggiori e non vanno scambiati per velocità dell’intero runtime.",
+      "limits": "Benchmark dell’autore, non repliche indipendenti. Vale per MoE e per le configurazioni Intel testate. Il 35B misurato è Qwen3.6, non Qwen4; nessuna conclusione per NVIDIA, per altri GGUF o per la qualità delle risposte.",
+      "test": "Su Arc, alternare b13093 e la build precedente con lo stesso GGUF e impostazioni SYCL. Misurare prefill, decode e tempo a risposta completa; verificare separatamente il guadagno su Qwen4.",
+      "sources": [
+        {
+          "title": "Build llama.cpp b13093",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13093",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #32730: kernel MoE e benchmark su Arc B60",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/32730",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
