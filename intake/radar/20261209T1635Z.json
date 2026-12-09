@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T16:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-tool-casefold-allowlisted-9052",
+      "title": "Strata prova a recuperare le chiamate ai tool con maiuscole errate",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9052 aggiunge un’opzione per ricondurre, per esempio, `Read` al tool dichiarato `read`. La correzione avviene solo se c’è un unico nome compatibile; i nomi esatti hanno precedenza e gli ambigui restano rifiutati. Tocca risposte complete e in streaming per le API OpenAI e Anthropic; il default resta invariato.",
+      "why": "Filoni A/B: recupera errori di scrittura del nome, non errori di scelta del tool. L’identità restituita resta quella dichiarata dal client, senza aggiungere strumenti o permessi.",
+      "limits": "PR aperta e opt-in. Secondo l’autore passano 2.756 test server, 90 saltati, con una prova informale su Qwen4 35B e OpenCode. Nessun tasso misurato di errori recuperati, nessun test Windows.",
+      "test": "Con tool di sola lettura provare nomi esatti, nomi univoci con maiuscole diverse e collisioni tra nomi. Contare recuperi corretti e rifiuti, mantenendo separato il controllo sugli argomenti.",
+      "sources": [
+        {
+          "title": "PR Strata #9052: regola e test sul parser",
+          "url": "https://github.com/Niko1221/Strata/pull/9052",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-b13101-thin-recurrent-checkpoints-34101",
+      "title": "llama.cpp conserva più conversazioni riducendo i checkpoint di contesto",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13101 dirada gli stati ricorrenti salvati più indietro nella chat, mantenendo quelli recenti. Su M5 Max con Qwen4-35B-A3B UD-Q8_K_XL, 4 slot e cache da 8 GiB, nelle sei conversazioni da otto turni dell’autore il prompt rielaborato scende da 224k a 148k token (162→116 secondi); i riavvii da zero da quattro a nessuno.",
+      "why": "Filoni A/B: su sessioni lunghe e alternate, il tempo perso a rileggere il contesto può pesare più del decode. È una modifica della conservazione degli stati, non dei pesi del modello.",
+      "limits": "Un test dell’autore su Apple, con circa 2.500 token aggiunti per turno. Nel caso di modifica recente verificato, rielaborati 371 token sia prima sia dopo. Nessuna misura su CUDA, WSL2 o sul caso a una sola chat.",
+      "test": "Su sessioni sintetiche, alternare conversazioni con cache e budget identici prima e dopo b13101. Contare token rielaborati, riavvii e latenza al primo token; includere una modifica recente.",
+      "sources": [
+        {
+          "title": "Build llama.cpp b13101",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13101",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #34101: prova su sei conversazioni e controllo di regressione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34101",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
