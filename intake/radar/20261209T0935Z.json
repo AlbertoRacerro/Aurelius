@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "mubit-qwen4-ngram-memory-512-774776d",
+      "title": "Qwen4: Mubit pubblica una memoria n-gram modificabile da circa 10 MB",
+      "event_date": "2026-12-05",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Mubit pubblica una patch sparsa per modificare la memoria di Qwen4-35B-A3B e un checkpoint BF16 completo. Su H200, nei test degli autori, il modello recupera 512/512 fatti con la formulazione originale e il 90,5% con domande riformulate. Rimosse 50 voci, il test continua a recuperare tutte le altre 462.",
+      "why": "Filone A: esempio concreto di conoscenza fattuale modificabile separatamente dai pesi completi. Da confrontare con retrieval versionato su aggiornamenti, correzioni e rimozioni; non è un fine-tune di ragionamento.",
+      "limits": "Apache 2.0; pesi BF16 circa 114 GB, con patch separata di circa 10 MB. Valutazione degli autori con 64 controlli fuori tema, nessuna replica indipendente o compatibilità GGUF/Strata e WSL2 12 GB verificata. Non dimostra rispetto delle istruzioni né risultati scientifici migliori.",
+      "test": "Replicare su fatti pubblici, riformulazioni e aggiornamenti in conflitto. Confrontare con retrieval e modello stock; misurare risposte fuori dominio e verificare separatamente il comportamento dopo quantizzazione.",
+      "sources": [
+        {
+          "title": "Model card Mubit: accuratezza, rimozione e hardware",
+          "url": "https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512#evaluated-performance",
+          "kind": "primary"
+        },
+        {
+          "title": "Revisione 774776d: checkpoint e artefatto sparso",
+          "url": "https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512/commit/774776d2855a9faff2be4f2abe9d196c2d0da53c",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
