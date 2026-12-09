@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13089-inkling2-cuda-loop-in-place-33925",
+      "title": "llama.cpp accelera il loop controller CUDA di Inkling 2 Mini",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13089 legge gli input del controller direttamente e precarica i pesi in L2, senza cambiare l’ordine dei calcoli. Con Inkling 2 Mini UD-Q4_K_XL e offload completo, l’autore riporta +3,8% in generazione breve e +2,8% a contesto 32k su RTX 5090; +1,9% e +1,6% sulla seconda GPU non specificata.",
+      "why": "Filoni A/B: ottimizzazione del runtime senza nuovi pesi o quantizzazione. Se il backend usa questa fusione, si può confrontare la build con il proprio GGUF senza cambiare modello.",
+      "limits": "Tre ripetizioni per benchmark, confronto alternato con master e top-1 identico su 4 × 2.048 token. Non provati Q2, offload CPU/GPU, RTX 5070 Ti Laptop o qualità nei task completi.",
+      "test": "A parità di GGUF Q2, contesto e offload, alternare la build di riferimento e b13089; misurare generazione e tempo al risultato su una suite locale, controllando che la fusione CUDA sia attiva.",
+      "sources": [
+        {
+          "title": "Build llama.cpp b13089",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13089",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33925: benchmark e controllo numerico",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33925",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-b13088-cuda-gdn-fusions-33868",
+      "title": "llama.cpp riduce i lanci CUDA nel decode di Qwen4",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13088 fonde due sequenze di operazioni Gated DeltaNet in CUDA. Su Qwen4-35B-A3B Q4_K_M e RTX PRO 6000 Blackwell l’autore riporta 204,5→211,4 token/s in tg128 (+3,3%, quattro giri alternati), circa +4% con MTP su tre prompt, prefill pp2048 invariato.",
+      "why": "Filoni A/B: meno lanci di kernel nel decode senza alterare pesi o contesto. È una baseline runtime da distinguere da fine-tuning, drafter nuovi e ricorrenza architetturale.",
+      "limits": "Una GPU Blackwell, nessun dato su CUDA con esperti in RAM o sulla latenza complessiva. Test greedy e conteggi MTP identici nei tre prompt; precisione misurata al livello di rumore del confronto master con se stesso.",
+      "test": "Con lo stesso Qwen4 GGUF e identico offload, alternare build prima e dopo b13088 con MTP spento e acceso. Misurare prefill, decode e durata end-to-end a contesto breve e lungo.",
+      "sources": [
+        {
+          "title": "Build llama.cpp b13088",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13088",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33868: confronto CUDA su Blackwell",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33868",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
