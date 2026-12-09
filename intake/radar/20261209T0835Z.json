@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-suffix-drafter-reset-8979",
+      "title": "Strata riduce il tempo di ripresa di una chat con contesto ampio",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8979 evita di azzerare l’intero indice del drafter a suffissi quando la cronologia è corta. Con Qwen4-35B-A3B UD-IQ4_XS, MTP e KV INT8 su RX 7900 XTX, finestra da 256k, l’autore riporta 3,10→0,10 ms tra fine prompt e prima finestra di verifica; il tempo al primo token lato client passa da 155,9 a 149,2 ms.",
+      "why": "Filoni A/B: lavoro CPU evitato anche quando la GPU è veloce. Il risparmio di 3 ms nella fase interna non equivale a rendere la risposta 31 volte più rapida.",
+      "limits": "PR aperta; 36 riprese di sessione per configurazione, una macchina HIP, nessun test CUDA. Oltre 500.000 proposte del drafter risultano identiche nei test isolati, ma non è stata dimostrata parità del testo end-to-end. Nessun vantaggio misurato con cronologie molto lunghe.",
+      "test": "Con stessa finestra e stesso GGUF, alternare turni brevi e lunghi in conversazioni riprese. Misurare il tempo al primo token dal client e confrontare separatamente le proposte del drafter.",
+      "sources": [
+        {
+          "title": "PR Strata #8979: azzeramento selettivo e misure sulla ripresa",
+          "url": "https://github.com/Niko1221/Strata/pull/8979",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
