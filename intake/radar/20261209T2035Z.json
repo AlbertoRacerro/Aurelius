@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T20:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-q4lite-elastic-kv-host-9107",
+      "title": "Strata prova a rinviare la riserva in RAM per l’offload di Qwen4",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9107 alloca RAM bloccata solo quando la cache del contesto sposta esperti dalla VRAM. Con Qwen4-35B-A3B-Ultra.strata e KV INT8, a limite 256k la memoria del processo all’avvio scende da 18,43 a 15,67 GiB. A limite 512k elimina il ripiego su SSD in quel test: tutti i 10.240 esperti rimangono in RAM o VRAM e l’avvio passa da 21,97 a 9,74 s.",
+      "why": "Filoni A/B: configurare un contesto massimo lungo non deve prenotarne subito tutta la memoria. È una modifica del runtime q4-lite, non una quantizzazione nuova o un aumento di qualità.",
+      "limits": "Bozza, percorso CUDA opzionale, risultati autore su Linux con RTX 4070 Ti SUPER 16 GB e 64 GB RAM. I 512k sono il limite impostato all’avvio, non un contesto interamente elaborato; crescita verificata fino a circa 72k. Nessuna prova su WSL2 12 GB/32 GB.",
+      "test": "Con lo stesso checkpoint, verificare memoria all’avvio e al crescere del contesto, letture da SSD, latenza e fedeltà dei risultati; confrontare anche dopo aver liberato il contesto.",
+      "sources": [
+        {
+          "title": "PR Strata #9107: allocazione progressiva e misure contro la baseline",
+          "url": "https://github.com/Niko1221/Strata/pull/9107",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-reasoning-repeat-wrap-9103",
+      "title": "Strata prova a interrompere le ripetizioni di Qwen4 senza rileggere il contesto",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9103 aggiunge una modalità opzionale: quando il rilevatore vede ragionamento ripetitivo, chiude il blocco di ragionamento e lascia al modello il budget residuo per rispondere o chiamare uno strumento. Nei test mirati riutilizza il prefisso KV e non cambia i parametri di campionamento.",
+      "why": "Filoni A/B: limita il costo di un turno bloccato senza ricostruire tutto il contesto. È una regola nel server, distinta da un modello con layer ricorrenti.",
+      "limits": "PR aperta; test mirati e prove di avvio e turno xhigh su Linux, RTX 5070 Ti + RTX 3080 con UD-Q5_K_XL, e RX 9070 XT con GSQ-RCO IQ3_XXS. Nessun confronto controllato sul tasso di successo: il rilevatore può scambiare codice ripetuto legittimo per un loop.",
+      "test": "Su compiti con e senza ripetizioni, misurare insieme successo, errori nelle chiamate agli strumenti, falsi arresti e tempo del turno con modalità accesa o spenta.",
+      "sources": [
+        {
+          "title": "PR Strata #9103: recupero delle ripetizioni e limiti del rilevatore",
+          "url": "https://github.com/Niko1221/Strata/pull/9103",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
