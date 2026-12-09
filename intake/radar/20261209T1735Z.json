@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T17:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-lora-gguf-projections-9065",
+      "title": "Strata prova a caricare LoRA GGUF per Qwen4 senza modificare il checkpoint",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9065 permette di applicare adattatori LoRA alle proiezioni di attenzione, al mixer, all’uscita e alla testa MTP. Su CUDA Blackwell l’autore ha convertito e caricato un adattatore PEFT di rango 32 su attenzione, 10 layer, 26,3 MiB per GPU. L’opzione può essere disattivata per richiesta; la cache distingue i due casi.",
+      "why": "Filoni A/B: consente di confrontare lo stesso modello con e senza adattatore, senza ricreare tutto il GGUF. È un supporto del runtime, non un nuovo fine-tune né un risultato di qualità.",
+      "limits": "PR aperta; non supporta adattatori sui tensori degli esperti MoE e li rifiuta esplicitamente. Il test mostra caricamento e parità in casi mirati, non prestazioni, qualità scientifica o compatibilità WSL2 con 12 GB.",
+      "test": "Quando disponibile, confrontare su una suite pubblica modello stock e adattato a parità di quantizzazione ed effort. Misurare RAM/VRAM, latenza e correttezza, anche quando si alterna l’uso dell’adattatore.",
+      "sources": [
+        {
+          "title": "PR Strata #9065: proiezioni supportate e risultati dei test",
+          "url": "https://github.com/Niko1221/Strata/pull/9065",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-inkling-hip-prefill-tail-9062",
+      "title": "Inkling 2 Mini su AMD: prefill più rapido senza cambiare le risposte nei test",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9062 preserva l’ultimo blocco di lettura del prompt quando si aumenta il chunk da 512 a 2.048. Su RX 7900 XTX, Linux, Inkling 2 Mini SQ-20, KV FP16 e DFlash 2, l’autore misura +28% a 4k e +29% a 32k in una serie, decode invariato; output identici su 10 prompt e una prova da circa 95k.",
+      "why": "Filoni A/B: cambiare il modo in cui si divide il prompt può cambiare anche la risposta, non solo il tempo. Questo test cerca un compromesso tra latenza e stabilità sui contesti lunghi.",
+      "limits": "PR in bozza, un solo slot e una sola GPU HIP. In una serie precedente il guadagno era minore. L’identità non regge a chunk 3.072/4.096 su questa GPU; nessuna prova su Q2, NVIDIA o WSL2.",
+      "test": "A parità di modello e cache, confrontare chunk 512 e 2.048 su input corti e lunghi; prima verificare i risultati su compiti con risposta nota, poi confrontare il tempo al primo token.",
+      "sources": [
+        {
+          "title": "PR Strata #9062: prefill, parità delle risposte e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9062",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
