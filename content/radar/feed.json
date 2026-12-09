@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T00:35:00Z",
-  "last_success_at": "2026-12-09T00:35:00Z",
+  "last_attempt_at": "2026-12-09T01:35:00Z",
+  "last_success_at": "2026-12-09T01:35:00Z",
   "new_ids": [
-    "strata-qwen4-noborrow-prefill-8919"
+    "strata-graph-provenance-verifier-8932"
   ],
   "items": [
+    {
+      "id": "strata-graph-provenance-verifier-8932",
+      "title": "Strata sperimenta un controllo deterministico delle affermazioni sul repository",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #8932 aggiunge al benchmark di navigazione del codice un controllo basato su regole. Segnala risposte che dichiarano percorsi, modifiche, esecuzioni o collegamenti tra file non sostenuti dalle evidenze del grafo. Il benchmark registra separatamente il verdetto di verifica e se la risposta viene accettata.",
+      "why": "Filone B: una risposta convincente non basta se il worker attribuisce una modifica al file sbagliato o dice di aver eseguito un test che non ha eseguito. Il controllo è nell’harness, non nei pesi.",
+      "limits": "PR aperta, revisione b6f6461. Non è una verifica generale di correttezza e non risultano misure indipendenti di falsi positivi o casi sfuggiti. I benchmark di velocità pubblicati nella stessa PR riguardano il runtime, non questo verificatore.",
+      "test": "Su compiti innocui in un repo sintetico misurare quante affermazioni corrette vengono bloccate e quanti errori di provenienza sfuggono. Confrontare con un controllo semplice sui log degli strumenti.",
+      "sources": [
+        {
+          "title": "PR Strata #8932: verificatore di provenienza e integrazione nel benchmark",
+          "url": "https://github.com/Niko1221/Strata/pull/8932",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T01:35:00Z"
+    },
     {
       "id": "strata-qwen4-noborrow-prefill-8919",
       "title": "Strata prova a evitare di ricaricare gli esperti di Qwen4 dopo ogni prompt",
@@ -498,25 +517,6 @@
         }
       ],
       "observed_at": "2026-12-08T04:35:00Z"
-    },
-    {
-      "id": "strata-inkling-vulkan-port-8630",
-      "title": "Inkling 2 Mini: port Vulkan proposto per Strata",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8630 propone un backend Vulkan per Inkling 2 Mini. Su Linux con SQ-15 l’autore riporta 152,5→158,5 tok/s su RX 9070 (contesto 1024) e 137,9→150,8 su Arc Pro B60 attivando il drafting.",
-      "why": "Filoni A/B: possibile alternativa per far girare la stessa quantizzazione su AMD e Intel. Il vantaggio varia con GPU e driver; non è un motivo per passare da CUDA a Vulkan.",
-      "limits": "PR aperta, revisione bc632d16, test dell’autore. RTX 5060 Ti eGPU su ARM ~10 tok/s Vulkan contro >99 CUDA; blocco sotto carico su RADV e visione assente. Nessuna prova sulla 5070 Ti Laptop in WSL2, né confronto di qualità.",
-      "test": "Se integrato, confrontare con il backend nativo usando stessa build, quantizzazione e contesto; misurare latenza, memoria e stabilità sotto carico, non solo il decode.",
-      "sources": [
-        {
-          "title": "PR Strata #8630 e risultati dell’autore",
-          "url": "https://github.com/Niko1221/Strata/pull/8630",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T03:35:00Z"
     }
   ]
 }
