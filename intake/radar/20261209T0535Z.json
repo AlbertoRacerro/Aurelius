@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-5060-laptop-8gb-long-context-8953",
+      "title": "Qwen4 35B su un portatile da 8 GB di VRAM: cosa misura la prova Strata",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In Strata 0.2.29, Qwen4-35B-A3B UD-IQ4_XS con DFlash2 Q4-sel gira su RTX 5060 Laptop 8 GB e circa 32 GiB di RAM, Windows 11. Con finestra da 256k e prompt da 16k, l’autore riporta 103,2 token/s in decode; 4/4 chiamate tool, 9/12 verifiche complessive. Il profilo YaRN 1M ha completato la suite con prompt molto più corti della finestra.",
+      "why": "Filoni A/B: prova concreta che questa quantizzazione può girare con 8 GB di VRAM ricorrendo alla RAM. È un punto di partenza per misurare il comportamento su portatili, non un risultato trasferibile direttamente a WSL2.",
+      "limits": "PR aperta, un PC, protocollo custom e quattro configurazioni. Una finestra configurata a 1M non prova inferenza con input da 1M. Il confronto 1M cambia sia i flag sia la RAM libera. Tre verifiche fallite a 256k con effort xhigh e limite di 2.048 token.",
+      "test": "Replicare prima a 16k e 64k con lo stesso GGUF. Registrare VRAM, RAM bloccata, fallback su cache del sistema, tempo al primo token e validità delle chiamate; aumentare il contesto solo dopo.",
+      "sources": [
+        {
+          "title": "PR Strata #8953: configurazioni, report e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/8953",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "opencode-v250-remote-mcp-pool-68977",
+      "title": "OpenCode 2.5 riduce le connessioni MCP duplicate tra workspace",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "OpenCode 2.5.0 condivide una connessione a un server MCP remoto fra directory con la stessa configurazione e protocollo MCP 2026-07-28. Prima apriva una connessione per directory. L’impostazione pool: false mantiene le connessioni separate.",
+      "why": "Filone B: può ridurre le connessioni inutili quando si lavora su più repository. È una modifica dell’harness, non un miglioramento della selezione dei tool da parte del modello.",
+      "limits": "La release non quantifica risparmio di RAM o latenza. Non estendere il risultato ai server MCP locali o a configurazioni diverse.",
+      "test": "Con due workspace di prova e un server MCP remoto autorizzato, confrontare connessioni aperte e tempi di inizializzazione con pooling attivo e disattivo.",
+      "sources": [
+        {
+          "title": "Release ufficiale OpenCode v2.5.0",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+          "kind": "primary"
+        },
+        {
+          "title": "PR OpenCode #68977: pooling MCP remoto",
+          "url": "https://github.com/anomalyco/opencode/pull/68977",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
