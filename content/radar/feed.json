@@ -1,12 +1,55 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-08T22:35:00Z",
-  "last_success_at": "2026-12-08T22:35:00Z",
+  "last_attempt_at": "2026-12-09T00:35:00Z",
+  "last_success_at": "2026-12-09T00:35:00Z",
   "new_ids": [
-    "strata-rx6800xt-qwen4-fp16-vs-q4kv-8909"
+    "strata-qwen4-noborrow-prefill-8919"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-noborrow-prefill-8919",
+      "title": "Strata prova a evitare di ricaricare gli esperti di Qwen4 dopo ogni prompt",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8919 estende una regola che evita di usare temporaneamente la cache degli esperti come memoria di lavoro, se tutti gli esperti e i buffer entrano già in VRAM. Su RTX 3090 Windows 11 con Qwen4 GSQ-RCO IQ3_XXS, un prompt di 44.604 token scende da 9,79 a 8,85 s, senza cambiamenti nelle otto risposte greedy confrontate.",
+      "why": "Filoni A/B: conservare gli esperti in VRAM può evitare trasferimenti dopo prompt lunghi. È un intervento sul prefill, non un miglioramento dei pesi o della velocità di generazione.",
+      "limits": "PR aperta, revisione 37822ff, una RTX 3090 24 GB, CUDA 12.8; 11,28 GiB di soli esperti più buffer. Non scatta se anche un esperto non entra. Nessuna prova su 12 GB o WSL2; ridurre il margine lascia meno spazio ad altre app.",
+      "test": "Prima misurare se tutti gli esperti e i buffer entrano in VRAM con margine. Solo se sì, confrontare tempo al primo token e picco VRAM con e senza l’opzione.",
+      "sources": [
+        {
+          "title": "PR Strata #8919: tempi, configurazioni e controlli",
+          "url": "https://github.com/Niko1221/Strata/pull/8919",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T00:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13082-metal-fp8-lookup-33999",
+      "title": "llama.cpp accelera la conversione da FP8 a FP16 su Metal",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13082 sostituisce la conversione elemento per elemento di FP8 E4M3 con una tabella di 256 valori. Su M1 Max 32 GiB l’autore riporta 2,04–2,13× per il kernel di attenzione in generazione con teste da 128 o 256 dimensioni, e 1,11–1,27× per le forme più grandi. I 256 codici coincidono bit per bit con il percorso precedente.",
+      "why": "Filoni A/B: usare FP8 per risparmiare cache può costare tempo quando si riconvertono i dati. Questa patch riduce il costo per valore, mentre b13081 riduce il numero di righe lette.",
+      "limits": "Una macchina Apple, misure dei kernel e non dei token/s del modello o del tempo fino alla risposta. I controlli FP16 e Q8_0 restano vicini alla baseline. Nessuna evidenza su CUDA o WSL2.",
+      "test": "Su Apple Silicon confrontare le due build a parità di modello e cache FP8; misurare latenza, memoria e stabilità del testo con prompt brevi e lunghi.",
+      "sources": [
+        {
+          "title": "Build ufficiale llama.cpp b13082",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13082",
+          "kind": "primary"
+        },
+        {
+          "title": "PR #33999: conversioni esatte e microbenchmark Metal",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33999",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-08T23:35:00Z"
+    },
     {
       "id": "strata-rx6800xt-qwen4-fp16-vs-q4kv-8909",
       "title": "Su una Radeon RX 6800 XT, la cache FP16 di Qwen4 batte la Q4_0 in un test Strata",
@@ -474,44 +517,6 @@
         }
       ],
       "observed_at": "2026-12-08T03:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-mtp-plan-8631",
-      "title": "Strata: una patch distingue MTP richiesto da MTP disponibile per Qwen4",
-      "event_date": "2026-12-07",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8631 corregge il riepilogo di lancio: prima poteva indicare MTP attivo anche con l’opzione disattivata. Il nuovo testo distingue disattivato, richiesto e automatico; in automatico il modello può partire senza il componente di drafting.",
-      "why": "Filoni A/B: per confrontare velocità e memoria con e senza decodifica speculativa bisogna sapere se il runtime ha davvero usato MTP. Il piano da solo non lo dimostra.",
-      "limits": "PR aperta, revisione 4f4b3bab9. L’autore ha verificato il piano su Linux e Windows nativo con shard parziali Unsloth 85a51187; nessuna inferenza, misura di memoria o replica WSL2. La modifica riguarda solo il testo.",
-      "test": "A parità di modello, quantizzazione e contesto, verificare nei log del runtime se parte il drafting prima di confrontare latenza, tok/s e memoria.",
-      "sources": [
-        {
-          "title": "PR Strata #8631 e prove del launcher",
-          "url": "https://github.com/Niko1221/Strata/pull/8631",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-08T02:35:00Z"
-    },
-    {
-      "id": "hermes-compaction-verbatim-recovery-pr165529",
-      "title": "Hermes propone di recuperare i dettagli originali dopo la compressione",
-      "event_date": "2026-12-07",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La PR #165529 suggerisce all’agente di recuperare i messaggi archiviati con session_search prima di fidarsi di numeri, citazioni o decisioni riportati nella sintesi. Non cambia la memorizzazione della cronologia.",
-      "why": "Filone A/B: usare la sintesi per orientarsi e il messaggio originale per numeri, citazioni o istruzioni che devono essere esatti.",
-      "limits": "PR aperta; tre test riportati verificano il testo e la compatibilità dei riepiloghi, non un miglioramento misurato su casi reali.",
-      "test": "Confrontare con e senza il richiamo al recupero su sessioni già compresse; verificare citazioni, numeri e latenza aggiuntiva.",
-      "sources": [
-        {
-          "url": "https://github.com/NousResearch/hermes-agent/pull/165529",
-          "kind": "primary",
-          "title": "Hermes PR #165529: proposta e test del prefisso"
-        }
-      ],
-      "observed_at": "2026-12-08T01:35:00Z"
     }
   ]
 }
