@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T19:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-windows-cpu-offload-priority-9087",
+      "title": "Strata prova a rendere più reattivo Windows durante l’offload degli esperti",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9087 abbassa la priorità dei thread CPU che eseguono gli esperti su Windows nativo. Su RTX 3090 e Ryzen 5800X3D, con Qwen4-35B-A3B UD-IQ3_XXS, DFlash2, loop e contesto massimo 65.536, il carico in primo piano passa da 8,46 a 5,74 ms al p50 (5,67 ms a riposo); la generazione da 143,9 a 143,1 tok/s.",
+      "why": "Filoni A/B: l’obiettivo è mantenere il computer reattivo mentre gli esperti fuori VRAM usano la CPU. Non riduce la memoria necessaria né accelera il modello.",
+      "limits": "PR aperta, test autore di 45 s per condizione con carico sintetico. La priorità dei thread è specifica di Windows, non WSL2. Con Qwen3.8-Flash-Next IQ1_M e circa il 48% degli esperti su CPU, il limite all’attesa attiva rallenta la generazione del 15,1%.",
+      "test": "Su Windows nativo misurare con e senza opzione la reattività in primo piano e il tempo di risposta a carichi identici, variando la quota di esperti su CPU. Trattare WSL2 come confronto separato.",
+      "sources": [
+        {
+          "title": "PR Strata #9087: test su Windows e costo con offload pesante",
+          "url": "https://github.com/Niko1221/Strata/pull/9087",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-cuda-green-contexts-prefill-decode-9082",
+      "title": "Strata prova a separare lettura dei prompt e generazione sulla stessa GPU",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9082 divide le risorse CUDA fra lettura del prompt e generazione. Su RTX 5090 e Qwen4-35B-A3B UD-IQ4_XS, con tre risposte attive e un nuovo prompt da 16.384 token, il p99 tra token scende da 141,6 a 8,0 ms contro l’esecuzione seriale senza DFlash2, con parità numerica nel test.",
+      "why": "Filoni A/B: riduce le pause percepite quando più utenti condividono una GPU; non è un aumento di qualità o una prova di maggior velocità in chat singola.",
+      "limits": "PR aperta, misure dell’autore su una 5090. Nello stesso caso, il worker persistente senza partizione raggiunge 12,2 ms al p99. Con DFlash2 e grafi CUDA dinamici la stessa partizione peggiora il p99 rispetto al worker persistente (105,9 contro 72,8 ms). Nessuna misura su RTX 5070 Ti o WSL2.",
+      "test": "Confrontare seriale, worker persistente e partizione a parità di modello e carico concorrente, registrando p99 tra token, tempo al primo token e throughput, con DFlash2 acceso e spento.",
+      "sources": [
+        {
+          "title": "PR Strata #9082: concorrenza CUDA e misure dei tre confronti",
+          "url": "https://github.com/Niko1221/Strata/pull/9082",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
