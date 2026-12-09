@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-q4lite-mtp-reserve-9106",
+      "title": "Strata prova a risparmiare 151 MiB di VRAM sul modulo MTP di Qwen4",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9106 adegua il modulo che propone più token alla memoria preventivata: la sua parte principale passa da FP32 a Q8_G64, da 203,4 a 52,7 MiB. Il runtime conteggia anche uno spazio di lavoro di prefill prima omesso. Nelle tre coppie A/B su RTX 4070 Ti SUPER, la generazione speculativa resta circa 18 tok/s.",
+      "why": "Filoni A/B: avere un bilancio VRAM più fedele può evitare sorprese con contesti lunghi. La quantizzazione riguarda una parte del modulo MTP, non i pesi principali di Qwen4; non è una promessa di maggiore velocità.",
+      "limits": "Bozza 3eaa726, percorso q4-lite opzionale, Qwen4-35B-A3B Ultra.strata, Linux, GPU 16 GB/RAM 64 GB, KV INT8, 4 prompt×64 token. I token accettati per giro possono calare leggermente; gli output greedy coincidono nel campione. RTX 50, Windows e WSL2 non testati.",
+      "test": "A parità di pack, contesto e chunk, confrontare con e senza la variante Q8 del modulo MTP: picco VRAM in prefill, token accettati per giro, latenza e parità degli output.",
+      "sources": [
+        {
+          "title": "PR Strata #9106: dimensioni della riserva e confronto A/B",
+          "url": "https://github.com/Niko1221/Strata/pull/9106",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
