@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-09T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-loopmax-dflash2-9029",
+      "title": "Strata sperimenta LoopMax per rendere meno costoso il decode di Qwen4 con loop",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9029 prova a concatenare due blocchi DFlash2 e verificarli alla profondità ricorrente impostata. Su due RTX 3090 Ti, Qwen4 UD-Q8_K_XL con PLE Q8 e tutti gli esperti in VRAM, l’autore riporta 122,3→158,9 token/s su codice a 2 passaggi (+29,9%) e 94,0→121,9 a 3 (+29,7%), rispetto a DFlash2 standard allo stesso numero di passaggi.",
+      "why": "Filoni A/B: accelera la generazione con un adattatore già esistente. Non addestra nuovi loop e non dimostra che la ricorrenza migliori le risposte; il vantaggio va separato da quello del modello.",
+      "limits": "PR in bozza, due giri alternati, decode di 256 token, verifica greedy e una richiesta per volta. Nessuna prova a campionamento stocastico, in batch o su Qwen4 con esperti in RAM, RTX 5070 Ti Laptop e WSL2. Il confronto non è un benchmark scientifico.",
+      "test": "Se disponibile in una build utilizzabile, confrontare DFlash2 con e senza LoopMax a pari pesi, profondità e richiesta. Misurare VRAM, tempo totale e parità degli output; valutare la qualità del loop separatamente.",
+      "sources": [
+        {
+          "title": "PR Strata #9029: implementazione e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9029",
+          "kind": "primary"
+        },
+        {
+          "title": "Preprint LoopMax: decoding speculativo per modelli ricorrenti",
+          "url": "https://arxiv.org/abs/2612.11533",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
