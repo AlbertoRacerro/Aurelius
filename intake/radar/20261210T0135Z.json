@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-q4lite-cuda-int8-batch-output-9128",
+      "title": "Strata propone una correzione di correttezza per un kernel CUDA di q4-lite",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9128 corregge un kernel che, in una configurazione di compilazione q4-lite, non completava le uscite oltre 32 token per chiamata su un percorso CUDA specifico. L’autore riporta che su RTX 3090 con CUDA 12.8 il test del kernel, che prima falliva, passa dopo la modifica per dieci tipi di quantizzazione in prefill.",
+      "why": "Filoni A/B: qui il risultato interessante è la correttezza, non il throughput. Un benchmark di velocità da solo non rileverebbe un batch calcolato solo in parte.",
+      "limits": "PR aperta; test a livello kernel su una RTX 3090 e una configurazione di build. Nessuna prova del comportamento su RTX 5070 Ti, WSL2, build predefinita o sessioni complete; non implica che tutti i pacchetti siano coinvolti.",
+      "test": "Prima di misurare la velocità, verificare la parità numerica del kernel rispetto al riferimento per le dimensioni di batch previste dalla propria build; ripetere poi le regressioni end-to-end.",
+      "sources": [
+        {
+          "title": "PR Strata #9128: caso limite del kernel e test su RTX 3090",
+          "url": "https://github.com/Niko1221/Strata/pull/9128",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
