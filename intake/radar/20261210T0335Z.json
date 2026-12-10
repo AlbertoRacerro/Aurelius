@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-cuda-kv-init-forward-9147",
+      "title": "Strata prova a rispettare la riserva iniziale della cache di Qwen4",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9147 fa arrivare al motore CUDA il numero iniziale di celle KV impostato nel server. Con Qwen4 Compact e PLE Q4, limite di contesto 262.144 e 32.768 celle iniziali richieste, l’allocazione effettiva all’avvio passa da 0,16 a 0,62 GiB su RTX 5060 Ti 16 GB; gli otto token greedy del test coincidono.",
+      "why": "Filoni A/B: rende verificabile un compromesso tra spazio iniziale per il contesto e VRAM lasciata agli esperti. È una correzione di configurazione, non un miglioramento del modello.",
+      "limits": "PR aperta, prova inferenza su Linux con prompt da 29 token. Il problema originale durante l’espansione della cache resta aperto. Nessuna prova del carico lungo o su Windows con GPU, WSL2 o RTX 5070 Ti.",
+      "test": "Sul proprio profilo leggere la cache KV effettivamente allocata, confrontare occupazione degli esperti e stabilità su richieste lunghe; non assumere che una riserva maggiore risolva il problema d’origine.",
+      "sources": [
+        {
+          "title": "PR Strata #9147: inoltro del parametro KV e confronto misurato",
+          "url": "https://github.com/Niko1221/Strata/pull/9147",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
