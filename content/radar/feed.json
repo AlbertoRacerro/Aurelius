@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T08:35:00Z",
-  "last_success_at": "2026-12-10T08:35:00Z",
+  "last_attempt_at": "2026-12-10T09:35:00Z",
+  "last_success_at": "2026-12-10T09:35:00Z",
   "new_ids": [
-    "strata-qwen4-dflash2-hybrid-offload-9188"
+    "strata-dflash2-rx9060xt-gemm-9194"
   ],
   "items": [
+    {
+      "id": "strata-dflash2-rx9060xt-gemm-9194",
+      "title": "Strata prova un kernel DFlash2 più adatto alla Radeon RX 9060 XT",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9194 sceglie kernel di moltiplicazione diversi per la RX 9060 XT 16 GB. Nel microbenchmark di Qwen4, i calcoli del modulo DFlash2 passano da 0,71 a 0,61 ms per giro; nelle richieste complete la velocità di generazione sale dello 0,8–1,9%, mentre il prefill non cambia.",
+      "why": "Filoni A/B: mostra perché accelerare un kernel del drafter non si traduce nello stesso guadagno per il modello. Con esperti letti dalla RAM, il trasferimento può dominare il tempo.",
+      "limits": "PR aperta, misure dell’autore su HIP/gfx1200, Qwen4 UD-IQ3_XXS, drafter Q4_0, quattro prompt fino a 24k e due prove per condizione con collocazione degli esperti fissata. Test con Flash-Next vicini alla variabilità. CUDA invariato.",
+      "test": "Replicare sulla stessa GPU con la collocazione degli esperti fissata; confrontare latenza totale, throughput ed equivalenza delle risposte prima di generalizzare ad altre schede.",
+      "sources": [
+        {
+          "title": "PR Strata #9194: microbenchmark e misura sul modello completo",
+          "url": "https://github.com/Niko1221/Strata/pull/9194",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T09:35:00Z"
+    },
     {
       "id": "strata-qwen4-dflash2-hybrid-offload-9188",
       "title": "Strata prova a mantenere attivo l’offload ibrido di Qwen4 con DFlash2",
@@ -483,25 +502,6 @@
         }
       ],
       "observed_at": "2026-12-09T15:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-replica-cache-affinity-9024",
-      "title": "Strata corregge il routing verso cache di conversazione non più residenti",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9024 aggiorna l’indice di affinità di una replica Qwen4 a singolo slot quando cambia conversazione. Prima il router poteva inviare un turno a una replica che aveva già scartato i blocchi della chat. La patch aggiorna l’indice dopo un turno confermato e cancella l’indicazione quando lo stato della cache non è certo.",
-      "why": "Filoni A/B: con più repliche, dichiarare correttamente quali prefissi sono ancora in memoria è un prerequisito per evitare prefill ripetuti. Non cambia la capacità del modello né il comportamento del motore in batch.",
-      "limits": "PR in bozza, 103 test e 16 sottotest di routing passati su Linux secondo l’autore. La prova nativa con due GPU è ancora da fare; nessun guadagno end-to-end misurato e nessuna nuova politica di bilanciamento.",
-      "test": "Su due repliche di prova, alternare conversazioni sintetiche e controllare replica scelta, token riusati e latenza al primo token. Confrontare con una sola replica e con la versione precedente.",
-      "sources": [
-        {
-          "title": "PR Strata #9024: indice di affinità e test di routing",
-          "url": "https://github.com/Niko1221/Strata/pull/9024",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T14:35:00Z"
     }
   ]
 }
