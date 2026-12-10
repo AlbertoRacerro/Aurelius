@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-cuda-attention-precision-9160",
+      "title": "Strata: attenzione CUDA più precisa per Qwen4 quantizzato",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9160 riusa corsie inattive dei Tensor Core. Su RTX 5090 il kernel INT8 predefinito è 15,8–20,1% più veloce, ma il prefill complessivo a 32k migliora meno dello 0,5%. Il percorso opzionale a maggiore precisione, abbinato al prefill MXFP8, riduce di circa il 6% i tempi su due quantizzazioni.",
+      "why": "Filoni A/B: un confronto utile tra velocità e affidabilità delle chiamate ai tool. In una prova GSQ-RCO-IQ3_XXS, il percorso opzionale ha corretto una chiamata fallita: da 1/2 a 2/2.",
+      "limits": "PR aperta; dati dell’autore su RTX 5090, CUDA 13, q4_lite. Prefill: mediana di tre corse; sei prompt brevi o medi per la parità del percorso predefinito. Il recupero del tool è un singolo caso. Nessuna replica su WSL2 o GPU da 12 GB.",
+      "test": "A parità di build, quantizzazione, contesto e offload, confrontare tempo al primo token e correttezza semantica dei tool su una suite, non solo il kernel.",
+      "sources": [
+        {
+          "title": "Strata PR #9160: patch e misure su RTX 5090",
+          "url": "https://github.com/Niko1221/Strata/pull/9160",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
