@@ -1,12 +1,55 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T02:35:00Z",
-  "last_success_at": "2026-12-10T02:35:00Z",
+  "last_attempt_at": "2026-12-10T04:35:00Z",
+  "last_success_at": "2026-12-10T04:35:00Z",
   "new_ids": [
-    "strata-session-files-split-append-9142-9143"
+    "strata-qwen4-prompt-end-host-ckpt-9153-9154"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-prompt-end-host-ckpt-9153-9154",
+      "title": "Strata prova a riusare il prompt quando il client omette il ragionamento precedente",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9153 salva in RAM lo stato ricorrente alla fine del prompt, tenendo la cache KV in VRAM. Nel benchmark #9154, dopo la rimozione del ragionamento dalla cronologia, riusa 5.273 dei 5.302 token. Una richiesta passa da 12,83 a 1,29 s sul percorso standard della build sperimentale, con output greedy identico.",
+      "why": "Filoni A/B: evita di rileggere una cronologia quasi invariata quando l’harness ripulisce un turno. È riuso dello stato di inferenza, non memoria persistente né un miglioramento del ragionamento.",
+      "limits": "Bozza; una prova su Ubuntu, RTX 2080 Ti modificata da 22 GB, Qwen4 Balanced, PLE Q8, KV INT8, effort low. Circa 63 MiB RAM per checkpoint. Un solo slot; niente loop, DFlash2 o immagini. Misura su build affine, non replica dell’esatta revisione né prova su WSL2 12 GB.",
+      "test": "Con lo stesso modello, confrontare latenza, memoria e parità degli output in turni pubblici che conservano o ripuliscono la cronologia, inclusi retry e casi senza un checkpoint riutilizzabile.",
+      "sources": [
+        {
+          "title": "PR Strata #9153: checkpoint del prompt e compatibilità",
+          "url": "https://github.com/Niko1221/Strata/pull/9153",
+          "kind": "primary"
+        },
+        {
+          "title": "PR Strata #9154: risultati del test su RTX 2080 Ti 22 GB",
+          "url": "https://github.com/Niko1221/Strata/pull/9154",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T04:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-cuda-kv-init-forward-9147",
+      "title": "Strata prova a rispettare la riserva iniziale della cache di Qwen4",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9147 fa arrivare al motore CUDA il numero iniziale di celle KV impostato nel server. Con Qwen4 Compact e PLE Q4, limite di contesto 262.144 e 32.768 celle iniziali richieste, l’allocazione effettiva all’avvio passa da 0,16 a 0,62 GiB su RTX 5060 Ti 16 GB; gli otto token greedy del test coincidono.",
+      "why": "Filoni A/B: rende verificabile un compromesso tra spazio iniziale per il contesto e VRAM lasciata agli esperti. È una correzione di configurazione, non un miglioramento del modello.",
+      "limits": "PR aperta, prova inferenza su Linux con prompt da 29 token. Il problema originale durante l’espansione della cache resta aperto. Nessuna prova del carico lungo o su Windows con GPU, WSL2 o RTX 5070 Ti.",
+      "test": "Sul proprio profilo leggere la cache KV effettivamente allocata, confrontare occupazione degli esperti e stabilità su richieste lunghe; non assumere che una riserva maggiore risolva il problema d’origine.",
+      "sources": [
+        {
+          "title": "PR Strata #9147: inoltro del parametro KV e confronto misurato",
+          "url": "https://github.com/Niko1221/Strata/pull/9147",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T03:35:00Z"
+    },
     {
       "id": "strata-session-files-split-append-9142-9143",
       "title": "Strata ripropone salvataggi incrementali per riprendere sessioni lunghe",
@@ -459,49 +502,6 @@
         }
       ],
       "observed_at": "2026-12-09T10:35:00Z"
-    },
-    {
-      "id": "mubit-qwen4-ngram-memory-512-774776d",
-      "title": "Qwen4: Mubit pubblica una memoria n-gram modificabile da circa 10 MB",
-      "event_date": "2026-12-05",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Mubit pubblica una patch sparsa per modificare la memoria di Qwen4-35B-A3B e un checkpoint BF16 completo. Su H200, nei test degli autori, il modello recupera 512/512 fatti con la formulazione originale e il 90,5% con domande riformulate. Rimosse 50 voci, il test continua a recuperare tutte le altre 462.",
-      "why": "Filone A: esempio concreto di conoscenza fattuale modificabile separatamente dai pesi completi. Da confrontare con retrieval versionato su aggiornamenti, correzioni e rimozioni; non è un fine-tune di ragionamento.",
-      "limits": "Apache 2.0; pesi BF16 circa 114 GB, con patch separata di circa 10 MB. Valutazione degli autori con 64 controlli fuori tema, nessuna replica indipendente o compatibilità GGUF/Strata e WSL2 12 GB verificata. Non dimostra rispetto delle istruzioni né risultati scientifici migliori.",
-      "test": "Replicare su fatti pubblici, riformulazioni e aggiornamenti in conflitto. Confrontare con retrieval e modello stock; misurare risposte fuori dominio e verificare separatamente il comportamento dopo quantizzazione.",
-      "sources": [
-        {
-          "title": "Model card Mubit: accuratezza, rimozione e hardware",
-          "url": "https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512#evaluated-performance",
-          "kind": "primary"
-        },
-        {
-          "title": "Revisione 774776d: checkpoint e artefatto sparso",
-          "url": "https://huggingface.co/MubitLabs/Mubit-Qwen4-35B-A3B-NGram-Memory-512/commit/774776d2855a9faff2be4f2abe9d196c2d0da53c",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T09:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-suffix-drafter-reset-8979",
-      "title": "Strata riduce il tempo di ripresa di una chat con contesto ampio",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8979 evita di azzerare l’intero indice del drafter a suffissi quando la cronologia è corta. Con Qwen4-35B-A3B UD-IQ4_XS, MTP e KV INT8 su RX 7900 XTX, finestra da 256k, l’autore riporta 3,10→0,10 ms tra fine prompt e prima finestra di verifica; il tempo al primo token lato client passa da 155,9 a 149,2 ms.",
-      "why": "Filoni A/B: lavoro CPU evitato anche quando la GPU è veloce. Il risparmio di 3 ms nella fase interna non equivale a rendere la risposta 31 volte più rapida.",
-      "limits": "PR aperta; 36 riprese di sessione per configurazione, una macchina HIP, nessun test CUDA. Oltre 500.000 proposte del drafter risultano identiche nei test isolati, ma non è stata dimostrata parità del testo end-to-end. Nessun vantaggio misurato con cronologie molto lunghe.",
-      "test": "Con stessa finestra e stesso GGUF, alternare turni brevi e lunghi in conversazioni riprese. Misurare il tempo al primo token dal client e confrontare separatamente le proposte del drafter.",
-      "sources": [
-        {
-          "title": "PR Strata #8979: azzeramento selettivo e misure sulla ripresa",
-          "url": "https://github.com/Niko1221/Strata/pull/8979",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T08:35:00Z"
     }
   ]
 }
