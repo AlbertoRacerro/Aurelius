@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T01:35:00Z",
-  "last_success_at": "2026-12-10T01:35:00Z",
+  "last_attempt_at": "2026-12-10T02:35:00Z",
+  "last_success_at": "2026-12-10T02:35:00Z",
   "new_ids": [
-    "strata-q4lite-cuda-int8-batch-output-9128"
+    "strata-session-files-split-append-9142-9143"
   ],
   "items": [
+    {
+      "id": "strata-session-files-split-append-9142-9143",
+      "title": "Strata ripropone salvataggi incrementali per riprendere sessioni lunghe",
+      "event_date": "2026-12-10",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Le PR #9142 e #9143 riaprono proposte precedenti: una salva lo stato di ogni GPU, l’altra aggiunge al file solo i dati nuovi quando il prefisso è invariato. In un salvataggio ripetuto senza nuove richieste, l’autore riporta 1,11 GB scritti in 8,88 s contro 237 MB in 1,97 s.",
+      "why": "Filoni A/B: potrebbe ridurre l’attesa e le scritture su SSD nel riprendere sessioni locali estese. Salva lo stato di inferenza, non aggiunge una memoria di progetto né migliora le risposte.",
+      "limits": "La modalità incrementale è in bozza; i numeri provengono dalla precedente linea di test, non da una nuova replica. Qwen3.8-Flash-Next IQ3_XXS, KV FP16, Linux/ROCm. Il formato v2 non apre i file v1; nessuna prova WSL2 o NVIDIA-only dichiarata per queste misure.",
+      "test": "Su una sessione pubblica lunga confrontare salvataggio intero e incrementale: byte scritti, tempo, RAM di picco al ripristino e parità della continuazione. Controllare compatibilità prima di aggiornare.",
+      "sources": [
+        {
+          "title": "PR Strata #9142: ripristino con più GPU e cambio di formato",
+          "url": "https://github.com/Niko1221/Strata/pull/9142",
+          "kind": "primary"
+        },
+        {
+          "title": "PR Strata #9143: append incrementale e misure dei salvataggi",
+          "url": "https://github.com/Niko1221/Strata/pull/9143",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T02:35:00Z"
+    },
     {
       "id": "strata-q4lite-cuda-int8-batch-output-9128",
       "title": "Strata propone una correzione di correttezza per un kernel CUDA di q4-lite",
@@ -478,30 +502,6 @@
         }
       ],
       "observed_at": "2026-12-09T08:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13098-cuda-fusions-buffer-reuse-34089",
-      "title": "llama.cpp ripristina fusioni CUDA perse dopo il riuso dei buffer",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La build b13098 corregge una regressione del riuso dei buffer introdotto dalla PR #34030: alcune operazioni prima fuse tornavano separate. Su 32 token generati, l’autore riporta che Qwen4-35B-A3B e Gemma 4 31B ripristinano i lanci di kernel precedenti; Gemma 4 26B-A4B passa da 211,8 a 216,6 token/s rispetto alla build prima del riuso.",
-      "why": "Filoni A/B: per provare il risparmio di memoria del riuso dei buffer su CUDA, partire dalla build che include anche la correzione. Per Qwen4 è un recupero della baseline, non un nuovo guadagno dimostrato.",
-      "limits": "Misura dell’autore su un tratto breve. Output greedy identici nei quattro modelli controllati; non prova parità su tutta la suite. Nessun vantaggio quantificato su RTX 5070 Ti Laptop o con offload su RAM.",
-      "test": "Con lo stesso GGUF, confrontare build prima del riuso, con il riuso e con la correzione. Misurare memoria di picco, prefill e decode con lo stesso offload; controllare la parità su prompt fissi.",
-      "sources": [
-        {
-          "title": "Build llama.cpp b13098",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13098",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #34089: lanci CUDA, misure e controlli di parità",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34089",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T07:35:00Z"
     }
   ]
 }
