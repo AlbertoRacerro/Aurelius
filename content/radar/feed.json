@@ -1,13 +1,70 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T20:35:00Z",
-  "last_success_at": "2026-12-10T20:35:00Z",
+  "last_attempt_at": "2026-12-10T22:35:00Z",
+  "last_success_at": "2026-12-10T22:35:00Z",
   "new_ids": [
-    "strata-qwen4-metal-m1ultra-q6-9260",
-    "opencode-v251-codemode-schema-repair-69414"
+    "strata-qwen4-windows-hip-256k-cold-warm-9289",
+    "strata-qwen4-photon-v3-prefill-9286"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-windows-hip-256k-cold-warm-9289",
+      "title": "Qwen4 su Radeon: contesto fino a 240k, ma il flusso lungo fallisce 22 prove su 22",
+      "summary": "Nel report Strata su RX 9070 XT, tre confronti abbinati a 128k riducono la mediana al primo token a cache fredda da 46,33 a 40,65 s con il prefill automatico; a cache calda cambia poco. I controlli di capacità a 194k e 240k passano, il flusso lungo con verifica rigorosa no.",
+      "why": "Filoni A/B: riuscire a caricare un contesto lungo e mantenere il processo attivo non dimostra che l’agente completi correttamente il lavoro.",
+      "limits": "PR aperta 5f19a520, un PC, Windows HIP, Strata q4-lite 0.1.76, Qwen4 Q4_K_M e KV FP16. Protocollo personalizzato, nessun confronto a parità di condizioni con altre GPU, quantizzazioni o WSL2.",
+      "test": "Separare capacità, primo token a cache fredda e successo della procedura completa. Conservare errori e retry, non solo il throughput.",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9289: configurazione e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9289",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T22:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-photon-v3-prefill-9286",
+      "title": "Strata esplora la compressione del prefill lungo con PHOTON v3",
+      "summary": "La PR #9286 propone di comprimere di 8 volte la parte centrale del prompt dopo i primi strati con un adapter separato, lasciando intatti i pesi di Qwen4. La documentazione riporta circa 3.050 → 7.065 tok/s a 32k su una GPU di classe V100, ma non è una validazione completa del port.",
+      "why": "Filoni A/B: alternativa sperimentale al semplice aumento di VRAM per prompt lunghi. La compressione può perdere informazioni; non equivale a ridurre i tempi dell’intero task.",
+      "limits": "PR aperta 462c74f8, prova dichiarata con GSQ-IQ3_XXS, una GPU e nessun dato sulla qualità a 32k. Richiede adapter preaddestrato, solo testo e KV INT8/FP16. Indicate anomalie con cache/drafter; manca validazione completa della build CUDA.",
+      "test": "Non adottare finché i limiti aperti non sono risolti. Poi misurare primo token, recupero di dettagli e riuscita su prompt lunghi, con stesso checkpoint e budget.",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9286: configurazione e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9286",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T22:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-resident-picture-prefix-reuse-9277",
+      "title": "Strata prova a evitare la rilettura della chat quando le immagini non cambiano",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9277 riusa lo stato residente se le immagini già elaborate hanno gli stessi embedding e posizioni. Su una chat di circa 175k token il tempo di rilettura nei turni successivi passa da circa 67 s a 0,3–0,6 s; il testo finale coincide in 13 richieste.",
+      "why": "Filone A: qui il vantaggio viene dal saltare il prefisso invariato, non da un prefill più veloce. Sostituire un’immagine della stessa dimensione invalida la cache.",
+      "limits": "Bozza 076e23cb, Windows 11, RTX 3090, CUDA 13.3, Qwen4 Balanced con PLE-Q8_0 e KV INT8, thinking off. Un caso lungo, nessuna parità token per token. Una richiesta altrui nello slot 0 può causare rilettura; DFlash2, loop e WSL2 non provati.",
+      "test": "Replicare a cache calda e fredda, cambiando un’immagine senza cambiarne le dimensioni. Misurare lettura e tempo al primo token; controllare isolamento tra sessioni.",
+      "sources": [
+        {
+          "title": "Strata PR #9277: riuso immagine, misure e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9277",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T21:35:00Z"
+    },
     {
       "id": "strata-qwen4-metal-m1ultra-q6-9260",
       "title": "Strata accelera Qwen4 Q6 su M1 Ultra con nuovi kernel Metal",
@@ -431,68 +488,6 @@
         }
       ],
       "observed_at": "2026-12-10T07:35:00Z"
-    },
-    {
-      "id": "strata-inkling-none-auto-tool-thinking-9176",
-      "title": "Inkling 2 Mini può ragionare anche con effort none se deve scegliere un tool",
-      "event_date": "2026-12-10",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #9176 chiarisce il comportamento già esistente. Su Inkling 2 Mini SQ-10, DFlash2, KV FP8 e RTX 5060 Ti 16 GB, l’autore osserva 75 token di ragionamento con scelta automatica dello strumento, zero con lo strumento imposto, zero senza strumenti e 21 per un saluto con strumenti disponibili ma non usati.",
-      "why": "Filoni A/B: nei confronti di latenza e tool use, effort none da solo non basta a descrivere il test. Bisogna distinguere scelta automatica, scelta imposta e assenza di strumenti.",
-      "limits": "PR aperta, solo documentazione. Quattro richieste greedy su Linux CUDA 0.1.73, contesto massimo 131.072. Nessun risultato su altre quantizzazioni, Windows o WSL2; i conteggi sono esempi, non medie.",
-      "test": "A parità di modello e prompt, misurare chiamate valide, token di ragionamento e tempo totale nelle tre modalità; includere richieste che non giustificano alcuna chiamata.",
-      "sources": [
-        {
-          "title": "PR Strata #9176: effort none e quattro prove con Inkling SQ-10",
-          "url": "https://github.com/Niko1221/Strata/pull/9176",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T06:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-elastic-kv-free-vram-first-9156",
-      "title": "Strata prova a far crescere la cache di Qwen4 senza espellere subito gli esperti",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9156 propone di far crescere la cache KV usando prima la VRAM libera sopra la riserva. Su RTX 3090 Ti 24 GB, Qwen4-35B-A3B GSQ-RCO IQ3_S e KV Q4_0, a 252k il decode passa da 131,1 a 165,1 tok/s rispetto al vecchio ordine (161,7 con cache statica). Il picco sale da 16.663 a 17.905 MiB rispetto al vecchio ordine.",
-      "why": "Filoni A/B: sfrutta VRAM già libera per non spostare troppo presto gli esperti su CPU. Non riduce la memoria dei pesi e non è una dimostrazione di benefici su schede già quasi sature.",
-      "limits": "Bozza; una misura per braccio su un fork Linux/CUDA, tutti gli esperti inizialmente in VRAM. A 252k il nuovo ordine parte con prefisso riusato e il vecchio a freddo; i numeri riguardano il decode, non l’intera richiesta. Nessuna prova sulla revisione esatta né su WSL2 12 GB.",
-      "test": "A parità di stato della cache e budget VRAM, misurare latenza totale, throughput e trasferimenti tra GPU e CPU con contesti brevi e lunghi; separare cache statica e crescita elastica.",
-      "sources": [
-        {
-          "title": "PR Strata #9156: ordine delle allocazioni e misure a 252k",
-          "url": "https://github.com/Niko1221/Strata/pull/9156",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T05:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-prompt-end-host-ckpt-9153-9154",
-      "title": "Strata prova a riusare il prompt quando il client omette il ragionamento precedente",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9153 salva in RAM lo stato ricorrente alla fine del prompt, tenendo la cache KV in VRAM. Nel benchmark #9154, dopo la rimozione del ragionamento dalla cronologia, riusa 5.273 dei 5.302 token. Una richiesta passa da 12,83 a 1,29 s sul percorso standard della build sperimentale, con output greedy identico.",
-      "why": "Filoni A/B: evita di rileggere una cronologia quasi invariata quando l’harness ripulisce un turno. È riuso dello stato di inferenza, non memoria persistente né un miglioramento del ragionamento.",
-      "limits": "Bozza; una prova su Ubuntu, RTX 2080 Ti modificata da 22 GB, Qwen4 Balanced, PLE Q8, KV INT8, effort low. Circa 63 MiB RAM per checkpoint. Un solo slot; niente loop, DFlash2 o immagini. Misura su build affine, non replica dell’esatta revisione né prova su WSL2 12 GB.",
-      "test": "Con lo stesso modello, confrontare latenza, memoria e parità degli output in turni pubblici che conservano o ripuliscono la cronologia, inclusi retry e casi senza un checkpoint riutilizzabile.",
-      "sources": [
-        {
-          "title": "PR Strata #9153: checkpoint del prompt e compatibilità",
-          "url": "https://github.com/Niko1221/Strata/pull/9153",
-          "kind": "primary"
-        },
-        {
-          "title": "PR Strata #9154: risultati del test su RTX 2080 Ti 22 GB",
-          "url": "https://github.com/Niko1221/Strata/pull/9154",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T04:35:00Z"
     }
   ]
 }
