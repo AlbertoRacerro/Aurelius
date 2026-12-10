@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-cuda-dense-cpasync-9293",
+      "title": "Strata sperimenta un decode speculativo più rapido per Qwen4 su Ampere",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9293 varia come la GPU legge le proiezioni dense quantizzate durante la verifica speculativa. Su RTX 3060 Ti, la prova di generazione codice passa da 208,6 a 221,0–228,1 tok/s; i test greedy riportati producono gli stessi token, senza VRAM aggiuntiva.",
+      "why": "Filoni A/B: accelera una parte della verifica senza cambiare pesi o quantizzazione. I risultati non dicono quanto si riduca il tempo per completare un task.",
+      "limits": "PR aperta af7efecd, attivazione manuale. Un host, RTX 3060 Ti 8 GiB, CUDA 13.0.2, Qwen4 GSQ-RCO-IQ3_XXS, contesto configurato a 262k, due passaggi A/B intercalati. Non misurato su A100, Blackwell o WSL2.",
+      "test": "Replicare con stesso drafter e cache. Misurare latenza end-to-end e verificare la parità su più input, prima di trasferire il guadagno ad altre GPU.",
+      "sources": [
+        {
+          "title": "Strata PR #9293: misure A/B su RTX 3060 Ti",
+          "url": "https://github.com/Niko1221/Strata/pull/9293",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
