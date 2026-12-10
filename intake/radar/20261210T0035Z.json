@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T00:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-desktop-gateway-oversize-413-9127",
+      "title": "Strata distingue le richieste troppo grandi dagli errori temporanei",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9127 fa restituire al gateway desktop HTTP 413 anziché 500 quando il corpo JSON supera il limite. Le prove dell’autore coprono la soglia da 4 MiB del percorso di riserva e quella da 12 MiB del percorso nativo. Il limite non aumenta e il rifiuto avviene prima dell’inferenza.",
+      "why": "Filoni A/B: un harness può ridurre immagini o cronologia invece di ritentare la stessa richiesta. Il 413 riguarda i byte trasmessi, non il numero di token che il modello può leggere.",
+      "limits": "PR aperta, test del gateway su Linux e Windows, con registrazione simulata del percorso nativo nella prova da 12 MiB. Nessuna prova del dialogo originale o di inferenza GPU; non estendere il risultato al server non desktop.",
+      "test": "Nel client desktop verificare che una richiesta troppo grande interrompa i retry e indichi come ridurne gli allegati, mentre un errore temporaneo distinto mantenga i tentativi previsti.",
+      "sources": [
+        {
+          "title": "PR Strata #9127: risposta HTTP e prove del gateway desktop",
+          "url": "https://github.com/Niko1221/Strata/pull/9127",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
