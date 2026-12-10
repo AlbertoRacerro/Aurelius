@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T11:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13141-inkling-offload-split-33256",
+      "title": "llama.cpp riduce il buffer GPU di Inkling 2 Mini con esperti in RAM",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "llama.cpp b13141 scarta prima le copie GPU dei pesi degli esperti fra i passaggi ricorrenti. Su NVIDIA L4 con Inkling 2 Mini IQ4_NL ed esperti in RAM, il buffer CUDA di calcolo scende da 6.737 a 788 MiB con microbatch 512 (da 7.245 a 3.151 MiB con 2.048). La perplexity resta 7,6937 nel test.",
+      "why": "Filone A: riduce la VRAM temporanea, non i pesi del GGUF. Può rendere praticabile l’offload su schede piccole, ma non implica che l’intero modello occupi 788 MiB.",
+      "limits": "Benchmark dell’autore, tre run alternati per braccio; con esperti su CPU il prefill è circa 5% più lento e il decode quasi uguale. Nessuna prova del Q2 su RTX 5070 Ti/WSL2 o in parallelo su più GPU. La misura VRAM riguarda il buffer, non il totale.",
+      "test": "Confrontare b13141 e il suo parent sullo stesso GGUF Q2 pubblico, misurando VRAM totale, prefill, decode e correttezza delle chiamate agli strumenti a parità di contesto.",
+      "sources": [
+        {
+          "title": "llama.cpp b13141: rilascio del nuovo percorso di copia",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13141",
+          "kind": "primary"
+        },
+        {
+          "title": "PR llama.cpp #33256: misure con offload su NVIDIA L4",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33256",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
