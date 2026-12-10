@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T10:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-mixed-gpu-backend-update-9198",
+      "title": "Strata prova a separare gli aggiornamenti di Qwen4 su PC con GPU miste",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9198 confronta le versioni del motore Qwen4 per backend. Su un PC Windows con RTX 4070 Ti e RX 7900 XTX, un motore CUDA 0.1.77 faceva apparire già aggiornato il motore HIP 0.1.76, anche se mancava. La modifica permette di mantenere entrambi i pacchetti.",
+      "why": "Filoni A/B: su macchine miste evita che l’avvio su AMD dipenda dal motore installato per NVIDIA. È manutenzione del runtime, non un’accelerazione dell’inferenza.",
+      "limits": "PR aperta a2a70e2. Test automatizzati su Windows e WSL2 Alpine; l’installazione automatica è verificata con un feed di test. Non è stato eseguito un avvio AMD completo dopo acquisizione automatica su hardware reale.",
+      "test": "Su una macchina mista verificare installazione e avvio per ciascun backend, poi controllare che l’aggiornamento di uno non rimuova il pacchetto dell’altro.",
+      "sources": [
+        {
+          "title": "PR Strata #9198: selezione del motore per backend e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9198",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
