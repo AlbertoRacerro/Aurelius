@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-dflash2-hybrid-offload-9188",
+      "title": "Strata prova a mantenere attivo l’offload ibrido di Qwen4 con DFlash2",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9188 corregge il percorso opzionale in cui DFlash2, dopo l’avvio, smetteva di usare l’offload ibrido degli esperti. Su RTX 4070 Ti SUPER 16 GB, il decode con albero da 8 passa da 14,87 a 57,61 tok/s, con gli stessi output greedy in cinque coppie A/B da quattro prompt × 128 token.",
+      "why": "Filoni A/B: per GPU che tengono fuori VRAM parte degli esperti, il miglioramento viene dal ripristino di un percorso previsto, non da pesi migliori né da un guadagno rispetto a ogni configurazione stock.",
+      "limits": "Bozza 7563cbd, Linux/CUDA, RAM 64 GB, Qwen4 Ultra.strata, PLE Q8, KV INT8, contesto max 32k. Confronta lo stesso percorso opzionale prima e dopo, non la latenza completa né l’uso in WSL2 12 GB/32 GB. Percorsi di default e tutti gli esperti in VRAM invariati.",
+      "test": "Confrontare configurazione stock e offload ibrido prima/dopo su richieste brevi e lunghe, separando tempo al primo token, decode, RAM/VRAM e corrispondenza delle risposte.",
+      "sources": [
+        {
+          "title": "PR Strata #9188: benchmark A/B dell’offload ibrido con DFlash2",
+          "url": "https://github.com/Niko1221/Strata/pull/9188",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
