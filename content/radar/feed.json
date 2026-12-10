@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T17:35:00Z",
-  "last_success_at": "2026-12-10T17:35:00Z",
+  "last_attempt_at": "2026-12-10T18:35:00Z",
+  "last_success_at": "2026-12-10T18:35:00Z",
   "new_ids": [
-    "strata-qwen4-text-prefill-after-cached-vision-9248",
-    "llamacpp-b13146-moe-cache-in-graph-33963"
+    "strata-parser-inline-code-tool-calls-9256",
+    "strata-inkling-sq20-prefill-repack-reuse-9258"
   ],
   "items": [
+    {
+      "id": "strata-parser-inline-code-tool-calls-9256",
+      "title": "Strata propone una correzione per le chiamate ai tool perse dopo codice inline",
+      "category": "agents",
+      "summary": "In streaming il parser può restare nello stato di ragionamento se il tag di chiusura segue subito un frammento di codice inline. La chiamata al tool successiva viene scartata. La PR distingue il backtick di chiusura da uno di apertura; l’autore riporta 236 test mirati superati.",
+      "why": "Filoni A/B: una chiamata mancante può dipendere dal parser, non dalla scelta del modello. Utile per attribuire gli errori senza ricorrere a fine-tuning.",
+      "limits": "PR aperta b5af6eec, ripresenta #8371 con copertura aggiuntiva delle separazioni fra frammenti. Riproduzione nel parser senza inferenza; nessuna stima della frequenza su carichi reali.",
+      "test": "Aggiungere fixture streaming di codice inline, blocchi e citazioni; verificare che una chiamata valida arrivi all’harness indipendentemente da come il testo è suddiviso.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9256: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9256",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T18:35:00Z"
+    },
+    {
+      "id": "strata-inkling-sq20-prefill-repack-reuse-9258",
+      "title": "Strata riduce il lavoro ripetuto nel prefill lungo di Inkling",
+      "category": "inference",
+      "summary": "La PR #9258 propone di riutilizzare i blocchi K/V già preparati nella fase di lettura. Su DGX Spark il prefill a 32k passa da 1.331,5 a 1.392,1 tok/s (+4,55%); il riferimento upstream è 1.332,0. Il risultato conferma il guadagno della proposta precedente sulla nuova base.",
+      "why": "Filoni A/B: miglioramento del runtime, non della qualità del modello. I controlli sui logit aiutano a separare velocità e cambiamenti d’output.",
+      "limits": "PR aperta 0391124e, Inkling 0.1.74 SQ-20, GB10, Linux arm64, CUDA 13, KV FP16 nel benchmark: un prompt freddo, due processi per variante. Parità FP16/FP8 su quattro input. Opzione spenta di default. Nessuna prova Q2, GPU discreta o WSL2.",
+      "test": "Confrontare primo token, prefill e picco RAM/VRAM sulla versione Q2 e su hardware discreto, mantenendo contesto e offload identici.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9258: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9258",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T18:35:00Z"
+    },
     {
       "id": "strata-qwen4-text-prefill-after-cached-vision-9248",
       "title": "Strata dimezza il tempo al primo token nei turni di testo dopo un’immagine in cache",
@@ -455,49 +493,6 @@
         }
       ],
       "observed_at": "2026-12-10T00:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-q4lite-mtp-reserve-9106",
-      "title": "Strata prova a risparmiare 151 MiB di VRAM sul modulo MTP di Qwen4",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9106 adegua il modulo che propone più token alla memoria preventivata: la sua parte principale passa da FP32 a Q8_G64, da 203,4 a 52,7 MiB. Il runtime conteggia anche uno spazio di lavoro di prefill prima omesso. Nelle tre coppie A/B su RTX 4070 Ti SUPER, la generazione speculativa resta circa 18 tok/s.",
-      "why": "Filoni A/B: avere un bilancio VRAM più fedele può evitare sorprese con contesti lunghi. La quantizzazione riguarda una parte del modulo MTP, non i pesi principali di Qwen4; non è una promessa di maggiore velocità.",
-      "limits": "Bozza 3eaa726, percorso q4-lite opzionale, Qwen4-35B-A3B Ultra.strata, Linux, GPU 16 GB/RAM 64 GB, KV INT8, 4 prompt×64 token. I token accettati per giro possono calare leggermente; gli output greedy coincidono nel campione. RTX 50, Windows e WSL2 non testati.",
-      "test": "A parità di pack, contesto e chunk, confrontare con e senza la variante Q8 del modulo MTP: picco VRAM in prefill, token accettati per giro, latenza e parità degli output.",
-      "sources": [
-        {
-          "title": "PR Strata #9106: dimensioni della riserva e confronto A/B",
-          "url": "https://github.com/Niko1221/Strata/pull/9106",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T23:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13129-inkling2-relative-position-33726",
-      "title": "llama.cpp accelera un passaggio dell’attenzione di Inkling 2 Mini su CUDA",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In b13129 la PR #33726 fonde in un kernel CUDA i calcoli del bias di posizione. Con Inkling 2 Mini UD-Q4_K_XL, in 3–4 tornate alternate, su RTX 5090: +3,4% in generazione a 32k e +5,1% nel prefill da 512 token. Su DGX Spark: +1,4% e +7,8% nelle stesse prove.",
-      "why": "Filone A: altra ottimizzazione del runtime, distinta dal kernel del controller ricorrente. Non richiede nuovi pesi e non dimostra un miglioramento del ragionamento.",
-      "limits": "Misure dell’autore, tutti i layer su GPU nei benchmark. I logit non sono identici bit per bit; perplexity invariata in 4 blocchi da 2.048 token. Nessuna misura su RTX 5070 Ti, WSL2 o quantizzazione Q2 con offload.",
-      "test": "Confrontare b13129 e il suo parent sullo stesso GGUF Q2 pubblico e contesto, misurando prefill, generazione, VRAM e comportamento delle chiamate agli strumenti con e senza offload.",
-      "sources": [
-        {
-          "title": "llama.cpp b13129: release con il kernel per Inkling",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13129",
-          "kind": "primary"
-        },
-        {
-          "title": "PR llama.cpp #33726: misure su RTX 5090 e DGX Spark",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33726",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T22:35:00Z"
     }
   ]
 }
