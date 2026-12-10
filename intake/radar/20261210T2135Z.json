@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-resident-picture-prefix-reuse-9277",
+      "title": "Strata prova a evitare la rilettura della chat quando le immagini non cambiano",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9277 riusa lo stato residente se le immagini già elaborate hanno gli stessi embedding e posizioni. Su una chat di circa 175k token il tempo di rilettura nei turni successivi passa da circa 67 s a 0,3–0,6 s; il testo finale coincide in 13 richieste.",
+      "why": "Filone A: qui il vantaggio viene dal saltare il prefisso invariato, non da un prefill più veloce. Sostituire un’immagine della stessa dimensione invalida la cache.",
+      "limits": "Bozza 076e23cb, Windows 11, RTX 3090, CUDA 13.3, Qwen4 Balanced con PLE-Q8_0 e KV INT8, thinking off. Un caso lungo, nessuna parità token per token. Una richiesta altrui nello slot 0 può causare rilettura; DFlash2, loop e WSL2 non provati.",
+      "test": "Replicare a cache calda e fredda, cambiando un’immagine senza cambiarne le dimensioni. Misurare lettura e tempo al primo token; controllare isolamento tra sessioni.",
+      "sources": [
+        {
+          "title": "Strata PR #9277: riuso immagine, misure e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9277",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
