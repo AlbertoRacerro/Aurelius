@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T06:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-inkling-none-auto-tool-thinking-9176",
+      "title": "Inkling 2 Mini può ragionare anche con effort none se deve scegliere un tool",
+      "event_date": "2026-12-10",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9176 chiarisce il comportamento già esistente. Su Inkling 2 Mini SQ-10, DFlash2, KV FP8 e RTX 5060 Ti 16 GB, l’autore osserva 75 token di ragionamento con scelta automatica dello strumento, zero con lo strumento imposto, zero senza strumenti e 21 per un saluto con strumenti disponibili ma non usati.",
+      "why": "Filoni A/B: nei confronti di latenza e tool use, effort none da solo non basta a descrivere il test. Bisogna distinguere scelta automatica, scelta imposta e assenza di strumenti.",
+      "limits": "PR aperta, solo documentazione. Quattro richieste greedy su Linux CUDA 0.1.73, contesto massimo 131.072. Nessun risultato su altre quantizzazioni, Windows o WSL2; i conteggi sono esempi, non medie.",
+      "test": "A parità di modello e prompt, misurare chiamate valide, token di ragionamento e tempo totale nelle tre modalità; includere richieste che non giustificano alcuna chiamata.",
+      "sources": [
+        {
+          "title": "PR Strata #9176: effort none e quattro prove con Inkling SQ-10",
+          "url": "https://github.com/Niko1221/Strata/pull/9176",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
