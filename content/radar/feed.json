@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T05:35:00Z",
-  "last_success_at": "2026-12-10T05:35:00Z",
+  "last_attempt_at": "2026-12-10T06:35:00Z",
+  "last_success_at": "2026-12-10T06:35:00Z",
   "new_ids": [
-    "strata-qwen4-elastic-kv-free-vram-first-9156"
+    "strata-inkling-none-auto-tool-thinking-9176"
   ],
   "items": [
+    {
+      "id": "strata-inkling-none-auto-tool-thinking-9176",
+      "title": "Inkling 2 Mini può ragionare anche con effort none se deve scegliere un tool",
+      "event_date": "2026-12-10",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9176 chiarisce il comportamento già esistente. Su Inkling 2 Mini SQ-10, DFlash2, KV FP8 e RTX 5060 Ti 16 GB, l’autore osserva 75 token di ragionamento con scelta automatica dello strumento, zero con lo strumento imposto, zero senza strumenti e 21 per un saluto con strumenti disponibili ma non usati.",
+      "why": "Filoni A/B: nei confronti di latenza e tool use, effort none da solo non basta a descrivere il test. Bisogna distinguere scelta automatica, scelta imposta e assenza di strumenti.",
+      "limits": "PR aperta, solo documentazione. Quattro richieste greedy su Linux CUDA 0.1.73, contesto massimo 131.072. Nessun risultato su altre quantizzazioni, Windows o WSL2; i conteggi sono esempi, non medie.",
+      "test": "A parità di modello e prompt, misurare chiamate valide, token di ragionamento e tempo totale nelle tre modalità; includere richieste che non giustificano alcuna chiamata.",
+      "sources": [
+        {
+          "title": "PR Strata #9176: effort none e quattro prove con Inkling SQ-10",
+          "url": "https://github.com/Niko1221/Strata/pull/9176",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T06:35:00Z"
+    },
     {
       "id": "strata-qwen4-elastic-kv-free-vram-first-9156",
       "title": "Strata prova a far crescere la cache di Qwen4 senza espellere subito gli esperti",
@@ -483,25 +502,6 @@
         }
       ],
       "observed_at": "2026-12-09T12:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-linux-gguf-cache-drop-8985",
-      "title": "Strata prova a evitare la doppia occupazione della RAM durante il caricamento GGUF",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8985 aggiunge una modalità Linux che chiede al sistema di rilasciare le pagine GGUF già copiate nella memoria riservata agli esperti. Nel test precedente al rebase, con Qwen4 35B Q6_K e RX 6900 XT, la cache file del sistema cresce di circa 30 MiB con l’opzione, contro 6,3 GiB senza; checksum degli esperti invariato.",
-      "why": "Filoni A/B: su macchine con offload, il caricamento può occupare RAM anche con copie temporanee dei pesi. Liberare la cache file non riduce la dimensione del modello né il fabbisogno stabile della memoria degli esperti.",
-      "limits": "PR in bozza, opzione disattivata di default. Misura della cache di sistema su una macchina Ubuntu con 64 GB, non della RAM totale di picco. Misura live su revisione precedente; nessun confronto CUDA o WSL2. Possibile costo nei riavvii con cache calda non misurato.",
-      "test": "Su Linux a RAM limitata, confrontare avvio a freddo e riavvio a caldo con lo stesso GGUF. Registrare picco RAM, cache del sistema, tempo al modello pronto e pagine su disco; replicare separatamente su WSL2.",
-      "sources": [
-        {
-          "title": "PR Strata #8985: caricamento GGUF e dati di memoria",
-          "url": "https://github.com/Niko1221/Strata/pull/8985",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T11:35:00Z"
     }
   ]
 }
