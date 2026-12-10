@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-b13145-deepseek41-flash-swa-33578",
+      "title": "llama.cpp accelera la lettura del prompt di DeepSeek V4.1 Flash",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13145 salta parte dei calcoli oltre la finestra locale degli ultimi strati. Su A100 con UD-IQ1_S ed esperti su CPU, l’autore misura 46,08 contro 21,97 tok/s a 512 token e 73,21 contro 22,80 a 2.048 token.",
+      "why": "Filoni A/B: ottimizzazione del runtime, non nuovo checkpoint. Riduce lavoro nel prefill con offload; non dimostra che DeepSeek sia più adatto all’uso locale.",
+      "limits": "Benchmark dell’autore su revisione della PR, due ripetizioni per lunghezza, massimo 2.048 token. Perplessità simile su tre blocchi WikiText-2; nessuna misura decode, tool use o WSL2 12 GB.",
+      "test": "Confrontare b13145 con la build precedente sullo stesso GGUF e offload. Misurare il tempo al primo token e verificare la qualità a 4–32k.",
+      "sources": [
+        {
+          "title": "llama.cpp b13145",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13145",
+          "kind": "primary"
+        },
+        {
+          "title": "llama.cpp PR #33578: confronto su A100",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33578",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-manual-ram-budget-forward-9233",
+      "title": "Strata propone di ripristinare il limite RAM manuale di Qwen4",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9233 inoltra --ram-budget-mib dalla configurazione al motore q4_lite da 0.1.75, anziché scartarlo. Il problema è stato osservato su Linux con 16 GB di RAM e RTX 3060 da 6 GB; la modifica lascia invariato il comportamento senza flag e non abilita Intel SYCL.",
+      "why": "Filoni A/B: rendere effettivo il budget di RAM permette prove di offload controllate su macchine piccole, senza cambiare peso o quantizzazione.",
+      "limits": "PR aperta, commit 27088eb; 104 test mirati superati tra inoltro, compatibilità e configurazioni. Nessun avvio GPU post-fix per misurare memoria, velocità o avvio riuscito.",
+      "test": "Verificare che il motore riceva il limite e misurare memoria residente, swap, avvio e tempo al primo token prima di cambiare il valore predefinito.",
+      "sources": [
+        {
+          "title": "Strata PR #9233 e test del parametro RAM",
+          "url": "https://github.com/Niko1221/Strata/pull/9233",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
