@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T07:35:00Z",
-  "last_success_at": "2026-12-10T07:35:00Z",
+  "last_attempt_at": "2026-12-10T08:35:00Z",
+  "last_success_at": "2026-12-10T08:35:00Z",
   "new_ids": [
-    "strata-qwen4-battlemage-resident-prefill-9180"
+    "strata-qwen4-dflash2-hybrid-offload-9188"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-dflash2-hybrid-offload-9188",
+      "title": "Strata prova a mantenere attivo l’offload ibrido di Qwen4 con DFlash2",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9188 corregge il percorso opzionale in cui DFlash2, dopo l’avvio, smetteva di usare l’offload ibrido degli esperti. Su RTX 4070 Ti SUPER 16 GB, il decode con albero da 8 passa da 14,87 a 57,61 tok/s, con gli stessi output greedy in cinque coppie A/B da quattro prompt × 128 token.",
+      "why": "Filoni A/B: per GPU che tengono fuori VRAM parte degli esperti, il miglioramento viene dal ripristino di un percorso previsto, non da pesi migliori né da un guadagno rispetto a ogni configurazione stock.",
+      "limits": "Bozza 7563cbd, Linux/CUDA, RAM 64 GB, Qwen4 Ultra.strata, PLE Q8, KV INT8, contesto max 32k. Confronta lo stesso percorso opzionale prima e dopo, non la latenza completa né l’uso in WSL2 12 GB/32 GB. Percorsi di default e tutti gli esperti in VRAM invariati.",
+      "test": "Confrontare configurazione stock e offload ibrido prima/dopo su richieste brevi e lunghe, separando tempo al primo token, decode, RAM/VRAM e corrispondenza delle risposte.",
+      "sources": [
+        {
+          "title": "PR Strata #9188: benchmark A/B dell’offload ibrido con DFlash2",
+          "url": "https://github.com/Niko1221/Strata/pull/9188",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T08:35:00Z"
+    },
     {
       "id": "strata-qwen4-battlemage-resident-prefill-9180",
       "title": "Strata prova a tenere gli esperti di Qwen4 in VRAM durante il prefill su Intel Arc",
@@ -483,25 +502,6 @@
         }
       ],
       "observed_at": "2026-12-09T14:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-explicit-dflash2-mtp-off-9008",
-      "title": "Strata: spegnere MTP può disattivare anche DFlash2 senza avviso",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9008 separa due opzioni che Strata trattava come equivalenti. Se si sceglie DFlash2 ma si spegne solo MTP, il motore deve tenere DFlash2. Su Qwen4-35B-A3B UD-IQ3_XXS, RTX 3090 e un prompt di codice da 3,8k, l’autore riporta 155,5 token/s senza i flag contro 289,2 con DFlash2, a loop spento.",
-      "why": "Filoni A/B: il messaggio iniziale diceva DFlash2 attivo anche quando il motore non riceveva i flag. Nei confronti MTP/DFlash2 conta verificare il motore, non solo il profilo selezionato. Diverso dal problema SYCL della PR #8930.",
-      "limits": "PR aperta; stima su un prompt e una GPU, non su RTX 5070 Ti Laptop o WSL2. 127 test mirati passati su Windows. La modifica è di configurazione, non promette accelerazioni se DFlash2 era già attivo.",
-      "test": "A parità di modello e prompt, verificare gli argomenti effettivi del motore e il drafter nei log. Confrontare DFlash2 esplicito, solo MTP spento e spegnimento globale del drafting.",
-      "sources": [
-        {
-          "title": "PR Strata #9008: configurazione effettiva e benchmark",
-          "url": "https://github.com/Niko1221/Strata/pull/9008",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T13:35:00Z"
     }
   ]
 }
