@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T02:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-session-files-split-append-9142-9143",
+      "title": "Strata ripropone salvataggi incrementali per riprendere sessioni lunghe",
+      "event_date": "2026-12-10",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Le PR #9142 e #9143 riaprono proposte precedenti: una salva lo stato di ogni GPU, l’altra aggiunge al file solo i dati nuovi quando il prefisso è invariato. In un salvataggio ripetuto senza nuove richieste, l’autore riporta 1,11 GB scritti in 8,88 s contro 237 MB in 1,97 s.",
+      "why": "Filoni A/B: potrebbe ridurre l’attesa e le scritture su SSD nel riprendere sessioni locali estese. Salva lo stato di inferenza, non aggiunge una memoria di progetto né migliora le risposte.",
+      "limits": "La modalità incrementale è in bozza; i numeri provengono dalla precedente linea di test, non da una nuova replica. Qwen3.8-Flash-Next IQ3_XXS, KV FP16, Linux/ROCm. Il formato v2 non apre i file v1; nessuna prova WSL2 o NVIDIA-only dichiarata per queste misure.",
+      "test": "Su una sessione pubblica lunga confrontare salvataggio intero e incrementale: byte scritti, tempo, RAM di picco al ripristino e parità della continuazione. Controllare compatibilità prima di aggiornare.",
+      "sources": [
+        {
+          "title": "PR Strata #9142: ripristino con più GPU e cambio di formato",
+          "url": "https://github.com/Niko1221/Strata/pull/9142",
+          "kind": "primary"
+        },
+        {
+          "title": "PR Strata #9143: append incrementale e misure dei salvataggi",
+          "url": "https://github.com/Niko1221/Strata/pull/9143",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
