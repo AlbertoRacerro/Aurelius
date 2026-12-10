@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-iq3xxs-gtx1070-9236",
+      "title": "Qwen4 35B gira su GTX 1070 da 8 GB con la maggior parte degli esperti in RAM",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In tre corse Strata standard-v1, Qwen4 GSQ-RCO-IQ3_XXS con MTP raggiunge mediane di 60,8/58,6/54,0 tok/s di decode con prompt breve/4k/16k. Solo 2.835 esperti su 10.240 stanno in VRAM. A 16k il primo token arriva dopo 32,28 secondi.",
+      "why": "Filoni A/B: anche una Pascal con poca VRAM può generare a velocità interattiva usando RAM e offload. Il prefill lungo però resta lento.",
+      "limits": "Una GTX 1070, i7-9700K, 48 GB RAM, Windows 11, Strata 0.2.29 e q4_lite 0.1.77. Verifica formati 8–9/12, tool 4/4 per corsa. Hash saltato; etichetta della quantizzazione errata nel log. Timeout in prove extra. Nessuna prova con 32 GB RAM o WSL2.",
+      "test": "Replicare con revisione GGUF verificata e limite RAM realistico. Misurare primo token, fallimenti e correttezza semantica dei tool, non solo il decode.",
+      "sources": [
+        {
+          "title": "Strata PR #9236: protocollo, configurazione e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9236",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
