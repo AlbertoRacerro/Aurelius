@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T11:35:00Z",
-  "last_success_at": "2026-12-10T11:35:00Z",
+  "last_attempt_at": "2026-12-10T12:35:00Z",
+  "last_success_at": "2026-12-10T12:35:00Z",
   "new_ids": [
-    "llamacpp-b13141-inkling-offload-split-33256"
+    "strata-qwen4-cuda-attention-precision-9160"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-cuda-attention-precision-9160",
+      "title": "Strata: attenzione CUDA più precisa per Qwen4 quantizzato",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9160 riusa corsie inattive dei Tensor Core. Su RTX 5090 il kernel INT8 predefinito è 15,8–20,1% più veloce, ma il prefill complessivo a 32k migliora meno dello 0,5%. Il percorso opzionale a maggiore precisione, abbinato al prefill MXFP8, riduce di circa il 6% i tempi su due quantizzazioni.",
+      "why": "Filoni A/B: un confronto utile tra velocità e affidabilità delle chiamate ai tool. In una prova GSQ-RCO-IQ3_XXS, il percorso opzionale ha corretto una chiamata fallita: da 1/2 a 2/2.",
+      "limits": "PR aperta; dati dell’autore su RTX 5090, CUDA 13, q4_lite. Prefill: mediana di tre corse; sei prompt brevi o medi per la parità del percorso predefinito. Il recupero del tool è un singolo caso. Nessuna replica su WSL2 o GPU da 12 GB.",
+      "test": "A parità di build, quantizzazione, contesto e offload, confrontare tempo al primo token e correttezza semantica dei tool su una suite, non solo il kernel.",
+      "sources": [
+        {
+          "title": "Strata PR #9160: patch e misure su RTX 5090",
+          "url": "https://github.com/Niko1221/Strata/pull/9160",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T12:35:00Z"
+    },
     {
       "id": "llamacpp-b13141-inkling-offload-split-33256",
       "title": "llama.cpp riduce il buffer GPU di Inkling 2 Mini con esperti in RAM",
@@ -478,25 +497,6 @@
         }
       ],
       "observed_at": "2026-12-09T17:35:00Z"
-    },
-    {
-      "id": "strata-tool-casefold-allowlisted-9052",
-      "title": "Strata prova a recuperare le chiamate ai tool con maiuscole errate",
-      "event_date": "2026-12-09",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #9052 aggiunge un’opzione per ricondurre, per esempio, `Read` al tool dichiarato `read`. La correzione avviene solo se c’è un unico nome compatibile; i nomi esatti hanno precedenza e gli ambigui restano rifiutati. Tocca risposte complete e in streaming per le API OpenAI e Anthropic; il default resta invariato.",
-      "why": "Filoni A/B: recupera errori di scrittura del nome, non errori di scelta del tool. L’identità restituita resta quella dichiarata dal client, senza aggiungere strumenti o permessi.",
-      "limits": "PR aperta e opt-in. Secondo l’autore passano 2.756 test server, 90 saltati, con una prova informale su Qwen4 35B e OpenCode. Nessun tasso misurato di errori recuperati, nessun test Windows.",
-      "test": "Con tool di sola lettura provare nomi esatti, nomi univoci con maiuscole diverse e collisioni tra nomi. Contare recuperi corretti e rifiuti, mantenendo separato il controllo sugli argomenti.",
-      "sources": [
-        {
-          "title": "PR Strata #9052: regola e test sul parser",
-          "url": "https://github.com/Niko1221/Strata/pull/9052",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T16:35:00Z"
     }
   ]
 }
