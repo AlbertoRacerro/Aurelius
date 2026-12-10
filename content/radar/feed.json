@@ -1,12 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T00:35:00Z",
-  "last_success_at": "2026-12-10T00:35:00Z",
+  "last_attempt_at": "2026-12-10T01:35:00Z",
+  "last_success_at": "2026-12-10T01:35:00Z",
   "new_ids": [
-    "strata-desktop-gateway-oversize-413-9127"
+    "strata-q4lite-cuda-int8-batch-output-9128"
   ],
   "items": [
+    {
+      "id": "strata-q4lite-cuda-int8-batch-output-9128",
+      "title": "Strata propone una correzione di correttezza per un kernel CUDA di q4-lite",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9128 corregge un kernel che, in una configurazione di compilazione q4-lite, non completava le uscite oltre 32 token per chiamata su un percorso CUDA specifico. L’autore riporta che su RTX 3090 con CUDA 12.8 il test del kernel, che prima falliva, passa dopo la modifica per dieci tipi di quantizzazione in prefill.",
+      "why": "Filoni A/B: qui il risultato interessante è la correttezza, non il throughput. Un benchmark di velocità da solo non rileverebbe un batch calcolato solo in parte.",
+      "limits": "PR aperta; test a livello kernel su una RTX 3090 e una configurazione di build. Nessuna prova del comportamento su RTX 5070 Ti, WSL2, build predefinita o sessioni complete; non implica che tutti i pacchetti siano coinvolti.",
+      "test": "Prima di misurare la velocità, verificare la parità numerica del kernel rispetto al riferimento per le dimensioni di batch previste dalla propria build; ripetere poi le regressioni end-to-end.",
+      "sources": [
+        {
+          "title": "PR Strata #9128: caso limite del kernel e test su RTX 3090",
+          "url": "https://github.com/Niko1221/Strata/pull/9128",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T01:35:00Z"
+    },
     {
       "id": "strata-desktop-gateway-oversize-413-9127",
       "title": "Strata distingue le richieste troppo grandi dagli errori temporanei",
@@ -483,25 +502,6 @@
         }
       ],
       "observed_at": "2026-12-09T07:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-nvfp4-kv-blackwell-8960",
-      "title": "Strata: una cache KV a 4 bit libera VRAM, ma rallenta il prefill su RTX 5080",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #8960 ripropone NVFP4-G16 per la cache KV: 576 byte per cella contro 1.056 in INT8. Con Qwen4-35B-A3B GSQ-RCO IQ3_XXS su RTX 5080, Windows e Strata 0.1.77, il tester riporta +602 MiB per la cache degli esperti, ma a 117k token il prefill scende da 7.396 a 5.316 token/s (−28%); decode +5–21%.",
-      "why": "Filoni A/B: buono esempio del compromesso tra spazio per gli esperti, tempo di lettura del prompt e velocità di risposta. Ridurre la cache non significa accelerare l’intera richiesta.",
-      "limits": "PR aperta e modalità opt-in. Prestazioni misurate prima del rebase; sulla build 0.1.78 l’autore riporta test numerici 5/5 e caricamento con limite di contesto a 262k. Nessun dato su RTX 5070 Ti Laptop o WSL2; richiamo 4/4 a 30k e 117k non misura qualità generale.",
-      "test": "Con lo stesso GGUF, confrontare NVFP4 e INT8 a VRAM e prompt equivalenti. Registrare esperti residenti, tempo al primo token e tempo alla risposta completa; verificare anche la correttezza dei tool call.",
-      "sources": [
-        {
-          "title": "PR Strata #8960: memoria, prestazioni e test numerici",
-          "url": "https://github.com/Niko1221/Strata/pull/8960",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T06:35:00Z"
     }
   ]
 }
