@@ -1,13 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T22:35:00Z",
-  "last_success_at": "2026-12-10T22:35:00Z",
+  "last_attempt_at": "2026-12-10T23:35:00Z",
+  "last_success_at": "2026-12-10T23:35:00Z",
   "new_ids": [
-    "strata-qwen4-windows-hip-256k-cold-warm-9289",
-    "strata-qwen4-photon-v3-prefill-9286"
+    "strata-qwen4-cuda-dense-cpasync-9293"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-cuda-dense-cpasync-9293",
+      "title": "Strata sperimenta un decode speculativo più rapido per Qwen4 su Ampere",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9293 varia come la GPU legge le proiezioni dense quantizzate durante la verifica speculativa. Su RTX 3060 Ti, la prova di generazione codice passa da 208,6 a 221,0–228,1 tok/s; i test greedy riportati producono gli stessi token, senza VRAM aggiuntiva.",
+      "why": "Filoni A/B: accelera una parte della verifica senza cambiare pesi o quantizzazione. I risultati non dicono quanto si riduca il tempo per completare un task.",
+      "limits": "PR aperta af7efecd, attivazione manuale. Un host, RTX 3060 Ti 8 GiB, CUDA 13.0.2, Qwen4 GSQ-RCO-IQ3_XXS, contesto configurato a 262k, due passaggi A/B intercalati. Non misurato su A100, Blackwell o WSL2.",
+      "test": "Replicare con stesso drafter e cache. Misurare latenza end-to-end e verificare la parità su più input, prima di trasferire il guadagno ad altre GPU.",
+      "sources": [
+        {
+          "title": "Strata PR #9293: misure A/B su RTX 3060 Ti",
+          "url": "https://github.com/Niko1221/Strata/pull/9293",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T23:35:00Z"
+    },
     {
       "id": "strata-qwen4-windows-hip-256k-cold-warm-9289",
       "title": "Qwen4 su Radeon: contesto fino a 240k, ma il flusso lungo fallisce 22 prove su 22",
@@ -464,30 +482,6 @@
         }
       ],
       "observed_at": "2026-12-10T08:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-battlemage-resident-prefill-9180",
-      "title": "Strata prova a tenere gli esperti di Qwen4 in VRAM durante il prefill su Intel Arc",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9180 evita di liberare slot degli esperti per leggere il prompt se la VRAM basta per entrambi. Su Arc Pro B70 32 GB, Qwen4 UD-Q4_K_XL e KV INT8, il primo token arriva prima del 35–47% a 1k, 4k e 32k; la latenza totale cala del 7–28% con 256 token generati. Servono circa 2.090 MiB per i buffer dedicati.",
-      "why": "Filoni A/B: separa un costo di spostamento degli esperti dalla velocità del modello. Utile per GPU con tutti gli esperti già residenti; non dice cosa succede con offload su 12 GB.",
-      "limits": "Bozza fdb540e, test autore su Linux/SYCL, sei richieste cronometrate per condizione e lunghezza, senza draft. Nei confronti di velocità le risposte cambiano a 4k e 32k; coincidono quando entrambi i lati usano la stessa politica dei buffer. Nessuna prova Windows o WSL2.",
-      "test": "Su Intel Arc con spazio sufficiente confrontare latenza, VRAM e fedeltà a parità di modello e politica di memoria; poi isolare l’effetto dell’allocazione dei buffer.",
-      "sources": [
-        {
-          "title": "PR Strata #9180: tempi su Arc Pro B70 e controllo degli output",
-          "url": "https://github.com/Niko1221/Strata/pull/9180",
-          "kind": "primary"
-        },
-        {
-          "title": "PR Strata #9183: ramo di prova con altre ottimizzazioni SYCL",
-          "url": "https://github.com/Niko1221/Strata/pull/9183",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T07:35:00Z"
     }
   ]
 }
