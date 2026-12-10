@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-windows-hip-256k-cold-warm-9289",
+      "title": "Qwen4 su Radeon: contesto fino a 240k, ma il flusso lungo fallisce 22 prove su 22",
+      "summary": "Nel report Strata su RX 9070 XT, tre confronti abbinati a 128k riducono la mediana al primo token a cache fredda da 46,33 a 40,65 s con il prefill automatico; a cache calda cambia poco. I controlli di capacità a 194k e 240k passano, il flusso lungo con verifica rigorosa no.",
+      "why": "Filoni A/B: riuscire a caricare un contesto lungo e mantenere il processo attivo non dimostra che l’agente completi correttamente il lavoro.",
+      "limits": "PR aperta 5f19a520, un PC, Windows HIP, Strata q4-lite 0.1.76, Qwen4 Q4_K_M e KV FP16. Protocollo personalizzato, nessun confronto a parità di condizioni con altre GPU, quantizzazioni o WSL2.",
+      "test": "Separare capacità, primo token a cache fredda e successo della procedura completa. Conservare errori e retry, non solo il throughput.",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9289: configurazione e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9289",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-photon-v3-prefill-9286",
+      "title": "Strata esplora la compressione del prefill lungo con PHOTON v3",
+      "summary": "La PR #9286 propone di comprimere di 8 volte la parte centrale del prompt dopo i primi strati con un adapter separato, lasciando intatti i pesi di Qwen4. La documentazione riporta circa 3.050 → 7.065 tok/s a 32k su una GPU di classe V100, ma non è una validazione completa del port.",
+      "why": "Filoni A/B: alternativa sperimentale al semplice aumento di VRAM per prompt lunghi. La compressione può perdere informazioni; non equivale a ridurre i tempi dell’intero task.",
+      "limits": "PR aperta 462c74f8, prova dichiarata con GSQ-IQ3_XXS, una GPU e nessun dato sulla qualità a 32k. Richiede adapter preaddestrato, solo testo e KV INT8/FP16. Indicate anomalie con cache/drafter; manca validazione completa della build CUDA.",
+      "test": "Non adottare finché i limiti aperti non sono risolti. Poi misurare primo token, recupero di dettagli e riuscita su prompt lunghi, con stesso checkpoint e budget.",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9286: configurazione e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9286",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
