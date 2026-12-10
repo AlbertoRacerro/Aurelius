@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T06:35:00Z",
-  "last_success_at": "2026-12-10T06:35:00Z",
+  "last_attempt_at": "2026-12-10T07:35:00Z",
+  "last_success_at": "2026-12-10T07:35:00Z",
   "new_ids": [
-    "strata-inkling-none-auto-tool-thinking-9176"
+    "strata-qwen4-battlemage-resident-prefill-9180"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-battlemage-resident-prefill-9180",
+      "title": "Strata prova a tenere gli esperti di Qwen4 in VRAM durante il prefill su Intel Arc",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9180 evita di liberare slot degli esperti per leggere il prompt se la VRAM basta per entrambi. Su Arc Pro B70 32 GB, Qwen4 UD-Q4_K_XL e KV INT8, il primo token arriva prima del 35–47% a 1k, 4k e 32k; la latenza totale cala del 7–28% con 256 token generati. Servono circa 2.090 MiB per i buffer dedicati.",
+      "why": "Filoni A/B: separa un costo di spostamento degli esperti dalla velocità del modello. Utile per GPU con tutti gli esperti già residenti; non dice cosa succede con offload su 12 GB.",
+      "limits": "Bozza fdb540e, test autore su Linux/SYCL, sei richieste cronometrate per condizione e lunghezza, senza draft. Nei confronti di velocità le risposte cambiano a 4k e 32k; coincidono quando entrambi i lati usano la stessa politica dei buffer. Nessuna prova Windows o WSL2.",
+      "test": "Su Intel Arc con spazio sufficiente confrontare latenza, VRAM e fedeltà a parità di modello e politica di memoria; poi isolare l’effetto dell’allocazione dei buffer.",
+      "sources": [
+        {
+          "title": "PR Strata #9180: tempi su Arc Pro B70 e controllo degli output",
+          "url": "https://github.com/Niko1221/Strata/pull/9180",
+          "kind": "primary"
+        },
+        {
+          "title": "PR Strata #9183: ramo di prova con altre ottimizzazioni SYCL",
+          "url": "https://github.com/Niko1221/Strata/pull/9183",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T07:35:00Z"
+    },
     {
       "id": "strata-inkling-none-auto-tool-thinking-9176",
       "title": "Inkling 2 Mini può ragionare anche con effort none se deve scegliere un tool",
@@ -478,30 +502,6 @@
         }
       ],
       "observed_at": "2026-12-09T13:35:00Z"
-    },
-    {
-      "id": "hermes-canary-20261209-compaction-multirow",
-      "title": "Hermes Agent: la canary conserva le risposte in più parti durante la compattazione",
-      "event_date": "2026-12-09",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La canary del 9 dicembre corregge un caso in cui, durante la compattazione della cronologia, solo l’ultima parte visibile di una risposta dell’assistente rimaneva fuori dal riassunto. Le note indicano anche che Hermes rinuncia alla compattazione se tutte le vie per produrre il riassunto rispondono con errori HTTP 5xx.",
-      "why": "Filoni A/B: un agente che riprende una sessione lunga deve conservare il significato delle risposte e degli esiti dei tool. È una correzione della gestione del contesto, non un miglioramento del modello.",
-      "limits": "Canary, non aggiornamento stabile. La release non quantifica quanti casi ne beneficiassero né la latenza o il consumo di token. Il comportamento in caso di errori del riassunto non garantisce di poter superare il limite di contesto.",
-      "test": "In un profilo isolato con dati sintetici, comprimere una chat con risposta in più parti e verificare la cronologia risultante. Ripetere con risposte 5xx da un provider simulato e verificare che la compattazione non proceda.",
-      "sources": [
-        {
-          "title": "Hermes Agent: note ufficiali della canary del 9 dicembre",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261209T065445Z-v1.0.0",
-          "kind": "primary"
-        },
-        {
-          "title": "Issue Hermes #166356: perdita di parti visibili durante la compattazione",
-          "url": "https://github.com/NousResearch/hermes-agent/issues/166356",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T12:35:00Z"
     }
   ]
 }
