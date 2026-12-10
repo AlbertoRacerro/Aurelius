@@ -1,13 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T19:35:00Z",
-  "last_success_at": "2026-12-10T19:35:00Z",
+  "last_attempt_at": "2026-12-10T20:35:00Z",
+  "last_success_at": "2026-12-10T20:35:00Z",
   "new_ids": [
-    "strata-qwen4-resident-reuse-omitted-reasoning-9262",
-    "strata-qwen4-hip-vision-cpu-reader-9266"
+    "strata-qwen4-metal-m1ultra-q6-9260",
+    "opencode-v251-codemode-schema-repair-69414"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-metal-m1ultra-q6-9260",
+      "title": "Strata accelera Qwen4 Q6 su M1 Ultra con nuovi kernel Metal",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su M1 Ultra la PR #9260 porta la generazione di 100 token da 75,49 a 96,35–98,45 tok/s con MTP. Per un prompt di 2.047 token, la velocità indicata dalla CLI sale da 718,6 a 875–886 tok/s. Il guadagno del singolo kernel non è quello dell’intera richiesta.",
+      "why": "Filoni A/B: possibile miglioramento per postazioni Apple con memoria unificata; peso e quantizzazione non cambiano.",
+      "limits": "PR aperta be5448c2, Qwen4 UD-Q6_K_XL, q4_lite e Metal 4 su M1 Ultra 128 GB. Parità greedy su brevi sequenze e test di kernel. Non prova lo stesso beneficio su portatili M1–M4 o su CUDA.",
+      "test": "Confrontare TTFT e tempo per risposta su un Mac con meno memoria, allo stesso contesto e con la stessa quantizzazione.",
+      "sources": [
+        {
+          "title": "Strata PR #9260: confronti Metal su M1 Ultra",
+          "url": "https://github.com/Niko1221/Strata/pull/9260",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T20:35:00Z"
+    },
+    {
+      "id": "opencode-v251-codemode-schema-repair-69414",
+      "title": "OpenCode 2.5.1 corregge lo schema usato per riparare chiamate Code Mode",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Quando il modello invoca direttamente un tool non esposto come diretto, la riparazione degli argomenti poteva usare uno schema diverso da quello verificato a esecuzione. La correzione usa lo schema Code Mode in entrambi i punti; la PR riporta 65 test mirati superati.",
+      "why": "Filoni A/B: un errore che sembra del modello può nascere da due schemi incompatibili. È distinto dalla scelta del tool e dalla correttezza semantica dei parametri.",
+      "limits": "Correzione inclusa nella release 2.5.1. Copertura del registro tool e integrazione della riparazione, non un benchmark su agenti o modelli locali.",
+      "test": "Verificare lo stesso input nei percorsi diretto e Code Mode: deve essere corretto e validato dallo schema previsto per ogni percorso.",
+      "sources": [
+        {
+          "title": "OpenCode v2.5.1: note di rilascio",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+          "kind": "primary"
+        },
+        {
+          "title": "OpenCode PR #69414: riparazione e test",
+          "url": "https://github.com/anomalyco/opencode/pull/69414",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T20:35:00Z"
+    },
     {
       "id": "strata-qwen4-resident-reuse-omitted-reasoning-9262",
       "title": "Strata prova a riusare la cache Qwen4 quando il client omette il ragionamento",
@@ -450,49 +493,6 @@
         }
       ],
       "observed_at": "2026-12-10T04:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-cuda-kv-init-forward-9147",
-      "title": "Strata prova a rispettare la riserva iniziale della cache di Qwen4",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9147 fa arrivare al motore CUDA il numero iniziale di celle KV impostato nel server. Con Qwen4 Compact e PLE Q4, limite di contesto 262.144 e 32.768 celle iniziali richieste, l’allocazione effettiva all’avvio passa da 0,16 a 0,62 GiB su RTX 5060 Ti 16 GB; gli otto token greedy del test coincidono.",
-      "why": "Filoni A/B: rende verificabile un compromesso tra spazio iniziale per il contesto e VRAM lasciata agli esperti. È una correzione di configurazione, non un miglioramento del modello.",
-      "limits": "PR aperta, prova inferenza su Linux con prompt da 29 token. Il problema originale durante l’espansione della cache resta aperto. Nessuna prova del carico lungo o su Windows con GPU, WSL2 o RTX 5070 Ti.",
-      "test": "Sul proprio profilo leggere la cache KV effettivamente allocata, confrontare occupazione degli esperti e stabilità su richieste lunghe; non assumere che una riserva maggiore risolva il problema d’origine.",
-      "sources": [
-        {
-          "title": "PR Strata #9147: inoltro del parametro KV e confronto misurato",
-          "url": "https://github.com/Niko1221/Strata/pull/9147",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T03:35:00Z"
-    },
-    {
-      "id": "strata-session-files-split-append-9142-9143",
-      "title": "Strata ripropone salvataggi incrementali per riprendere sessioni lunghe",
-      "event_date": "2026-12-10",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Le PR #9142 e #9143 riaprono proposte precedenti: una salva lo stato di ogni GPU, l’altra aggiunge al file solo i dati nuovi quando il prefisso è invariato. In un salvataggio ripetuto senza nuove richieste, l’autore riporta 1,11 GB scritti in 8,88 s contro 237 MB in 1,97 s.",
-      "why": "Filoni A/B: potrebbe ridurre l’attesa e le scritture su SSD nel riprendere sessioni locali estese. Salva lo stato di inferenza, non aggiunge una memoria di progetto né migliora le risposte.",
-      "limits": "La modalità incrementale è in bozza; i numeri provengono dalla precedente linea di test, non da una nuova replica. Qwen3.8-Flash-Next IQ3_XXS, KV FP16, Linux/ROCm. Il formato v2 non apre i file v1; nessuna prova WSL2 o NVIDIA-only dichiarata per queste misure.",
-      "test": "Su una sessione pubblica lunga confrontare salvataggio intero e incrementale: byte scritti, tempo, RAM di picco al ripristino e parità della continuazione. Controllare compatibilità prima di aggiornare.",
-      "sources": [
-        {
-          "title": "PR Strata #9142: ripristino con più GPU e cambio di formato",
-          "url": "https://github.com/Niko1221/Strata/pull/9142",
-          "kind": "primary"
-        },
-        {
-          "title": "PR Strata #9143: append incrementale e misure dei salvataggi",
-          "url": "https://github.com/Niko1221/Strata/pull/9143",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T02:35:00Z"
     }
   ]
 }
