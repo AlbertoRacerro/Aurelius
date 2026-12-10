@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T18:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-parser-inline-code-tool-calls-9256",
+      "title": "Strata propone una correzione per le chiamate ai tool perse dopo codice inline",
+      "category": "agents",
+      "summary": "In streaming il parser può restare nello stato di ragionamento se il tag di chiusura segue subito un frammento di codice inline. La chiamata al tool successiva viene scartata. La PR distingue il backtick di chiusura da uno di apertura; l’autore riporta 236 test mirati superati.",
+      "why": "Filoni A/B: una chiamata mancante può dipendere dal parser, non dalla scelta del modello. Utile per attribuire gli errori senza ricorrere a fine-tuning.",
+      "limits": "PR aperta b5af6eec, ripresenta #8371 con copertura aggiuntiva delle separazioni fra frammenti. Riproduzione nel parser senza inferenza; nessuna stima della frequenza su carichi reali.",
+      "test": "Aggiungere fixture streaming di codice inline, blocchi e citazioni; verificare che una chiamata valida arrivi all’harness indipendentemente da come il testo è suddiviso.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9256: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9256",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-inkling-sq20-prefill-repack-reuse-9258",
+      "title": "Strata riduce il lavoro ripetuto nel prefill lungo di Inkling",
+      "category": "inference",
+      "summary": "La PR #9258 propone di riutilizzare i blocchi K/V già preparati nella fase di lettura. Su DGX Spark il prefill a 32k passa da 1.331,5 a 1.392,1 tok/s (+4,55%); il riferimento upstream è 1.332,0. Il risultato conferma il guadagno della proposta precedente sulla nuova base.",
+      "why": "Filoni A/B: miglioramento del runtime, non della qualità del modello. I controlli sui logit aiutano a separare velocità e cambiamenti d’output.",
+      "limits": "PR aperta 0391124e, Inkling 0.1.74 SQ-20, GB10, Linux arm64, CUDA 13, KV FP16 nel benchmark: un prompt freddo, due processi per variante. Parità FP16/FP8 su quattro input. Opzione spenta di default. Nessuna prova Q2, GPU discreta o WSL2.",
+      "test": "Confrontare primo token, prefill e picco RAM/VRAM sulla versione Q2 e su hardware discreto, mantenendo contesto e offload identici.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9258: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9258",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
