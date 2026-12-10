@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-prompt-end-host-ckpt-9153-9154",
+      "title": "Strata prova a riusare il prompt quando il client omette il ragionamento precedente",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9153 salva in RAM lo stato ricorrente alla fine del prompt, tenendo la cache KV in VRAM. Nel benchmark #9154, dopo la rimozione del ragionamento dalla cronologia, riusa 5.273 dei 5.302 token. Una richiesta passa da 12,83 a 1,29 s sul percorso standard della build sperimentale, con output greedy identico.",
+      "why": "Filoni A/B: evita di rileggere una cronologia quasi invariata quando l’harness ripulisce un turno. È riuso dello stato di inferenza, non memoria persistente né un miglioramento del ragionamento.",
+      "limits": "Bozza; una prova su Ubuntu, RTX 2080 Ti modificata da 22 GB, Qwen4 Balanced, PLE Q8, KV INT8, effort low. Circa 63 MiB RAM per checkpoint. Un solo slot; niente loop, DFlash2 o immagini. Misura su build affine, non replica dell’esatta revisione né prova su WSL2 12 GB.",
+      "test": "Con lo stesso modello, confrontare latenza, memoria e parità degli output in turni pubblici che conservano o ripuliscono la cronologia, inclusi retry e casi senza un checkpoint riutilizzabile.",
+      "sources": [
+        {
+          "title": "PR Strata #9153: checkpoint del prompt e compatibilità",
+          "url": "https://github.com/Niko1221/Strata/pull/9153",
+          "kind": "primary"
+        },
+        {
+          "title": "PR Strata #9154: risultati del test su RTX 2080 Ti 22 GB",
+          "url": "https://github.com/Niko1221/Strata/pull/9154",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
