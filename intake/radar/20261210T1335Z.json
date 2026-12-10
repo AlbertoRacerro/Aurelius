@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-iq3xxs-replicas-9220",
+      "title": "Qwen4 IQ3_XXS: due GPU in replica, +21% di throughput aggregato",
+      "summary": "In tre corse standard con quattro richieste su due repliche, mediana 569,8 tok/s aggregati contro 471,5 con UD-IQ4_XS. Ogni scheda ospita l’89% degli esperti invece del 60%; copia degli esperti in RAM da 8,95 a 4,27 GiB per motore. Il singolo job breve raggiunge 302,4 tok/s, non 570.",
+      "why": "Filone B: quantizzazione e replica aiutano a servire più richieste; il dato non dimostra che l’agente completi più task né che una GPU laptop raggiunga quelle velocità.",
+      "limits": "Windows 11 nativo, 2 RTX 5070 Ti desktop 16 GB, RAM 64 GB, Strata 0.2.29, q4_lite 0.1.77, MTP e45bb952, effort xhigh. Confronti non intercalati, cache conversazioni non identica. Una sola prova coding sulla candidata; risposte vuote in entrambi i gruppi.",
+      "test": "Su una sola GPU, misurare fit e tempo per task riuscito confrontando le due quantizzazioni con identico MTP, cache, offload e contesto.",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9220: dati e configurazione del test",
+          "url": "https://github.com/Niko1221/Strata/pull/9220",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-kvarn-precision-tail-9221",
+      "title": "Strata sperimenta KVarN per comprimere la cache di Qwen4",
+      "summary": "La bozza #9221 aggiunge cache KV simmetrica a 2–8 bit e una finestra opzionale di token recenti in FP16. A 64k, KVarN8 con 1.024 token FP16 ottiene divergenza media 0,007803 contro 0,008202 per INT8 con la stessa finestra. KVarN4 non batte Q4_0 su tutte le misure di qualità.",
+      "why": "Filoni A/B: ottimizzare la memoria del contesto senza cambiare i pesi. I guadagni sui logit non dimostrano maggiore correttezza scientifica o agentica.",
+      "limits": "Bozza 1cfe4bc72; Qwen4 UD-IQ4_XS, Windows 11 e CUDA 13.3, due RTX 3090. WikiText-2; due richieste fredde per configurazione di velocità. Cache su GPU, singola sequenza; niente prova WSL2/Blackwell. KVarN8 più lento di INT8 nel test throughput.",
+      "test": "Dopo compatibilità e fit verificati, confrontare con INT8 e Q4_0 su memoria, latenza e correttezza dei tool a 32–64k, isolando l’effetto della finestra FP16.",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9221: dati e configurazione del test",
+          "url": "https://github.com/Niko1221/Strata/pull/9221",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
