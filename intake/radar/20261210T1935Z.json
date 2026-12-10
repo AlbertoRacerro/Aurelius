@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T19:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-resident-reuse-omitted-reasoning-9262",
+      "title": "Strata prova a riusare la cache Qwen4 quando il client omette il ragionamento",
+      "category": "inference",
+      "summary": "Quando il client rimanda una risposta senza il ragionamento, il prefisso può non coincidere e Qwen4 rilegge la chat da zero. La PR #9262 conserva la parte già presente nel motore se risposta e tool coincidono. Su RTX 3060 Compact riprende 14 di 24 prompt da almeno 50k; in un altro esempio riusa 106.950 token su 106.966.",
+      "why": "Filoni A/B: meno rilettura nei dialoghi lunghi senza modificare i pesi o pretendere che il client reinvii il ragionamento.",
+      "limits": "PR aperta a971cbb, disattivata di default; prove riportate su più GPU e release Strata 0.2.28/0.2.29. La compattazione o lo stato da riavvolgere non sono gestiti. Nessun confronto di accuratezza o latenza aggregata.",
+      "test": "Con lo stesso harness, misurare hit e tempo al primo token con e senza ragionamento reinviato; controllare conversione dei tool e invalidazione della cache quando la storia cambia.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9262: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9262",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-hip-vision-cpu-reader-9266",
+      "title": "Strata propone la lettura delle immagini su CPU per Qwen4 con AMD HIP",
+      "category": "inference",
+      "summary": "Per i profili Qwen4 .strata su AMD, la bozza sceglie il lettore CPU sotto 24 GB o se la VRAM non è rilevata. Su Radeon R9700 da 32 GB, simulando 20 GB, la lettura su CPU evita 1.137 MiB di riserva GPU: il prompt con immagine impiega 7,7 s contro 2,5 s col lettore GPU.",
+      "why": "Filone A: spostare il lettore immagini libera VRAM per il modello in cambio di latenza; non è una modifica ai pesi.",
+      "limits": "Bozza c1a8521, Fedora 45 e q4_lite 0.1.76, Ultra 128k e draft off. Tre prove per modalità con una sola immagine semplice. La soglia è simulata; nessun test reale su GPU sotto 24 GB, Windows o WSL2. L’API di stato può ancora dichiarare immagini non supportate.",
+      "test": "Provare su una scheda HIP realmente sotto soglia: misurare primo token, VRAM e decode, verificando che il client riconosca la capacità e che l’output visivo resti corretto.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9266: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9266",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
