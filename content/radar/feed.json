@@ -1,13 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T16:35:00Z",
-  "last_success_at": "2026-12-10T16:35:00Z",
+  "last_attempt_at": "2026-12-10T17:35:00Z",
+  "last_success_at": "2026-12-10T17:35:00Z",
   "new_ids": [
-    "strata-native-json-mask-speculation-9244",
-    "strata-qwen4-eight-quants-4080s-9243"
+    "strata-qwen4-text-prefill-after-cached-vision-9248",
+    "llamacpp-b13146-moe-cache-in-graph-33963"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-text-prefill-after-cached-vision-9248",
+      "title": "Strata dimezza il tempo al primo token nei turni di testo dopo un’immagine in cache",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9248 riattiva il prefill per strato se la parte nuova del prompt è solo testo. Con Qwen4 su RTX 4070 Laptop da 8 GB e WSL2, il primo token passa da 29,07 a 14,62 s con 21.592 token nuovi e da 60,22 a 28,97 s con 42.915.",
+      "why": "Filone A: utile nei dialoghi lunghi che partono da un grafico o una foto e proseguono in testo. Non accelera l'elaborazione di nuove immagini.",
+      "limits": "PR aperta; test dell’autore su build locale 0.1.73 con patch, Qwen4 UD-IQ4_XS, K8V4, DFlash2 Q4, 32 GiB RAM (26 GiB WSL2). Due lunghezze e controlli mirati; non multi-GPU o batch. Nessun test sulla build corrente completa.",
+      "test": "Ripetere a 16–64k con la stessa immagine in cache; misurare primo token, richiamo dei dettagli visivi e ricaduta al percorso normale con una seconda immagine.",
+      "sources": [
+        {
+          "title": "Strata PR #9248: misure WSL2 e test di confine",
+          "url": "https://github.com/Niko1221/Strata/pull/9248",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T17:35:00Z"
+    },
+    {
+      "id": "llamacpp-b13146-moe-cache-in-graph-33963",
+      "title": "llama.cpp sposta la gestione della cache degli esperti nel grafo CUDA",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La build b13146 evita il passaggio dalla CPU a ogni strato MoE per microbatch da 1–8 token, con esperti in RAM bloccata. Su RTX PRO 6000, Qwen3.5-35B-A3B Q8_0 passa da 8,19 a 7,70 ms/token in decode con cache da 12.000 MiB; con 3.300 MiB il prefill peggiora fino al 2,5%.",
+      "why": "Filoni A/B: meno sincronizzazioni aiutano con un buon tasso di hit, ma su una GPU piccola il costo delle mancate corrispondenze può pesare di più.",
+      "limits": "Mediana di 3 corse intercalate, un esperimento di velocità, parità testata anche su DGX Spark. Lievi differenze di perplessità con fusione CUDA e microbatch 2–8 su RTX PRO 6000. Non vale con mmap o quota di calcolo CPU; nessuna prova WSL2 12 GB.",
+      "test": "Confrontare il percorso CPU e quello nel grafo con stessa cache e quantizzazione, misurando hit, tempo al primo token, decode e uso di RAM bloccata.",
+      "sources": [
+        {
+          "title": "llama.cpp b13146",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13146",
+          "kind": "primary"
+        },
+        {
+          "title": "llama.cpp PR #33963: prove di prestazioni e parità",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33963",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T17:35:00Z"
+    },
     {
       "id": "strata-native-json-mask-speculation-9244",
       "title": "Strata sperimenta JSON vincolato senza disattivare il decode speculativo",
@@ -455,49 +498,6 @@
         }
       ],
       "observed_at": "2026-12-09T22:35:00Z"
-    },
-    {
-      "id": "pi-v190-codemode-tool-discovery",
-      "title": "Pi 1.9.0 rende le specifiche degli strumenti consultabili al bisogno",
-      "event_date": "2026-12-09",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "Pi 1.9.0 accorcia la descrizione iniziale di Codemode: elenca gli strumenti disponibili, MCP inclusi, e lascia agli script la ricerca per nome o famiglia e il recupero delle firme mediante api(). Rende disponibili anche gli schemi degli output, se dichiarati.",
-      "why": "Filoni A/B: esempio disponibile di selezione progressiva dentro l’harness, senza addestrare un modello decisionale. Il catalogo resta visibile e le specifiche si recuperano quando servono.",
-      "limits": "La nota di rilascio descrive la riduzione del testo introduttivo, non misura token totali di sessione, costo delle chiamate extra o accuratezza su modelli locali. Codemode non è un vincolo semantico sulla scelta dello strumento.",
-      "test": "A parità di modello locale e compiti pubblici, confrontare schemi completi, lookup su richiesta e shortlist semantica. Misurare strumenti selezionati, argomenti corretti, tentativi e latenza end-to-end.",
-      "sources": [
-        {
-          "title": "Pi 1.9.0: note ufficiali su Codemode e discovery",
-          "url": "https://github.com/earendil-works/pi/releases/tag/v1.9.0",
-          "kind": "primary"
-        },
-        {
-          "title": "Documentazione di Codemode per trovare gli strumenti",
-          "url": "https://github.com/earendil-works/pi/blob/v1.9.0/packages/coding-agent/docs/codemode.md#find-tools",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T22:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-hidden-state-router-9104",
-      "title": "Strata prova a esporre uno stato interno di Qwen4 per alimentare un router",
-      "event_date": "2026-12-09",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #9104 espone, su richiesta, le 8.192 componenti dello stato dell’ultimo token del prompt di Qwen4-35B-A3B Compact. Il client può passarle a un proprio classificatore senza una seconda lettura del prompt. Su RTX 4070 Laptop 8 GB e CUDA, tre coppie sullo stesso prompt danno circa 0,95 s al primo token con o senza export.",
-      "why": "Filoni A/B: possibile ingresso per un piccolo selettore di famiglie di strumenti o di effort. Non c’è un router addestrato, non è memoria parametrica e non dimostra che si scelgano strumenti più adatti.",
-      "limits": "Bozza 4e6643b; q4-lite CUDA a un solo slot, KV INT8, un prompt di 160 token. L’evento pesa circa 44 kB; stato non identico al percorso batch offline. La suite Windows generale non è tutta verde. Nessun test di accuratezza, altri modelli o WSL2.",
-      "test": "Su compiti pubblici con strumenti ambigui e casi senza tool, confrontare un classificatore leggero su questi vettori con retrieval semantico, usando recall delle famiglie, errori e latenza end-to-end. Predisporre un ritorno alla selezione di base se lo stato non è disponibile.",
-      "sources": [
-        {
-          "title": "PR Strata #9104: stato r39, prova su RTX 4070 Laptop e limiti",
-          "url": "https://github.com/Niko1221/Strata/pull/9104",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T21:35:00Z"
     }
   ]
 }
