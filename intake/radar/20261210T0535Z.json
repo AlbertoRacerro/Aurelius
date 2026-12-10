@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-elastic-kv-free-vram-first-9156",
+      "title": "Strata prova a far crescere la cache di Qwen4 senza espellere subito gli esperti",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9156 propone di far crescere la cache KV usando prima la VRAM libera sopra la riserva. Su RTX 3090 Ti 24 GB, Qwen4-35B-A3B GSQ-RCO IQ3_S e KV Q4_0, a 252k il decode passa da 131,1 a 165,1 tok/s rispetto al vecchio ordine (161,7 con cache statica). Il picco sale da 16.663 a 17.905 MiB rispetto al vecchio ordine.",
+      "why": "Filoni A/B: sfrutta VRAM già libera per non spostare troppo presto gli esperti su CPU. Non riduce la memoria dei pesi e non è una dimostrazione di benefici su schede già quasi sature.",
+      "limits": "Bozza; una misura per braccio su un fork Linux/CUDA, tutti gli esperti inizialmente in VRAM. A 252k il nuovo ordine parte con prefisso riusato e il vecchio a freddo; i numeri riguardano il decode, non l’intera richiesta. Nessuna prova sulla revisione esatta né su WSL2 12 GB.",
+      "test": "A parità di stato della cache e budget VRAM, misurare latenza totale, throughput e trasferimenti tra GPU e CPU con contesti brevi e lunghi; separare cache statica e crescita elastica.",
+      "sources": [
+        {
+          "title": "PR Strata #9156: ordine delle allocazioni e misure a 252k",
+          "url": "https://github.com/Niko1221/Strata/pull/9156",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
