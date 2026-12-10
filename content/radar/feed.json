@@ -1,12 +1,55 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T09:35:00Z",
-  "last_success_at": "2026-12-10T09:35:00Z",
+  "last_attempt_at": "2026-12-10T11:35:00Z",
+  "last_success_at": "2026-12-10T11:35:00Z",
   "new_ids": [
-    "strata-dflash2-rx9060xt-gemm-9194"
+    "llamacpp-b13141-inkling-offload-split-33256"
   ],
   "items": [
+    {
+      "id": "llamacpp-b13141-inkling-offload-split-33256",
+      "title": "llama.cpp riduce il buffer GPU di Inkling 2 Mini con esperti in RAM",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "llama.cpp b13141 scarta prima le copie GPU dei pesi degli esperti fra i passaggi ricorrenti. Su NVIDIA L4 con Inkling 2 Mini IQ4_NL ed esperti in RAM, il buffer CUDA di calcolo scende da 6.737 a 788 MiB con microbatch 512 (da 7.245 a 3.151 MiB con 2.048). La perplexity resta 7,6937 nel test.",
+      "why": "Filone A: riduce la VRAM temporanea, non i pesi del GGUF. Può rendere praticabile l’offload su schede piccole, ma non implica che l’intero modello occupi 788 MiB.",
+      "limits": "Benchmark dell’autore, tre run alternati per braccio; con esperti su CPU il prefill è circa 5% più lento e il decode quasi uguale. Nessuna prova del Q2 su RTX 5070 Ti/WSL2 o in parallelo su più GPU. La misura VRAM riguarda il buffer, non il totale.",
+      "test": "Confrontare b13141 e il suo parent sullo stesso GGUF Q2 pubblico, misurando VRAM totale, prefill, decode e correttezza delle chiamate agli strumenti a parità di contesto.",
+      "sources": [
+        {
+          "title": "llama.cpp b13141: rilascio del nuovo percorso di copia",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13141",
+          "kind": "primary"
+        },
+        {
+          "title": "PR llama.cpp #33256: misure con offload su NVIDIA L4",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33256",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T11:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-mixed-gpu-backend-update-9198",
+      "title": "Strata prova a separare gli aggiornamenti di Qwen4 su PC con GPU miste",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9198 confronta le versioni del motore Qwen4 per backend. Su un PC Windows con RTX 4070 Ti e RX 7900 XTX, un motore CUDA 0.1.77 faceva apparire già aggiornato il motore HIP 0.1.76, anche se mancava. La modifica permette di mantenere entrambi i pacchetti.",
+      "why": "Filoni A/B: su macchine miste evita che l’avvio su AMD dipenda dal motore installato per NVIDIA. È manutenzione del runtime, non un’accelerazione dell’inferenza.",
+      "limits": "PR aperta a2a70e2. Test automatizzati su Windows e WSL2 Alpine; l’installazione automatica è verificata con un feed di test. Non è stato eseguito un avvio AMD completo dopo acquisizione automatica su hardware reale.",
+      "test": "Su una macchina mista verificare installazione e avvio per ciascun backend, poi controllare che l’aggiornamento di uno non rimuova il pacchetto dell’altro.",
+      "sources": [
+        {
+          "title": "PR Strata #9198: selezione del motore per backend e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9198",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T10:35:00Z"
+    },
     {
       "id": "strata-dflash2-rx9060xt-gemm-9194",
       "title": "Strata prova un kernel DFlash2 più adatto alla Radeon RX 9060 XT",
@@ -454,54 +497,6 @@
         }
       ],
       "observed_at": "2026-12-09T16:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13101-thin-recurrent-checkpoints-34101",
-      "title": "llama.cpp conserva più conversazioni riducendo i checkpoint di contesto",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La build b13101 dirada gli stati ricorrenti salvati più indietro nella chat, mantenendo quelli recenti. Su M5 Max con Qwen4-35B-A3B UD-Q8_K_XL, 4 slot e cache da 8 GiB, nelle sei conversazioni da otto turni dell’autore il prompt rielaborato scende da 224k a 148k token (162→116 secondi); i riavvii da zero da quattro a nessuno.",
-      "why": "Filoni A/B: su sessioni lunghe e alternate, il tempo perso a rileggere il contesto può pesare più del decode. È una modifica della conservazione degli stati, non dei pesi del modello.",
-      "limits": "Un test dell’autore su Apple, con circa 2.500 token aggiunti per turno. Nel caso di modifica recente verificato, rielaborati 371 token sia prima sia dopo. Nessuna misura su CUDA, WSL2 o sul caso a una sola chat.",
-      "test": "Su sessioni sintetiche, alternare conversazioni con cache e budget identici prima e dopo b13101. Contare token rielaborati, riavvii e latenza al primo token; includere una modifica recente.",
-      "sources": [
-        {
-          "title": "Build llama.cpp b13101",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13101",
-          "kind": "primary"
-        },
-        {
-          "title": "PR #34101: prova su sei conversazioni e controllo di regressione",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34101",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T16:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-loopmax-dflash2-9029",
-      "title": "Strata sperimenta LoopMax per rendere meno costoso il decode di Qwen4 con loop",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9029 prova a concatenare due blocchi DFlash2 e verificarli alla profondità ricorrente impostata. Su due RTX 3090 Ti, Qwen4 UD-Q8_K_XL con PLE Q8 e tutti gli esperti in VRAM, l’autore riporta 122,3→158,9 token/s su codice a 2 passaggi (+29,9%) e 94,0→121,9 a 3 (+29,7%), rispetto a DFlash2 standard allo stesso numero di passaggi.",
-      "why": "Filoni A/B: accelera la generazione con un adattatore già esistente. Non addestra nuovi loop e non dimostra che la ricorrenza migliori le risposte; il vantaggio va separato da quello del modello.",
-      "limits": "PR in bozza, due giri alternati, decode di 256 token, verifica greedy e una richiesta per volta. Nessuna prova a campionamento stocastico, in batch o su Qwen4 con esperti in RAM, RTX 5070 Ti Laptop e WSL2. Il confronto non è un benchmark scientifico.",
-      "test": "Se disponibile in una build utilizzabile, confrontare DFlash2 con e senza LoopMax a pari pesi, profondità e richiesta. Misurare VRAM, tempo totale e parità degli output; valutare la qualità del loop separatamente.",
-      "sources": [
-        {
-          "title": "PR Strata #9029: implementazione e misure",
-          "url": "https://github.com/Niko1221/Strata/pull/9029",
-          "kind": "primary"
-        },
-        {
-          "title": "Preprint LoopMax: decoding speculativo per modelli ricorrenti",
-          "url": "https://arxiv.org/abs/2612.11533",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T15:35:00Z"
     }
   ]
 }
