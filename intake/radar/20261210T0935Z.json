@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-10T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-dflash2-rx9060xt-gemm-9194",
+      "title": "Strata prova un kernel DFlash2 più adatto alla Radeon RX 9060 XT",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9194 sceglie kernel di moltiplicazione diversi per la RX 9060 XT 16 GB. Nel microbenchmark di Qwen4, i calcoli del modulo DFlash2 passano da 0,71 a 0,61 ms per giro; nelle richieste complete la velocità di generazione sale dello 0,8–1,9%, mentre il prefill non cambia.",
+      "why": "Filoni A/B: mostra perché accelerare un kernel del drafter non si traduce nello stesso guadagno per il modello. Con esperti letti dalla RAM, il trasferimento può dominare il tempo.",
+      "limits": "PR aperta, misure dell’autore su HIP/gfx1200, Qwen4 UD-IQ3_XXS, drafter Q4_0, quattro prompt fino a 24k e due prove per condizione con collocazione degli esperti fissata. Test con Flash-Next vicini alla variabilità. CUDA invariato.",
+      "test": "Replicare sulla stessa GPU con la collocazione degli esperti fissata; confrontare latenza totale, throughput ed equivalenza delle risposte prima di generalizzare ad altre schede.",
+      "sources": [
+        {
+          "title": "PR Strata #9194: microbenchmark e misura sul modello completo",
+          "url": "https://github.com/Niko1221/Strata/pull/9194",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
