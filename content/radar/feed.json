@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T18:35:00Z",
-  "last_success_at": "2026-12-10T18:35:00Z",
+  "last_attempt_at": "2026-12-10T19:35:00Z",
+  "last_success_at": "2026-12-10T19:35:00Z",
   "new_ids": [
-    "strata-parser-inline-code-tool-calls-9256",
-    "strata-inkling-sq20-prefill-repack-reuse-9258"
+    "strata-qwen4-resident-reuse-omitted-reasoning-9262",
+    "strata-qwen4-hip-vision-cpu-reader-9266"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-resident-reuse-omitted-reasoning-9262",
+      "title": "Strata prova a riusare la cache Qwen4 quando il client omette il ragionamento",
+      "category": "inference",
+      "summary": "Quando il client rimanda una risposta senza il ragionamento, il prefisso può non coincidere e Qwen4 rilegge la chat da zero. La PR #9262 conserva la parte già presente nel motore se risposta e tool coincidono. Su RTX 3060 Compact riprende 14 di 24 prompt da almeno 50k; in un altro esempio riusa 106.950 token su 106.966.",
+      "why": "Filoni A/B: meno rilettura nei dialoghi lunghi senza modificare i pesi o pretendere che il client reinvii il ragionamento.",
+      "limits": "PR aperta a971cbb, disattivata di default; prove riportate su più GPU e release Strata 0.2.28/0.2.29. La compattazione o lo stato da riavvolgere non sono gestiti. Nessun confronto di accuratezza o latenza aggregata.",
+      "test": "Con lo stesso harness, misurare hit e tempo al primo token con e senza ragionamento reinviato; controllare conversione dei tool e invalidazione della cache quando la storia cambia.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9262: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9262",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T19:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-hip-vision-cpu-reader-9266",
+      "title": "Strata propone la lettura delle immagini su CPU per Qwen4 con AMD HIP",
+      "category": "inference",
+      "summary": "Per i profili Qwen4 .strata su AMD, la bozza sceglie il lettore CPU sotto 24 GB o se la VRAM non è rilevata. Su Radeon R9700 da 32 GB, simulando 20 GB, la lettura su CPU evita 1.137 MiB di riserva GPU: il prompt con immagine impiega 7,7 s contro 2,5 s col lettore GPU.",
+      "why": "Filone A: spostare il lettore immagini libera VRAM per il modello in cambio di latenza; non è una modifica ai pesi.",
+      "limits": "Bozza c1a8521, Fedora 45 e q4_lite 0.1.76, Ultra 128k e draft off. Tre prove per modalità con una sola immagine semplice. La soglia è simulata; nessun test reale su GPU sotto 24 GB, Windows o WSL2. L’API di stato può ancora dichiarare immagini non supportate.",
+      "test": "Provare su una scheda HIP realmente sotto soglia: misurare primo token, VRAM e decode, verificando che il client riconosca la capacità e che l’output visivo resti corretto.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9266: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9266",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T19:35:00Z"
+    },
     {
       "id": "strata-parser-inline-code-tool-calls-9256",
       "title": "Strata propone una correzione per le chiamate ai tool perse dopo codice inline",
@@ -455,44 +493,6 @@
         }
       ],
       "observed_at": "2026-12-10T02:35:00Z"
-    },
-    {
-      "id": "strata-q4lite-cuda-int8-batch-output-9128",
-      "title": "Strata propone una correzione di correttezza per un kernel CUDA di q4-lite",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9128 corregge un kernel che, in una configurazione di compilazione q4-lite, non completava le uscite oltre 32 token per chiamata su un percorso CUDA specifico. L’autore riporta che su RTX 3090 con CUDA 12.8 il test del kernel, che prima falliva, passa dopo la modifica per dieci tipi di quantizzazione in prefill.",
-      "why": "Filoni A/B: qui il risultato interessante è la correttezza, non il throughput. Un benchmark di velocità da solo non rileverebbe un batch calcolato solo in parte.",
-      "limits": "PR aperta; test a livello kernel su una RTX 3090 e una configurazione di build. Nessuna prova del comportamento su RTX 5070 Ti, WSL2, build predefinita o sessioni complete; non implica che tutti i pacchetti siano coinvolti.",
-      "test": "Prima di misurare la velocità, verificare la parità numerica del kernel rispetto al riferimento per le dimensioni di batch previste dalla propria build; ripetere poi le regressioni end-to-end.",
-      "sources": [
-        {
-          "title": "PR Strata #9128: caso limite del kernel e test su RTX 3090",
-          "url": "https://github.com/Niko1221/Strata/pull/9128",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T01:35:00Z"
-    },
-    {
-      "id": "strata-desktop-gateway-oversize-413-9127",
-      "title": "Strata distingue le richieste troppo grandi dagli errori temporanei",
-      "event_date": "2026-12-09",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #9127 fa restituire al gateway desktop HTTP 413 anziché 500 quando il corpo JSON supera il limite. Le prove dell’autore coprono la soglia da 4 MiB del percorso di riserva e quella da 12 MiB del percorso nativo. Il limite non aumenta e il rifiuto avviene prima dell’inferenza.",
-      "why": "Filoni A/B: un harness può ridurre immagini o cronologia invece di ritentare la stessa richiesta. Il 413 riguarda i byte trasmessi, non il numero di token che il modello può leggere.",
-      "limits": "PR aperta, test del gateway su Linux e Windows, con registrazione simulata del percorso nativo nella prova da 12 MiB. Nessuna prova del dialogo originale o di inferenza GPU; non estendere il risultato al server non desktop.",
-      "test": "Nel client desktop verificare che una richiesta troppo grande interrompa i retry e indichi come ridurne gli allegati, mentre un errore temporaneo distinto mantenga i tentativi previsti.",
-      "sources": [
-        {
-          "title": "PR Strata #9127: risposta HTTP e prove del gateway desktop",
-          "url": "https://github.com/Niko1221/Strata/pull/9127",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T00:35:00Z"
     }
   ]
 }
