@@ -1,13 +1,70 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T14:35:00Z",
-  "last_success_at": "2026-12-10T14:35:00Z",
+  "last_attempt_at": "2026-12-10T16:35:00Z",
+  "last_success_at": "2026-12-10T16:35:00Z",
   "new_ids": [
-    "llamacpp-b13145-deepseek41-flash-swa-33578",
-    "strata-qwen4-manual-ram-budget-forward-9233"
+    "strata-native-json-mask-speculation-9244",
+    "strata-qwen4-eight-quants-4080s-9243"
   ],
   "items": [
+    {
+      "id": "strata-native-json-mask-speculation-9244",
+      "title": "Strata sperimenta JSON vincolato senza disattivare il decode speculativo",
+      "category": "agents",
+      "summary": "La PR #9244 applica lo schema JSON durante il campionamento con llguidance, mantenendo la verifica speculativa. Su 4.356 richieste con immagini e campi booleani obbligatori, zero risposte fuori schema contro 43 senza vincolo. Il tempo totale aumenta dell’8,8%.",
+      "why": "Filoni A/B: impedisce campi mancanti e testo fuori schema, ma non sceglie il tool giusto né controlla la semantica dei parametri. È complementare a un router, non un sostituto.",
+      "limits": "PR aperta 9e9f209. Test GPU su build precedente Strata 0.2.29, RTX 4090 D 24 GB, Qwen4 UD-Q4_K_XL. Richieste vincolate serializzate; test della revisione corrente soprattutto CPU/server. Nessuna prova su WSL2 12 GB.",
+      "test": "Separare validità dello schema e correttezza semantica del tool. Misurare retry, tempo per task riuscito e latenza con due richieste concorrenti.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9244: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9244",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T16:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-eight-quants-4080s-9243",
+      "title": "Qwen4 35B: otto quantizzazioni confrontate sulla stessa RTX 4080 SUPER",
+      "category": "inference",
+      "summary": "In circa 275 task e 2–3 corse per configurazione, le differenze rispetto a IQ3_XXS (da −0,5 a +2,7 punti) non risultano significative. Con thinking off, il report riporta 446 tok/s per IQ2_S, circa 400 per IQ3_XXS e 235 per UD-Q4_K_XL. L’autore riporta 93–100% nel recupero sintetico fino a circa 1M token.",
+      "why": "Filoni A/B: confronto controllato per scegliere una prima quantizzazione, non prova di equivalenza su simulazioni o coding. Il recupero sintetico non misura ragionamento a 1M.",
+      "limits": "Un PC, RTX 4080 SUPER 16 GB, RAM 64 GB, Strata 0.2.29/q4_lite 0.1.77, DFlash2, cache Q4_0. 11 domande per lunghezza per il richiamo, due immagini e nessun confronto BF16. Nessun test su laptop 12 GB o GSQ-RCO Q2_K_XL.",
+      "test": "Provare IQ3_XXS contro la baseline scelta; misurare fit, tempo al primo token e tasso di riuscita con stessi prompt, runtime ed effort.",
+      "event_date": "2026-12-10",
+      "evidence": "author-claim",
+      "sources": [
+        {
+          "title": "Strata PR #9243: metodo e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9243",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T16:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-iq3xxs-gtx1070-9236",
+      "title": "Qwen4 35B gira su GTX 1070 da 8 GB con la maggior parte degli esperti in RAM",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In tre corse Strata standard-v1, Qwen4 GSQ-RCO-IQ3_XXS con MTP raggiunge mediane di 60,8/58,6/54,0 tok/s di decode con prompt breve/4k/16k. Solo 2.835 esperti su 10.240 stanno in VRAM. A 16k il primo token arriva dopo 32,28 secondi.",
+      "why": "Filoni A/B: anche una Pascal con poca VRAM può generare a velocità interattiva usando RAM e offload. Il prefill lungo però resta lento.",
+      "limits": "Una GTX 1070, i7-9700K, 48 GB RAM, Windows 11, Strata 0.2.29 e q4_lite 0.1.77. Verifica formati 8–9/12, tool 4/4 per corsa. Hash saltato; etichetta della quantizzazione errata nel log. Timeout in prove extra. Nessuna prova con 32 GB RAM o WSL2.",
+      "test": "Replicare con revisione GGUF verificata e limite RAM realistico. Misurare primo token, fallimenti e correttezza semantica dei tool, non solo il decode.",
+      "sources": [
+        {
+          "title": "Strata PR #9236: protocollo, configurazione e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9236",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T15:35:00Z"
+    },
     {
       "id": "llamacpp-b13145-deepseek41-flash-swa-33578",
       "title": "llama.cpp accelera la lettura del prompt di DeepSeek V4.1 Flash",
@@ -441,63 +498,6 @@
         }
       ],
       "observed_at": "2026-12-09T21:35:00Z"
-    },
-    {
-      "id": "strata-q4lite-elastic-kv-host-9107",
-      "title": "Strata prova a rinviare la riserva in RAM per l’offload di Qwen4",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9107 alloca RAM bloccata solo quando la cache del contesto sposta esperti dalla VRAM. Con Qwen4-35B-A3B-Ultra.strata e KV INT8, a limite 256k la memoria del processo all’avvio scende da 18,43 a 15,67 GiB. A limite 512k elimina il ripiego su SSD in quel test: tutti i 10.240 esperti rimangono in RAM o VRAM e l’avvio passa da 21,97 a 9,74 s.",
-      "why": "Filoni A/B: configurare un contesto massimo lungo non deve prenotarne subito tutta la memoria. È una modifica del runtime q4-lite, non una quantizzazione nuova o un aumento di qualità.",
-      "limits": "Bozza, percorso CUDA opzionale, risultati autore su Linux con RTX 4070 Ti SUPER 16 GB e 64 GB RAM. I 512k sono il limite impostato all’avvio, non un contesto interamente elaborato; crescita verificata fino a circa 72k. Nessuna prova su WSL2 12 GB/32 GB.",
-      "test": "Con lo stesso checkpoint, verificare memoria all’avvio e al crescere del contesto, letture da SSD, latenza e fedeltà dei risultati; confrontare anche dopo aver liberato il contesto.",
-      "sources": [
-        {
-          "title": "PR Strata #9107: allocazione progressiva e misure contro la baseline",
-          "url": "https://github.com/Niko1221/Strata/pull/9107",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T20:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-reasoning-repeat-wrap-9103",
-      "title": "Strata prova a interrompere le ripetizioni di Qwen4 senza rileggere il contesto",
-      "event_date": "2026-12-09",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #9103 aggiunge una modalità opzionale: quando il rilevatore vede ragionamento ripetitivo, chiude il blocco di ragionamento e lascia al modello il budget residuo per rispondere o chiamare uno strumento. Nei test mirati riutilizza il prefisso KV e non cambia i parametri di campionamento.",
-      "why": "Filoni A/B: limita il costo di un turno bloccato senza ricostruire tutto il contesto. È una regola nel server, distinta da un modello con layer ricorrenti.",
-      "limits": "PR aperta; test mirati e prove di avvio e turno xhigh su Linux, RTX 5070 Ti + RTX 3080 con UD-Q5_K_XL, e RX 9070 XT con GSQ-RCO IQ3_XXS. Nessun confronto controllato sul tasso di successo: il rilevatore può scambiare codice ripetuto legittimo per un loop.",
-      "test": "Su compiti con e senza ripetizioni, misurare insieme successo, errori nelle chiamate agli strumenti, falsi arresti e tempo del turno con modalità accesa o spenta.",
-      "sources": [
-        {
-          "title": "PR Strata #9103: recupero delle ripetizioni e limiti del rilevatore",
-          "url": "https://github.com/Niko1221/Strata/pull/9103",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T20:35:00Z"
-    },
-    {
-      "id": "strata-windows-cpu-offload-priority-9087",
-      "title": "Strata prova a rendere più reattivo Windows durante l’offload degli esperti",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9087 abbassa la priorità dei thread CPU che eseguono gli esperti su Windows nativo. Su RTX 3090 e Ryzen 5800X3D, con Qwen4-35B-A3B UD-IQ3_XXS, DFlash2, loop e contesto massimo 65.536, il carico in primo piano passa da 8,46 a 5,74 ms al p50 (5,67 ms a riposo); la generazione da 143,9 a 143,1 tok/s.",
-      "why": "Filoni A/B: l’obiettivo è mantenere il computer reattivo mentre gli esperti fuori VRAM usano la CPU. Non riduce la memoria necessaria né accelera il modello.",
-      "limits": "PR aperta, test autore di 45 s per condizione con carico sintetico. La priorità dei thread è specifica di Windows, non WSL2. Con Qwen3.8-Flash-Next IQ1_M e circa il 48% degli esperti su CPU, il limite all’attesa attiva rallenta la generazione del 15,1%.",
-      "test": "Su Windows nativo misurare con e senza opzione la reattività in primo piano e il tempo di risposta a carichi identici, variando la quota di esperti su CPU. Trattare WSL2 come confronto separato.",
-      "sources": [
-        {
-          "title": "PR Strata #9087: test su Windows e costo con offload pesante",
-          "url": "https://github.com/Niko1221/Strata/pull/9087",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T19:35:00Z"
     }
   ]
 }
