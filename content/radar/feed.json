@@ -1,13 +1,50 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-09T22:35:00Z",
-  "last_success_at": "2026-12-09T22:35:00Z",
+  "last_attempt_at": "2026-12-10T00:35:00Z",
+  "last_success_at": "2026-12-10T00:35:00Z",
   "new_ids": [
-    "llamacpp-b13129-inkling2-relative-position-33726",
-    "pi-v190-codemode-tool-discovery"
+    "strata-desktop-gateway-oversize-413-9127"
   ],
   "items": [
+    {
+      "id": "strata-desktop-gateway-oversize-413-9127",
+      "title": "Strata distingue le richieste troppo grandi dagli errori temporanei",
+      "event_date": "2026-12-09",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9127 fa restituire al gateway desktop HTTP 413 anziché 500 quando il corpo JSON supera il limite. Le prove dell’autore coprono la soglia da 4 MiB del percorso di riserva e quella da 12 MiB del percorso nativo. Il limite non aumenta e il rifiuto avviene prima dell’inferenza.",
+      "why": "Filoni A/B: un harness può ridurre immagini o cronologia invece di ritentare la stessa richiesta. Il 413 riguarda i byte trasmessi, non il numero di token che il modello può leggere.",
+      "limits": "PR aperta, test del gateway su Linux e Windows, con registrazione simulata del percorso nativo nella prova da 12 MiB. Nessuna prova del dialogo originale o di inferenza GPU; non estendere il risultato al server non desktop.",
+      "test": "Nel client desktop verificare che una richiesta troppo grande interrompa i retry e indichi come ridurne gli allegati, mentre un errore temporaneo distinto mantenga i tentativi previsti.",
+      "sources": [
+        {
+          "title": "PR Strata #9127: risposta HTTP e prove del gateway desktop",
+          "url": "https://github.com/Niko1221/Strata/pull/9127",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-10T00:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-q4lite-mtp-reserve-9106",
+      "title": "Strata prova a risparmiare 151 MiB di VRAM sul modulo MTP di Qwen4",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9106 adegua il modulo che propone più token alla memoria preventivata: la sua parte principale passa da FP32 a Q8_G64, da 203,4 a 52,7 MiB. Il runtime conteggia anche uno spazio di lavoro di prefill prima omesso. Nelle tre coppie A/B su RTX 4070 Ti SUPER, la generazione speculativa resta circa 18 tok/s.",
+      "why": "Filoni A/B: avere un bilancio VRAM più fedele può evitare sorprese con contesti lunghi. La quantizzazione riguarda una parte del modulo MTP, non i pesi principali di Qwen4; non è una promessa di maggiore velocità.",
+      "limits": "Bozza 3eaa726, percorso q4-lite opzionale, Qwen4-35B-A3B Ultra.strata, Linux, GPU 16 GB/RAM 64 GB, KV INT8, 4 prompt×64 token. I token accettati per giro possono calare leggermente; gli output greedy coincidono nel campione. RTX 50, Windows e WSL2 non testati.",
+      "test": "A parità di pack, contesto e chunk, confrontare con e senza la variante Q8 del modulo MTP: picco VRAM in prefill, token accettati per giro, latenza e parità degli output.",
+      "sources": [
+        {
+          "title": "PR Strata #9106: dimensioni della riserva e confronto A/B",
+          "url": "https://github.com/Niko1221/Strata/pull/9106",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-09T23:35:00Z"
+    },
     {
       "id": "llamacpp-b13129-inkling2-relative-position-33726",
       "title": "llama.cpp accelera un passaggio dell’attenzione di Inkling 2 Mini su CUDA",
@@ -465,49 +502,6 @@
         }
       ],
       "observed_at": "2026-12-09T06:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-5060-laptop-8gb-long-context-8953",
-      "title": "Qwen4 35B su un portatile da 8 GB di VRAM: cosa misura la prova Strata",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In Strata 0.2.29, Qwen4-35B-A3B UD-IQ4_XS con DFlash2 Q4-sel gira su RTX 5060 Laptop 8 GB e circa 32 GiB di RAM, Windows 11. Con finestra da 256k e prompt da 16k, l’autore riporta 103,2 token/s in decode; 4/4 chiamate tool, 9/12 verifiche complessive. Il profilo YaRN 1M ha completato la suite con prompt molto più corti della finestra.",
-      "why": "Filoni A/B: prova concreta che questa quantizzazione può girare con 8 GB di VRAM ricorrendo alla RAM. È un punto di partenza per misurare il comportamento su portatili, non un risultato trasferibile direttamente a WSL2.",
-      "limits": "PR aperta, un PC, protocollo custom e quattro configurazioni. Una finestra configurata a 1M non prova inferenza con input da 1M. Il confronto 1M cambia sia i flag sia la RAM libera. Tre verifiche fallite a 256k con effort xhigh e limite di 2.048 token.",
-      "test": "Replicare prima a 16k e 64k con lo stesso GGUF. Registrare VRAM, RAM bloccata, fallback su cache del sistema, tempo al primo token e validità delle chiamate; aumentare il contesto solo dopo.",
-      "sources": [
-        {
-          "title": "PR Strata #8953: configurazioni, report e limiti",
-          "url": "https://github.com/Niko1221/Strata/pull/8953",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T05:35:00Z"
-    },
-    {
-      "id": "opencode-v250-remote-mcp-pool-68977",
-      "title": "OpenCode 2.5 riduce le connessioni MCP duplicate tra workspace",
-      "event_date": "2026-12-09",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "OpenCode 2.5.0 condivide una connessione a un server MCP remoto fra directory con la stessa configurazione e protocollo MCP 2026-07-28. Prima apriva una connessione per directory. L’impostazione pool: false mantiene le connessioni separate.",
-      "why": "Filone B: può ridurre le connessioni inutili quando si lavora su più repository. È una modifica dell’harness, non un miglioramento della selezione dei tool da parte del modello.",
-      "limits": "La release non quantifica risparmio di RAM o latenza. Non estendere il risultato ai server MCP locali o a configurazioni diverse.",
-      "test": "Con due workspace di prova e un server MCP remoto autorizzato, confrontare connessioni aperte e tempi di inizializzazione con pooling attivo e disattivo.",
-      "sources": [
-        {
-          "title": "Release ufficiale OpenCode v2.5.0",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
-          "kind": "primary"
-        },
-        {
-          "title": "PR OpenCode #68977: pooling MCP remoto",
-          "url": "https://github.com/anomalyco/opencode/pull/68977",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-09T05:35:00Z"
     }
   ]
 }
