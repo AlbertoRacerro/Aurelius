@@ -1,12 +1,61 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T04:35:00Z",
-  "last_success_at": "2026-12-11T04:35:00Z",
+  "last_attempt_at": "2026-12-11T05:35:00Z",
+  "last_success_at": "2026-12-11T05:35:00Z",
   "new_ids": [
-    "strata-qwen4-vram-reserve-9321"
+    "strata-elastic-vision-ram-standby-9330",
+    "strata-qwen36-layer-major-expert-prefill-9324"
   ],
   "items": [
+    {
+      "id": "strata-elastic-vision-ram-standby-9330",
+      "title": "Strata prova a tenere l’encoder visivo in RAM finché serve la GPU",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Tre PR coordinano encoder visivo in standby e cache elastica degli esperti: durante la codifica si libera VRAM, poi si ripristinano gli esperti dalla RAM. Con rilascio immediato, il tempo al primo token sulla prima immagine passa da 2,35 a 1,41 s; il decode successivo da 304 a 293 tok/s.",
+      "why": "Filone A: testo e immagini usano la stessa GPU a turni, senza tenere l’intero encoder in VRAM durante il testo. Utile se la RAM ha margine per i trasferimenti.",
+      "limits": "Tre PR aperte, integrazione d42f31f6. RTX 4070 12 GB, Win11, IQ3_XXS, contesto configurato 128k; una prova su due immagini e generazione di codice. Nessuna replica WSL2 né misura del picco totale di RAM. Il rilascio immediato non è il default.",
+      "test": "Replicare con immagini e testo alternati. Misurare picchi di RAM/VRAM, latenza e throughput dopo ogni immagine, con lo stesso checkpoint.",
+      "sources": [
+        {
+          "title": "Strata #9328: backup temporaneo degli esperti in RAM",
+          "url": "https://github.com/Niko1221/Strata/pull/9328",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9329: standby dell’encoder",
+          "url": "https://github.com/Niko1221/Strata/pull/9329",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9330: integrazione e prova end-to-end",
+          "url": "https://github.com/Niko1221/Strata/pull/9330",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T05:35:00Z"
+    },
+    {
+      "id": "strata-qwen36-layer-major-expert-prefill-9324",
+      "title": "Strata prova a trasferire meno volte gli stessi esperti nei prompt lunghi di Qwen3.6",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9324 riusa gli esperti di un layer su più blocchi del prompt prima di passare al layer successivo. Nella prova a 96k token, il prefill sale da 801 a 1.024 tok/s e il tempo al primo token scende da 108,9 a 85,4 s.",
+      "why": "Filoni A/B: meno copie RAM–GPU possono ridurre l’attesa su contesti lunghi quando i pesi non stanno tutti in VRAM.",
+      "limits": "PR aperta 509f8c72, misure su f4324e03: RTX 3060 Ti 8 GiB, Windows 11, CUDA 13.3, KAT IQ4_XS, KV q4_0. Da uno a quattro blocchi: 19→17 slot esperti e lieve differenza numerica al primo passo, stessa scelta del token. Non provato su Qwen4 o WSL2.",
+      "test": "Provare prompt lunghi con uguale budget e misurare primo token, VRAM e correttezza degli output, non solo il prefill.",
+      "sources": [
+        {
+          "title": "Strata #9324: riuso degli esperti nel prefill 64k–128k",
+          "url": "https://github.com/Niko1221/Strata/pull/9324",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T05:35:00Z"
+    },
     {
       "id": "strata-qwen4-vram-reserve-9321",
       "title": "Strata corregge la riserva di VRAM per Qwen4 avviato da terminale",
@@ -454,49 +503,6 @@
         }
       ],
       "observed_at": "2026-12-10T16:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-iq3xxs-gtx1070-9236",
-      "title": "Qwen4 35B gira su GTX 1070 da 8 GB con la maggior parte degli esperti in RAM",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In tre corse Strata standard-v1, Qwen4 GSQ-RCO-IQ3_XXS con MTP raggiunge mediane di 60,8/58,6/54,0 tok/s di decode con prompt breve/4k/16k. Solo 2.835 esperti su 10.240 stanno in VRAM. A 16k il primo token arriva dopo 32,28 secondi.",
-      "why": "Filoni A/B: anche una Pascal con poca VRAM può generare a velocità interattiva usando RAM e offload. Il prefill lungo però resta lento.",
-      "limits": "Una GTX 1070, i7-9700K, 48 GB RAM, Windows 11, Strata 0.2.29 e q4_lite 0.1.77. Verifica formati 8–9/12, tool 4/4 per corsa. Hash saltato; etichetta della quantizzazione errata nel log. Timeout in prove extra. Nessuna prova con 32 GB RAM o WSL2.",
-      "test": "Replicare con revisione GGUF verificata e limite RAM realistico. Misurare primo token, fallimenti e correttezza semantica dei tool, non solo il decode.",
-      "sources": [
-        {
-          "title": "Strata PR #9236: protocollo, configurazione e risultati",
-          "url": "https://github.com/Niko1221/Strata/pull/9236",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T15:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13145-deepseek41-flash-swa-33578",
-      "title": "llama.cpp accelera la lettura del prompt di DeepSeek V4.1 Flash",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La build b13145 salta parte dei calcoli oltre la finestra locale degli ultimi strati. Su A100 con UD-IQ1_S ed esperti su CPU, l’autore misura 46,08 contro 21,97 tok/s a 512 token e 73,21 contro 22,80 a 2.048 token.",
-      "why": "Filoni A/B: ottimizzazione del runtime, non nuovo checkpoint. Riduce lavoro nel prefill con offload; non dimostra che DeepSeek sia più adatto all’uso locale.",
-      "limits": "Benchmark dell’autore su revisione della PR, due ripetizioni per lunghezza, massimo 2.048 token. Perplessità simile su tre blocchi WikiText-2; nessuna misura decode, tool use o WSL2 12 GB.",
-      "test": "Confrontare b13145 con la build precedente sullo stesso GGUF e offload. Misurare il tempo al primo token e verificare la qualità a 4–32k.",
-      "sources": [
-        {
-          "title": "llama.cpp b13145",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13145",
-          "kind": "primary"
-        },
-        {
-          "title": "llama.cpp PR #33578: confronto su A100",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33578",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T14:35:00Z"
     }
   ]
 }
