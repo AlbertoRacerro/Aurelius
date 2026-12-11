@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T10:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "qwen4-rapid-mlx-adaptive-loop-20261211",
+      "title": "Qwen4 con loop adattivo: +2 risposte in GPQA, ma tre passaggi fissi ne perdono sette",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Rapid-MLX propone di far passare ciascun token da una a tre volte attraverso gli stessi strati centrali. Su GPQA Diamond riporta 159/198 per Qwen4 FP8 stock, 161/198 in modalità adattiva e 152/198 a tre passaggi fissi. Su BFCL v3, la modalità adattiva pareggia lo stock al 90,48% su 210 casi.",
+      "why": "Filone A: indica che scegliere quando aumentare la profondità può contare più del semplice aumento dei passaggi; due risposte non dimostrano un progresso stabile.",
+      "limits": "Model card degli autori; FP8 stock condiviso, GPQA con cap 8k e BFCL su campione stratificato. Sidecar da 24 MB dichiarato per vLLM/SGLang; file e revisione non verificati direttamente. Nessuna prova su solver, latenza a pari qualità o WSL2 12 GB.",
+      "test": "Replicare a budget di tempo e contesto uguali; separare casi scientifici con tool, errori numerici e latenza end-to-end.",
+      "sources": [
+        {
+          "title": "Rapid-MLX: metodo, GPQA e risultati di tool calling",
+          "url": "https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "qwen4-thinkingcap-gguf-1bb8faf",
+      "title": "ThinkingCap Qwen4 in GGUF: quasi metà dei token su GPQA, con un calo di accuratezza",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Nel confronto degli autori con Qwen4-35B-A3B stock, il fine-tune passa da 7.617 a 4.009 token per risposta su GPQA Diamond e da 87,0% a 84,2% di accuratezza. Pubblicati i GGUF, fra cui IQ4_XS da 32 GB e Q4_K_M da 35,2 GB, con 11,5 GB di tabella n-gram inclusa.",
+      "why": "Filoni A/B: candidato per ridurre il tempo solo dopo aver verificato che il calo di qualità non colpisca i compiti rilevanti.",
+      "limits": "GGUF 1bb8faf, Apache 2.0. Il confronto stock/fine-tune è degli autori: 198 domande, 8 seed, effort xhigh, vLLM con MTP su H200/B300. È distinto dalle prove dei GGUF a effort low; fit e latenza su 12 GB/WSL2 non verificati.",
+      "test": "A pari quantizzazione e runtime confrontare anche stock a effort più basso. Misurare risposte corrette, chiamate al solver e tempo al risultato valido.",
+      "sources": [
+        {
+          "title": "BottleCapAI: risultati a pari effort",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B#token-efficiency-and-benchmark-performance",
+          "kind": "primary"
+        },
+        {
+          "title": "BottleCapAI: file GGUF e misure sulla quantizzazione",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B-GGUF",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "qwen4-harness-hub-hermes-lora-eec5d84",
+      "title": "Un LoRA addestrato per Hermes usa meno token, senza un guadagno di accuratezza dimostrato",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Harness Hub pubblica un adattatore Qwen4-35B-A3B addestrato con rinforzo per Hermes. Sui 76 compiti di Terminal-Bench 2.1 risolti da entrambi, gli autori riportano un risparmio tipico del 22% di token. Su 87 compiti comparabili, il tasso medio a tre tentativi passa da 82,0% a 78,7%.",
+      "why": "Filone B: esempio di specializzazione al modo in cui l’agente usa gli strumenti. Il risparmio sui successi comuni non dice se il sistema risolve più compiti o finisce prima.",
+      "limits": "Preview eec5d84, LoRA PEFT; base 849378c8, vLLM nightly, effort xhigh, contesto 256k, tre tentativi. Intervallo della differenza da −11,1 a +4,4 punti; nessun confronto sotto Hermes contro lo stock a effort più basso, né prova Strata/12 GB.",
+      "test": "Confrontare stessa suite, runtime ed effort e aggiungere stock a effort più basso. Contare anche errori, tentativi e tempo totale sui fallimenti.",
+      "sources": [
+        {
+          "title": "Harness Hub: benchmark Hermes e metodo di training",
+          "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview",
+          "kind": "primary"
+        },
+        {
+          "title": "Harness Hub: file pubblici dell’adattatore",
+          "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview/tree/main",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
