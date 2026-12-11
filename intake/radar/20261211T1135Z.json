@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T11:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "q4x-looped-qwen4-xhigh-paired-microeval-4cadfba",
+      "title": "Un test q4x di Qwen4 a tre passaggi pareggia lo stock ma impiega il doppio",
+      "event_date": "2026-12-06",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "Nel port q4x, l’adattatore Looped-Qwen4 di sliderforthewin a tre passaggi risolve 3/5 problemi di codice e matematica, come lo stock. Risolve un problema in più ma ne perde un altro. Il tempo totale passa da 535 a 1.145 s, anche se due risposte corrette usano meno token.",
+      "why": "Filoni A/B: confronto esterno su un’altra implementazione. Mostra perché i token risparmiati non bastano a dimostrare un vantaggio nel tempo o nell’accuratezza.",
+      "limits": "Report 4cadfba, sidecar v4 da 23,4 MB, q4x EXL3/Q8_0 5,2 bit/peso, KV NVFP4, due RTX 3090, effort xhigh, cap 65.536, un seed e cinque problemi. Non generalizza ad altri loop né ai flussi con solver.",
+      "test": "Replicare su più seed con stessi pesi e misurare sia correttezza sia tempo al risultato; aggiungere casi con dati mancanti e chiamate a strumenti.",
+      "sources": [
+        {
+          "title": "q4x: micro-valutazione esterna con log e protocollo",
+          "url": "https://github.com/lxe/q4x/blob/4cadfbadd1780b49f03835e9b26de80674cba20a/eval/LOOP_EVAL.md",
+          "kind": "independent"
+        },
+        {
+          "title": "Adattatore Looped-Qwen4 originale",
+          "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-picture-queue-9353",
+      "title": "Strata prova ad accodare le immagini invece di rifiutarle quando il server è occupato",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Con due slot attivi, il server poteva rifiutare una richiesta con immagine se un’altra era in corso. La PR #9353 la fa attendere e poi la esegue da sola. Nella prova HIP, tre combinazioni di richieste sovrapposte prima fallivano e dopo si completano.",
+      "why": "Filone A: utile nei flussi che mescolano testo e immagini; privilegia l’esecuzione rispetto al parallelismo durante la richiesta visiva.",
+      "limits": "PR aperta dd650bae: prova su una branch con altre patch, Radeon R9700 32 GB, Linux, Qwen4 Balanced e KV INT8. L’immagine occupa lo slot 0 e può forzare la rilettura di una conversazione lunga. Nessuna prova CUDA o Windows.",
+      "test": "Verificare immagine e testo concorrenti, annullamento e costo della rilettura della chat precedente.",
+      "sources": [
+        {
+          "title": "Strata #9353: coda delle immagini e prove HIP",
+          "url": "https://github.com/Niko1221/Strata/pull/9353",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
