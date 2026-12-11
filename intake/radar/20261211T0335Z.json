@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-loop-recovery-planning-8215",
+      "title": "Strata prova a recuperare Qwen4 quando il ragionamento si ripete",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Quando rileva un ragionamento ripetitivo, la modifica opzionale abbassa l’effort da high o xhigh a low. Nel nuovo test su una richiesta di pianificazione, i piani completi passano da 6 a 8 su 10 e le risposte ancora bloccate a 10 minuti da 4 a 1. Il tempo mediano dei piani completi sale da 5,3 a 6 minuti.",
+      "why": "Filoni A/B: è un recupero nell’harness, non un nuovo checkpoint né una ricorrenza interna. Può ridurre i blocchi, ma non garantisce risposte migliori.",
+      "limits": "PR aperta 21228e3e. RX 7600 XT 16 GB, ROCm Linux, Qwen4 Compact, effort high, MTP a due draft. Uno stesso compito ripetuto 10 volte per condizione; un recupero dà un piano incompleto. Nel test separato su 40 problemi: 29/40 con recupero, 30/40 senza.",
+      "test": "Replicare su compiti diversi con un limite per richiesta. Registrare piani validi, troncamenti, costo del riavvio e falsi positivi del rilevatore.",
+      "sources": [
+        {
+          "title": "Strata #8215: nuova prova di pianificazione su 20 esecuzioni",
+          "url": "https://github.com/Niko1221/Strata/pull/8215#issuecomment-7608143267",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #8215: implementazione e prova su 40 problemi",
+          "url": "https://github.com/Niko1221/Strata/pull/8215",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-fitq-cuda-loader-qwen4-9311",
+      "title": "Strata prova FITQ nativo su CUDA: 34 minuti in meno su 50 compiti",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9311 aggiunge un lettore e kernel dedicati al formato FITQ. Nel confronto con la prima implementazione FITQ su RTX 3090, 50 compiti agentici passano da 2 h 22 min a 1 h 48 min. Il prefill riportato nella stessa prova sale da 4.665 a 8.915 tok/s.",
+      "why": "Filoni A/B: ottimizzazione del runtime e della gestione dei pesi quantizzati; non è un fine-tune e non dimostra un vantaggio rispetto a GGUF.",
+      "limits": "PR aperta 8d3c9c34, Qwen4 FITQ 1.0.1 a 3,50 bit/peso, KV INT8, RTX 3090 24 GB con sblocco indicato nel report. Baseline FITQ iniziale, non GGUF. Il riepilogo dei 50 compiti non riporta il tasso di riuscita; nessuna prova equivalente su 12 GB o WSL2.",
+      "test": "Confrontare con GGUF a pari budget e hardware, registrando riuscita per compito, VRAM e RAM di picco, letture da disco e tempo al risultato valido.",
+      "sources": [
+        {
+          "title": "Strata #9311: benchmark FITQ iniziale e backend CUDA nativo",
+          "url": "https://github.com/Niko1221/Strata/pull/9311",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
