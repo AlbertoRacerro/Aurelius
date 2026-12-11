@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-echoroute-moe-residency-9339",
+      "title": "EchoRoute prova a ridurre le letture degli esperti MoE senza eliminarli",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "EchoRoute lascia invariati i due esperti più votati e modifica la scelta di quelli di coda, senza ridurne il numero. In una build precedente su NVIDIA L4, il tasso di letture fuori cache scende dal 6,16% all’1,39%. Su GSM8K il risultato passa da 97/100 a 96/100, contro 66/100 con il vecchio bias non protetto.",
+      "why": "Filoni A/B: esplora la scelta tra esperti già in VRAM quando non c’è spazio per tutti. Cambia però il routing, a differenza di una cache che non altera le scelte del modello.",
+      "limits": "Bozza 3bf758c1; misure preliminari su L4, Qwen4 UD-Q4_K_M, 58,3% degli esperti coperto in VRAM. Nessun risultato GPU sulla revisione proposta, né latenza end-to-end o prova di chiamate a strumenti.",
+      "test": "Replicare a cache uguale, misurando letture, latenza e qualità su compiti lunghi con strumenti. Non dedurre la velocità dal solo tasso di cache miss.",
+      "sources": [
+        {
+          "title": "Strata #9339: EchoRoute, prove preliminari e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9339",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-swift-gen3-multigpu-9337",
+      "title": "Strata: un primo confronto di velocità tra Qwen4 e Swift su quattro GPU diverse",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su una macchina con RTX 2080 Ti, due RTX 3060 e Tesla V100, il report misura 148 tok/s in decode breve per Qwen4 UD-Q6_K_XL e 84 per Swift Flash-Next GSQ-RCO IQ3_S. Per Qwen4, lo stesso prompt da 16k passa da 4.310 a 2.319 tok/s di prefill quando la capacità configurata sale da circa 372k a un milione di token.",
+      "why": "Filoni A/B: una capacità di contesto più alta può avere un costo anche su richieste brevi. Il distacco tra i checkpoint non isola l’effetto di Swift.",
+      "limits": "PR aperta 7a5ce732, Strata 0.2.27 con modifiche server per le immagini, PCIe Gen3 x8, una richiesta per volta, quantizzazioni diverse e una misura per riga. Nessuna prova di accuratezza, recall o throughput concorrente.",
+      "test": "Ripetere sullo stesso hardware a contesto, quantizzazione ed effort comparabili; registrare anche correttezza e tempo end-to-end.",
+      "sources": [
+        {
+          "title": "Strata #9337: report su quattro schede e configurazioni",
+          "url": "https://github.com/Niko1221/Strata/pull/9337",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "pi-191-model-identity-qwen4-reasoning",
+      "title": "Pi 1.9.1 esplicita il modello nel prompt per evitare turni senza ragionamento",
+      "event_date": "2026-12-10",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Pi aggiunge il nome del modello al messaggio di sistema e lo aggiorna al cambio di modello. Nelle note della release, il progetto riferisce che senza quella sezione Qwen4-35B-A3B saltava il ragionamento in circa metà dei turni agentici.",
+      "why": "Filoni A/B: il modo in cui l’harness presenta il compito può incidere sul comportamento senza cambiare pesi, quantizzazione o budget.",
+      "limits": "Release ufficiale; la frequenza citata è un’osservazione degli sviluppatori senza campione, quantizzazione, effort o runtime nel changelog. Non prova che il ragionamento aggiunto migliori la riuscita.",
+      "test": "Confrontare lo stesso checkpoint con e senza la sezione modello. Registrare ragionamento effettivo, contratti dei tool, esito e durata.",
+      "sources": [
+        {
+          "title": "Pi v1.9.1: note di rilascio",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.9.1",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
