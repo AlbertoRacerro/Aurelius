@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-peer-int8-short-prefill-9372",
+      "title": "Strata: correzione per risposte corrotte su due GPU AMD",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4-35B-A3B UD-IQ4_XS, alcuni prefill brevi lasciavano righe degli esperti non calcolate sulla seconda GPU. Sul ramo RDNA2 dell’autore, una richiesta con immagine falliva sempre prima della correzione; dopo, due serie hanno dato 8/8 e 6/6 risposte corrette. Il prefill a 20k è rimasto a circa 7 s.",
+      "why": "È una correzione di affidabilità: una richiesta poteva alterare lo stato e compromettere anche quelle successive. Non è un aumento della capacità del modello.",
+      "limits": "Prova dell’autore su RX 6700 XT + RX 6600 con Windows/HIP. Il pacchetto usato non attivava il percorso difettoso su main; non testati altre quantizzazioni su main, CUDA e SYCL.",
+      "test": "Prima di considerare stabile il percorso multi-GPU, ripetere su un pacchetto che attivi il calcolo int8 della seconda scheda e verificare sia i prompt brevi sia la richiesta successiva.",
+      "sources": [
+        {
+          "title": "Strata #9372: correzione e riproduzione RDNA2",
+          "url": "https://github.com/Niko1221/Strata/pull/9372",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-custom-gguf-mtp-9376",
+      "title": "Strata: il launcher conserva MTP nei GGUF Qwen4 personalizzati",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il launcher poteva scartare la configurazione MTP già preparata se modello e nome del GGUF non corrispondevano a un pacchetto elencato. La PR conserva la scelta esplicita di attivarlo. La regressione è riprodotta con un test che fallisce prima della correzione; la suite mirata passa 58 test.",
+      "why": "Un confronto tra quantizzazioni personalizzate può sembrare un confronto di velocità del modello quando in realtà una partenza ha perso MTP.",
+      "limits": "Verificata soltanto la generazione della configurazione su Linux con percorso sintetico; avvio reale, GPU e Windows non provati. Nessun dato su velocità o qualità.",
+      "test": "Dopo l’integrazione, controllare nei log che MTP sia attivo per il GGUF personalizzato e confrontare tempi a modello e contesto invariati.",
+      "sources": [
+        {
+          "title": "Strata #9376: test del launcher per MTP",
+          "url": "https://github.com/Niko1221/Strata/pull/9376",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-prefill-auto-4090-9370",
+      "title": "Qwen4 su RTX 4090: prefill più rapido, risposta non sempre identica",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 4090 24 GB, Linux, UD-IQ4_XS e KV FP16, una PR in bozza confronta chunk da 4096 e selezione automatica: a 64k il tempo al primo token va da 9,30 a 7,92 s, a 124k da 18,37 a 15,16 s. Recupero di codici sintetici: 45/45 in entrambi i casi; testo lungo non sempre identico.",
+      "why": "Mostra un modo per ridurre l’attesa su prompt molto lunghi, ma l’esito di recupero non dimostra che ragionamento e chiamate agli strumenti restino invariati.",
+      "limits": "Una sola GPU, test sintetico per la qualità e nessun confronto indipendente. La regola per i chunk più grandi non si applica ai dispositivi fino a 16,5 GiB.",
+      "test": "Su GPU compatibili ripetere a parità di modello e KV, includendo correttezza e tool use oltre al tempo al primo token.",
+      "sources": [
+        {
+          "title": "Strata #9370: misure e limiti del prefill automatico",
+          "url": "https://github.com/Niko1221/Strata/pull/9370",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
