@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-reasoning-wrap-9411",
+      "title": "Strata: una proposta fa concludere il reasoning quando resta in loop",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In modalità recover, la PR #9411 fa passare il modello alla risposta quando il server rileva un loop ma non può rilanciare il ragionamento. Con Qwen3.8-Flash-Next IQ3_M a effort medio su RX 9060 XT 16 GB, l'autore registra una risposta completa in 70 s e un loop fermato a 2.560 token; due run senza fix erano stati interrotti a 400 e 500 s.",
+      "why": "Può ridurre la latenza dei casi peggiori senza abbassare il budget di tutti i prompt. È un intervento del server, non una modifica dei pesi.",
+      "limits": "PR aperta e opt-in. Un solo prompt; non misurata la correttezza su compiti difficili. Il caso Qwen4 a effort high non è stato provato dal vivo.",
+      "test": "Replicare su più prompt con loop noti e controlli difficili senza loop; misurare correttezza, falsi stop e latenza p95.",
+      "sources": [
+        {
+          "title": "Strata PR #9411: fallback di recupero e prove",
+          "url": "https://github.com/Niko1221/Strata/pull/9411",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-compression-extra-instructions-168341",
+      "title": "Hermes propone istruzioni per ciò che il riassunto deve preservare",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #168341 aggiunge l'opzione compression.extra_instructions al prompt del riassunto di contesto. Consente di indicare quali elementi preservare, come identificativi e fatti di dominio, senza modificare il codice. Il focus impostato per la singola sintesi resta prioritario.",
+      "why": "Utile per sessioni lunghe in cui il riassunto tende a perdere vincoli, unità o riferimenti agli output degli strumenti.",
+      "limits": "PR aperta, opzione disattivata di default. Sette test mirati riportati dall'autore, nessun confronto sull'effettiva conservazione delle informazioni.",
+      "test": "A/B su sessioni con più compattazioni: verificare richiamo di vincoli e riferimenti, errori introdotti e lunghezza dei riassunti.",
+      "sources": [
+        {
+          "title": "Hermes PR #168341: opzione e test mirati",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168341",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
