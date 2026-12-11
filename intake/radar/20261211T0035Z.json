@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T00:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-iq3xxs-metal-m1pro-9297-9300",
+      "title": "Strata prova Qwen4 IQ3_XXS su Mac M1 Pro da 32 GB",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9297 aggiunge i kernel Metal mancanti per il GGUF ISTA GSQ-RCO IQ3_XXS. Nel report #9300, la build con i soli kernel raggiunge 31,8 tok/s di decode; una branch con ottimizzazioni M1 separate arriva a 50,2. Prefill a 16k: 295 contro 504 tok/s.",
+      "why": "Filoni A/B: apre una strada su portatili Apple da 32 GB senza cambiare la quantizzazione. Il guadagno di velocità non è attribuibile alla sola patch di compatibilità.",
+      "limits": "Due PR aperte, stesso M1 Pro 32 GB, contesto 64k, MTP con due draft. Prima build con esperti in streaming da SSD. Controlli 10/12 vs 9/12: errori di formato. Nessuna prova con immagini o replica indipendente.",
+      "test": "Replicare avvio e tre task con output strutturato. Misurare primo token, swap e tempo per task riuscito; distinguere build di compatibilità e branch ottimizzata.",
+      "sources": [
+        {
+          "title": "Strata PR #9297: supporto Metal per i pesi GSQ",
+          "url": "https://github.com/Niko1221/Strata/pull/9297",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata PR #9300: benchmark M1 Pro",
+          "url": "https://github.com/Niko1221/Strata/pull/9300",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
