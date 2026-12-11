@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-ocr-image-budget-9359-9362",
+      "title": "Qwen4 OCR: alzare il budget immagine cambia la lettura delle cifre",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In una prova comunitaria su una schermata 1080p, Qwen4 legge 14 codici su 40 con budget immagine 300, contro 39–40 su 40 a 1.024. La PR #9362 corregge un problema distinto: un nuovo setup da terminale poteva riportare il budget salvato a 300.",
+      "why": "Filone A: prima di scartare il checkpoint per errori OCR, controllare quanta risoluzione riceve. Più token immagine possono aumentare qualità e costo.",
+      "limits": "Una schermata, RTX 4080 SUPER, Windows, Strata 0.2.28–0.2.29. Il confronto separato con llama.cpp usava budget diversi. La PR 757c5740 è aperta e verifica la persistenza della configurazione, non l’OCR end-to-end.",
+      "test": "Usare pagine sintetiche con cifre piccole. Pareggiare i token immagine tra runtime e misurare errori, latenza e picco VRAM.",
+      "sources": [
+        {
+          "title": "Strata #9359: misure OCR a due budget immagine",
+          "url": "https://github.com/Niko1221/Strata/issues/9359#issuecomment-7618443695",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9362: persistenza del budget immagine",
+          "url": "https://github.com/Niko1221/Strata/pull/9362",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-resident-edits-tokenization-9363",
+      "title": "Strata prova a riusare la chat senza ignorare le modifiche a testo e argomenti",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9363 tratta come equivalenti turni di input già chiusi con identico testo ma tokenizzazione diversa. Nelle risposte, conserva gli spazi interni per distinguere una modifica reale, anche negli argomenti dei tool. È un seguito della precedente correzione per il riuso della chat.",
+      "why": "Filoni A/B: una cache deve evitare il prefill ripetuto senza continuare da uno stato che non rispecchia più la conversazione.",
+      "limits": "PR aperta f353c367, dipende da #9262; 74 test passati. Su RTX 3060 12 GB la build sperimentale riusa 12/12 continuazioni a circa 45k, ma include altre modifiche: il tempo di ripresa non isola questa patch.",
+      "test": "Alternare turni identici con token diversi, modifiche minime agli argomenti e prompt freddi. Verificare riuso e invalidazione, poi misurare il primo token.",
+      "sources": [
+        {
+          "title": "Strata #9363: equivalenza dei turni e verifica delle modifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9363",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
