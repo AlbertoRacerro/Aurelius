@@ -1,13 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T11:35:00Z",
-  "last_success_at": "2026-12-11T11:35:00Z",
+  "last_attempt_at": "2026-12-11T12:35:00Z",
+  "last_success_at": "2026-12-11T12:35:00Z",
   "new_ids": [
-    "q4x-looped-qwen4-xhigh-paired-microeval-4cadfba",
-    "strata-qwen4-picture-queue-9353"
+    "strata-qwen4-ocr-image-budget-9359-9362",
+    "strata-qwen4-resident-edits-tokenization-9363"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-ocr-image-budget-9359-9362",
+      "title": "Qwen4 OCR: alzare il budget immagine cambia la lettura delle cifre",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In una prova comunitaria su una schermata 1080p, Qwen4 legge 14 codici su 40 con budget immagine 300, contro 39–40 su 40 a 1.024. La PR #9362 corregge un problema distinto: un nuovo setup da terminale poteva riportare il budget salvato a 300.",
+      "why": "Filone A: prima di scartare il checkpoint per errori OCR, controllare quanta risoluzione riceve. Più token immagine possono aumentare qualità e costo.",
+      "limits": "Una schermata, RTX 4080 SUPER, Windows, Strata 0.2.28–0.2.29. Il confronto separato con llama.cpp usava budget diversi. La PR 757c5740 è aperta e verifica la persistenza della configurazione, non l’OCR end-to-end.",
+      "test": "Usare pagine sintetiche con cifre piccole. Pareggiare i token immagine tra runtime e misurare errori, latenza e picco VRAM.",
+      "sources": [
+        {
+          "title": "Strata #9359: misure OCR a due budget immagine",
+          "url": "https://github.com/Niko1221/Strata/issues/9359#issuecomment-7618443695",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9362: persistenza del budget immagine",
+          "url": "https://github.com/Niko1221/Strata/pull/9362",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T12:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-resident-edits-tokenization-9363",
+      "title": "Strata prova a riusare la chat senza ignorare le modifiche a testo e argomenti",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9363 tratta come equivalenti turni di input già chiusi con identico testo ma tokenizzazione diversa. Nelle risposte, conserva gli spazi interni per distinguere una modifica reale, anche negli argomenti dei tool. È un seguito della precedente correzione per il riuso della chat.",
+      "why": "Filoni A/B: una cache deve evitare il prefill ripetuto senza continuare da uno stato che non rispecchia più la conversazione.",
+      "limits": "PR aperta f353c367, dipende da #9262; 74 test passati. Su RTX 3060 12 GB la build sperimentale riusa 12/12 continuazioni a circa 45k, ma include altre modifiche: il tempo di ripresa non isola questa patch.",
+      "test": "Alternare turni identici con token diversi, modifiche minime agli argomenti e prompt freddi. Verificare riuso e invalidazione, poi misurare il primo token.",
+      "sources": [
+        {
+          "title": "Strata #9363: equivalenza dei turni e verifica delle modifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9363",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T12:35:00Z"
+    },
     {
       "id": "q4x-looped-qwen4-xhigh-paired-microeval-4cadfba",
       "title": "Un test q4x di Qwen4 a tre passaggi pareggia lo stock ma impiega il doppio",
@@ -465,49 +508,6 @@
         }
       ],
       "observed_at": "2026-12-11T01:35:00Z"
-    },
-    {
-      "id": "strata-metal-resident-remove-weight-copies-9299",
-      "title": "Strata libera copie dei pesi di Qwen4 inutilizzate su Metal",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9299 rilascia copie dei pesi che il percorso residente Metal non usa. Su M1 Pro 32 GB a 64k, il processo passa da 18,6 a 3,7 GB di memoria misurata e la memoria libera sale da 3,0 a 10,6 GiB. La risposta di prova non cambia.",
-      "why": "Filoni A/B: caso distinto dal supporto Metal per IQ3_XXS. Libera duplicati senza cambiare GGUF; non va sottratto il valore misurato alla dimensione totale dei pesi.",
-      "limits": "PR aperta 7a5e8e44, GSQ-RCO IQ3_XXS e build con i kernel della PR #9297. Un Mac e un confronto prima/dopo. Su 32 GB quel modello normalmente va in streaming; prova con modalità residente forzata.",
-      "test": "Verificare pressione memoria, swap e latenza dopo avvio in modalità residente. Controllare turni lunghi, immagini e batch prima di usare la patch come default.",
-      "sources": [
-        {
-          "title": "Strata PR #9299: memoria e limiti su M1 Pro",
-          "url": "https://github.com/Niko1221/Strata/pull/9299",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T01:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-iq3xxs-metal-m1pro-9297-9300",
-      "title": "Strata prova Qwen4 IQ3_XXS su Mac M1 Pro da 32 GB",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9297 aggiunge i kernel Metal mancanti per il GGUF ISTA GSQ-RCO IQ3_XXS. Nel report #9300, la build con i soli kernel raggiunge 31,8 tok/s di decode; una branch con ottimizzazioni M1 separate arriva a 50,2. Prefill a 16k: 295 contro 504 tok/s.",
-      "why": "Filoni A/B: apre una strada su portatili Apple da 32 GB senza cambiare la quantizzazione. Il guadagno di velocità non è attribuibile alla sola patch di compatibilità.",
-      "limits": "Due PR aperte, stesso M1 Pro 32 GB, contesto 64k, MTP con due draft. Prima build con esperti in streaming da SSD. Controlli 10/12 vs 9/12: errori di formato. Nessuna prova con immagini o replica indipendente.",
-      "test": "Replicare avvio e tre task con output strutturato. Misurare primo token, swap e tempo per task riuscito; distinguere build di compatibilità e branch ottimizzata.",
-      "sources": [
-        {
-          "title": "Strata PR #9297: supporto Metal per i pesi GSQ",
-          "url": "https://github.com/Niko1221/Strata/pull/9297",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata PR #9300: benchmark M1 Pro",
-          "url": "https://github.com/Niko1221/Strata/pull/9300",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T00:35:00Z"
     }
   ]
 }
