@@ -1,13 +1,79 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T02:35:00Z",
-  "last_success_at": "2026-12-11T02:35:00Z",
+  "last_attempt_at": "2026-12-11T04:35:00Z",
+  "last_success_at": "2026-12-11T04:35:00Z",
   "new_ids": [
-    "strata-qwen4-per-request-peft-9310",
-    "strata-qwen4-rtx3080-udq4kxl-9315"
+    "strata-qwen4-vram-reserve-9321"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-vram-reserve-9321",
+      "title": "Strata corregge la riserva di VRAM per Qwen4 avviato da terminale",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9321 corregge due modi di impostare la riserva: il flag diretto veniva rifiutato e la variante salvata con suffisso -mib non raggiungeva il motore. Con la versione attuale, chi ha segnalato il problema ha confermato il percorso alternativo usando il nome nativo vram-reserve durante l’avvio esplicito o una nuova configurazione.",
+      "why": "Filoni A/B: aiuta a lasciare spazio sulla stessa GPU per altre applicazioni, senza scambiare un parametro ignorato per un limite della quantizzazione.",
+      "limits": "Bozza 7d2dcda3. Test degli argomenti su Linux con default Windows simulato, 331 test passati; nessuna inferenza Windows CUDA sulla patch. La soluzione alternativa non ha funzionato al segnalante selezionando poi un modello già configurato.",
+      "test": "Verificare che il valore arrivi alla riga di avvio e misurare la VRAM libera con il secondo carico attivo. Confrontare avvio nuovo e profilo esistente.",
+      "sources": [
+        {
+          "title": "Strata #9321: correzione e test degli argomenti",
+          "url": "https://github.com/Niko1221/Strata/pull/9321",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9320: conferma e limiti della soluzione alternativa",
+          "url": "https://github.com/Niko1221/Strata/issues/9320#issuecomment-7609570274",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T04:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-loop-recovery-planning-8215",
+      "title": "Strata prova a recuperare Qwen4 quando il ragionamento si ripete",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Quando rileva un ragionamento ripetitivo, la modifica opzionale abbassa l’effort da high o xhigh a low. Nel nuovo test su una richiesta di pianificazione, i piani completi passano da 6 a 8 su 10 e le risposte ancora bloccate a 10 minuti da 4 a 1. Il tempo mediano dei piani completi sale da 5,3 a 6 minuti.",
+      "why": "Filoni A/B: è un recupero nell’harness, non un nuovo checkpoint né una ricorrenza interna. Può ridurre i blocchi, ma non garantisce risposte migliori.",
+      "limits": "PR aperta 21228e3e. RX 7600 XT 16 GB, ROCm Linux, Qwen4 Compact, effort high, MTP a due draft. Uno stesso compito ripetuto 10 volte per condizione; un recupero dà un piano incompleto. Nel test separato su 40 problemi: 29/40 con recupero, 30/40 senza.",
+      "test": "Replicare su compiti diversi con un limite per richiesta. Registrare piani validi, troncamenti, costo del riavvio e falsi positivi del rilevatore.",
+      "sources": [
+        {
+          "title": "Strata #8215: nuova prova di pianificazione su 20 esecuzioni",
+          "url": "https://github.com/Niko1221/Strata/pull/8215#issuecomment-7608143267",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #8215: implementazione e prova su 40 problemi",
+          "url": "https://github.com/Niko1221/Strata/pull/8215",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T03:35:00Z"
+    },
+    {
+      "id": "strata-fitq-cuda-loader-qwen4-9311",
+      "title": "Strata prova FITQ nativo su CUDA: 34 minuti in meno su 50 compiti",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9311 aggiunge un lettore e kernel dedicati al formato FITQ. Nel confronto con la prima implementazione FITQ su RTX 3090, 50 compiti agentici passano da 2 h 22 min a 1 h 48 min. Il prefill riportato nella stessa prova sale da 4.665 a 8.915 tok/s.",
+      "why": "Filoni A/B: ottimizzazione del runtime e della gestione dei pesi quantizzati; non è un fine-tune e non dimostra un vantaggio rispetto a GGUF.",
+      "limits": "PR aperta 8d3c9c34, Qwen4 FITQ 1.0.1 a 3,50 bit/peso, KV INT8, RTX 3090 24 GB con sblocco indicato nel report. Baseline FITQ iniziale, non GGUF. Il riepilogo dei 50 compiti non riporta il tasso di riuscita; nessuna prova equivalente su 12 GB o WSL2.",
+      "test": "Confrontare con GGUF a pari budget e hardware, registrando riuscita per compito, VRAM e RAM di picco, letture da disco e tempo al risultato valido.",
+      "sources": [
+        {
+          "title": "Strata #9311: benchmark FITQ iniziale e backend CUDA nativo",
+          "url": "https://github.com/Niko1221/Strata/pull/9311",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T03:35:00Z"
+    },
     {
       "id": "strata-qwen4-per-request-peft-9310",
       "title": "Strata prova a cambiare gli adapter LoRA di Qwen4 senza ricaricare il modello",
@@ -431,63 +497,6 @@
         }
       ],
       "observed_at": "2026-12-10T14:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-manual-ram-budget-forward-9233",
-      "title": "Strata propone di ripristinare il limite RAM manuale di Qwen4",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9233 inoltra --ram-budget-mib dalla configurazione al motore q4_lite da 0.1.75, anziché scartarlo. Il problema è stato osservato su Linux con 16 GB di RAM e RTX 3060 da 6 GB; la modifica lascia invariato il comportamento senza flag e non abilita Intel SYCL.",
-      "why": "Filoni A/B: rendere effettivo il budget di RAM permette prove di offload controllate su macchine piccole, senza cambiare peso o quantizzazione.",
-      "limits": "PR aperta, commit 27088eb; 104 test mirati superati tra inoltro, compatibilità e configurazioni. Nessun avvio GPU post-fix per misurare memoria, velocità o avvio riuscito.",
-      "test": "Verificare che il motore riceva il limite e misurare memoria residente, swap, avvio e tempo al primo token prima di cambiare il valore predefinito.",
-      "sources": [
-        {
-          "title": "Strata PR #9233 e test del parametro RAM",
-          "url": "https://github.com/Niko1221/Strata/pull/9233",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T14:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-iq3xxs-replicas-9220",
-      "title": "Qwen4 IQ3_XXS: due GPU in replica, +21% di throughput aggregato",
-      "summary": "In tre corse standard con quattro richieste su due repliche, mediana 569,8 tok/s aggregati contro 471,5 con UD-IQ4_XS. Ogni scheda ospita l’89% degli esperti invece del 60%; copia degli esperti in RAM da 8,95 a 4,27 GiB per motore. Il singolo job breve raggiunge 302,4 tok/s, non 570.",
-      "why": "Filone B: quantizzazione e replica aiutano a servire più richieste; il dato non dimostra che l’agente completi più task né che una GPU laptop raggiunga quelle velocità.",
-      "limits": "Windows 11 nativo, 2 RTX 5070 Ti desktop 16 GB, RAM 64 GB, Strata 0.2.29, q4_lite 0.1.77, MTP e45bb952, effort xhigh. Confronti non intercalati, cache conversazioni non identica. Una sola prova coding sulla candidata; risposte vuote in entrambi i gruppi.",
-      "test": "Su una sola GPU, misurare fit e tempo per task riuscito confrontando le due quantizzazioni con identico MTP, cache, offload e contesto.",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "sources": [
-        {
-          "title": "Strata PR #9220: dati e configurazione del test",
-          "url": "https://github.com/Niko1221/Strata/pull/9220",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T13:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-kvarn-precision-tail-9221",
-      "title": "Strata sperimenta KVarN per comprimere la cache di Qwen4",
-      "summary": "La bozza #9221 aggiunge cache KV simmetrica a 2–8 bit e una finestra opzionale di token recenti in FP16. A 64k, KVarN8 con 1.024 token FP16 ottiene divergenza media 0,007803 contro 0,008202 per INT8 con la stessa finestra. KVarN4 non batte Q4_0 su tutte le misure di qualità.",
-      "why": "Filoni A/B: ottimizzare la memoria del contesto senza cambiare i pesi. I guadagni sui logit non dimostrano maggiore correttezza scientifica o agentica.",
-      "limits": "Bozza 1cfe4bc72; Qwen4 UD-IQ4_XS, Windows 11 e CUDA 13.3, due RTX 3090. WikiText-2; due richieste fredde per configurazione di velocità. Cache su GPU, singola sequenza; niente prova WSL2/Blackwell. KVarN8 più lento di INT8 nel test throughput.",
-      "test": "Dopo compatibilità e fit verificati, confrontare con INT8 e Q4_0 su memoria, latenza e correttezza dei tool a 32–64k, isolando l’effetto della finestra FP16.",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "sources": [
-        {
-          "title": "Strata PR #9221: dati e configurazione del test",
-          "url": "https://github.com/Niko1221/Strata/pull/9221",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T13:35:00Z"
     }
   ]
 }
