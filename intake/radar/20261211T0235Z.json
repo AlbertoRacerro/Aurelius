@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T02:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-per-request-peft-9310",
+      "title": "Strata prova a cambiare gli adapter LoRA di Qwen4 senza ricaricare il modello",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9310 carica separatamente gli adapter PEFT in VRAM e li seleziona per richiesta, anche combinandoli, senza modificare il GGUF di base. Due adapter occupano circa 13 e 37 MiB; con gli adapter disattivati, 32 token su 32 coincidono con la base nel test riportato.",
+      "why": "Filoni A/B: permette di confrontare base e specializzazioni sullo stesso runtime, senza conservare una copia intera dei pesi per ogni variante.",
+      "limits": "PR aperta 2c94f3dd, CUDA su RTX 3090 24 GB, Qwen4 GSQ-RCO IQ3_XXS, due adapter. La parità è un controllo breve; non dimostra guadagni di qualità, vantaggi dalla combinazione o compatibilità con WSL2 e 12 GB.",
+      "test": "Confrontare base e un solo adapter a parità di contesto, poi verificare isolamento della cache e memoria prima di provare combinazioni.",
+      "sources": [
+        {
+          "title": "Strata PR #9310: adapter PEFT per richiesta e controlli CUDA",
+          "url": "https://github.com/Niko1221/Strata/pull/9310",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-rtx3080-udq4kxl-9315",
+      "title": "Qwen4 UD-Q4_K_XL su RTX 3080 da 10 GB: circa 116 tok/s a 16k nella prova Strata",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La prova riporta 115,5 tok/s di decode e 3,48 s al primo token con prompt a 16k, mediane su tre richieste. A livello di protocollo tutte le 21 richieste terminano, ma solo 10 controlli su 12 passano: due risposte non sono JSON valido nel formato richiesto.",
+      "why": "Filoni A/B: mostra perché separare il successo della generazione dal rispetto dei contratti richiesti dall’applicazione.",
+      "limits": "PR aperta d49c9c10; GGUF 252c8a4e, pacchetto preparato, RTX 3080 10 GiB e 62,7 GiB RAM su Linux, Strata 0.2.28, KV INT8, MTP a tre draft, effort xhigh. Cache esperti calda; i test di velocità toccano il limite di 512 token. 64k configurati, non misurati come prompt.",
+      "test": "Replicare a cache fredda e calda e senza arresto a 512 token. Misurare il tempo fino a una risposta valida e il picco di RAM, non solo il decode.",
+      "sources": [
+        {
+          "title": "Strata PR #9315: prova RTX 3080",
+          "url": "https://github.com/Niko1221/Strata/pull/9315",
+          "kind": "primary"
+        },
+        {
+          "title": "Report e configurazione del test a 10 GiB di VRAM",
+          "url": "https://github.com/oelmer/Strata/blob/bench/rtx3080-standard-v1/docs/bench-results/2026-12-11-standard-rtx-3080-qwen4-35b-a3b/README.md",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
