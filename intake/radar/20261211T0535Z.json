@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-elastic-vision-ram-standby-9330",
+      "title": "Strata prova a tenere l’encoder visivo in RAM finché serve la GPU",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Tre PR coordinano encoder visivo in standby e cache elastica degli esperti: durante la codifica si libera VRAM, poi si ripristinano gli esperti dalla RAM. Con rilascio immediato, il tempo al primo token sulla prima immagine passa da 2,35 a 1,41 s; il decode successivo da 304 a 293 tok/s.",
+      "why": "Filone A: testo e immagini usano la stessa GPU a turni, senza tenere l’intero encoder in VRAM durante il testo. Utile se la RAM ha margine per i trasferimenti.",
+      "limits": "Tre PR aperte, integrazione d42f31f6. RTX 4070 12 GB, Win11, IQ3_XXS, contesto configurato 128k; una prova su due immagini e generazione di codice. Nessuna replica WSL2 né misura del picco totale di RAM. Il rilascio immediato non è il default.",
+      "test": "Replicare con immagini e testo alternati. Misurare picchi di RAM/VRAM, latenza e throughput dopo ogni immagine, con lo stesso checkpoint.",
+      "sources": [
+        {
+          "title": "Strata #9328: backup temporaneo degli esperti in RAM",
+          "url": "https://github.com/Niko1221/Strata/pull/9328",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9329: standby dell’encoder",
+          "url": "https://github.com/Niko1221/Strata/pull/9329",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9330: integrazione e prova end-to-end",
+          "url": "https://github.com/Niko1221/Strata/pull/9330",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen36-layer-major-expert-prefill-9324",
+      "title": "Strata prova a trasferire meno volte gli stessi esperti nei prompt lunghi di Qwen3.6",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9324 riusa gli esperti di un layer su più blocchi del prompt prima di passare al layer successivo. Nella prova a 96k token, il prefill sale da 801 a 1.024 tok/s e il tempo al primo token scende da 108,9 a 85,4 s.",
+      "why": "Filoni A/B: meno copie RAM–GPU possono ridurre l’attesa su contesti lunghi quando i pesi non stanno tutti in VRAM.",
+      "limits": "PR aperta 509f8c72, misure su f4324e03: RTX 3060 Ti 8 GiB, Windows 11, CUDA 13.3, KAT IQ4_XS, KV q4_0. Da uno a quattro blocchi: 19→17 slot esperti e lieve differenza numerica al primo passo, stessa scelta del token. Non provato su Qwen4 o WSL2.",
+      "test": "Provare prompt lunghi con uguale budget e misurare primo token, VRAM e correttezza degli output, non solo il prefill.",
+      "sources": [
+        {
+          "title": "Strata #9324: riuso degli esperti nel prefill 64k–128k",
+          "url": "https://github.com/Niko1221/Strata/pull/9324",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
