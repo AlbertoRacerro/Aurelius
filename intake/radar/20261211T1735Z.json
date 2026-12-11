@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T17:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-uncertainty-telemetry-9396",
+      "title": "Strata: un segnale di incertezza per Qwen4, non un rilevatore di errori",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La bozza #9396 calcola entropia e margine tra token sulla GPU. Su RTX 5060 Ti 16 GiB, Qwen4-35B IQ3_XXS con DFlash2, l’autore misura overhead vicino a zero e 256/256 token identici in una verifica on/off. Su SimpleQA senza thinking, l’entropia separa risposte corrette ed errate con AUROC 0,86 (IC 0,74–0,96) nelle 77 risposte non rifiutate su 300.",
+      "why": "Potrebbe offrire un segnale a basso costo per decidere quando chiedere verifica, ma misura l’incertezza della generazione, non la correttezza scientifica o dei parametri di un tool.",
+      "limits": "Una GPU, un checkpoint, campione selezionato e test degli autori. Nessuna evidenza che il segnale resti calibrato con thinking, contesti lunghi o chiamate agli strumenti.",
+      "test": "Valutare su compiti tenuti fuori dalla taratura: errori di tool, assunzioni e numeri. Misurare quanti errori un controllo aggiuntivo intercetta e quante risposte corrette ritarda.",
+      "sources": [
+        {
+          "title": "Strata #9396: telemetria di incertezza e SimpleQA",
+          "url": "https://github.com/Niko1221/Strata/pull/9396",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-inkling-vulkan-arc-b60-9398",
+      "title": "Strata: Inkling 2 Mini accelera sul backend Vulkan Intel",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9398 cambia come Vulkan legge i pesi MoE allineati, senza ricomprimerli. Su Arc Pro B60 con driver ANV, Inkling-2-Mini SQ-15 a contesto 4096 passa da 6,73 a 7,80 tok/s (+15,9%) in quattro confronti appaiati. L’impronta delle uscite coincide nelle prove.",
+      "why": "È un guadagno del runtime, non una quantizzazione migliore o un cambiamento delle capacità del modello.",
+      "limits": "Misura dell’autore su una sola scheda e una sola quantizzazione; due prove disturbate sono state escluse. Mancano misure su Vulkan AMD e NVIDIA e su contesti più lunghi.",
+      "test": "Su Intel ripetere con contesti e quantizzazioni diverse, controllando la corrispondenza delle uscite e la latenza oltre al throughput.",
+      "sources": [
+        {
+          "title": "Strata #9398: benchmark Vulkan su Arc Pro B60",
+          "url": "https://github.com/Niko1221/Strata/pull/9398",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
