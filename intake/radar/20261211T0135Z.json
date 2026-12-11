@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-v101-mcp-and-on-demand-runtime",
+      "title": "Hermes Agent 1.0.1 allinea la gestione MCP tra Desktop, TUI e CLI",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La patch stabile unifica lo stato, la disattivazione e la rimozione dei server MCP. Le note indicano anche letture più rapide delle sessioni nel gateway TUI e motori llama.cpp installati quando servono anziché inclusi nei pacchetti Desktop.",
+      "why": "Filoni A/B: meno differenze fra interfacce quando cambia un tool o si riprende una sessione. Non implica miglioramenti nella selezione del tool da parte del modello.",
+      "limits": "Release pubblicata su GitHub l’11 dicembre UTC. Le note non quantificano i guadagni; per chi ha installato Desktop con .exe o .dmg indicano di aspettare il prossimo pacchetto.",
+      "test": "Controllare che la stessa configurazione MCP abbia lo stesso stato e comportamento dalle tre interfacce, prima e dopo aver disattivato un server.",
+      "sources": [
+        {
+          "title": "Hermes Agent 1.0.1: note di rilascio",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-metal-resident-remove-weight-copies-9299",
+      "title": "Strata libera copie dei pesi di Qwen4 inutilizzate su Metal",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9299 rilascia copie dei pesi che il percorso residente Metal non usa. Su M1 Pro 32 GB a 64k, il processo passa da 18,6 a 3,7 GB di memoria misurata e la memoria libera sale da 3,0 a 10,6 GiB. La risposta di prova non cambia.",
+      "why": "Filoni A/B: caso distinto dal supporto Metal per IQ3_XXS. Libera duplicati senza cambiare GGUF; non va sottratto il valore misurato alla dimensione totale dei pesi.",
+      "limits": "PR aperta 7a5e8e44, GSQ-RCO IQ3_XXS e build con i kernel della PR #9297. Un Mac e un confronto prima/dopo. Su 32 GB quel modello normalmente va in streaming; prova con modalità residente forzata.",
+      "test": "Verificare pressione memoria, swap e latenza dopo avvio in modalità residente. Controllare turni lunghi, immagini e batch prima di usare la patch come default.",
+      "sources": [
+        {
+          "title": "Strata PR #9299: memoria e limiti su M1 Pro",
+          "url": "https://github.com/Niko1221/Strata/pull/9299",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
