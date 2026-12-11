@@ -1,13 +1,69 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T18:35:00Z",
-  "last_success_at": "2026-12-11T18:35:00Z",
+  "last_attempt_at": "2026-12-11T20:35:00Z",
+  "last_success_at": "2026-12-11T20:35:00Z",
   "new_ids": [
-    "inclusionai-ling32-flash-fp8-20261207",
-    "strata-qwen4-vram-arena-cold-cache-9395"
+    "strata-qwen4-trunk40-5060ti-community-bench-9410"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-trunk40-5060ti-community-bench-9410",
+      "title": "Qwen4 35B su RTX 5060 Ti 16 GB: misure di chat e sessione agente",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9410 pubblica risultati Strata 0.1.77 per un derivato trunk-40 UD-IQ3_XXS, con PLE Q8_0 fissata in RAM e MTP. Mediane: 134,3 tok/s in chat (n=9), 137,7 in sessioni agente (n=15) e 5,35 s al primo token con prompt fresco da 16k (n=3). Dei 13,2 GiB di esperti, 9,61 risiedevano in VRAM.",
+      "why": "Mostra cosa può fare l'offload degli esperti su una singola GPU consumer, distinguendo il tempo al primo token dalla velocità di generazione.",
+      "limits": "Una sola macchina e una build derivata, non il GGUF originale. Nessun A/B sulla PLE né test a 32k o di qualità agentica. Il run standard è dichiarato non conforme; non usarlo come confronto.",
+      "test": "Replicare a 16k e 32k con prompt freschi, log di cache, memoria e misure di correttezza, tenendo fisso il drafter.",
+      "sources": [
+        {
+          "title": "Strata PR #9410: risultati comunitari e configurazione",
+          "url": "https://github.com/Niko1221/Strata/pull/9410",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T20:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-mtp-q4-drafter-9404",
+      "title": "Strata: Qwen4 35B, il drafter MTP quantizzato guadagna il 5,5% in un test",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9404 espone opzioni per quantizzare il drafter MTP, non il modello principale. Con Unbound IQ4_XS, CUDA e due GPU (RTX 3060 e 3080 Ti), quantizzare la sola testa porta il decode da 183 a 193 tok/s (512 token, mediana di tre). Dopo prefill da 32k: 175,7→184,9 tok/s. Quantizzare solo le proiezioni invece rallenta.",
+      "why": "Riduce i dati letti dal drafter senza imporre una quantizzazione più aggressiva al modello che verifica i token.",
+      "limits": "PR aperta, misure dell’autore su due GPU. Nessuna prova del guadagno su una singola GPU da 12 GB o della qualità end-to-end.",
+      "test": "A parità di modello e prompt, confrontare MTP standard e testa Q4 a 32k: output, accettazione, VRAM e tempo totale.",
+      "sources": [
+        {
+          "title": "Strata PR #9404: configurazione MTP e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9404",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T19:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-docker-first-start-mtp-9407",
+      "title": "Strata: un fix riattiva MTP al primo avvio Docker di Qwen4 35B",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Al primo avvio Docker, DRAFTING=mtp poteva lasciare il drafter spento anche con i pesi già su disco. La PR #9407 corregge il launcher. Su RTX 4090, Qwen4-35B-A3B UD-Q4_K_XL passa da 198 a 346 tok/s a 16k e accetta 1.606/1.965 token proposti.",
+      "why": "Spiega quando una configurazione apparentemente identica può dare prestazioni molto diverse: MTP era spento, non più lento.",
+      "limits": "PR aperta; non è un guadagno rispetto a MTP già funzionante. Nessuna misura su HIP, SYCL, Metal o app desktop.",
+      "test": "Su un volume Docker pulito con i pesi già presenti, verificare che il primo avvio mostri Drafting: MTP e registri accettazioni.",
+      "sources": [
+        {
+          "title": "Strata PR #9407: test Docker e misure RTX 4090",
+          "url": "https://github.com/Niko1221/Strata/pull/9407",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T19:35:00Z"
+    },
     {
       "id": "inclusionai-ling32-flash-fp8-20261207",
       "title": "Ling 3.2 Flash: pesi MIT e risultati su codice e flussi scientifici",
@@ -441,63 +497,6 @@
         }
       ],
       "observed_at": "2026-12-11T09:35:00Z"
-    },
-    {
-      "id": "strata-gsq-rco-engine-selection-9343",
-      "title": "Strata prova a evitare download di Qwen4 GSQ-RCO incompatibili col motore selezionato",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Il catalogo controllava la versione più recente installata anche quando l’avvio usava un motore precedente per compatibilità GPU o rollback. La PR #9343 verifica il motore scelto per l’avvio prima di offrire il download GSQ-RCO.",
-      "why": "Filoni A/B: evita di scaricare pesi che il motore effettivo non sa eseguire. La compatibilità del motore non garantisce che il modello entri in memoria.",
-      "limits": "PR aperta fcdb4212; quattro configurazioni per sistema su Windows e Linux, GTX 1660 Ti, RTX 3060 e RTX 5060 Ti. Verifica di catalogo con manifest e binari segnaposto; non sono stati scaricati né eseguiti i pesi.",
-      "test": "Controllare la scelta del motore con GPU miste o rollback prima del download; poi verificare un avvio reale con la quantizzazione selezionata.",
-      "sources": [
-        {
-          "title": "Strata #9343: verifica del motore realmente scelto",
-          "url": "https://github.com/Niko1221/Strata/pull/9343",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T08:35:00Z"
-    },
-    {
-      "id": "strata-pipeline-expert-loan-timeout-9342",
-      "title": "Strata prova a correggere i timeout durante il prefill e il decode concorrenti",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In una configurazione multi-GPU il prefill poteva prendere in prestito spazio per gli esperti, ma la verifica speculativa continuava ad attendere un segnale che il percorso avviato non inviava. Il report della correzione passa da 17 a zero lavori falliti su 50 con lo stesso carico.",
-      "why": "Filoni A/B: riguarda la stabilità del servizio con richieste sovrapposte, non la qualità del modello o la velocità di una singola chat.",
-      "limits": "PR aperta bf78dcc8; prova su Strata 0.2.27 con patch, CUDA 12.9.1, RTX 2080 Ti, due RTX 3060 e Tesla V100, Qwen4 Q6_K con alcuni esperti Q8_0. Non riprodotto col GGUF stock né confermato su AMD; sul ramo attuale solo compilazione.",
-      "test": "Provare richieste simultanee con e senza prestito di memoria; confrontare completamenti, timeout e riavvii con lo stesso carico.",
-      "sources": [
-        {
-          "title": "Strata #9342: timeout e prove di concorrenza su quattro GPU",
-          "url": "https://github.com/Niko1221/Strata/pull/9342",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T08:35:00Z"
-    },
-    {
-      "id": "strata-echoroute-moe-residency-9339",
-      "title": "EchoRoute prova a ridurre le letture degli esperti MoE senza eliminarli",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "EchoRoute lascia invariati i due esperti più votati e modifica la scelta di quelli di coda, senza ridurne il numero. In una build precedente su NVIDIA L4, il tasso di letture fuori cache scende dal 6,16% all’1,39%. Su GSM8K il risultato passa da 97/100 a 96/100, contro 66/100 con il vecchio bias non protetto.",
-      "why": "Filoni A/B: esplora la scelta tra esperti già in VRAM quando non c’è spazio per tutti. Cambia però il routing, a differenza di una cache che non altera le scelte del modello.",
-      "limits": "Bozza 3bf758c1; misure preliminari su L4, Qwen4 UD-Q4_K_M, 58,3% degli esperti coperto in VRAM. Nessun risultato GPU sulla revisione proposta, né latenza end-to-end o prova di chiamate a strumenti.",
-      "test": "Replicare a cache uguale, misurando letture, latenza e qualità su compiti lunghi con strumenti. Non dedurre la velocità dal solo tasso di cache miss.",
-      "sources": [
-        {
-          "title": "Strata #9339: EchoRoute, prove preliminari e limiti",
-          "url": "https://github.com/Niko1221/Strata/pull/9339",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T07:35:00Z"
     }
   ]
 }
