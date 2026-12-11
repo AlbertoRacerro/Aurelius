@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T06:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-native-fp8-kv-rtx4070-9331",
+      "title": "Strata prova le conversioni FP8 native per la cache su RTX 4070",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9331 sostituisce le conversioni software della cache KV FP8 con istruzioni hardware sulle GPU CUDA compatibili. A circa 27k token, il prefill passa da 2.715 a 2.950 tok/s e il decode da 154 a 166 tok/s. I quattro controlli di recupero delle informazioni passano nella prova riportata.",
+      "why": "Filoni A/B: accelera una cache già quantizzata senza cambiare il checkpoint o la precisione della cache.",
+      "limits": "PR aperta b041676f; RTX 4070, Windows 11, CUDA 13.1, IQ3_XXS, DFlash2, KV FP8. Parità delle conversioni riportata; quattro controlli sintetici non misurano la qualità delle risposte. Nessuna prova sulla generazione in WSL2 o su GPU più recenti.",
+      "test": "Replicare a contesto e cache uguali; misurare primo token, tempo totale e affidabilità dei risultati su richieste lunghe.",
+      "sources": [
+        {
+          "title": "Strata #9331: conversioni FP8 e risultati a 18k e 27k",
+          "url": "https://github.com/Niko1221/Strata/pull/9331",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-ada-qwen4-iq-verify-9332",
+      "title": "Strata prova kernel Ada più rapidi per Qwen4 quantizzato",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9332 cambia i kernel CUDA che verificano i token proposti e leggono gli esperti quantizzati. Su RTX 4070, la media dichiarata su quattro compiti passa da 192 a 200 tok/s con IQ3_XXS, da 215 a 222 con IQ2_S e da 183 a 190 con IQ3_S.",
+      "why": "Filoni A/B: il guadagno riportato, circa 3–4,5%, viene dal runtime; non richiede un nuovo fine-tune e non prova un aumento di qualità.",
+      "limits": "PR aperta dee5c5e2; RTX 4070 12 GB, Win11, CUDA 13.1, Qwen4-35B-A3B. Parità nei test dei kernel e quattro compiti di velocità, senza replica indipendente. Non generalizzare a Blackwell o WSL2.",
+      "test": "Su Ada, confrontare stessa quantizzazione e stesso drafter; misurare anche le risposte corrette e la variabilità tra esecuzioni.",
+      "sources": [
+        {
+          "title": "Strata #9332: prove di parità e decode su tre quantizzazioni",
+          "url": "https://github.com/Niko1221/Strata/pull/9332",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
