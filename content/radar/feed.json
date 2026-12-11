@@ -1,12 +1,94 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T00:35:00Z",
-  "last_success_at": "2026-12-11T00:35:00Z",
+  "last_attempt_at": "2026-12-11T02:35:00Z",
+  "last_success_at": "2026-12-11T02:35:00Z",
   "new_ids": [
-    "strata-qwen4-iq3xxs-metal-m1pro-9297-9300"
+    "strata-qwen4-per-request-peft-9310",
+    "strata-qwen4-rtx3080-udq4kxl-9315"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-per-request-peft-9310",
+      "title": "Strata prova a cambiare gli adapter LoRA di Qwen4 senza ricaricare il modello",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9310 carica separatamente gli adapter PEFT in VRAM e li seleziona per richiesta, anche combinandoli, senza modificare il GGUF di base. Due adapter occupano circa 13 e 37 MiB; con gli adapter disattivati, 32 token su 32 coincidono con la base nel test riportato.",
+      "why": "Filoni A/B: permette di confrontare base e specializzazioni sullo stesso runtime, senza conservare una copia intera dei pesi per ogni variante.",
+      "limits": "PR aperta 2c94f3dd, CUDA su RTX 3090 24 GB, Qwen4 GSQ-RCO IQ3_XXS, due adapter. La parità è un controllo breve; non dimostra guadagni di qualità, vantaggi dalla combinazione o compatibilità con WSL2 e 12 GB.",
+      "test": "Confrontare base e un solo adapter a parità di contesto, poi verificare isolamento della cache e memoria prima di provare combinazioni.",
+      "sources": [
+        {
+          "title": "Strata PR #9310: adapter PEFT per richiesta e controlli CUDA",
+          "url": "https://github.com/Niko1221/Strata/pull/9310",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T02:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-rtx3080-udq4kxl-9315",
+      "title": "Qwen4 UD-Q4_K_XL su RTX 3080 da 10 GB: circa 116 tok/s a 16k nella prova Strata",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La prova riporta 115,5 tok/s di decode e 3,48 s al primo token con prompt a 16k, mediane su tre richieste. A livello di protocollo tutte le 21 richieste terminano, ma solo 10 controlli su 12 passano: due risposte non sono JSON valido nel formato richiesto.",
+      "why": "Filoni A/B: mostra perché separare il successo della generazione dal rispetto dei contratti richiesti dall’applicazione.",
+      "limits": "PR aperta d49c9c10; GGUF 252c8a4e, pacchetto preparato, RTX 3080 10 GiB e 62,7 GiB RAM su Linux, Strata 0.2.28, KV INT8, MTP a tre draft, effort xhigh. Cache esperti calda; i test di velocità toccano il limite di 512 token. 64k configurati, non misurati come prompt.",
+      "test": "Replicare a cache fredda e calda e senza arresto a 512 token. Misurare il tempo fino a una risposta valida e il picco di RAM, non solo il decode.",
+      "sources": [
+        {
+          "title": "Strata PR #9315: prova RTX 3080",
+          "url": "https://github.com/Niko1221/Strata/pull/9315",
+          "kind": "primary"
+        },
+        {
+          "title": "Report e configurazione del test a 10 GiB di VRAM",
+          "url": "https://github.com/oelmer/Strata/blob/bench/rtx3080-standard-v1/docs/bench-results/2026-12-11-standard-rtx-3080-qwen4-35b-a3b/README.md",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T02:35:00Z"
+    },
+    {
+      "id": "hermes-v101-mcp-and-on-demand-runtime",
+      "title": "Hermes Agent 1.0.1 allinea la gestione MCP tra Desktop, TUI e CLI",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La patch stabile unifica lo stato, la disattivazione e la rimozione dei server MCP. Le note indicano anche letture più rapide delle sessioni nel gateway TUI e motori llama.cpp installati quando servono anziché inclusi nei pacchetti Desktop.",
+      "why": "Filoni A/B: meno differenze fra interfacce quando cambia un tool o si riprende una sessione. Non implica miglioramenti nella selezione del tool da parte del modello.",
+      "limits": "Release pubblicata su GitHub l’11 dicembre UTC. Le note non quantificano i guadagni; per chi ha installato Desktop con .exe o .dmg indicano di aspettare il prossimo pacchetto.",
+      "test": "Controllare che la stessa configurazione MCP abbia lo stesso stato e comportamento dalle tre interfacce, prima e dopo aver disattivato un server.",
+      "sources": [
+        {
+          "title": "Hermes Agent 1.0.1: note di rilascio",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T01:35:00Z"
+    },
+    {
+      "id": "strata-metal-resident-remove-weight-copies-9299",
+      "title": "Strata libera copie dei pesi di Qwen4 inutilizzate su Metal",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9299 rilascia copie dei pesi che il percorso residente Metal non usa. Su M1 Pro 32 GB a 64k, il processo passa da 18,6 a 3,7 GB di memoria misurata e la memoria libera sale da 3,0 a 10,6 GiB. La risposta di prova non cambia.",
+      "why": "Filoni A/B: caso distinto dal supporto Metal per IQ3_XXS. Libera duplicati senza cambiare GGUF; non va sottratto il valore misurato alla dimensione totale dei pesi.",
+      "limits": "PR aperta 7a5e8e44, GSQ-RCO IQ3_XXS e build con i kernel della PR #9297. Un Mac e un confronto prima/dopo. Su 32 GB quel modello normalmente va in streaming; prova con modalità residente forzata.",
+      "test": "Verificare pressione memoria, swap e latenza dopo avvio in modalità residente. Controllare turni lunghi, immagini e batch prima di usare la patch come default.",
+      "sources": [
+        {
+          "title": "Strata PR #9299: memoria e limiti su M1 Pro",
+          "url": "https://github.com/Niko1221/Strata/pull/9299",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T01:35:00Z"
+    },
     {
       "id": "strata-qwen4-iq3xxs-metal-m1pro-9297-9300",
       "title": "Strata prova Qwen4 IQ3_XXS su Mac M1 Pro da 32 GB",
@@ -406,87 +488,6 @@
         }
       ],
       "observed_at": "2026-12-10T13:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-cuda-attention-precision-9160",
-      "title": "Strata: attenzione CUDA più precisa per Qwen4 quantizzato",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9160 riusa corsie inattive dei Tensor Core. Su RTX 5090 il kernel INT8 predefinito è 15,8–20,1% più veloce, ma il prefill complessivo a 32k migliora meno dello 0,5%. Il percorso opzionale a maggiore precisione, abbinato al prefill MXFP8, riduce di circa il 6% i tempi su due quantizzazioni.",
-      "why": "Filoni A/B: un confronto utile tra velocità e affidabilità delle chiamate ai tool. In una prova GSQ-RCO-IQ3_XXS, il percorso opzionale ha corretto una chiamata fallita: da 1/2 a 2/2.",
-      "limits": "PR aperta; dati dell’autore su RTX 5090, CUDA 13, q4_lite. Prefill: mediana di tre corse; sei prompt brevi o medi per la parità del percorso predefinito. Il recupero del tool è un singolo caso. Nessuna replica su WSL2 o GPU da 12 GB.",
-      "test": "A parità di build, quantizzazione, contesto e offload, confrontare tempo al primo token e correttezza semantica dei tool su una suite, non solo il kernel.",
-      "sources": [
-        {
-          "title": "Strata PR #9160: patch e misure su RTX 5090",
-          "url": "https://github.com/Niko1221/Strata/pull/9160",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T12:35:00Z"
-    },
-    {
-      "id": "llamacpp-b13141-inkling-offload-split-33256",
-      "title": "llama.cpp riduce il buffer GPU di Inkling 2 Mini con esperti in RAM",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "llama.cpp b13141 scarta prima le copie GPU dei pesi degli esperti fra i passaggi ricorrenti. Su NVIDIA L4 con Inkling 2 Mini IQ4_NL ed esperti in RAM, il buffer CUDA di calcolo scende da 6.737 a 788 MiB con microbatch 512 (da 7.245 a 3.151 MiB con 2.048). La perplexity resta 7,6937 nel test.",
-      "why": "Filone A: riduce la VRAM temporanea, non i pesi del GGUF. Può rendere praticabile l’offload su schede piccole, ma non implica che l’intero modello occupi 788 MiB.",
-      "limits": "Benchmark dell’autore, tre run alternati per braccio; con esperti su CPU il prefill è circa 5% più lento e il decode quasi uguale. Nessuna prova del Q2 su RTX 5070 Ti/WSL2 o in parallelo su più GPU. La misura VRAM riguarda il buffer, non il totale.",
-      "test": "Confrontare b13141 e il suo parent sullo stesso GGUF Q2 pubblico, misurando VRAM totale, prefill, decode e correttezza delle chiamate agli strumenti a parità di contesto.",
-      "sources": [
-        {
-          "title": "llama.cpp b13141: rilascio del nuovo percorso di copia",
-          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13141",
-          "kind": "primary"
-        },
-        {
-          "title": "PR llama.cpp #33256: misure con offload su NVIDIA L4",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33256",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T11:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-mixed-gpu-backend-update-9198",
-      "title": "Strata prova a separare gli aggiornamenti di Qwen4 su PC con GPU miste",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9198 confronta le versioni del motore Qwen4 per backend. Su un PC Windows con RTX 4070 Ti e RX 7900 XTX, un motore CUDA 0.1.77 faceva apparire già aggiornato il motore HIP 0.1.76, anche se mancava. La modifica permette di mantenere entrambi i pacchetti.",
-      "why": "Filoni A/B: su macchine miste evita che l’avvio su AMD dipenda dal motore installato per NVIDIA. È manutenzione del runtime, non un’accelerazione dell’inferenza.",
-      "limits": "PR aperta a2a70e2. Test automatizzati su Windows e WSL2 Alpine; l’installazione automatica è verificata con un feed di test. Non è stato eseguito un avvio AMD completo dopo acquisizione automatica su hardware reale.",
-      "test": "Su una macchina mista verificare installazione e avvio per ciascun backend, poi controllare che l’aggiornamento di uno non rimuova il pacchetto dell’altro.",
-      "sources": [
-        {
-          "title": "PR Strata #9198: selezione del motore per backend e limiti",
-          "url": "https://github.com/Niko1221/Strata/pull/9198",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T10:35:00Z"
-    },
-    {
-      "id": "strata-dflash2-rx9060xt-gemm-9194",
-      "title": "Strata prova un kernel DFlash2 più adatto alla Radeon RX 9060 XT",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9194 sceglie kernel di moltiplicazione diversi per la RX 9060 XT 16 GB. Nel microbenchmark di Qwen4, i calcoli del modulo DFlash2 passano da 0,71 a 0,61 ms per giro; nelle richieste complete la velocità di generazione sale dello 0,8–1,9%, mentre il prefill non cambia.",
-      "why": "Filoni A/B: mostra perché accelerare un kernel del drafter non si traduce nello stesso guadagno per il modello. Con esperti letti dalla RAM, il trasferimento può dominare il tempo.",
-      "limits": "PR aperta, misure dell’autore su HIP/gfx1200, Qwen4 UD-IQ3_XXS, drafter Q4_0, quattro prompt fino a 24k e due prove per condizione con collocazione degli esperti fissata. Test con Flash-Next vicini alla variabilità. CUDA invariato.",
-      "test": "Replicare sulla stessa GPU con la collocazione degli esperti fissata; confrontare latenza totale, throughput ed equivalenza delle risposte prima di generalizzare ad altre schede.",
-      "sources": [
-        {
-          "title": "PR Strata #9194: microbenchmark e misura sul modello completo",
-          "url": "https://github.com/Niko1221/Strata/pull/9194",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T09:35:00Z"
     }
   ]
 }
