@@ -1,13 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T12:35:00Z",
-  "last_success_at": "2026-12-11T12:35:00Z",
+  "last_attempt_at": "2026-12-11T13:35:00Z",
+  "last_success_at": "2026-12-11T13:35:00Z",
   "new_ids": [
-    "strata-qwen4-ocr-image-budget-9359-9362",
-    "strata-qwen4-resident-edits-tokenization-9363"
+    "strata-qwen4-tensor-split-bf16-ple-9368"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-tensor-split-bf16-ple-9368",
+      "title": "Strata prova Qwen4 su quattro GPU con tabella n-gram BF16 e MTP integrato",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9368 divide i tensori di Qwen4 tra più schede e legge dalla RAM la tabella n-gram in BF16, senza ridurne la precisione. In una prova su quattro RTX 3080, con circa 18k token in ingresso, gli autori riportano 3,14 s di prefill e 340 tok/s su 102 token generati con MTP.",
+      "why": "Filoni A/B: consente di esplorare più capacità di memoria senza dover comprimere la tabella n-gram. Non dimostra maggiore qualità né un guadagno su un singolo portatile.",
+      "limits": "PR aperta 66ce2469, seguito di #7844. Prova prima del rebase su 4× RTX 3080 da 20 GB, Linux, CUDA 13.5, 251 GiB RAM, Unsloth Q8_0 con PLE BF16. Nessun confronto a pari hardware o prova su due/otto GPU, WSL2 o 12 GB.",
+      "test": "A parità di pesi e budget confrontare suddivisione dei tensori e dei layer; misurare primo token, tempo totale e RAM sullo stesso carico.",
+      "sources": [
+        {
+          "title": "Strata #9368: split Qwen4 e configurazione del test",
+          "url": "https://github.com/Niko1221/Strata/pull/9368",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T13:35:00Z"
+    },
     {
       "id": "strata-qwen4-ocr-image-budget-9359-9362",
       "title": "Qwen4 OCR: alzare il budget immagine cambia la lettura delle cifre",
@@ -489,25 +507,6 @@
         }
       ],
       "observed_at": "2026-12-11T02:35:00Z"
-    },
-    {
-      "id": "hermes-v101-mcp-and-on-demand-runtime",
-      "title": "Hermes Agent 1.0.1 allinea la gestione MCP tra Desktop, TUI e CLI",
-      "event_date": "2026-12-11",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La patch stabile unifica lo stato, la disattivazione e la rimozione dei server MCP. Le note indicano anche letture più rapide delle sessioni nel gateway TUI e motori llama.cpp installati quando servono anziché inclusi nei pacchetti Desktop.",
-      "why": "Filoni A/B: meno differenze fra interfacce quando cambia un tool o si riprende una sessione. Non implica miglioramenti nella selezione del tool da parte del modello.",
-      "limits": "Release pubblicata su GitHub l’11 dicembre UTC. Le note non quantificano i guadagni; per chi ha installato Desktop con .exe o .dmg indicano di aspettare il prossimo pacchetto.",
-      "test": "Controllare che la stessa configurazione MCP abbia lo stesso stato e comportamento dalle tre interfacce, prima e dopo aver disattivato un server.",
-      "sources": [
-        {
-          "title": "Hermes Agent 1.0.1: note di rilascio",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T01:35:00Z"
     }
   ]
 }
