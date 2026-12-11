@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T19:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-mtp-q4-drafter-9404",
+      "title": "Strata: Qwen4 35B, il drafter MTP quantizzato guadagna il 5,5% in un test",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9404 espone opzioni per quantizzare il drafter MTP, non il modello principale. Con Unbound IQ4_XS, CUDA e due GPU (RTX 3060 e 3080 Ti), quantizzare la sola testa porta il decode da 183 a 193 tok/s (512 token, mediana di tre). Dopo prefill da 32k: 175,7→184,9 tok/s. Quantizzare solo le proiezioni invece rallenta.",
+      "why": "Riduce i dati letti dal drafter senza imporre una quantizzazione più aggressiva al modello che verifica i token.",
+      "limits": "PR aperta, misure dell’autore su due GPU. Nessuna prova del guadagno su una singola GPU da 12 GB o della qualità end-to-end.",
+      "test": "A parità di modello e prompt, confrontare MTP standard e testa Q4 a 32k: output, accettazione, VRAM e tempo totale.",
+      "sources": [
+        {
+          "title": "Strata PR #9404: configurazione MTP e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9404",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-docker-first-start-mtp-9407",
+      "title": "Strata: un fix riattiva MTP al primo avvio Docker di Qwen4 35B",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Al primo avvio Docker, DRAFTING=mtp poteva lasciare il drafter spento anche con i pesi già su disco. La PR #9407 corregge il launcher. Su RTX 4090, Qwen4-35B-A3B UD-Q4_K_XL passa da 198 a 346 tok/s a 16k e accetta 1.606/1.965 token proposti.",
+      "why": "Spiega quando una configurazione apparentemente identica può dare prestazioni molto diverse: MTP era spento, non più lento.",
+      "limits": "PR aperta; non è un guadagno rispetto a MTP già funzionante. Nessuna misura su HIP, SYCL, Metal o app desktop.",
+      "test": "Su un volume Docker pulito con i pesi già presenti, verificare che il primo avvio mostri Drafting: MTP e registri accettazioni.",
+      "sources": [
+        {
+          "title": "Strata PR #9407: test Docker e misure RTX 4090",
+          "url": "https://github.com/Niko1221/Strata/pull/9407",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
