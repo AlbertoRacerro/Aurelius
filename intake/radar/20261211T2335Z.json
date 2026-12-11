@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "tool-prune-paper-2612-12523",
+      "title": "Tool-Prune: selezione offline degli strumenti prima di passare il catalogo al modello",
+      "event_date": "2026-12-08",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Il preprint confronta un selettore locale basato sugli schemi con BM25. Su 200 richieste a singolo target e 443 tool BFCL v3, riporta un richiamo top-5 del 96,5–97,5%. In una suite separata (60 tool, 79 richieste), Gemma 3 1B passa dal 15,2% al 96,2% dopo il filtro. Codice JS e Python pubblicato.",
+      "why": "Un filtro locale può ridurre il contesto e aiutare un modello compatto a scegliere, senza modificarne i pesi.",
+      "limits": "Risultati dell'autore. Il richiamo a singolo target non dimostra successo su catene multi-tool o argomenti corretti. Nessun test su Qwen4 o Inkling nel confronto riportato.",
+      "test": "Confrontare catalogo intero, BM25 e shortlist locale su catene multi-tool; misurare scelta, parametri corretti e capacità di non scegliere alcun tool.",
+      "sources": [
+        {
+          "title": "Preprint Tool-Prune v0.4.0",
+          "url": "https://arxiv.org/abs/2612.12523",
+          "kind": "primary"
+        },
+        {
+          "title": "Codice e benchmark Tool-Prune",
+          "url": "https://github.com/hemanth/tool-prune",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-ple-q4kxl-ab-9410",
+      "title": "Qwen4 35B: nuovo confronto PLE Q4 contro Q8 misura 9,6 GiB di RAM di differenza",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9410 aggiunge un A/B sulla stessa RTX 5060 Ti 16 GB e lo stesso tronco UD-IQ3_XXS. La tabella PLE del setup (Q4_K_XL) usa 10,7 GiB anziché 20,3 GiB in RAM e richiede 34 anziché 68,3 s per il caricamento a freddo da SSD SATA. Il decode mediano in chat è 138,0 contro 134,3 tok/s, entro la variabilità. La revisione chiarisce che il profilo esperti è quello fornito dal setup.",
+      "why": "Il vantaggio misurato del Q4 è soprattutto memoria, non velocità. È un motivo per provarlo quando la PLE Q8 lascia poco spazio a pesi e contesto.",
+      "limits": "Una macchina, 64 GB RAM, PLE fissata in memoria. Il check 10/12 vs 11/12 riflette formattazione in questo campione, non dimostra superiorità qualitativa di Q8. PR aperta.",
+      "test": "Confrontare Q4 e Q8 sullo stesso tronco misurando correttezza, richiamo a 32k e RAM effettiva oltre al decode.",
+      "sources": [
+        {
+          "title": "Strata PR #9410: nuova sezione A/B e correzione della provenienza",
+          "url": "https://github.com/Niko1221/Strata/pull/9410",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-curator-evidence-revision-168375",
+      "title": "Hermes propone di separare le osservazioni dalle modifiche alle skill",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #168375 propone che la revisione automatica registri osservazioni senza modificare le skill; un passaggio separato propone revisioni complete e le controlla prima della scrittura. Il caso riportato aveva 155 patch in 133 usi della stessa skill.",
+      "why": "Riduce il rischio che una procedura stabile accumuli dettagli di una singola sessione e regole in conflitto.",
+      "limits": "PR aperta; un solo caso osservato e una prova isolata del flusso di approvazione e ripristino. Nessuna misura comparativa su task reali.",
+      "test": "Rivedere una skill con istruzioni ormai superate: controllare che le regole valide restino, che una revisione obsoleta non venga applicata e che il ripristino funzioni.",
+      "sources": [
+        {
+          "title": "Hermes PR #168375: proposta e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168375",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
