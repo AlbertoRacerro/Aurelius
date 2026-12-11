@@ -1,12 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T13:35:00Z",
-  "last_success_at": "2026-12-11T13:35:00Z",
+  "last_attempt_at": "2026-12-11T14:35:00Z",
+  "last_success_at": "2026-12-11T14:35:00Z",
   "new_ids": [
-    "strata-qwen4-tensor-split-bf16-ple-9368"
+    "strata-qwen4-peer-int8-short-prefill-9372",
+    "strata-qwen4-custom-gguf-mtp-9376",
+    "strata-qwen4-prefill-auto-4090-9370"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-peer-int8-short-prefill-9372",
+      "title": "Strata: correzione per risposte corrotte su due GPU AMD",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4-35B-A3B UD-IQ4_XS, alcuni prefill brevi lasciavano righe degli esperti non calcolate sulla seconda GPU. Sul ramo RDNA2 dell’autore, una richiesta con immagine falliva sempre prima della correzione; dopo, due serie hanno dato 8/8 e 6/6 risposte corrette. Il prefill a 20k è rimasto a circa 7 s.",
+      "why": "È una correzione di affidabilità: una richiesta poteva alterare lo stato e compromettere anche quelle successive. Non è un aumento della capacità del modello.",
+      "limits": "Prova dell’autore su RX 6700 XT + RX 6600 con Windows/HIP. Il pacchetto usato non attivava il percorso difettoso su main; non testati altre quantizzazioni su main, CUDA e SYCL.",
+      "test": "Prima di considerare stabile il percorso multi-GPU, ripetere su un pacchetto che attivi il calcolo int8 della seconda scheda e verificare sia i prompt brevi sia la richiesta successiva.",
+      "sources": [
+        {
+          "title": "Strata #9372: correzione e riproduzione RDNA2",
+          "url": "https://github.com/Niko1221/Strata/pull/9372",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T14:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-custom-gguf-mtp-9376",
+      "title": "Strata: il launcher conserva MTP nei GGUF Qwen4 personalizzati",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il launcher poteva scartare la configurazione MTP già preparata se modello e nome del GGUF non corrispondevano a un pacchetto elencato. La PR conserva la scelta esplicita di attivarlo. La regressione è riprodotta con un test che fallisce prima della correzione; la suite mirata passa 58 test.",
+      "why": "Un confronto tra quantizzazioni personalizzate può sembrare un confronto di velocità del modello quando in realtà una partenza ha perso MTP.",
+      "limits": "Verificata soltanto la generazione della configurazione su Linux con percorso sintetico; avvio reale, GPU e Windows non provati. Nessun dato su velocità o qualità.",
+      "test": "Dopo l’integrazione, controllare nei log che MTP sia attivo per il GGUF personalizzato e confrontare tempi a modello e contesto invariati.",
+      "sources": [
+        {
+          "title": "Strata #9376: test del launcher per MTP",
+          "url": "https://github.com/Niko1221/Strata/pull/9376",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T14:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-prefill-auto-4090-9370",
+      "title": "Qwen4 su RTX 4090: prefill più rapido, risposta non sempre identica",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 4090 24 GB, Linux, UD-IQ4_XS e KV FP16, una PR in bozza confronta chunk da 4096 e selezione automatica: a 64k il tempo al primo token va da 9,30 a 7,92 s, a 124k da 18,37 a 15,16 s. Recupero di codici sintetici: 45/45 in entrambi i casi; testo lungo non sempre identico.",
+      "why": "Mostra un modo per ridurre l’attesa su prompt molto lunghi, ma l’esito di recupero non dimostra che ragionamento e chiamate agli strumenti restino invariati.",
+      "limits": "Una sola GPU, test sintetico per la qualità e nessun confronto indipendente. La regola per i chunk più grandi non si applica ai dispositivi fino a 16,5 GiB.",
+      "test": "Su GPU compatibili ripetere a parità di modello e KV, includendo correttezza e tool use oltre al tempo al primo token.",
+      "sources": [
+        {
+          "title": "Strata #9370: misure e limiti del prefill automatico",
+          "url": "https://github.com/Niko1221/Strata/pull/9370",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T14:35:00Z"
+    },
     {
       "id": "strata-qwen4-tensor-split-bf16-ple-9368",
       "title": "Strata prova Qwen4 su quattro GPU con tabella n-gram BF16 e MTP integrato",
@@ -445,68 +504,6 @@
         }
       ],
       "observed_at": "2026-12-11T03:35:00Z"
-    },
-    {
-      "id": "strata-fitq-cuda-loader-qwen4-9311",
-      "title": "Strata prova FITQ nativo su CUDA: 34 minuti in meno su 50 compiti",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9311 aggiunge un lettore e kernel dedicati al formato FITQ. Nel confronto con la prima implementazione FITQ su RTX 3090, 50 compiti agentici passano da 2 h 22 min a 1 h 48 min. Il prefill riportato nella stessa prova sale da 4.665 a 8.915 tok/s.",
-      "why": "Filoni A/B: ottimizzazione del runtime e della gestione dei pesi quantizzati; non è un fine-tune e non dimostra un vantaggio rispetto a GGUF.",
-      "limits": "PR aperta 8d3c9c34, Qwen4 FITQ 1.0.1 a 3,50 bit/peso, KV INT8, RTX 3090 24 GB con sblocco indicato nel report. Baseline FITQ iniziale, non GGUF. Il riepilogo dei 50 compiti non riporta il tasso di riuscita; nessuna prova equivalente su 12 GB o WSL2.",
-      "test": "Confrontare con GGUF a pari budget e hardware, registrando riuscita per compito, VRAM e RAM di picco, letture da disco e tempo al risultato valido.",
-      "sources": [
-        {
-          "title": "Strata #9311: benchmark FITQ iniziale e backend CUDA nativo",
-          "url": "https://github.com/Niko1221/Strata/pull/9311",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T03:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-per-request-peft-9310",
-      "title": "Strata prova a cambiare gli adapter LoRA di Qwen4 senza ricaricare il modello",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9310 carica separatamente gli adapter PEFT in VRAM e li seleziona per richiesta, anche combinandoli, senza modificare il GGUF di base. Due adapter occupano circa 13 e 37 MiB; con gli adapter disattivati, 32 token su 32 coincidono con la base nel test riportato.",
-      "why": "Filoni A/B: permette di confrontare base e specializzazioni sullo stesso runtime, senza conservare una copia intera dei pesi per ogni variante.",
-      "limits": "PR aperta 2c94f3dd, CUDA su RTX 3090 24 GB, Qwen4 GSQ-RCO IQ3_XXS, due adapter. La parità è un controllo breve; non dimostra guadagni di qualità, vantaggi dalla combinazione o compatibilità con WSL2 e 12 GB.",
-      "test": "Confrontare base e un solo adapter a parità di contesto, poi verificare isolamento della cache e memoria prima di provare combinazioni.",
-      "sources": [
-        {
-          "title": "Strata PR #9310: adapter PEFT per richiesta e controlli CUDA",
-          "url": "https://github.com/Niko1221/Strata/pull/9310",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T02:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-rtx3080-udq4kxl-9315",
-      "title": "Qwen4 UD-Q4_K_XL su RTX 3080 da 10 GB: circa 116 tok/s a 16k nella prova Strata",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La prova riporta 115,5 tok/s di decode e 3,48 s al primo token con prompt a 16k, mediane su tre richieste. A livello di protocollo tutte le 21 richieste terminano, ma solo 10 controlli su 12 passano: due risposte non sono JSON valido nel formato richiesto.",
-      "why": "Filoni A/B: mostra perché separare il successo della generazione dal rispetto dei contratti richiesti dall’applicazione.",
-      "limits": "PR aperta d49c9c10; GGUF 252c8a4e, pacchetto preparato, RTX 3080 10 GiB e 62,7 GiB RAM su Linux, Strata 0.2.28, KV INT8, MTP a tre draft, effort xhigh. Cache esperti calda; i test di velocità toccano il limite di 512 token. 64k configurati, non misurati come prompt.",
-      "test": "Replicare a cache fredda e calda e senza arresto a 512 token. Misurare il tempo fino a una risposta valida e il picco di RAM, non solo il decode.",
-      "sources": [
-        {
-          "title": "Strata PR #9315: prova RTX 3080",
-          "url": "https://github.com/Niko1221/Strata/pull/9315",
-          "kind": "primary"
-        },
-        {
-          "title": "Report e configurazione del test a 10 GiB di VRAM",
-          "url": "https://github.com/oelmer/Strata/blob/bench/rtx3080-standard-v1/docs/bench-results/2026-12-11-standard-rtx-3080-qwen4-35b-a3b/README.md",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T02:35:00Z"
     }
   ]
 }
