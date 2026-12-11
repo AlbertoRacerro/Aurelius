@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T20:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-trunk40-5060ti-community-bench-9410",
+      "title": "Qwen4 35B su RTX 5060 Ti 16 GB: misure di chat e sessione agente",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9410 pubblica risultati Strata 0.1.77 per un derivato trunk-40 UD-IQ3_XXS, con PLE Q8_0 fissata in RAM e MTP. Mediane: 134,3 tok/s in chat (n=9), 137,7 in sessioni agente (n=15) e 5,35 s al primo token con prompt fresco da 16k (n=3). Dei 13,2 GiB di esperti, 9,61 risiedevano in VRAM.",
+      "why": "Mostra cosa può fare l'offload degli esperti su una singola GPU consumer, distinguendo il tempo al primo token dalla velocità di generazione.",
+      "limits": "Una sola macchina e una build derivata, non il GGUF originale. Nessun A/B sulla PLE né test a 32k o di qualità agentica. Il run standard è dichiarato non conforme; non usarlo come confronto.",
+      "test": "Replicare a 16k e 32k con prompt freschi, log di cache, memoria e misure di correttezza, tenendo fisso il drafter.",
+      "sources": [
+        {
+          "title": "Strata PR #9410: risultati comunitari e configurazione",
+          "url": "https://github.com/Niko1221/Strata/pull/9410",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
