@@ -1,12 +1,36 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-10T23:35:00Z",
-  "last_success_at": "2026-12-10T23:35:00Z",
+  "last_attempt_at": "2026-12-11T00:35:00Z",
+  "last_success_at": "2026-12-11T00:35:00Z",
   "new_ids": [
-    "strata-qwen4-cuda-dense-cpasync-9293"
+    "strata-qwen4-iq3xxs-metal-m1pro-9297-9300"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-iq3xxs-metal-m1pro-9297-9300",
+      "title": "Strata prova Qwen4 IQ3_XXS su Mac M1 Pro da 32 GB",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9297 aggiunge i kernel Metal mancanti per il GGUF ISTA GSQ-RCO IQ3_XXS. Nel report #9300, la build con i soli kernel raggiunge 31,8 tok/s di decode; una branch con ottimizzazioni M1 separate arriva a 50,2. Prefill a 16k: 295 contro 504 tok/s.",
+      "why": "Filoni A/B: apre una strada su portatili Apple da 32 GB senza cambiare la quantizzazione. Il guadagno di velocità non è attribuibile alla sola patch di compatibilità.",
+      "limits": "Due PR aperte, stesso M1 Pro 32 GB, contesto 64k, MTP con due draft. Prima build con esperti in streaming da SSD. Controlli 10/12 vs 9/12: errori di formato. Nessuna prova con immagini o replica indipendente.",
+      "test": "Replicare avvio e tre task con output strutturato. Misurare primo token, swap e tempo per task riuscito; distinguere build di compatibilità e branch ottimizzata.",
+      "sources": [
+        {
+          "title": "Strata PR #9297: supporto Metal per i pesi GSQ",
+          "url": "https://github.com/Niko1221/Strata/pull/9297",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata PR #9300: benchmark M1 Pro",
+          "url": "https://github.com/Niko1221/Strata/pull/9300",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T00:35:00Z"
+    },
     {
       "id": "strata-qwen4-cuda-dense-cpasync-9293",
       "title": "Strata sperimenta un decode speculativo più rapido per Qwen4 su Ampere",
@@ -463,25 +487,6 @@
         }
       ],
       "observed_at": "2026-12-10T09:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-dflash2-hybrid-offload-9188",
-      "title": "Strata prova a mantenere attivo l’offload ibrido di Qwen4 con DFlash2",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9188 corregge il percorso opzionale in cui DFlash2, dopo l’avvio, smetteva di usare l’offload ibrido degli esperti. Su RTX 4070 Ti SUPER 16 GB, il decode con albero da 8 passa da 14,87 a 57,61 tok/s, con gli stessi output greedy in cinque coppie A/B da quattro prompt × 128 token.",
-      "why": "Filoni A/B: per GPU che tengono fuori VRAM parte degli esperti, il miglioramento viene dal ripristino di un percorso previsto, non da pesi migliori né da un guadagno rispetto a ogni configurazione stock.",
-      "limits": "Bozza 7563cbd, Linux/CUDA, RAM 64 GB, Qwen4 Ultra.strata, PLE Q8, KV INT8, contesto max 32k. Confronta lo stesso percorso opzionale prima e dopo, non la latenza completa né l’uso in WSL2 12 GB/32 GB. Percorsi di default e tutti gli esperti in VRAM invariati.",
-      "test": "Confrontare configurazione stock e offload ibrido prima/dopo su richieste brevi e lunghe, separando tempo al primo token, decode, RAM/VRAM e corrispondenza delle risposte.",
-      "sources": [
-        {
-          "title": "PR Strata #9188: benchmark A/B dell’offload ibrido con DFlash2",
-          "url": "https://github.com/Niko1221/Strata/pull/9188",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T08:35:00Z"
     }
   ]
 }
