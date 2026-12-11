@@ -1,13 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T15:35:00Z",
-  "last_success_at": "2026-12-11T15:35:00Z",
+  "last_attempt_at": "2026-12-11T16:35:00Z",
+  "last_success_at": "2026-12-11T16:35:00Z",
   "new_ids": [
-    "ternarynet-t-qwen4-35b-2p10-author-results",
-    "strata-opencode-connect-vision-input-9384"
+    "mimimo-expert-tied-loop-2612-13385",
+    "strata-qwen4-luckyspec-coprune-driftguard-9392-9393"
   ],
   "items": [
+    {
+      "id": "mimimo-expert-tied-loop-2612-13385",
+      "title": "MiMiMo: loop con esperti condivisi su un MoE da 700B",
+      "event_date": "2026-12-08",
+      "category": "science",
+      "evidence": "author-claim",
+      "summary": "Xiaomi e Shanghai Jiao Tong University ripetono un blocco di 22 strati condividendo gli esperti, ma non tutti i pesi. Dopo fine-tuning sulle stesse traiettorie agentiche, gli autori riportano 23,0% → 44,0% su DeepSWE e dall’11% al 36% di token in meno su tre benchmark. I parametri crescono dello 0,74%, contro il 38% per il secondo passaggio con pesi separati.",
+      "why": "È un esempio controllato di un loop addestrato che migliora il tasso di successo, non una ripetizione di strati al momento dell’inferenza su un checkpoint invariato.",
+      "limits": "Preprint degli autori su HySparse2, non Qwen4. Il confronto a pari FLOP è con la variante a secondo passaggio separato, non con il modello senza loop. Meno token non dimostrano minor latenza; non è un rilascio di pesi.",
+      "test": "In valutazioni su modelli piccoli, confrontare architettura e addestramento separatamente, misurando successo e tempo a parità di budget oltre ai token.",
+      "sources": [
+        {
+          "title": "MiMiMo: preprint e risultati completi",
+          "url": "https://arxiv.org/html/2612.13385v1",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T16:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-luckyspec-coprune-driftguard-9392-9393",
+      "title": "Strata: Qwen4 più veloce con CoPrune, ma una regressione nel coding",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In due PR in bozza, Qwen4-35B Compact con MTP e offload passa da 153 a 163 tok/s con CoPrune safe, e a 174 in balanced. Su 30 GSM8K e 20 HumanEval: 26/30 e 19/20 senza modifiche, 27/30 e 19/20 in safe, 28/30 e 18/20 in balanced. DriftGuard da solo fa +4,3% con tutto in VRAM, ma −3,1% in offload con preset d30.",
+      "why": "La riduzione delle letture degli esperti può aiutare l’offload, ma ricalibra l’instradamento: il preset più veloce non è quello che ha conservato il punteggio di coding.",
+      "limits": "Dati degli autori su RTX 4090 indicata da 48 GB, temperatura zero, KV int8 e MTP. Campioni piccoli; niente suite scientifica o di tool use, né prova su laptop. Velocità riportate su prove distinte dai test di qualità.",
+      "test": "Confrontare CoPrune safe e baseline sul medesimo checkpoint e contesto, verificando formato e significato dei tool call, correttezza numerica e tempo al risultato.",
+      "sources": [
+        {
+          "title": "Strata #9392: CoPrune e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9392",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9393: DriftGuard e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9393",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T16:35:00Z"
+    },
     {
       "id": "ternarynet-t-qwen4-35b-2p10-author-results",
       "title": "T-Qwen4 2,10 bit: più accurato di IQ1_S a pari peso, sotto BF16",
@@ -450,54 +493,6 @@
         }
       ],
       "observed_at": "2026-12-11T06:35:00Z"
-    },
-    {
-      "id": "strata-elastic-vision-ram-standby-9330",
-      "title": "Strata prova a tenere l’encoder visivo in RAM finché serve la GPU",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Tre PR coordinano encoder visivo in standby e cache elastica degli esperti: durante la codifica si libera VRAM, poi si ripristinano gli esperti dalla RAM. Con rilascio immediato, il tempo al primo token sulla prima immagine passa da 2,35 a 1,41 s; il decode successivo da 304 a 293 tok/s.",
-      "why": "Filone A: testo e immagini usano la stessa GPU a turni, senza tenere l’intero encoder in VRAM durante il testo. Utile se la RAM ha margine per i trasferimenti.",
-      "limits": "Tre PR aperte, integrazione d42f31f6. RTX 4070 12 GB, Win11, IQ3_XXS, contesto configurato 128k; una prova su due immagini e generazione di codice. Nessuna replica WSL2 né misura del picco totale di RAM. Il rilascio immediato non è il default.",
-      "test": "Replicare con immagini e testo alternati. Misurare picchi di RAM/VRAM, latenza e throughput dopo ogni immagine, con lo stesso checkpoint.",
-      "sources": [
-        {
-          "title": "Strata #9328: backup temporaneo degli esperti in RAM",
-          "url": "https://github.com/Niko1221/Strata/pull/9328",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9329: standby dell’encoder",
-          "url": "https://github.com/Niko1221/Strata/pull/9329",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9330: integrazione e prova end-to-end",
-          "url": "https://github.com/Niko1221/Strata/pull/9330",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T05:35:00Z"
-    },
-    {
-      "id": "strata-qwen36-layer-major-expert-prefill-9324",
-      "title": "Strata prova a trasferire meno volte gli stessi esperti nei prompt lunghi di Qwen3.6",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9324 riusa gli esperti di un layer su più blocchi del prompt prima di passare al layer successivo. Nella prova a 96k token, il prefill sale da 801 a 1.024 tok/s e il tempo al primo token scende da 108,9 a 85,4 s.",
-      "why": "Filoni A/B: meno copie RAM–GPU possono ridurre l’attesa su contesti lunghi quando i pesi non stanno tutti in VRAM.",
-      "limits": "PR aperta 509f8c72, misure su f4324e03: RTX 3060 Ti 8 GiB, Windows 11, CUDA 13.3, KAT IQ4_XS, KV q4_0. Da uno a quattro blocchi: 19→17 slot esperti e lieve differenza numerica al primo passo, stessa scelta del token. Non provato su Qwen4 o WSL2.",
-      "test": "Provare prompt lunghi con uguale budget e misurare primo token, VRAM e correttezza degli output, non solo il prefill.",
-      "sources": [
-        {
-          "title": "Strata #9324: riuso degli esperti nel prefill 64k–128k",
-          "url": "https://github.com/Niko1221/Strata/pull/9324",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T05:35:00Z"
     }
   ]
 }
