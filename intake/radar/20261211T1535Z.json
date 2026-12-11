@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "ternarynet-t-qwen4-35b-2p10-author-results",
+      "title": "T-Qwen4 2,10 bit: più accurato di IQ1_S a pari peso, sotto BF16",
+      "event_date": "2026-12-10",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Gli autori misurano GPQA Diamond 74,4% contro 67,4% di Unsloth UD-IQ1_S e 83,5% di BF16 con limite di 32k token in uscita. Media di sei prove: 72,5 / 63,8 / 80,9. È una quantizzazione con esperti perlopiù ternari, non un fine-tune. La scheda aggiornata verifica che il cambio della testa MTP di Unsloth non cambia il confronto di accuratezza.",
+      "why": "Candidato interessante se serve comprimere Qwen4 a circa 9,2 GB di pesi principali; non dimostra un vantaggio sulle quantizzazioni meno aggressive. Su H100 senza MTP: 282 vs 261 tok/s col medesimo fork (178 con llama.cpp ufficiale).",
+      "limits": "GPQA: 198 domande ×4 risposte. Test degli autori con tabella PLE a 4 bit; rilascio a 8 bit. File 10,14 + 21,76 GB, circa 10,5 GiB VRAM a 16k e 32 GB di RAM libera indicati. Serve il fork 086ac61; nessuna prova Strata o confronto ISTA.",
+      "test": "Replicare a pari budget con IQ1_S e una quantizzazione meno estrema: correttezza, uso degli strumenti, risposte non concluse e tempo per compito.",
+      "sources": [
+        {
+          "title": "TernaryNet: scheda, benchmark e limiti",
+          "url": "https://huggingface.co/TernaryNet/T-Qwen4-35B-A3B-GGUF#accuracy",
+          "kind": "primary"
+        },
+        {
+          "title": "Fork llama.cpp alla release 086ac61",
+          "url": "https://github.com/TernaryNet/llama.cpp/releases/tag/t-qwen4-v1-086ac61",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-opencode-connect-vision-input-9384",
+      "title": "OpenCode: Strata propone di non scartare gli allegati immagine",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La configurazione OpenCode generata da Strata indicava sempre input solo testuale. In una prova con OpenCode 2.2.3 e un PNG, prima della PR il lettore non riceveva l’immagine; con la correzione la riceve quando il server segnala supporto visivo.",
+      "why": "Distingue un limite di configurazione da un limite del modello: una risposta a un diagramma può essere sbagliata perché il client non gliel’ha inviato.",
+      "limits": "Proposta testata in locale con lettore controllato e generazione simulata. Nessun test su GPU o accuratezza visiva; il fix dipende da ciò che il server dichiara.",
+      "test": "Con un modello visivo realmente in esecuzione, inviare lo stesso diagramma via OpenCode e direttamente al server, controllando consegna e lettura.",
+      "sources": [
+        {
+          "title": "Strata #9384: test con allegato OpenCode",
+          "url": "https://github.com/Niko1221/Strata/pull/9384",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
