@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-v102-desktop-build-parity",
+      "title": "Hermes Agent 1.0.2 annuncia l’allineamento delle versioni desktop",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La release 1.0.2 annuncia i pacchetti desktop macOS, Windows e Linux rimasti fuori dalla 1.0.1. Include anche correzioni all’importazione della memoria: i file esterni al profilo vengono ripristinati solo nei percorsi dichiarati dal provider, con un punto di annullamento per i file sostituiti tramite keep-host.",
+      "why": "Filoni A/B: chi usa Desktop può riallinearsi alle novità della CLI, tra cui la gestione MCP. L’importazione più circoscritta è utile quando si migra un profilo.",
+      "limits": "Pubblicazione GitHub l’11 dicembre UTC, note datate 10. Alcuni test di aggiornamento e installazione sono stati derogati; i binari non sono stati verificati direttamente.",
+      "test": "Su un profilo di prova, verificare versione effettiva, connessioni MCP e ripristino di un backup non sensibile.",
+      "sources": [
+        {
+          "title": "Hermes Agent 1.0.2: pacchetti, importazione e test derogati",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-coding-stream-timeout-9348",
+      "title": "Strata prova un timeout configurabile per i modelli di coding lenti a partire",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9348 permette di alzare il tempo di attesa dello stream per connessioni Chat Completions personalizzate. In una prova con ritardo artificiale di 305 s prima del primo token e commenti periodici nello stream, la risposta si completa. Senza traffico sul corpo HTTP, il trasporto si chiude dopo circa 301 s.",
+      "why": "Filone B: distingue un prefill lento da una connessione morta e può evitare interruzioni inutili. Non rende l’inferenza più veloce.",
+      "limits": "Bozza 1ee4670c; Linux, Qwen3 0.6B su CPU con llama.cpp b13146 e Harness 0.2.1-alpha.3. Test tramite proxy locale; non confermato sul provider segnalato. Non cambia il limite del trasporto, delle chiamate ai tool o di altri protocolli.",
+      "test": "Provare separatamente un prefill lungo, una connessione muta e un tool lento. Verificare che il primo termini e che gli altri mantengano le rispettive scadenze.",
+      "sources": [
+        {
+          "title": "Strata #9348: prova con stream lento e limiti del trasporto",
+          "url": "https://github.com/Niko1221/Strata/pull/9348",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
