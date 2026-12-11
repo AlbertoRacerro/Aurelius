@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-gsq-rco-engine-selection-9343",
+      "title": "Strata prova a evitare download di Qwen4 GSQ-RCO incompatibili col motore selezionato",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il catalogo controllava la versione più recente installata anche quando l’avvio usava un motore precedente per compatibilità GPU o rollback. La PR #9343 verifica il motore scelto per l’avvio prima di offrire il download GSQ-RCO.",
+      "why": "Filoni A/B: evita di scaricare pesi che il motore effettivo non sa eseguire. La compatibilità del motore non garantisce che il modello entri in memoria.",
+      "limits": "PR aperta fcdb4212; quattro configurazioni per sistema su Windows e Linux, GTX 1660 Ti, RTX 3060 e RTX 5060 Ti. Verifica di catalogo con manifest e binari segnaposto; non sono stati scaricati né eseguiti i pesi.",
+      "test": "Controllare la scelta del motore con GPU miste o rollback prima del download; poi verificare un avvio reale con la quantizzazione selezionata.",
+      "sources": [
+        {
+          "title": "Strata #9343: verifica del motore realmente scelto",
+          "url": "https://github.com/Niko1221/Strata/pull/9343",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-pipeline-expert-loan-timeout-9342",
+      "title": "Strata prova a correggere i timeout durante il prefill e il decode concorrenti",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In una configurazione multi-GPU il prefill poteva prendere in prestito spazio per gli esperti, ma la verifica speculativa continuava ad attendere un segnale che il percorso avviato non inviava. Il report della correzione passa da 17 a zero lavori falliti su 50 con lo stesso carico.",
+      "why": "Filoni A/B: riguarda la stabilità del servizio con richieste sovrapposte, non la qualità del modello o la velocità di una singola chat.",
+      "limits": "PR aperta bf78dcc8; prova su Strata 0.2.27 con patch, CUDA 12.9.1, RTX 2080 Ti, due RTX 3060 e Tesla V100, Qwen4 Q6_K con alcuni esperti Q8_0. Non riprodotto col GGUF stock né confermato su AMD; sul ramo attuale solo compilazione.",
+      "test": "Provare richieste simultanee con e senza prestito di memoria; confrontare completamenti, timeout e riavvii con lo stesso carico.",
+      "sources": [
+        {
+          "title": "Strata #9342: timeout e prove di concorrenza su quattro GPU",
+          "url": "https://github.com/Niko1221/Strata/pull/9342",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
