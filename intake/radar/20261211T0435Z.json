@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-vram-reserve-9321",
+      "title": "Strata corregge la riserva di VRAM per Qwen4 avviato da terminale",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9321 corregge due modi di impostare la riserva: il flag diretto veniva rifiutato e la variante salvata con suffisso -mib non raggiungeva il motore. Con la versione attuale, chi ha segnalato il problema ha confermato il percorso alternativo usando il nome nativo vram-reserve durante l’avvio esplicito o una nuova configurazione.",
+      "why": "Filoni A/B: aiuta a lasciare spazio sulla stessa GPU per altre applicazioni, senza scambiare un parametro ignorato per un limite della quantizzazione.",
+      "limits": "Bozza 7d2dcda3. Test degli argomenti su Linux con default Windows simulato, 331 test passati; nessuna inferenza Windows CUDA sulla patch. La soluzione alternativa non ha funzionato al segnalante selezionando poi un modello già configurato.",
+      "test": "Verificare che il valore arrivi alla riga di avvio e misurare la VRAM libera con il secondo carico attivo. Confrontare avvio nuovo e profilo esistente.",
+      "sources": [
+        {
+          "title": "Strata #9321: correzione e test degli argomenti",
+          "url": "https://github.com/Niko1221/Strata/pull/9321",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9320: conferma e limiti della soluzione alternativa",
+          "url": "https://github.com/Niko1221/Strata/issues/9320#issuecomment-7609570274",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
