@@ -1,13 +1,119 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T08:35:00Z",
-  "last_success_at": "2026-12-11T08:35:00Z",
+  "last_attempt_at": "2026-12-11T10:35:00Z",
+  "last_success_at": "2026-12-11T10:35:00Z",
   "new_ids": [
-    "strata-gsq-rco-engine-selection-9343",
-    "strata-pipeline-expert-loan-timeout-9342"
+    "qwen4-rapid-mlx-adaptive-loop-20261211",
+    "qwen4-thinkingcap-gguf-1bb8faf",
+    "qwen4-harness-hub-hermes-lora-eec5d84"
   ],
   "items": [
+    {
+      "id": "qwen4-rapid-mlx-adaptive-loop-20261211",
+      "title": "Qwen4 con loop adattivo: +2 risposte in GPQA, ma tre passaggi fissi ne perdono sette",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Rapid-MLX propone di far passare ciascun token da una a tre volte attraverso gli stessi strati centrali. Su GPQA Diamond riporta 159/198 per Qwen4 FP8 stock, 161/198 in modalità adattiva e 152/198 a tre passaggi fissi. Su BFCL v3, la modalità adattiva pareggia lo stock al 90,48% su 210 casi.",
+      "why": "Filone A: indica che scegliere quando aumentare la profondità può contare più del semplice aumento dei passaggi; due risposte non dimostrano un progresso stabile.",
+      "limits": "Model card degli autori; FP8 stock condiviso, GPQA con cap 8k e BFCL su campione stratificato. Sidecar da 24 MB dichiarato per vLLM/SGLang; file e revisione non verificati direttamente. Nessuna prova su solver, latenza a pari qualità o WSL2 12 GB.",
+      "test": "Replicare a budget di tempo e contesto uguali; separare casi scientifici con tool, errori numerici e latenza end-to-end.",
+      "sources": [
+        {
+          "title": "Rapid-MLX: metodo, GPQA e risultati di tool calling",
+          "url": "https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T10:35:00Z"
+    },
+    {
+      "id": "qwen4-thinkingcap-gguf-1bb8faf",
+      "title": "ThinkingCap Qwen4 in GGUF: quasi metà dei token su GPQA, con un calo di accuratezza",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Nel confronto degli autori con Qwen4-35B-A3B stock, il fine-tune passa da 7.617 a 4.009 token per risposta su GPQA Diamond e da 87,0% a 84,2% di accuratezza. Pubblicati i GGUF, fra cui IQ4_XS da 32 GB e Q4_K_M da 35,2 GB, con 11,5 GB di tabella n-gram inclusa.",
+      "why": "Filoni A/B: candidato per ridurre il tempo solo dopo aver verificato che il calo di qualità non colpisca i compiti rilevanti.",
+      "limits": "GGUF 1bb8faf, Apache 2.0. Il confronto stock/fine-tune è degli autori: 198 domande, 8 seed, effort xhigh, vLLM con MTP su H200/B300. È distinto dalle prove dei GGUF a effort low; fit e latenza su 12 GB/WSL2 non verificati.",
+      "test": "A pari quantizzazione e runtime confrontare anche stock a effort più basso. Misurare risposte corrette, chiamate al solver e tempo al risultato valido.",
+      "sources": [
+        {
+          "title": "BottleCapAI: risultati a pari effort",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B#token-efficiency-and-benchmark-performance",
+          "kind": "primary"
+        },
+        {
+          "title": "BottleCapAI: file GGUF e misure sulla quantizzazione",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B-GGUF",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T10:35:00Z"
+    },
+    {
+      "id": "qwen4-harness-hub-hermes-lora-eec5d84",
+      "title": "Un LoRA addestrato per Hermes usa meno token, senza un guadagno di accuratezza dimostrato",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Harness Hub pubblica un adattatore Qwen4-35B-A3B addestrato con rinforzo per Hermes. Sui 76 compiti di Terminal-Bench 2.1 risolti da entrambi, gli autori riportano un risparmio tipico del 22% di token. Su 87 compiti comparabili, il tasso medio a tre tentativi passa da 82,0% a 78,7%.",
+      "why": "Filone B: esempio di specializzazione al modo in cui l’agente usa gli strumenti. Il risparmio sui successi comuni non dice se il sistema risolve più compiti o finisce prima.",
+      "limits": "Preview eec5d84, LoRA PEFT; base 849378c8, vLLM nightly, effort xhigh, contesto 256k, tre tentativi. Intervallo della differenza da −11,1 a +4,4 punti; nessun confronto sotto Hermes contro lo stock a effort più basso, né prova Strata/12 GB.",
+      "test": "Confrontare stessa suite, runtime ed effort e aggiungere stock a effort più basso. Contare anche errori, tentativi e tempo totale sui fallimenti.",
+      "sources": [
+        {
+          "title": "Harness Hub: benchmark Hermes e metodo di training",
+          "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview",
+          "kind": "primary"
+        },
+        {
+          "title": "Harness Hub: file pubblici dell’adattatore",
+          "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-hermes-adapted-xhigh-preview/tree/main",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T10:35:00Z"
+    },
+    {
+      "id": "hermes-v102-desktop-build-parity",
+      "title": "Hermes Agent 1.0.2 annuncia l’allineamento delle versioni desktop",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La release 1.0.2 annuncia i pacchetti desktop macOS, Windows e Linux rimasti fuori dalla 1.0.1. Include anche correzioni all’importazione della memoria: i file esterni al profilo vengono ripristinati solo nei percorsi dichiarati dal provider, con un punto di annullamento per i file sostituiti tramite keep-host.",
+      "why": "Filoni A/B: chi usa Desktop può riallinearsi alle novità della CLI, tra cui la gestione MCP. L’importazione più circoscritta è utile quando si migra un profilo.",
+      "limits": "Pubblicazione GitHub l’11 dicembre UTC, note datate 10. Alcuni test di aggiornamento e installazione sono stati derogati; i binari non sono stati verificati direttamente.",
+      "test": "Su un profilo di prova, verificare versione effettiva, connessioni MCP e ripristino di un backup non sensibile.",
+      "sources": [
+        {
+          "title": "Hermes Agent 1.0.2: pacchetti, importazione e test derogati",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T09:35:00Z"
+    },
+    {
+      "id": "strata-coding-stream-timeout-9348",
+      "title": "Strata prova un timeout configurabile per i modelli di coding lenti a partire",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #9348 permette di alzare il tempo di attesa dello stream per connessioni Chat Completions personalizzate. In una prova con ritardo artificiale di 305 s prima del primo token e commenti periodici nello stream, la risposta si completa. Senza traffico sul corpo HTTP, il trasporto si chiude dopo circa 301 s.",
+      "why": "Filone B: distingue un prefill lento da una connessione morta e può evitare interruzioni inutili. Non rende l’inferenza più veloce.",
+      "limits": "Bozza 1ee4670c; Linux, Qwen3 0.6B su CPU con llama.cpp b13146 e Harness 0.2.1-alpha.3. Test tramite proxy locale; non confermato sul provider segnalato. Non cambia il limite del trasporto, delle chiamate ai tool o di altri protocolli.",
+      "test": "Provare separatamente un prefill lungo, una connessione muta e un tool lento. Verificare che il primo termini e che gli altri mantengano le rispettive scadenze.",
+      "sources": [
+        {
+          "title": "Strata #9348: prova con stream lento e limiti del trasporto",
+          "url": "https://github.com/Niko1221/Strata/pull/9348",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T09:35:00Z"
+    },
     {
       "id": "strata-gsq-rco-engine-selection-9343",
       "title": "Strata prova a evitare download di Qwen4 GSQ-RCO incompatibili col motore selezionato",
@@ -398,106 +504,6 @@
         }
       ],
       "observed_at": "2026-12-10T22:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-photon-v3-prefill-9286",
-      "title": "Strata esplora la compressione del prefill lungo con PHOTON v3",
-      "summary": "La PR #9286 propone di comprimere di 8 volte la parte centrale del prompt dopo i primi strati con un adapter separato, lasciando intatti i pesi di Qwen4. La documentazione riporta circa 3.050 → 7.065 tok/s a 32k su una GPU di classe V100, ma non è una validazione completa del port.",
-      "why": "Filoni A/B: alternativa sperimentale al semplice aumento di VRAM per prompt lunghi. La compressione può perdere informazioni; non equivale a ridurre i tempi dell’intero task.",
-      "limits": "PR aperta 462c74f8, prova dichiarata con GSQ-IQ3_XXS, una GPU e nessun dato sulla qualità a 32k. Richiede adapter preaddestrato, solo testo e KV INT8/FP16. Indicate anomalie con cache/drafter; manca validazione completa della build CUDA.",
-      "test": "Non adottare finché i limiti aperti non sono risolti. Poi misurare primo token, recupero di dettagli e riuscita su prompt lunghi, con stesso checkpoint e budget.",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "sources": [
-        {
-          "title": "Strata PR #9286: configurazione e risultati",
-          "url": "https://github.com/Niko1221/Strata/pull/9286",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T22:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-resident-picture-prefix-reuse-9277",
-      "title": "Strata prova a evitare la rilettura della chat quando le immagini non cambiano",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9277 riusa lo stato residente se le immagini già elaborate hanno gli stessi embedding e posizioni. Su una chat di circa 175k token il tempo di rilettura nei turni successivi passa da circa 67 s a 0,3–0,6 s; il testo finale coincide in 13 richieste.",
-      "why": "Filone A: qui il vantaggio viene dal saltare il prefisso invariato, non da un prefill più veloce. Sostituire un’immagine della stessa dimensione invalida la cache.",
-      "limits": "Bozza 076e23cb, Windows 11, RTX 3090, CUDA 13.3, Qwen4 Balanced con PLE-Q8_0 e KV INT8, thinking off. Un caso lungo, nessuna parità token per token. Una richiesta altrui nello slot 0 può causare rilettura; DFlash2, loop e WSL2 non provati.",
-      "test": "Replicare a cache calda e fredda, cambiando un’immagine senza cambiarne le dimensioni. Misurare lettura e tempo al primo token; controllare isolamento tra sessioni.",
-      "sources": [
-        {
-          "title": "Strata PR #9277: riuso immagine, misure e limiti",
-          "url": "https://github.com/Niko1221/Strata/pull/9277",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T21:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-metal-m1ultra-q6-9260",
-      "title": "Strata accelera Qwen4 Q6 su M1 Ultra con nuovi kernel Metal",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su M1 Ultra la PR #9260 porta la generazione di 100 token da 75,49 a 96,35–98,45 tok/s con MTP. Per un prompt di 2.047 token, la velocità indicata dalla CLI sale da 718,6 a 875–886 tok/s. Il guadagno del singolo kernel non è quello dell’intera richiesta.",
-      "why": "Filoni A/B: possibile miglioramento per postazioni Apple con memoria unificata; peso e quantizzazione non cambiano.",
-      "limits": "PR aperta be5448c2, Qwen4 UD-Q6_K_XL, q4_lite e Metal 4 su M1 Ultra 128 GB. Parità greedy su brevi sequenze e test di kernel. Non prova lo stesso beneficio su portatili M1–M4 o su CUDA.",
-      "test": "Confrontare TTFT e tempo per risposta su un Mac con meno memoria, allo stesso contesto e con la stessa quantizzazione.",
-      "sources": [
-        {
-          "title": "Strata PR #9260: confronti Metal su M1 Ultra",
-          "url": "https://github.com/Niko1221/Strata/pull/9260",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T20:35:00Z"
-    },
-    {
-      "id": "opencode-v251-codemode-schema-repair-69414",
-      "title": "OpenCode 2.5.1 corregge lo schema usato per riparare chiamate Code Mode",
-      "event_date": "2026-12-09",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "Quando il modello invoca direttamente un tool non esposto come diretto, la riparazione degli argomenti poteva usare uno schema diverso da quello verificato a esecuzione. La correzione usa lo schema Code Mode in entrambi i punti; la PR riporta 65 test mirati superati.",
-      "why": "Filoni A/B: un errore che sembra del modello può nascere da due schemi incompatibili. È distinto dalla scelta del tool e dalla correttezza semantica dei parametri.",
-      "limits": "Correzione inclusa nella release 2.5.1. Copertura del registro tool e integrazione della riparazione, non un benchmark su agenti o modelli locali.",
-      "test": "Verificare lo stesso input nei percorsi diretto e Code Mode: deve essere corretto e validato dallo schema previsto per ogni percorso.",
-      "sources": [
-        {
-          "title": "OpenCode v2.5.1: note di rilascio",
-          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
-          "kind": "primary"
-        },
-        {
-          "title": "OpenCode PR #69414: riparazione e test",
-          "url": "https://github.com/anomalyco/opencode/pull/69414",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T20:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-resident-reuse-omitted-reasoning-9262",
-      "title": "Strata prova a riusare la cache Qwen4 quando il client omette il ragionamento",
-      "category": "inference",
-      "summary": "Quando il client rimanda una risposta senza il ragionamento, il prefisso può non coincidere e Qwen4 rilegge la chat da zero. La PR #9262 conserva la parte già presente nel motore se risposta e tool coincidono. Su RTX 3060 Compact riprende 14 di 24 prompt da almeno 50k; in un altro esempio riusa 106.950 token su 106.966.",
-      "why": "Filoni A/B: meno rilettura nei dialoghi lunghi senza modificare i pesi o pretendere che il client reinvii il ragionamento.",
-      "limits": "PR aperta a971cbb, disattivata di default; prove riportate su più GPU e release Strata 0.2.28/0.2.29. La compattazione o lo stato da riavvolgere non sono gestiti. Nessun confronto di accuratezza o latenza aggregata.",
-      "test": "Con lo stesso harness, misurare hit e tempo al primo token con e senza ragionamento reinviato; controllare conversione dei tool e invalidazione della cache quando la storia cambia.",
-      "event_date": "2026-12-10",
-      "evidence": "author-claim",
-      "sources": [
-        {
-          "title": "Strata PR #9262: metodo e risultati",
-          "url": "https://github.com/Niko1221/Strata/pull/9262",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-10T19:35:00Z"
     }
   ]
 }
