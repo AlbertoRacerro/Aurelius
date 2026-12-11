@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-11T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-asymmetric-kvarn-9421",
+      "title": "Strata: cache K e V a precisioni diverse su Qwen4 35B",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9421 permette di impostare separatamente i bit di chiavi e valori. Su Qwen4 UD-IQ4_XS a 128k e 2× RTX 3090, a parità di memoria della cache, 6/4 perde circa il 4% nel decode rispetto a 5/5; 8/6 e 7/5 restano entro l'1,3% dei rispettivi controlli. Due richieste per formato, con ripetizione del 6/4 in ordine inverso.",
+      "why": "Permette di verificare se spendere più bit sulle chiavi preserva meglio le informazioni lontane senza aumentare la memoria.",
+      "limits": "Bozza dipendente da #9221. Accuratezza a 128k e divergenza delle distribuzioni non misurate; cambiano i token generati. Nessun risultato su GPU singola.",
+      "test": "Confrontare ogni coppia con la simmetrica a parità di byte, misurando richiamo a lungo contesto, output e latenza end-to-end.",
+      "sources": [
+        {
+          "title": "Strata PR #9421: cache asimmetrica e prove a 128k",
+          "url": "https://github.com/Niko1221/Strata/pull/9421",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-ep2-two-pascal-9420",
+      "title": "Qwen4 35B: Strata prova il decode parallelo su due GTX 1080 Ti",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "EP2 divide sia le matrici dense sia gli esperti tra due GPU CUDA che lavorano sullo stesso layer. L'autore riporta in cinque prompt a contesto configurato a 32k e con MTP 106–116 tok/s su due GTX 1080 Ti contro 61–72 su una. In una prova precedente il prefill era circa il 7% più lento.",
+      "why": "Una strada per riusare due schede datate: a differenza dello split per layer, entrambe partecipano al decode di ogni layer.",
+      "limits": "PR in bozza; misure anteriori al rebase, su un solo sistema con P2P e pack custom. Mancano misure senza P2P, su GPU più recenti e confronti di qualità estesi.",
+      "test": "Ripetere sul commit della PR, contro GPU singola e split per layer, con stesso pack, prompt, MTP e verifica degli output.",
+      "sources": [
+        {
+          "title": "Strata PR #9420: architettura EP2 e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9420",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-grammar-empty-branch-34438",
+      "title": "llama.cpp: meno lavoro per alcune grammatiche, nessun vantaggio con 512 tool",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34438 salta l'espansione di un ramo privo di token candidati. Nel replay CPU degli autori, la grammatica SQL è 2,92× più veloce sul singolo candidato e 1,34× con maschera completa. Con 512 tool in stile MCP, la maschera completa è invece 0,994×. I 179 insiemi di token ammessi del test coincidono.",
+      "why": "Il vantaggio dipende dallo schema: velocizzare il vincolo sintattico non risolve la selezione semantica dei tool né il costo di un catalogo grande.",
+      "limits": "PR aperta; microbenchmark CPU su cinque tracce, non inferenza completa. Nessun guadagno end-to-end misurato.",
+      "test": "Verificare maschere identiche e tempo totale su output JSON, tool catalog e schemi realmente usati.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34438: replay, configurazione e risultati",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34438",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
