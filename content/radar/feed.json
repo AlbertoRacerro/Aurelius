@@ -1,14 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T22:35:00Z",
-  "last_success_at": "2026-12-11T22:35:00Z",
+  "last_attempt_at": "2026-12-11T23:35:00Z",
+  "last_success_at": "2026-12-11T23:35:00Z",
   "new_ids": [
-    "strata-qwen4-asymmetric-kvarn-9421",
-    "strata-qwen4-ep2-two-pascal-9420",
-    "llamacpp-grammar-empty-branch-34438"
+    "tool-prune-paper-2612-12523",
+    "hermes-curator-evidence-revision-168375"
   ],
   "items": [
+    {
+      "id": "tool-prune-paper-2612-12523",
+      "title": "Tool-Prune: selezione offline degli strumenti prima di passare il catalogo al modello",
+      "event_date": "2026-12-08",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Il preprint confronta un selettore locale basato sugli schemi con BM25. Su 200 richieste a singolo target e 443 tool BFCL v3, riporta un richiamo top-5 del 96,5–97,5%. In una suite separata (60 tool, 79 richieste), Gemma 3 1B passa dal 15,2% al 96,2% dopo il filtro. Codice JS e Python pubblicato.",
+      "why": "Un filtro locale può ridurre il contesto e aiutare un modello compatto a scegliere, senza modificarne i pesi.",
+      "limits": "Risultati dell'autore. Il richiamo a singolo target non dimostra successo su catene multi-tool o argomenti corretti. Nessun test su Qwen4 o Inkling nel confronto riportato.",
+      "test": "Confrontare catalogo intero, BM25 e shortlist locale su catene multi-tool; misurare scelta, parametri corretti e capacità di non scegliere alcun tool.",
+      "sources": [
+        {
+          "title": "Preprint Tool-Prune v0.4.0",
+          "url": "https://arxiv.org/abs/2612.12523",
+          "kind": "primary"
+        },
+        {
+          "title": "Codice e benchmark Tool-Prune",
+          "url": "https://github.com/hemanth/tool-prune",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T23:35:00Z"
+    },
+    {
+      "id": "hermes-curator-evidence-revision-168375",
+      "title": "Hermes propone di separare le osservazioni dalle modifiche alle skill",
+      "event_date": "2026-12-11",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #168375 propone che la revisione automatica registri osservazioni senza modificare le skill; un passaggio separato propone revisioni complete e le controlla prima della scrittura. Il caso riportato aveva 155 patch in 133 usi della stessa skill.",
+      "why": "Riduce il rischio che una procedura stabile accumuli dettagli di una singola sessione e regole in conflitto.",
+      "limits": "PR aperta; un solo caso osservato e una prova isolata del flusso di approvazione e ripristino. Nessuna misura comparativa su task reali.",
+      "test": "Rivedere una skill con istruzioni ormai superate: controllare che le regole valide restino, che una revisione obsoleta non venga applicata e che il ripristino funzioni.",
+      "sources": [
+        {
+          "title": "Hermes PR #168375: proposta e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168375",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-11T23:35:00Z"
+    },
     {
       "id": "strata-qwen4-asymmetric-kvarn-9421",
       "title": "Strata: cache K e V a precisioni diverse su Qwen4 35B",
@@ -446,49 +488,6 @@
         }
       ],
       "observed_at": "2026-12-11T12:35:00Z"
-    },
-    {
-      "id": "q4x-looped-qwen4-xhigh-paired-microeval-4cadfba",
-      "title": "Un test q4x di Qwen4 a tre passaggi pareggia lo stock ma impiega il doppio",
-      "event_date": "2026-12-06",
-      "category": "models",
-      "evidence": "independent",
-      "summary": "Nel port q4x, l’adattatore Looped-Qwen4 di sliderforthewin a tre passaggi risolve 3/5 problemi di codice e matematica, come lo stock. Risolve un problema in più ma ne perde un altro. Il tempo totale passa da 535 a 1.145 s, anche se due risposte corrette usano meno token.",
-      "why": "Filoni A/B: confronto esterno su un’altra implementazione. Mostra perché i token risparmiati non bastano a dimostrare un vantaggio nel tempo o nell’accuratezza.",
-      "limits": "Report 4cadfba, sidecar v4 da 23,4 MB, q4x EXL3/Q8_0 5,2 bit/peso, KV NVFP4, due RTX 3090, effort xhigh, cap 65.536, un seed e cinque problemi. Non generalizza ad altri loop né ai flussi con solver.",
-      "test": "Replicare su più seed con stessi pesi e misurare sia correttezza sia tempo al risultato; aggiungere casi con dati mancanti e chiamate a strumenti.",
-      "sources": [
-        {
-          "title": "q4x: micro-valutazione esterna con log e protocollo",
-          "url": "https://github.com/lxe/q4x/blob/4cadfbadd1780b49f03835e9b26de80674cba20a/eval/LOOP_EVAL.md",
-          "kind": "independent"
-        },
-        {
-          "title": "Adattatore Looped-Qwen4 originale",
-          "url": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T11:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-picture-queue-9353",
-      "title": "Strata prova ad accodare le immagini invece di rifiutarle quando il server è occupato",
-      "event_date": "2026-12-11",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Con due slot attivi, il server poteva rifiutare una richiesta con immagine se un’altra era in corso. La PR #9353 la fa attendere e poi la esegue da sola. Nella prova HIP, tre combinazioni di richieste sovrapposte prima fallivano e dopo si completano.",
-      "why": "Filone A: utile nei flussi che mescolano testo e immagini; privilegia l’esecuzione rispetto al parallelismo durante la richiesta visiva.",
-      "limits": "PR aperta dd650bae: prova su una branch con altre patch, Radeon R9700 32 GB, Linux, Qwen4 Balanced e KV INT8. L’immagine occupa lo slot 0 e può forzare la rilettura di una conversazione lunga. Nessuna prova CUDA o Windows.",
-      "test": "Verificare immagine e testo concorrenti, annullamento e costo della rilettura della chat precedente.",
-      "sources": [
-        {
-          "title": "Strata #9353: coda delle immagini e prove HIP",
-          "url": "https://github.com/Niko1221/Strata/pull/9353",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T11:35:00Z"
     }
   ]
 }
