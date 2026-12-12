@@ -1,14 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T12:35:00Z",
-  "last_success_at": "2026-12-12T12:35:00Z",
+  "last_attempt_at": "2026-12-12T13:35:00Z",
+  "last_success_at": "2026-12-12T13:35:00Z",
   "new_ids": [
-    "llamacpp-qwen4-sparse-kv-row-fallback-34480",
-    "llamacpp-qwen4-cpu-index-cache-34481",
-    "strata-windows-large-page-chunks-9504"
+    "strata-qwen4-helper-gpu-expert-tier-9508",
+    "llamacpp-imatrix-cpu-moe-fix-34482"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-helper-gpu-expert-tier-9508",
+      "title": "Strata propone una seconda GPU come memoria per gli esperti di Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La proposta aggiunge un livello di memoria per gli esperti più usati che non entrano nella GPU principale. La seconda GPU conserva i pesi ma non esegue inferenza: li passa alla principale attraverso RAM, senza collegamento peer-to-peer.",
+      "why": "Potrebbe offrire un’alternativa alle letture da SSD su macchine con due GPU che non possono comunicare direttamente.",
+      "limits": "PR in bozza; compilazione e test di base su HIP, ma niente confronto end-to-end con due schede per velocità, parità dei token o uso della VRAM.",
+      "test": "Confrontare seconda GPU, RAM e SSD sotto lo stesso carico e misurare latenza, tok/s e memoria.",
+      "sources": [
+        {
+          "title": "Bozza Strata per un livello di memoria su una GPU ausiliaria",
+          "url": "https://github.com/Niko1221/Strata/pull/9508",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T13:35:00Z"
+    },
+    {
+      "id": "llamacpp-imatrix-cpu-moe-fix-34482",
+      "title": "llama.cpp prova a ripristinare la calibrazione dei MoE con esperti in RAM",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una regressione nei nomi delle copie GPU induceva il calibratore llama-imatrix a raggruppare esperti distinti. Nel test dell’autore su Gemma 4 26B-A4B UD-Q8_K_XL con CUDA, il processo torna a completarsi e include gli esperti di tutti i 30 strati.",
+      "why": "Fa la differenza per chi calibra quantizzazioni MoE senza tenere tutti i pesi nella GPU.",
+      "limits": "PR aperta; non accelera l’inferenza e non misura la qualità delle quantizzazioni prodotte. Test su Gemma, non su Qwen4.",
+      "test": "Confrontare la copertura dei tensori di calibrazione con e senza offload sullo stesso checkpoint.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con prova di calibrazione effettiva",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34482",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T13:35:00Z"
+    },
     {
       "id": "llamacpp-qwen4-sparse-kv-row-fallback-34480",
       "title": "llama.cpp prova a far entrare più contesto Qwen4 su GPU da 8 GB",
@@ -427,44 +464,6 @@
         {
           "title": "Thinking Machines: scheda ufficiale di Inkling 2 Mini Base",
           "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T02:35:00Z"
-    },
-    {
-      "id": "llamacpp-report-lazy-ple-34455",
-      "title": "llama.cpp separa i pesi letti su richiesta da quelli residenti nel calcolo della RAM",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #34455 propone di esporre a parte gli shard letti su richiesta. Con un Qwen4 sperimentale IQ3_S e PLE Q8_0 su CPU, il calcolo passa da 35,28 GiB attribuiti al modello a 15,01 GiB più 20,27 GiB lazy. Il processo caricato occupava 15,8 GiB di RSS nel test.",
-      "why": "Aiuta a distinguere la dimensione su disco della PLE dalla RAM residente, evitando che il calcolo automatico riduca il contesto contando l’intera tabella.",
-      "limits": "PR aperta: cambia i contatori e la stima, non il caricamento. Una prova con 60 GiB di RAM; le pagine effettivamente residenti e la latenza dipendono da accessi e memoria disponibile.",
-      "test": "Confrontare stima, RSS, letture da disco e tempo al primo token con PLE lazy e residente, anche sotto pressione di memoria.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34455: separazione delle letture lazy",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34455",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T02:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-q6k-head-bm64-9443",
-      "title": "Strata: una testa Q6_K più rapida in alcuni test di Qwen4 su RTX 3060 Ti",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9443 propone un nuovo kernel della testa di output nella verifica speculativa. Su RTX 3060 Ti 8 GiB con Qwen4 GSQ-RCO-IQ3_XXS, i sei casi riportati variano da +0% a +12% nel decode; su riscrittura con cache a 256k il guadagno è nullo. L’autore riporta parità esatta nei controlli greedy e nessuna VRAM extra.",
-      "why": "Agisce sulla lettura delle attivazioni, non sui pesi o sul budget di ragionamento; l’effetto dipende dal tipo di richiesta.",
-      "limits": "PR aperta e opzionale. Misure su una sola scheda Ampere; nessun benchmark Ada o Blackwell, né valutazione estesa di qualità.",
-      "test": "Confrontare tempi e token a parità di pack, drafter e cache degli esperti; includere richieste a freddo e in sessione.",
-      "sources": [
-        {
-          "title": "Strata PR #9443: A/B del kernel testa Q6_K",
-          "url": "https://github.com/Niko1221/Strata/pull/9443",
           "kind": "primary"
         }
       ],
