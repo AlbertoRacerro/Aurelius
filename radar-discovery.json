@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T23:44:27.610Z",
+  "generated_at": "2026-12-12T14:54:50.987Z",
   "window": {
-    "since": "2026-12-04T23:44:27.610Z",
+    "since": "2026-12-05T14:54:50.987Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 67,
+      "records": 68,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -387,6 +387,17 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261212T065149Z-v1.0.2",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261212T065149Z-v1.0.2",
+      "title": "Hermes Agent canary canary.20261212T065149Z-v1.0.2",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261212T065149Z-v1.0.2",
+      "date": "2026-12-12T07:26:52.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:anomalyco/opencode:release:process-daemon-v0.6.1",
       "kind": "github",
@@ -3158,61 +3169,6 @@
       "date": "2026-12-05T16:19:37.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13007",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13007",
-      "title": "b13007",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13007",
-      "date": "2026-12-05T12:37:16.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13006",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13006",
-      "title": "b13006",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13006",
-      "date": "2026-12-05T11:59:00.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13005",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13005",
-      "title": "b13005",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13005",
-      "date": "2026-12-05T10:54:55.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13004",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13004",
-      "title": "b13004",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13004",
-      "date": "2026-12-05T04:58:20.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:anomalyco/opencode:release:v2.4.5",
-      "kind": "github",
-      "id": "anomalyco/opencode",
-      "event": "release:v2.4.5",
-      "title": "v2.4.5",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
-      "date": "2026-12-04T23:55:08.000Z",
-      "revision": null,
-      "prerelease": false
     }
   ]
 }
