@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-rdna4-windows-prefill-9436",
+      "title": "Strata: Qwen4 35B legge prompt da 31k più in fretta su RX 9070 XT",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9436 alza il limite automatico dei blocchi di prefill da 6.144 a 32.768 token sulle GPU RDNA4 discrete in Windows. Su RX 9070 XT, Qwen4 35B passa da 2.749 a 3.761 tok/s su prompt da 31k (+37%). Il decode resta invariato; il dato cercato nei test di richiamo è stato trovato a tutte le profondità provate.",
+      "why": "Riduce l’attesa prima del primo token per documenti e sessioni lunghe senza modificare i pesi.",
+      "limits": "Una sola macchina con 64 GB RAM; misure dell’autore col fix applicato a un ramo sperimentale, non sul binario esatto della PR. Non riguarda CUDA o Linux.",
+      "test": "Replicare a 8k e 32k su Windows misurando tempo al primo token, memoria, richiamo e stabilità del backend.",
+      "sources": [
+        {
+          "title": "Strata PR #9436: nuovo limite e misure RDNA4",
+          "url": "https://github.com/Niko1221/Strata/pull/9436",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata issue #9435: esecuzioni Windows",
+          "url": "https://github.com/Niko1221/Strata/issues/9435",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-turing-q8-gemv-9434",
+      "title": "Strata: piccolo incremento del decode di Qwen4 35B su Tesla T4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9434 estende a Turing un kernel Q8 usato nella verifica speculativa. Su Tesla T4 16 GB, Qwen4 35B UD-IQ3_XXS con offload RAM passa da 63,3–63,8 a 64,6–64,8 tok/s, con gli stessi token in tre coppie A/B. Su Quadro RTX 6000 il guadagno è vicino alla variabilità del test.",
+      "why": "Mostra un miglioramento contenuto su GPU meno recenti senza cambiare la quantizzazione del checkpoint.",
+      "limits": "PR aperta e opt-in; due schede, due pack. Su Quadro almeno una risposta differisce tra repliche in ciascuna configurazione.",
+      "test": "Ripetere su Turing con prompt di diversa lunghezza, misurando output, latenza e throughput oltre il singolo seme.",
+      "sources": [
+        {
+          "title": "Strata PR #9434: kernel Turing e confronti A/B",
+          "url": "https://github.com/Niko1221/Strata/pull/9434",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
