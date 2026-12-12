@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-bitplane-logits-9445",
+      "title": "Strata: una correzione ripristina i punteggi dei token nel decode sperimentale di Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9445 corregge il percorso opzionale bit-plane della testa di output. Su RTX 3090 Windows, con Qwen4 UD-IQ3_XXS, KV int8 e DFlash2, la corrispondenza top-1 con il riferimento risale da 0,90% a 94,25%. Dopo la patch, opzione attiva e disattiva coincidono su 4.995 posizioni.",
+      "why": "Distingue un errore del runtime da una perdita di qualità dovuta alla quantizzazione. Il percorso standard non è interessato.",
+      "limits": "PR aperta; un solo sistema e confronto numerico, non suite scientifica o agentica. Il +3,3% di decode è su un ramo diverso; richiede 285 MiB di VRAM in più.",
+      "test": "Verificare logprob e token su più finestre speculative prima di confrontare velocità e memoria dello stesso pack.",
+      "sources": [
+        {
+          "title": "Strata PR #9445: misure e ambito della correzione",
+          "url": "https://github.com/Niko1221/Strata/pull/9445",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-live-voice-task-steering-168440",
+      "title": "Hermes prova una chat vocale che avvia e corregge task durante la chiamata",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #168440 aggiunge trascrizione in diretta, conferma audio iniziale e controllo vocale dei task su GPT-Live, Grok Voice, Gemini Live e modalità concatenata. Gli autori riportano prime parole in 1,2–2,2 s contro 8,8–12,5 s; in una prova di ricerca sui problemi GitHub il risultato arriva in 8–37 s.",
+      "why": "Separa la reattività percepita dal tempo necessario a completare il lavoro, mantenendo la possibilità di correggere o annullare a voce.",
+      "limits": "PR aperta, misure degli autori. L’avvio audio include una conferma anticipata: non coincide con il tempo alla prima risposta utile. Le nuove turnazioni vocali usano reasoning spento di default.",
+      "test": "Misurare separatamente primo audio, prima informazione utile e fine task; includere interruzioni e correzioni mentre un task è attivo.",
+      "sources": [
+        {
+          "title": "Hermes PR #168440: demo, confronto e limiti",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168440",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
