@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T18:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "luceqwen4-35b-fast-20261211",
+      "title": "LuceQwen4 35B Fast: metà token con qualità quasi pari nel GGUF testato",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Pesi ritoccati per ragionare meno. L’autore riporta 116/130 contro 117/130 stock, −50,6% token e 2,62× nel tempo aggregato con UD-Q4_K_XL, R9700 32 GB, ROCm, MTP e effort high. In BF16 con limite di 4096 token: 114/130 contro 107/130, con 6 troncamenti stock.",
+      "why": "A/B: alternativa a Swift per ridurre il tempo delle risposte. Il vantaggio BF16 è misurato con un limite che penalizza le risposte lunghe; non prova un aumento generale della qualità.",
+      "limits": "Test dell’autore, non benchmark agentico o scientifico ampio. GGUF misurato: 23,02 GiB più 10,73 GiB di PLE; build dichiarata compatibile con llama.cpp, ma nessuna misura su CUDA laptop da 12 GB.",
+      "test": "Leggere separatamente il risultato GGUF a pari quantizzazione e quello BF16 a budget stretto; non trasferire il 2,62× ad altre schede.",
+      "sources": [
+        {
+          "title": "Lucebox: risultati e rilascio",
+          "url": "https://www.lucebox.com/blog/luceqwen4-fast",
+          "kind": "primary"
+        },
+        {
+          "title": "Modello e file GGUF",
+          "url": "https://huggingface.co/Lucebox/LuceQwen4-35B-Fast-GGUF",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-long-context-rope-precision-34498",
+      "title": "llama.cpp: correzione proposta per la precisione della RoPE a 1M token",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 5060 Ti 16 GB in WSL2, la PR riporta 722/722 test CUDA RoPE passati; la base falliva 8/8 nei casi a 1M. La nuova aritmetica evita FP64 sulla GPU, ma un microbenchmark FP32 passa da circa 46 a 57 µs.",
+      "why": "A/B: riduce la deriva numerica del posizionamento a contesti estremi, con un costo misurato molto inferiore a quello di un’implementazione ingenua in doppia precisione.",
+      "limits": "PR aperta e test dell’autore; non è stato eseguito un benchmark completo con un GGUF, quindi il beneficio sulle risposte resta ignoto.",
+      "test": "Distinguere accuratezza numerica del kernel, latenza e qualità di recupero in prompt reali.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34498",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34498",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-rtx3080-20gb-qwen4-replay-9549",
+      "title": "Qwen4 35B su RTX 3080 20 GB: dati sui replay di prompt fino a 248K",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Report comunitario su una RTX 3080 modificata, Strata 7db50583 e GSQ-RCO IQ3_XXS. A 248K già in cache, mediane di 378,8 tok/s per sequenze intere e 284,5 per JSON. Il confronto aggiuntivo della soglia #9472 rileva +4,91% a 248K, +1,46% a 131K.",
+      "why": "A/B: nuovo dato su Ampere per distinguere il vantaggio della cache da quello del kernel adattivo già proposto.",
+      "limits": "Una scheda modificata, tre replay a mediana, cache condivisa fra richieste di ciascuna prova; il controllo corto varia già dello 0,90%. Non sono chat a freddo o misure di qualità generale.",
+      "test": "Tenere distinti prefill iniziale, replay e confronto della soglia; 18/18 risposte fissate corrette.",
+      "sources": [
+        {
+          "title": "Report comunitario Strata #9549",
+          "url": "https://github.com/Niko1221/Strata/pull/9549",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
