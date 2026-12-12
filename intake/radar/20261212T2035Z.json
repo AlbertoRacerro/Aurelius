@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T20:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-tesla-p4-effort-9555",
+      "title": "Qwen4 35B su Tesla P4 da 8 GB: in 23 casi l’effort low pareggia xhigh",
+      "event_date": "2026-12-12",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "Report comunitario su Tesla P4 8 GB, Strata 0.1.77 q4-lite, GSQ-RCO IQ3_S/IQ3_XXS. Nella serie riportata: 13/23 a effort off, 18/23 a low, medium e xhigh. Nella prova di conformità, 11/12 per IQ3_S e 9/12 per IQ3_XXS; alcuni errori erano di formato JSON, non di valore.",
+      "why": "A/B: utile per distinguere il costo dell’effort dal rispetto del formato e la correttezza semantica da quella strutturale.",
+      "limits": "Un solo run greedy per cella, 23 casi, budget 16.384 token; 262K è il limite configurato, non la lunghezza dei task. Non equivale a parità scientifica generale o fra quantizzazioni.",
+      "test": "Interpretare i distacchi di un solo caso con prudenza: le ripetizioni su tre casi mostrano sensibilità al campionamento.",
+      "sources": [
+        {
+          "title": "Report Strata #9555 e dati grezzi",
+          "url": "https://github.com/Niko1221/Strata/pull/9555",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-custom-build-mtp-9556",
+      "title": "Strata: una correzione evita che l’avvio di Qwen4 custom perda il drafter MTP",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "In Strata 0.1.79, l’avvio di alcune build GGUF con nome personalizzato può ignorare il drafter MTP benché configurato. La PR conserva i campi necessari; su una RTX 4070 12 GB con IQ4_XS l’autore riporta draft accettati nel traffico dopo la modifica.",
+      "summary": "A/B: prima di confrontare velocità fra GGUF custom, verificare che il runtime carichi davvero il drafter indicato dalla configurazione.",
+      "why": "PR aperta, test su una singola build e scheda. Nessuna misura di velocità o qualità. L’autore riporta otto test preesistenti falliti anche su main.",
+      "limits": "Distinguere MTP attivo da semplice drafting a suffissi nei log di avvio e inferenza.",
+      "test": "Strata #9556: fix e regressione",
+      "sources": [
+        {
+          "title": "https://github.com/Niko1221/Strata/pull/9556",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-session-store-io-lock-168012",
+      "title": "Hermes rimuove gli ultimi nove accessi al disco sotto il lock delle sessioni",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "La modifica è stata integrata: letture e salvataggi su disco avvengono fuori dal lock, con controlli per impedire ai salvataggi obsoleti di sovrascrivere una nuova destinazione. Il report riporta 4.469 test passati e cinque saltati.",
+      "summary": "A/B: recupero, pulizia e compattazione delle sessioni non devono più trattenere questo lock durante l’I/O.",
+      "why": "Nessun benchmark di latenza del gateway e nessuna garanzia che tutte le operazioni su disco siano fuori da altri lock.",
+      "limits": "Distinguere copertura funzionale e regressioni di concorrenza da eventuali guadagni di latenza reali.",
+      "test": "Hermes #168012: integrazione e test",
+      "sources": [
+        {
+          "title": "https://github.com/NousResearch/hermes-agent/pull/168012",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
