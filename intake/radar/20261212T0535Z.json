@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "cf-moe-decision-aligned-credit-2612-16587",
+      "title": "CF-MoE: addestrare separatamente la scelta dell’esperto e la generazione dell’azione",
+      "event_date": "2026-12-10",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Il preprint separa la ricompensa per la scelta dell’esperto da quella per l’azione generata. A parità di budget rispetto a PA-MoE, gli autori riportano miglioramenti in tutte le nove combinazioni Qwen3 su ALFWorld, WebShop e BFCL v4, con guadagni medi da 3,67 a 13,80 punti percentuali.",
+      "why": "Indica che le prestazioni agentiche possono migliorare intervenendo sul segnale di addestramento del router, non soltanto aumentando il budget.",
+      "limits": "Risultati degli autori. Non è pruning né selezione diretta del tool; non è dimostrato che funzioni su Qwen4 o Inkling esistenti, né che riduca VRAM o latenza.",
+      "test": "Replicare a parità di budget e confrontare anche correttezza degli argomenti, costo per compito e generalizzazione a tool inediti.",
+      "sources": [
+        {
+          "title": "CF-MoE: preprint e appendice tecnica",
+          "url": "https://arxiv.org/abs/2612.16587",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-read-refusal-no-progress-168482",
+      "title": "Hermes propone di riconoscere meglio le letture ripetute senza progresso",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "In un caso riportato, Hermes ha lasciato passare 24 tentativi di rileggere lo stesso file: cambiava il contatore nel messaggio di rifiuto e ogni risultato sembrava nuovo. La PR #168482 ignora il contatore nel confronto preservando l’identità della richiesta, così il controllo può intervenire.",
+      "why": "Limita chiamate inutili e spreco di budget quando il modello insiste su un’azione che non produce nuove informazioni.",
+      "limits": "PR aperta; test di regressione mirato. Non è un benchmark sul successo dei task o sui risparmi complessivi.",
+      "test": "Simulare letture rifiutate ripetute e controlli con richieste davvero diverse, misurando interventi corretti e falsi positivi.",
+      "sources": [
+        {
+          "title": "Hermes PR #168482: rilevazione delle letture ripetute",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168482",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
