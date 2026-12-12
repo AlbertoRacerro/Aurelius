@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T10:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-persistent-slot-files-9483",
+      "title": "Strata prova a salvare e riprendere chat Qwen4 senza rileggere il prompt",
+      "event_date": "2026-12-12",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Su RTX 4070 SUPER, Qwen4 Compact e cache int8, l’autore riporta 0,17 s per ripristinare uno slot da 46.231 token e 0,7 s al turno successivo, contro 22,3 s alla prima lettura. Il file occupa 0,61 GB. Il test copre anche due slot e il riavvio del motore.",
+      "why": "Una chat lunga si può accantonare e riaprire senza rifare il prefill, se la configurazione resta compatibile.",
+      "limits": "PR aperta, funzione su richiesta. Il file era nella cache di Windows: non è una misura del ripristino a freddo da SSD. I numeri non dimostrano maggiore qualità del modello.",
+      "test": "Misurare ripristino a caldo e a freddo e verificare che lo stesso turno produca gli stessi token dopo il riavvio.",
+      "sources": [
+        {
+          "title": "PR Strata con misure e test di ripristino",
+          "url": "https://github.com/Niko1221/Strata/pull/9483",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-ada-topk-live-context-9472",
+      "title": "Qwen4 35B: Strata prova una selezione adattiva per il decode su Ada",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 4090 da 48 GB con contesto da 1M, l’autore misura 165,7→185,7 tok/s sul primo seguito di coding da 512 token e 192,9→244,7 tok/s come mediana di quattro ripetizioni a caldo. La prima ricerca breve rallenta da 200,8 a 171,2 tok/s.",
+      "why": "Il vantaggio riguarda i turni successivi, non la lettura iniziale che richiede ancora circa 182 s al primo token.",
+      "limits": "PR aperta, opzione disattivata di default. Una GPU Ada, un carico artificiale: non prova benefici su Blackwell né per contesti normali.",
+      "test": "Misurare prefill, primo seguito e ripetizioni separatamente su più lunghezze e controllare la parità dell’output.",
+      "sources": [
+        {
+          "title": "PR Strata con confronto controllato su Ada",
+          "url": "https://github.com/Niko1221/Strata/pull/9472",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-speedbench-multiturn-rates-34474",
+      "title": "llama.cpp: una correzione evita di contare come elaborati token già in cache",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In un replay a due turni, con 649 token del prompt riusati, la proposta corregge il prefill riportato da 2.589,5 a 1.347,4 tok/s. Cambia il calcolo di SPEED-Bench, non la velocità del motore.",
+      "why": "I benchmark multi-turno possono altrimenti attribuire alla potenza del motore il lavoro evitato grazie alla cache.",
+      "limits": "PR aperta; test a risposte fisse, non una nuova misura end-to-end con modello e server.",
+      "test": "Ricontrollare le misure multi-turno distinguendo token riusati e token effettivamente elaborati.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con replay e conteggio dei token",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34474",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
