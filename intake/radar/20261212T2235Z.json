@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-lora-sm120-9065",
+      "title": "Strata: una PR prova un adapter LoRA di Qwen4 su Blackwell",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La revisione della PR #9065 carica su CUDA sm_120 un adapter PEFT rank 32 convertito a GGUF: 10 layer, 26,3 MiB per dispositivo secondo l’autore. Si può disattivare l’adapter per singola richiesta, mantenendo separata la cache. I test di parità citati coprono attenzione, testa e prefill.",
+      "why": "A/B: un solo checkpoint residente può servire richieste stock o adattate senza ricaricare tutti i pesi.",
+      "limits": "PR aperta; non dimostra lo scambio a caldo fra più adapter. Sono escluse le matrici degli esperti; nessun benchmark di qualità o latenza dell’adapter.",
+      "test": "Distinguere supporto alle proiezioni, compatibilità con un adapter specifico e correttezza della cache.",
+      "sources": [
+        {
+          "title": "Strata #9065: verifica LoRA su CUDA sm_120",
+          "url": "https://github.com/Niko1221/Strata/pull/9065",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-gguf-shard-expert-check-9560",
+      "title": "Strata propone di bloccare GGUF e cache esperti incompatibili all’installazione",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La selezione può scambiare i file di un’altra quantizzazione o riutilizzare un pacchetto da 256 esperti con un GGUF da 512. La PR segnala il file mancante o il conteggio diverso, non scrive la configurazione e lascia intatto il pacchetto. Riportati 260 test mirati Linux e verifiche su Windows 11.",
+      "why": "A/B: evita di attribuire al modello un errore causato da file sbagliati o cache non compatibili.",
+      "limits": "PR aperta; la verifica di riavvio del caso reale dopo la ricostruzione del pacchetto non è ancora documentata.",
+      "test": "Verificare il rifiuto della combinazione incompatibile e il mantenimento del pacchetto preesistente.",
+      "sources": [
+        {
+          "title": "Strata #9560: controlli, fixture e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9560",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-q8-six-3060-9568",
+      "title": "Qwen4 35B Q8 su sei RTX 3060: 85 tok/s a 16K nel test comunitario",
+      "event_date": "2026-12-12",
+      "category": "hardware",
+      "evidence": "independent",
+      "summary": "Qwen4 35B UD-Q8_K_XL distribuito per layer su 6 RTX 3060 da 12 GB, Strata 0.1.79, MTP attivo. Mediane di 96,3/88,3/85,4 tok/s a contesto breve/4K/16K; a 16K il primo token arriva in 3,47 s. Si contano 22/22 richieste servite e 10/12 prove di conformità superate.",
+      "why": "A/B: dà un riferimento di prestazioni per un sistema con molte GPU consumer, non per una scheda singola.",
+      "limits": "Una macchina, uno slot. Il confronto aggiuntivo con llama.cpp a circa 108K non include risultati grezzi per singola corsa; non dimostra un vantaggio generale del runtime.",
+      "test": "Confrontare prefill, decode e conformità JSON separatamente; non estrapolare a meno GPU.",
+      "sources": [
+        {
+          "title": "Report comunitario Strata #9568",
+          "url": "https://github.com/Niko1221/Strata/pull/9568",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-rdna3-install-tiers-9573",
+      "title": "Strata propone tre profili con compromessi espliciti su Radeon RDNA3",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RX 7900 XT, Qwen4 35B UD-IQ4_XS e ROCm 10.2, il fork riporta +9,24% decode breve per Balanced e +5,74% prefill 64K per Max, rispetto al suo Exact. Nei test di editing di codice (300 prove per profilo), Balanced +0,2 e Max +1,2 punti contro Exact, con intervalli che comprendono zero.",
+      "why": "A/B: separa le opzioni che possono cambiare le risposte da quelle più conservative, invece di promettere un’accelerazione senza compromessi.",
+      "limits": "PR aperta; i numeri vengono dal fork, non da upstream. Alcune opzioni dei profili non sono disponibili in upstream. Nessuna prova CUDA, Windows o su altre schede.",
+      "test": "Non trasferire i guadagni ai singoli interruttori o alla qualità scientifica; il test misura solo editing di codice.",
+      "sources": [
+        {
+          "title": "Strata #9573: profili, dati e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9573",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
