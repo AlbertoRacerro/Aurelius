@@ -1,13 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-11T23:35:00Z",
-  "last_success_at": "2026-12-11T23:35:00Z",
+  "last_attempt_at": "2026-12-12T00:35:00Z",
+  "last_success_at": "2026-12-12T00:35:00Z",
   "new_ids": [
-    "tool-prune-paper-2612-12523",
-    "hermes-curator-evidence-revision-168375"
+    "strata-qwen4-x3d-cpu-pool-9433",
+    "strata-qwen4-arc140v-expert-vmm-9429",
+    "llamacpp-parallel-rpc-weight-upload-34444"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-x3d-cpu-pool-9433",
+      "title": "Strata: l’affinità degli esperti CPU accelera Qwen4 su un Ryzen X3D",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9433 concentra i worker che elaborano gli esperti fuori VRAM sul chiplet col maggior L3. Su 9950X3D e RX 9070 XT, Windows 11, Qwen4 35B UD-IQ3_XXS, i tre confronti alternati riportati portano il decode da 95–118 a 134–147 tok/s. Prefill e token per finestra invariati.",
+      "why": "Mostra che, anche con pochi esperti fuori VRAM, il modo in cui sono assegnati ai core CPU può limitare il decode.",
+      "limits": "Bozza, una sola macchina e una build HIP sperimentale; non applicabile a CPU Intel. Nessuna verifica su prefill a forte carico CPU.",
+      "test": "Su un Ryzen X3D a due chiplet, confrontare affinità automatica e distribuita, misurando tempo CPU, decode e temperatura nei task lunghi.",
+      "sources": [
+        {
+          "title": "Strata PR #9433: affinità X3D e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9433",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T00:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-arc140v-expert-vmm-9429",
+      "title": "Qwen4 35B su Arc 140V: cache esperti diversa, prefill +9% in tre prove",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9429 dimensiona la cache SYCL degli esperti usando il budget di memoria condivisa di Windows. Su Arc 140V da 32 GB condivisi e Qwen4 UD-IQ2_XXS, il prefill a 4,5k passa da 292,5 a 317,9 tok/s. Decode sostanzialmente invariato e 18/18 controlli per entrambe le configurazioni.",
+      "why": "Un’opzione per macchine senza GPU dedicata. La riduzione della memoria attribuita al processo non equivale a meno RAM usata dal sistema.",
+      "limits": "PR aperta e opt-in, un solo portatile, tre round. Il controllo della RAM include anche una modifica di kernel; non dimostra l'effetto isolato.",
+      "test": "Misurare memoria totale e del processo separatamente, prefill e correttezza, con la sola opzione VMM cambiata.",
+      "sources": [
+        {
+          "title": "Strata PR #9429: cache SYCL e configurazione del test",
+          "url": "https://github.com/Niko1221/Strata/pull/9429",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T00:35:00Z"
+    },
+    {
+      "id": "llamacpp-parallel-rpc-weight-upload-34444",
+      "title": "llama.cpp: caricamento parallelo dei pesi su più nodi",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34444 carica i pesi contemporaneamente sui nodi RPC. Nel confronto dell’autore su DGX/RTX Spark con quattro endpoint Windows, DeepSeek-V4-Flash-0731 passa da 388,2 a 270,5 s di caricamento a freddo e Qwen3.8-Flash-Next da 203,4 a 155,5 s. Su Qwen3.8-27B il guadagno è piccolo o assente.",
+      "why": "Riduce l’attesa di avvio per modelli distribuiti quando il trasferimento verso i nodi è il collo di bottiglia.",
+      "limits": "PR aperta; non è un aumento di tok/s né una riduzione dei pesi. Campione e variabilità non riportati nella tabella.",
+      "test": "Misurare avvio a freddo e banda di rete con due e quattro endpoint, mantenendo fissi pesi e split.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34444: confronto dei tempi di caricamento",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34444",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T00:35:00Z"
+    },
     {
       "id": "tool-prune-paper-2612-12523",
       "title": "Tool-Prune: selezione offline degli strumenti prima di passare il catalogo al modello",
@@ -426,68 +484,6 @@
         }
       ],
       "observed_at": "2026-12-11T14:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-tensor-split-bf16-ple-9368",
-      "title": "Strata prova Qwen4 su quattro GPU con tabella n-gram BF16 e MTP integrato",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9368 divide i tensori di Qwen4 tra più schede e legge dalla RAM la tabella n-gram in BF16, senza ridurne la precisione. In una prova su quattro RTX 3080, con circa 18k token in ingresso, gli autori riportano 3,14 s di prefill e 340 tok/s su 102 token generati con MTP.",
-      "why": "Filoni A/B: consente di esplorare più capacità di memoria senza dover comprimere la tabella n-gram. Non dimostra maggiore qualità né un guadagno su un singolo portatile.",
-      "limits": "PR aperta 66ce2469, seguito di #7844. Prova prima del rebase su 4× RTX 3080 da 20 GB, Linux, CUDA 13.5, 251 GiB RAM, Unsloth Q8_0 con PLE BF16. Nessun confronto a pari hardware o prova su due/otto GPU, WSL2 o 12 GB.",
-      "test": "A parità di pesi e budget confrontare suddivisione dei tensori e dei layer; misurare primo token, tempo totale e RAM sullo stesso carico.",
-      "sources": [
-        {
-          "title": "Strata #9368: split Qwen4 e configurazione del test",
-          "url": "https://github.com/Niko1221/Strata/pull/9368",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T13:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-ocr-image-budget-9359-9362",
-      "title": "Qwen4 OCR: alzare il budget immagine cambia la lettura delle cifre",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In una prova comunitaria su una schermata 1080p, Qwen4 legge 14 codici su 40 con budget immagine 300, contro 39–40 su 40 a 1.024. La PR #9362 corregge un problema distinto: un nuovo setup da terminale poteva riportare il budget salvato a 300.",
-      "why": "Filone A: prima di scartare il checkpoint per errori OCR, controllare quanta risoluzione riceve. Più token immagine possono aumentare qualità e costo.",
-      "limits": "Una schermata, RTX 4080 SUPER, Windows, Strata 0.2.28–0.2.29. Il confronto separato con llama.cpp usava budget diversi. La PR 757c5740 è aperta e verifica la persistenza della configurazione, non l’OCR end-to-end.",
-      "test": "Usare pagine sintetiche con cifre piccole. Pareggiare i token immagine tra runtime e misurare errori, latenza e picco VRAM.",
-      "sources": [
-        {
-          "title": "Strata #9359: misure OCR a due budget immagine",
-          "url": "https://github.com/Niko1221/Strata/issues/9359#issuecomment-7618443695",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9362: persistenza del budget immagine",
-          "url": "https://github.com/Niko1221/Strata/pull/9362",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T12:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-resident-edits-tokenization-9363",
-      "title": "Strata prova a riusare la chat senza ignorare le modifiche a testo e argomenti",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9363 tratta come equivalenti turni di input già chiusi con identico testo ma tokenizzazione diversa. Nelle risposte, conserva gli spazi interni per distinguere una modifica reale, anche negli argomenti dei tool. È un seguito della precedente correzione per il riuso della chat.",
-      "why": "Filoni A/B: una cache deve evitare il prefill ripetuto senza continuare da uno stato che non rispecchia più la conversazione.",
-      "limits": "PR aperta f353c367, dipende da #9262; 74 test passati. Su RTX 3060 12 GB la build sperimentale riusa 12/12 continuazioni a circa 45k, ma include altre modifiche: il tempo di ripresa non isola questa patch.",
-      "test": "Alternare turni identici con token diversi, modifiche minime agli argomenti e prompt freddi. Verificare riuso e invalidazione, poi misurare il primo token.",
-      "sources": [
-        {
-          "title": "Strata #9363: equivalenza dei turni e verifica delle modifiche",
-          "url": "https://github.com/Niko1221/Strata/pull/9363",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T12:35:00Z"
     }
   ]
 }
