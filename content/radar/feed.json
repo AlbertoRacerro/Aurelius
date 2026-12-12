@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T15:35:00Z",
-  "last_success_at": "2026-12-12T15:35:00Z",
+  "last_attempt_at": "2026-12-12T16:35:00Z",
+  "last_success_at": "2026-12-12T16:35:00Z",
   "new_ids": [
-    "hermes-quality-router-v010-168765",
-    "strata-prefill-yield-budget-9534"
+    "hermes-tool-search-unknown-terms-168785",
+    "llamacpp-parallel-shared-system-checkpoint-34490"
   ],
   "items": [
+    {
+      "id": "hermes-tool-search-unknown-terms-168785",
+      "title": "Hermes propone di spiegare perché una ricerca di strumenti non trova risultati",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Quando nessuno strumento corrisponde, la ricerca segnala le parole che non compaiono nel catalogo. Per certe richieste lunghe che nominano una fonte, il ripiego limita la ricerca a quella fonte anziché allentare il filtro su tutto il catalogo.",
+      "why": "Dà all’agente un motivo concreto per riformulare la ricerca invece di concludere che lo strumento non esiste.",
+      "limits": "PR aperta; 108 test riportati, senza benchmark su agenti reali o cataloghi multilingue estesi. Non convalida la scelta semantica del tool.",
+      "test": "Misurare recupero dello strumento giusto e falsi positivi con richieste multilingue e cataloghi ampi.",
+      "sources": [
+        {
+          "title": "PR Hermes su ricerche senza corrispondenze",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168785",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T16:35:00Z"
+    },
+    {
+      "id": "llamacpp-parallel-shared-system-checkpoint-34490",
+      "title": "llama.cpp prova a riusare le istruzioni comuni tra chat parallele",
+      "event_date": "2026-12-12",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Una correzione salva un checkpoint al confine tra istruzioni comuni e primo messaggio utente. Nel test a otto slot, due slot prima riusavano solo parte del prefisso: dopo la patch tutti riusano il prefisso previsto in cinque ripetizioni dei test.",
+      "why": "Evita di ricomputare parte di un prompt identico quando più sessioni vanno avanti in parallelo.",
+      "limits": "PR aperta; test di regressione su modelli minuscoli, senza misura di latenza su carichi reali.",
+      "test": "Misurare token riusati e latenza con molte chat e istruzioni comuni lunghe.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con test su otto slot",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34490",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T16:35:00Z"
+    },
     {
       "id": "hermes-quality-router-v010-168765",
       "title": "Un plugin Hermes sceglie il modello delegato in base a compito e quota",
@@ -435,44 +473,6 @@
         }
       ],
       "observed_at": "2026-12-12T06:35:00Z"
-    },
-    {
-      "id": "cf-moe-decision-aligned-credit-2612-16587",
-      "title": "CF-MoE: addestrare separatamente la scelta dell’esperto e la generazione dell’azione",
-      "event_date": "2026-12-10",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Il preprint separa la ricompensa per la scelta dell’esperto da quella per l’azione generata. A parità di budget rispetto a PA-MoE, gli autori riportano miglioramenti in tutte le nove combinazioni Qwen3 su ALFWorld, WebShop e BFCL v4, con guadagni medi da 3,67 a 13,80 punti percentuali.",
-      "why": "Indica che le prestazioni agentiche possono migliorare intervenendo sul segnale di addestramento del router, non soltanto aumentando il budget.",
-      "limits": "Risultati degli autori. Non è pruning né selezione diretta del tool; non è dimostrato che funzioni su Qwen4 o Inkling esistenti, né che riduca VRAM o latenza.",
-      "test": "Replicare a parità di budget e confrontare anche correttezza degli argomenti, costo per compito e generalizzazione a tool inediti.",
-      "sources": [
-        {
-          "title": "CF-MoE: preprint e appendice tecnica",
-          "url": "https://arxiv.org/abs/2612.16587",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T05:35:00Z"
-    },
-    {
-      "id": "hermes-read-refusal-no-progress-168482",
-      "title": "Hermes propone di riconoscere meglio le letture ripetute senza progresso",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "In un caso riportato, Hermes ha lasciato passare 24 tentativi di rileggere lo stesso file: cambiava il contatore nel messaggio di rifiuto e ogni risultato sembrava nuovo. La PR #168482 ignora il contatore nel confronto preservando l’identità della richiesta, così il controllo può intervenire.",
-      "why": "Limita chiamate inutili e spreco di budget quando il modello insiste su un’azione che non produce nuove informazioni.",
-      "limits": "PR aperta; test di regressione mirato. Non è un benchmark sul successo dei task o sui risparmi complessivi.",
-      "test": "Simulare letture rifiutate ripetute e controlli con richieste davvero diverse, misurando interventi corretti e falsi positivi.",
-      "sources": [
-        {
-          "title": "Hermes PR #168482: rilevazione delle letture ripetute",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168482",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T05:35:00Z"
     }
   ]
 }
