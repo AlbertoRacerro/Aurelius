@@ -1,13 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T16:35:00Z",
-  "last_success_at": "2026-12-12T16:35:00Z",
+  "last_attempt_at": "2026-12-12T17:35:00Z",
+  "last_success_at": "2026-12-12T17:35:00Z",
   "new_ids": [
-    "hermes-tool-search-unknown-terms-168785",
-    "llamacpp-parallel-shared-system-checkpoint-34490"
+    "strata-qwen4-quant-second-machine-9243",
+    "strata-qwen4-hybrid-decode-int8-prefill-9539-9540",
+    "hermes-compact-json-repetition-168814"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-quant-second-machine-9243",
+      "title": "Qwen4 35B: IQ3_XXS e Q8 quasi pari su 550 risposte in un test locale",
+      "event_date": "2026-12-12",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "Su RTX 5090 Laptop 24 GB, Strata 0.2.29: GSQ-RCO IQ3_XXS 92,1% contro UD-Q8_K_XL 91,9% su 550 risposte appaiate. Decode a ragionamento disattivato: 479 contro 160 tok/s. A circa 1M token: 19/22 contro 22/22 nel recupero, divario non significativo.",
+      "why": "A/B: una seconda macchina conferma la parità sui compiti misurati; il risultato estremo a 1M resta meno solido.",
+      "limits": "Due round per build, DFlash2; Q8 non è BF16. Non dimostra lo stesso risultato su 12 GB o su benchmark scientifici e di coding agentico.",
+      "test": "Distinguere i task appaiati dal piccolo campione di recupero a 1M.",
+      "sources": [
+        {
+          "title": "Misure e metodologia del secondo test Strata",
+          "url": "https://github.com/Niko1221/Strata/pull/9243#issuecomment-7655735163",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-12T17:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-hybrid-decode-int8-prefill-9539-9540",
+      "title": "Strata prova due ottimizzazioni CUDA per Qwen4 35B con poca VRAM",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 3060 Ti 8 GiB, Qwen4 GSQ-RCO IQ3_XXS: la PR #9539 dichiara +1,9–6,2% di decode ibrido CPU/GPU su cinque carichi. La #9540 riduce del 12–13% la sola fase GPU di attenzione INT8 nel prefill a 256K. Nessuna VRAM extra nelle misure riportate.",
+      "why": "A/B: una modifica agisce quando gli esperti non sono in VRAM, l’altra sull’attesa per prompt lunghi. Non cambiano i pesi.",
+      "limits": "PR aperte, opzioni disattivate per default. Confronti dell’autore su una sola scheda; nessuna misura Blackwell o guadagno end-to-end equivalente al −12–13%.",
+      "test": "Separare tempo al primo token e decode; controllare la parità a cache esperti invariata.",
+      "sources": [
+        {
+          "title": "Strata #9539: decode con offload esperti",
+          "url": "https://github.com/Niko1221/Strata/pull/9539",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9540: prefill con cache INT8",
+          "url": "https://github.com/Niko1221/Strata/pull/9540",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T17:35:00Z"
+    },
+    {
+      "id": "hermes-compact-json-repetition-168814",
+      "title": "Hermes: proposta per non troncare JSON compatti con record distinti",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La guardia antiripetizione può scambiare un array JSON su una sola riga per un loop quando molti record condividono lo stesso prefisso. La PR distingue gli oggetti anche in streaming e mantiene il blocco per record davvero identici.",
+      "why": "A/B: evita di perdere output strutturati validi solo perché il modello li produce senza ritorni a capo.",
+      "limits": "PR aperta; test sintetici dell’autore. Nessuna misura di frequenza del problema su modelli reali.",
+      "test": "Confrontare record diversi e identici, sia in streaming sia a testo completo.",
+      "sources": [
+        {
+          "title": "Hermes #168814: implementazione e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168814",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T17:35:00Z"
+    },
     {
       "id": "hermes-tool-search-unknown-terms-168785",
       "title": "Hermes propone di spiegare perché una ricerca di strumenti non trova risultati",
@@ -416,63 +479,6 @@
         }
       ],
       "observed_at": "2026-12-12T07:35:00Z"
-    },
-    {
-      "id": "hermes-gguf-sideload-mmproj-mtp-168538",
-      "title": "Hermes propone di riconoscere proiettori visivi e teste MTP dei GGUF aggiunti a mano",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La PR #168538 estende il runtime locale Hermes ai GGUF fuori catalogo: può associare il proiettore visivo e il drafter MTP tramite una dichiarazione persistente o nomi riconoscibili. Evita che un modello multimodale venga avviato soltanto in modalità testo.",
-      "why": "Riduce configurazioni manuali perse al riavvio e separa la capacità effettiva del modello da quella che il launcher attiva.",
-      "limits": "PR aperta. Test automatici su Windows, nessun caricamento multimodale dal vivo riportato né misure di qualità o latenza.",
-      "test": "Verificare immagine e MTP prima e dopo riavvio; controllare che in una cartella con più modelli non venga associato un proiettore generico.",
-      "sources": [
-        {
-          "title": "Hermes PR #168538: riconoscimento degli accessori GGUF",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168538",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T07:35:00Z"
-    },
-    {
-      "id": "strata-prefix-slot-routing-9452",
-      "title": "Strata: ricerca più rapida della cache quando si modifica una chat lunga",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9452 evita di ricontrollare i token già confrontati quando seleziona lo slot con la cronologia più simile. Su Apple Silicon, quattro slot e cronologia da 128k, una modifica vicina alla fine in uno slot passa da 14,61 a 4,20 ms (mediana di 15 chiamate); lo slot scelto non cambia.",
-      "why": "Riduce il lavoro del server mentre tiene occupato il blocco che protegge gli slot, soprattutto se molte sessioni condividono prefissi lunghi.",
-      "limits": "PR aperta; microbenchmark sintetico sul routing, non TTFT né misure di generazione. Le continuazioni dirette migliorano poco o restano invariate.",
-      "test": "Replicare con sessioni concorrenti e cronologie ramificate, controllando riuso della cache e p95 prima del primo token.",
-      "sources": [
-        {
-          "title": "Strata PR #9452: microbenchmark del routing degli slot",
-          "url": "https://github.com/Niko1221/Strata/pull/9452",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T06:35:00Z"
-    },
-    {
-      "id": "llamacpp-mid-prefill-cancel-34464",
-      "title": "llama.cpp propone di liberare prima lo slot se il client interrompe il prefill",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #34464 riduce il polling della connessione da 1 s a 100 ms. In tre prove CPU con un prompt da 2.005 token, disconnessione a 50 ms e batch da 512, lo slot si libera in 182 anziché 714 ms e non vengono generati token di risposta; con un batch unico il vantaggio è molto minore.",
-      "why": "Riduce il calcolo sprecato quando una richiesta viene abbandonata mentre il modello legge il prompt.",
-      "limits": "PR aperta e test su un modello piccolo. Lo stop avviene al confine tra batch: non è garantito in 100 ms su GPU o con batch grandi.",
-      "test": "Misurare lavoro residuo, tempo di liberazione dello slot e carico CPU dopo annullamento, variando batch e lunghezza dei prompt.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34464: annullamento e test per dimensione del batch",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34464",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T06:35:00Z"
     }
   ]
 }
