@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-avx512-vnni-prefill-34472",
+      "title": "llama.cpp: prefill CPU fino a +23% su tre quantizzazioni in un test Windows",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows 11 con Ryzen AI 9 365, una modifica al kernel AVX-512 VNNI porta LLaMA 7B IQ2_XXS da 104,56 a 125,01 tok/s nel prefill a 512 token (+19,6%); IQ2_XS sale del 22,7%. Decode invariato entro il rumore e stessa perplexity per IQ2_XXS.",
+      "why": "Migliora la lettura del prompt quando si usa quel percorso CPU, non la generazione della risposta.",
+      "limits": "PR aperta; test degli autori su MSVC e una sola CPU Zen 5. Non dimostra lo stesso guadagno su Intel, WSL2, contesti lunghi o esperti MoE in offload.",
+      "test": "Replicare con la CPU e il runtime target, separando prefill, decode e tempo alla risposta.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con confronto ripetuto e test di perplexity",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34472",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-full-swa-slot-restore-34469",
+      "title": "llama.cpp prova a riusare i prompt delle chat salvate anche dopo una biforcazione profonda",
+      "event_date": "2026-12-12",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Con --swa-full, una PR conserva e salva le celle della cache anche fuori dalla finestra scorrevole. In un test, dopo il ripristino dello slot, i token riusati passano da 0 a 301 senza variare la maschera di attenzione.",
+      "why": "Quando si riapre e si modifica una chat lunga, il runtime può evitare di rileggere da zero un prefisso già calcolato.",
+      "limits": "PR aperta; riguarda la cache scorrevole già allocata a dimensione piena. Verifiche dichiarate su Gemma 4 e test server, non su Qwen4 o Inkling né sotto pressione di memoria.",
+      "test": "Su uno slot salvato e poi modificato, confrontare cache riusata, latenza e picco di memoria a parità di modello.",
+      "sources": [
+        {
+          "title": "PR llama.cpp sulla cache delle finestre scorrevoli salvate",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34469",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
