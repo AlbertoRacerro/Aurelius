@@ -1,13 +1,128 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T09:35:00Z",
-  "last_success_at": "2026-12-12T09:35:00Z",
+  "last_attempt_at": "2026-12-12T11:35:00Z",
+  "last_success_at": "2026-12-12T11:35:00Z",
   "new_ids": [
-    "llamacpp-avx512-vnni-prefill-34472",
-    "llamacpp-full-swa-slot-restore-34469"
+    "strata-inkling-sq10-rdna3-prefill-9495",
+    "hermes-compression-effort-low-168656",
+    "strata-qwen4-dflash2-fallback-9497"
   ],
   "items": [
+    {
+      "id": "strata-inkling-sq10-rdna3-prefill-9495",
+      "title": "Inkling 2 Mini: Strata prova un prefill più rapido su Radeon RX 7000",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RX 7900 XT, Inkling 2 Mini SQ-10 e ROCm 10.2, l’autore riporta 1.218→2.216 tok/s a 32k e 1.020→1.911 a 64k, tre prove per caso. Decode pressoché invariato. A 32k, 96,88% di accordo sul token più probabile con il percorso standard.",
+      "why": "La modifica accelera l’ingestione dei prompt lunghi senza modificare il checkpoint.",
+      "limits": "PR aperta e disattivata di default; numeri su un fork, non replicati sulla PR. Il percorso non è bit-identico e non è stato valutato su tool use. Backend HIP, non NVIDIA.",
+      "test": "Replicare su una build aggiornata con prompt reali, confrontando latenza al primo token e accuratezza finale.",
+      "sources": [
+        {
+          "title": "PR Strata con misure SQ-10 e limiti hardware",
+          "url": "https://github.com/Niko1221/Strata/pull/9495",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T11:35:00Z"
+    },
+    {
+      "id": "hermes-compression-effort-low-168656",
+      "title": "Hermes propone riassunti più brevi e con meno ragionamento",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Su una trascrizione di coding da 60 messaggi e 25,6k token, con GPT‑6.3 Astra via Nous Portal, la compattazione passa da 105,32 a 40,12 s e l’output da 9.195 a 3.093 token. Cambiano insieme la lunghezza richiesta e l’effort predefinito (`low`).",
+      "why": "Il riassunto interrompe meno a lungo un flusso di lavoro quando il contesto si riempie.",
+      "limits": "PR aperta; un solo confronto end-to-end con modello cloud. Nessuna misura di fedeltà del riassunto o di qualità delle risposte successive. Il limite è nelle istruzioni, non un tetto rigido dell’API.",
+      "test": "Verificare che dopo il riassunto restino vincoli, decisioni e verifiche pendenti, oltre a misurare il tempo risparmiato.",
+      "sources": [
+        {
+          "title": "PR Hermes sul budget di compattazione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168656",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T11:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-dflash2-fallback-9497",
+      "title": "Strata prova a evitare che un drafter DFlash‑2 incompatibile blocchi Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In modalità Auto il launcher verifica se il motore legge la geometria del drafter. Su RTX 3060 12 GB in Docker, il vecchio Q4 Lite 0.1.74 risponde senza il drafter invece di restituire 503; lo stesso pacchetto resta attivo su 0.1.77.",
+      "why": "Un cambiamento di motore non dovrebbe impedire l’avvio di un modello che può funzionare anche senza generazione speculativa.",
+      "limits": "PR aperta; due richieste per build con contesto 8k, Qwen4 UD-Q4_K_S e senza MTP. Non dimostra vantaggi sulla qualità o sui tempi.",
+      "test": "Avviare lo stesso modello con due versioni del runtime e controllare prima risposta, drafter selezionato e log.",
+      "sources": [
+        {
+          "title": "PR Strata con prova di inferenza sulle due build",
+          "url": "https://github.com/Niko1221/Strata/pull/9497",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T11:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-persistent-slot-files-9483",
+      "title": "Strata prova a salvare e riprendere chat Qwen4 senza rileggere il prompt",
+      "event_date": "2026-12-12",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Su RTX 4070 SUPER, Qwen4 Compact e cache int8, l’autore riporta 0,17 s per ripristinare uno slot da 46.231 token e 0,7 s al turno successivo, contro 22,3 s alla prima lettura. Il file occupa 0,61 GB. Il test copre anche due slot e il riavvio del motore.",
+      "why": "Una chat lunga si può accantonare e riaprire senza rifare il prefill, se la configurazione resta compatibile.",
+      "limits": "PR aperta, funzione su richiesta. Il file era nella cache di Windows: non è una misura del ripristino a freddo da SSD. I numeri non dimostrano maggiore qualità del modello.",
+      "test": "Misurare ripristino a caldo e a freddo e verificare che lo stesso turno produca gli stessi token dopo il riavvio.",
+      "sources": [
+        {
+          "title": "PR Strata con misure e test di ripristino",
+          "url": "https://github.com/Niko1221/Strata/pull/9483",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T10:35:00Z"
+    },
+    {
+      "id": "strata-ada-topk-live-context-9472",
+      "title": "Qwen4 35B: Strata prova una selezione adattiva per il decode su Ada",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 4090 da 48 GB con contesto da 1M, l’autore misura 165,7→185,7 tok/s sul primo seguito di coding da 512 token e 192,9→244,7 tok/s come mediana di quattro ripetizioni a caldo. La prima ricerca breve rallenta da 200,8 a 171,2 tok/s.",
+      "why": "Il vantaggio riguarda i turni successivi, non la lettura iniziale che richiede ancora circa 182 s al primo token.",
+      "limits": "PR aperta, opzione disattivata di default. Una GPU Ada, un carico artificiale: non prova benefici su Blackwell né per contesti normali.",
+      "test": "Misurare prefill, primo seguito e ripetizioni separatamente su più lunghezze e controllare la parità dell’output.",
+      "sources": [
+        {
+          "title": "PR Strata con confronto controllato su Ada",
+          "url": "https://github.com/Niko1221/Strata/pull/9472",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T10:35:00Z"
+    },
+    {
+      "id": "llamacpp-speedbench-multiturn-rates-34474",
+      "title": "llama.cpp: una correzione evita di contare come elaborati token già in cache",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In un replay a due turni, con 649 token del prompt riusati, la proposta corregge il prefill riportato da 2.589,5 a 1.347,4 tok/s. Cambia il calcolo di SPEED-Bench, non la velocità del motore.",
+      "why": "I benchmark multi-turno possono altrimenti attribuire alla potenza del motore il lavoro evitato grazie alla cache.",
+      "limits": "PR aperta; test a risposte fisse, non una nuova misura end-to-end con modello e server.",
+      "test": "Ricontrollare le misure multi-turno distinguendo token riusati e token effettivamente elaborati.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con replay e conteggio dei token",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34474",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T10:35:00Z"
+    },
     {
       "id": "llamacpp-avx512-vnni-prefill-34472",
       "title": "llama.cpp: prefill CPU fino a +23% su tre quantizzazioni in un test Windows",
@@ -359,125 +474,6 @@
         }
       ],
       "observed_at": "2026-12-12T00:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-arc140v-expert-vmm-9429",
-      "title": "Qwen4 35B su Arc 140V: cache esperti diversa, prefill +9% in tre prove",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9429 dimensiona la cache SYCL degli esperti usando il budget di memoria condivisa di Windows. Su Arc 140V da 32 GB condivisi e Qwen4 UD-IQ2_XXS, il prefill a 4,5k passa da 292,5 a 317,9 tok/s. Decode sostanzialmente invariato e 18/18 controlli per entrambe le configurazioni.",
-      "why": "Un’opzione per macchine senza GPU dedicata. La riduzione della memoria attribuita al processo non equivale a meno RAM usata dal sistema.",
-      "limits": "PR aperta e opt-in, un solo portatile, tre round. Il controllo della RAM include anche una modifica di kernel; non dimostra l'effetto isolato.",
-      "test": "Misurare memoria totale e del processo separatamente, prefill e correttezza, con la sola opzione VMM cambiata.",
-      "sources": [
-        {
-          "title": "Strata PR #9429: cache SYCL e configurazione del test",
-          "url": "https://github.com/Niko1221/Strata/pull/9429",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T00:35:00Z"
-    },
-    {
-      "id": "llamacpp-parallel-rpc-weight-upload-34444",
-      "title": "llama.cpp: caricamento parallelo dei pesi su più nodi",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #34444 carica i pesi contemporaneamente sui nodi RPC. Nel confronto dell’autore su DGX/RTX Spark con quattro endpoint Windows, DeepSeek-V4-Flash-0731 passa da 388,2 a 270,5 s di caricamento a freddo e Qwen3.8-Flash-Next da 203,4 a 155,5 s. Su Qwen3.8-27B il guadagno è piccolo o assente.",
-      "why": "Riduce l’attesa di avvio per modelli distribuiti quando il trasferimento verso i nodi è il collo di bottiglia.",
-      "limits": "PR aperta; non è un aumento di tok/s né una riduzione dei pesi. Campione e variabilità non riportati nella tabella.",
-      "test": "Misurare avvio a freddo e banda di rete con due e quattro endpoint, mantenendo fissi pesi e split.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34444: confronto dei tempi di caricamento",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34444",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T00:35:00Z"
-    },
-    {
-      "id": "tool-prune-paper-2612-12523",
-      "title": "Tool-Prune: selezione offline degli strumenti prima di passare il catalogo al modello",
-      "event_date": "2026-12-08",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Il preprint confronta un selettore locale basato sugli schemi con BM25. Su 200 richieste a singolo target e 443 tool BFCL v3, riporta un richiamo top-5 del 96,5–97,5%. In una suite separata (60 tool, 79 richieste), Gemma 3 1B passa dal 15,2% al 96,2% dopo il filtro. Codice JS e Python pubblicato.",
-      "why": "Un filtro locale può ridurre il contesto e aiutare un modello compatto a scegliere, senza modificarne i pesi.",
-      "limits": "Risultati dell'autore. Il richiamo a singolo target non dimostra successo su catene multi-tool o argomenti corretti. Nessun test su Qwen4 o Inkling nel confronto riportato.",
-      "test": "Confrontare catalogo intero, BM25 e shortlist locale su catene multi-tool; misurare scelta, parametri corretti e capacità di non scegliere alcun tool.",
-      "sources": [
-        {
-          "title": "Preprint Tool-Prune v0.4.0",
-          "url": "https://arxiv.org/abs/2612.12523",
-          "kind": "primary"
-        },
-        {
-          "title": "Codice e benchmark Tool-Prune",
-          "url": "https://github.com/hemanth/tool-prune",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T23:35:00Z"
-    },
-    {
-      "id": "hermes-curator-evidence-revision-168375",
-      "title": "Hermes propone di separare le osservazioni dalle modifiche alle skill",
-      "event_date": "2026-12-11",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La PR #168375 propone che la revisione automatica registri osservazioni senza modificare le skill; un passaggio separato propone revisioni complete e le controlla prima della scrittura. Il caso riportato aveva 155 patch in 133 usi della stessa skill.",
-      "why": "Riduce il rischio che una procedura stabile accumuli dettagli di una singola sessione e regole in conflitto.",
-      "limits": "PR aperta; un solo caso osservato e una prova isolata del flusso di approvazione e ripristino. Nessuna misura comparativa su task reali.",
-      "test": "Rivedere una skill con istruzioni ormai superate: controllare che le regole valide restino, che una revisione obsoleta non venga applicata e che il ripristino funzioni.",
-      "sources": [
-        {
-          "title": "Hermes PR #168375: proposta e test",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168375",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T23:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-asymmetric-kvarn-9421",
-      "title": "Strata: cache K e V a precisioni diverse su Qwen4 35B",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9421 permette di impostare separatamente i bit di chiavi e valori. Su Qwen4 UD-IQ4_XS a 128k e 2× RTX 3090, a parità di memoria della cache, 6/4 perde circa il 4% nel decode rispetto a 5/5; 8/6 e 7/5 restano entro l'1,3% dei rispettivi controlli. Due richieste per formato, con ripetizione del 6/4 in ordine inverso.",
-      "why": "Permette di verificare se spendere più bit sulle chiavi preserva meglio le informazioni lontane senza aumentare la memoria.",
-      "limits": "Bozza dipendente da #9221. Accuratezza a 128k e divergenza delle distribuzioni non misurate; cambiano i token generati. Nessun risultato su GPU singola.",
-      "test": "Confrontare ogni coppia con la simmetrica a parità di byte, misurando richiamo a lungo contesto, output e latenza end-to-end.",
-      "sources": [
-        {
-          "title": "Strata PR #9421: cache asimmetrica e prove a 128k",
-          "url": "https://github.com/Niko1221/Strata/pull/9421",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T22:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-ep2-two-pascal-9420",
-      "title": "Qwen4 35B: Strata prova il decode parallelo su due GTX 1080 Ti",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "EP2 divide sia le matrici dense sia gli esperti tra due GPU CUDA che lavorano sullo stesso layer. L'autore riporta in cinque prompt a contesto configurato a 32k e con MTP 106–116 tok/s su due GTX 1080 Ti contro 61–72 su una. In una prova precedente il prefill era circa il 7% più lento.",
-      "why": "Una strada per riusare due schede datate: a differenza dello split per layer, entrambe partecipano al decode di ogni layer.",
-      "limits": "PR in bozza; misure anteriori al rebase, su un solo sistema con P2P e pack custom. Mancano misure senza P2P, su GPU più recenti e confronti di qualità estesi.",
-      "test": "Ripetere sul commit della PR, contro GPU singola e split per layer, con stesso pack, prompt, MTP e verifica degli output.",
-      "sources": [
-        {
-          "title": "Strata PR #9420: architettura EP2 e misure",
-          "url": "https://github.com/Niko1221/Strata/pull/9420",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T22:35:00Z"
     }
   ]
 }
