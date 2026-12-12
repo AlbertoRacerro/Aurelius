@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T19:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-ssd-restore-ram-refusal-9550",
+      "title": "Strata propone di conservare la cache su SSD quando manca RAM per riaprirla",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nella prova con Qwen4 35B UD-Q4_K_XL, RTX 5080 e 29 GiB RAM, mancavano 157 MiB per riaprire una cache di 154K token. Il motore rigettava il ripristino e scartava la copia su SSD. Su un altro tentativo il ricalcolo di circa 178K token ha richiesto 27 s. La proposta libera prima cache inattive e preserva la copia SSD se la RAM resta insufficiente.",
+      "why": "A/B: una carenza temporanea di RAM non renderebbe definitiva la perdita del lavoro già fatto. Complementare allo streaming delle scritture.",
+      "limits": "PR aperta: il problema è riprodotto dall’autore; a quella revisione build e prova della correzione erano ancora in corso. Non riduce la RAM minima richiesta per il ripristino.",
+      "test": "Verificare che un rifiuto per RAM non cancelli la copia e che il recupero funzioni quando torna spazio.",
+      "sources": [
+        {
+          "title": "Strata #9550: diagnosi e proposta",
+          "url": "https://github.com/Niko1221/Strata/pull/9550",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-adaptive-effort-072-20261212",
+      "title": "Hermes Adaptive Effort 0.7.2 corregge lo stato che persiste tra sessioni",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La release corregge il reset dello stato Desktop alla chiusura del plugin e la pulizia dei marcatori delle prove di routing per sessione. L’autore riporta 1.755 test senza rete su Windows 11 e una verifica con Hermes 1.0.2. L’aggiornamento della voce di catalogo è proposto nella PR #168871.",
+      "why": "A/B: riduce la possibilità che una sessione erediti segnali dalle precedenti; non introduce un nuovo criterio per assegnare l’effort.",
+      "limits": "Risultati dichiarati dal manutentore. Non misurati qualità del routing, chiamate reali allo scorer né resa sulla UI; PR catalogo aperta.",
+      "test": "Separare la compatibilità della suite dal risultato operativo su sessioni reali.",
+      "sources": [
+        {
+          "title": "Changelog Adaptive Effort alla revisione 0d3bf9f",
+          "url": "https://github.com/atostivint/hermes-adaptive-effort/blob/0d3bf9fc2670159c0bd2a51c90eb23c00948ffee/CHANGELOG.md#072---2026-12-12",
+          "kind": "primary"
+        },
+        {
+          "title": "Hermes #168871: proposta e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168871",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
