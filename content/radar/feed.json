@@ -1,13 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T13:35:00Z",
-  "last_success_at": "2026-12-12T13:35:00Z",
+  "last_attempt_at": "2026-12-12T14:35:00Z",
+  "last_success_at": "2026-12-12T14:35:00Z",
   "new_ids": [
-    "strata-qwen4-helper-gpu-expert-tier-9508",
-    "llamacpp-imatrix-cpu-moe-fix-34482"
+    "strata-serve-grammar-guard-9525",
+    "strata-qwen4-reuse-local-files-context-9524",
+    "strata-stream-conversation-spill-9521"
   ],
   "items": [
+    {
+      "id": "strata-serve-grammar-guard-9525",
+      "title": "Strata propone un controllo di grammatica per tool call e JSON",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Dopo ogni finestra di generazione, il motore verifica l’output contro lo schema e ricalcola il primo token non valido. Su RTX 3060, tre richieste JSON e una tool call risultano valide; costo dichiarato 0,3–0,8 ms per richiesta.",
+      "why": "Può ridurre gli errori di formato. Non corregge la scelta dello strumento o il significato degli argomenti.",
+      "limits": "PR aperta e disattivata di default; quattro prove hardware su un fork, nessun benchmark agentico. Il client deve passare lo schema e la PR non aggiorna i client.",
+      "test": "Separare validità sintattica, selezione semantica e latenza su una suite con molti tool.",
+      "sources": [
+        {
+          "title": "PR Strata con misure e limiti del controllo sintattico",
+          "url": "https://github.com/Niko1221/Strata/pull/9525",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T14:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-reuse-local-files-context-9524",
+      "title": "Strata prova a riusare i GGUF locali quando cambia il contesto di Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Cambiando il contesto da 128k a 96k, il launcher poteva dimenticare la cartella sorgente e tentare di riscaricare 38,2 GB nella riproduzione GSQ-RCO. La PR mantiene i percorsi registrati; una prova offline con shard Unsloth già presenti ha riusato tutti e tre i file.",
+      "why": "Cambiare la finestra non dovrebbe obbligare a scaricare di nuovo un checkpoint già installato.",
+      "limits": "PR aperta; test sul launcher e sui file, non sull’inferenza. Se la cartella è stata spostata non la ritrova da sola.",
+      "test": "Cambiare il contesto di un’installazione locale e verificare che download e file restino invariati.",
+      "sources": [
+        {
+          "title": "PR Strata con regressione riprodotta e prova offline",
+          "url": "https://github.com/Niko1221/Strata/pull/9524",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T14:35:00Z"
+    },
+    {
+      "id": "strata-stream-conversation-spill-9521",
+      "title": "Strata propone di salvare su SSD le chat troppo grandi per la cache RAM",
+      "event_date": "2026-12-12",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Una proposta scrive la cache della chat direttamente su SSD senza duplicarla tutta in RAM. Il report originale cita 3,9–9,5 s per cambiare tra chat da 208k e 217k token, contro 150–165 s senza l’opzione, su RX 7900 XTX e Flash-Next IQ3_S.",
+      "why": "Potrebbe evitare di rileggere prompt molto lunghi quando si torna a una conversazione accantonata.",
+      "limits": "PR aperta, opzione sperimentale; tempi ripresi da un commit, non replicati sulla PR. Il costo del ripristino dipende anche da SSD e RAM disponibile.",
+      "test": "Confrontare ripristino da SSD e nuovo prefill, a caldo e a freddo, con le stesse chat.",
+      "sources": [
+        {
+          "title": "PR Strata con limiti e report originale",
+          "url": "https://github.com/Niko1221/Strata/pull/9521",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T14:35:00Z"
+    },
     {
       "id": "strata-qwen4-helper-gpu-expert-tier-9508",
       "title": "Strata propone una seconda GPU come memoria per gli esperti di Qwen4",
@@ -411,63 +469,6 @@
         }
       ],
       "observed_at": "2026-12-12T04:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-bitplane-logits-9445",
-      "title": "Strata: una correzione ripristina i punteggi dei token nel decode sperimentale di Qwen4",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9445 corregge il percorso opzionale bit-plane della testa di output. Su RTX 3090 Windows, con Qwen4 UD-IQ3_XXS, KV int8 e DFlash2, la corrispondenza top-1 con il riferimento risale da 0,90% a 94,25%. Dopo la patch, opzione attiva e disattiva coincidono su 4.995 posizioni.",
-      "why": "Distingue un errore del runtime da una perdita di qualità dovuta alla quantizzazione. Il percorso standard non è interessato.",
-      "limits": "PR aperta; un solo sistema e confronto numerico, non suite scientifica o agentica. Il +3,3% di decode è su un ramo diverso; richiede 285 MiB di VRAM in più.",
-      "test": "Verificare logprob e token su più finestre speculative prima di confrontare velocità e memoria dello stesso pack.",
-      "sources": [
-        {
-          "title": "Strata PR #9445: misure e ambito della correzione",
-          "url": "https://github.com/Niko1221/Strata/pull/9445",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T03:35:00Z"
-    },
-    {
-      "id": "hermes-live-voice-task-steering-168440",
-      "title": "Hermes prova una chat vocale che avvia e corregge task durante la chiamata",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #168440 aggiunge trascrizione in diretta, conferma audio iniziale e controllo vocale dei task su GPT-Live, Grok Voice, Gemini Live e modalità concatenata. Gli autori riportano prime parole in 1,2–2,2 s contro 8,8–12,5 s; in una prova di ricerca sui problemi GitHub il risultato arriva in 8–37 s.",
-      "why": "Separa la reattività percepita dal tempo necessario a completare il lavoro, mantenendo la possibilità di correggere o annullare a voce.",
-      "limits": "PR aperta, misure degli autori. L’avvio audio include una conferma anticipata: non coincide con il tempo alla prima risposta utile. Le nuove turnazioni vocali usano reasoning spento di default.",
-      "test": "Misurare separatamente primo audio, prima informazione utile e fine task; includere interruzioni e correzioni mentre un task è attivo.",
-      "sources": [
-        {
-          "title": "Hermes PR #168440: demo, confronto e limiti",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168440",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T03:35:00Z"
-    },
-    {
-      "id": "thinkingmachines-inkling-2-mini-base-20261211",
-      "title": "Thinking Machines pubblica Inkling 2 Mini Base per ricerca e fine-tuning",
-      "event_date": "2026-12-11",
-      "category": "models",
-      "evidence": "official",
-      "summary": "Disponibili i pesi Apache 2.0 del checkpoint multimodale prima del post-training. Sono circa 20 GB in NVFP4/MXFP8, 26,4B parametri totali e 5,4B attivi contando i tre passaggi dei layer centrali. Il checkpoint è anche disponibile su Tinker per LoRA.",
-      "why": "Offre un punto di partenza diverso dall’assistente già addestrato per isolare gli effetti del post-training su ragionamento e uso dei tool.",
-      "limits": "Non è un upgrade del modello Instruct. Non ha benchmark autonomi pubblicati. Il produttore raccomanda almeno 32 GB di VRAM per GPU alternative al DGX Spark; nessun risultato qui su GPU da 12 GB.",
-      "test": "Confrontare ogni futura derivazione con l’assistente ufficiale allo stesso budget: tool use, istruzioni, correttezza scientifica e regressioni.",
-      "sources": [
-        {
-          "title": "Thinking Machines: scheda ufficiale di Inkling 2 Mini Base",
-          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T02:35:00Z"
     }
   ]
 }
