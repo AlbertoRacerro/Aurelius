@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T11:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-inkling-sq10-rdna3-prefill-9495",
+      "title": "Inkling 2 Mini: Strata prova un prefill più rapido su Radeon RX 7000",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RX 7900 XT, Inkling 2 Mini SQ-10 e ROCm 10.2, l’autore riporta 1.218→2.216 tok/s a 32k e 1.020→1.911 a 64k, tre prove per caso. Decode pressoché invariato. A 32k, 96,88% di accordo sul token più probabile con il percorso standard.",
+      "why": "La modifica accelera l’ingestione dei prompt lunghi senza modificare il checkpoint.",
+      "limits": "PR aperta e disattivata di default; numeri su un fork, non replicati sulla PR. Il percorso non è bit-identico e non è stato valutato su tool use. Backend HIP, non NVIDIA.",
+      "test": "Replicare su una build aggiornata con prompt reali, confrontando latenza al primo token e accuratezza finale.",
+      "sources": [
+        {
+          "title": "PR Strata con misure SQ-10 e limiti hardware",
+          "url": "https://github.com/Niko1221/Strata/pull/9495",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-compression-effort-low-168656",
+      "title": "Hermes propone riassunti più brevi e con meno ragionamento",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Su una trascrizione di coding da 60 messaggi e 25,6k token, con GPT‑6.3 Astra via Nous Portal, la compattazione passa da 105,32 a 40,12 s e l’output da 9.195 a 3.093 token. Cambiano insieme la lunghezza richiesta e l’effort predefinito (`low`).",
+      "why": "Il riassunto interrompe meno a lungo un flusso di lavoro quando il contesto si riempie.",
+      "limits": "PR aperta; un solo confronto end-to-end con modello cloud. Nessuna misura di fedeltà del riassunto o di qualità delle risposte successive. Il limite è nelle istruzioni, non un tetto rigido dell’API.",
+      "test": "Verificare che dopo il riassunto restino vincoli, decisioni e verifiche pendenti, oltre a misurare il tempo risparmiato.",
+      "sources": [
+        {
+          "title": "PR Hermes sul budget di compattazione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168656",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-dflash2-fallback-9497",
+      "title": "Strata prova a evitare che un drafter DFlash‑2 incompatibile blocchi Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In modalità Auto il launcher verifica se il motore legge la geometria del drafter. Su RTX 3060 12 GB in Docker, il vecchio Q4 Lite 0.1.74 risponde senza il drafter invece di restituire 503; lo stesso pacchetto resta attivo su 0.1.77.",
+      "why": "Un cambiamento di motore non dovrebbe impedire l’avvio di un modello che può funzionare anche senza generazione speculativa.",
+      "limits": "PR aperta; due richieste per build con contesto 8k, Qwen4 UD-Q4_K_S e senza MTP. Non dimostra vantaggi sulla qualità o sui tempi.",
+      "test": "Avviare lo stesso modello con due versioni del runtime e controllare prima risposta, drafter selezionato e log.",
+      "sources": [
+        {
+          "title": "PR Strata con prova di inferenza sulle due build",
+          "url": "https://github.com/Niko1221/Strata/pull/9497",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
