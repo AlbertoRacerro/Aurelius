@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-serve-grammar-guard-9525",
+      "title": "Strata propone un controllo di grammatica per tool call e JSON",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Dopo ogni finestra di generazione, il motore verifica l’output contro lo schema e ricalcola il primo token non valido. Su RTX 3060, tre richieste JSON e una tool call risultano valide; costo dichiarato 0,3–0,8 ms per richiesta.",
+      "why": "Può ridurre gli errori di formato. Non corregge la scelta dello strumento o il significato degli argomenti.",
+      "limits": "PR aperta e disattivata di default; quattro prove hardware su un fork, nessun benchmark agentico. Il client deve passare lo schema e la PR non aggiorna i client.",
+      "test": "Separare validità sintattica, selezione semantica e latenza su una suite con molti tool.",
+      "sources": [
+        {
+          "title": "PR Strata con misure e limiti del controllo sintattico",
+          "url": "https://github.com/Niko1221/Strata/pull/9525",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-reuse-local-files-context-9524",
+      "title": "Strata prova a riusare i GGUF locali quando cambia il contesto di Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Cambiando il contesto da 128k a 96k, il launcher poteva dimenticare la cartella sorgente e tentare di riscaricare 38,2 GB nella riproduzione GSQ-RCO. La PR mantiene i percorsi registrati; una prova offline con shard Unsloth già presenti ha riusato tutti e tre i file.",
+      "why": "Cambiare la finestra non dovrebbe obbligare a scaricare di nuovo un checkpoint già installato.",
+      "limits": "PR aperta; test sul launcher e sui file, non sull’inferenza. Se la cartella è stata spostata non la ritrova da sola.",
+      "test": "Cambiare il contesto di un’installazione locale e verificare che download e file restino invariati.",
+      "sources": [
+        {
+          "title": "PR Strata con regressione riprodotta e prova offline",
+          "url": "https://github.com/Niko1221/Strata/pull/9524",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-stream-conversation-spill-9521",
+      "title": "Strata propone di salvare su SSD le chat troppo grandi per la cache RAM",
+      "event_date": "2026-12-12",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Una proposta scrive la cache della chat direttamente su SSD senza duplicarla tutta in RAM. Il report originale cita 3,9–9,5 s per cambiare tra chat da 208k e 217k token, contro 150–165 s senza l’opzione, su RX 7900 XTX e Flash-Next IQ3_S.",
+      "why": "Potrebbe evitare di rileggere prompt molto lunghi quando si torna a una conversazione accantonata.",
+      "limits": "PR aperta, opzione sperimentale; tempi ripresi da un commit, non replicati sulla PR. Il costo del ripristino dipende anche da SSD e RAM disponibile.",
+      "test": "Confrontare ripristino da SSD e nuovo prefill, a caldo e a freddo, con le stesse chat.",
+      "sources": [
+        {
+          "title": "PR Strata con limiti e report originale",
+          "url": "https://github.com/Niko1221/Strata/pull/9521",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
