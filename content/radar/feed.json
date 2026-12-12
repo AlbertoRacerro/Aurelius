@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T04:35:00Z",
-  "last_success_at": "2026-12-12T04:35:00Z",
+  "last_attempt_at": "2026-12-12T05:35:00Z",
+  "last_success_at": "2026-12-12T05:35:00Z",
   "new_ids": [
-    "strata-qwen4-expert-cache-cap-9449",
-    "llamacpp-quant-tensor-override-counters-34458"
+    "cf-moe-decision-aligned-credit-2612-16587",
+    "hermes-read-refusal-no-progress-168482"
   ],
   "items": [
+    {
+      "id": "cf-moe-decision-aligned-credit-2612-16587",
+      "title": "CF-MoE: addestrare separatamente la scelta dell’esperto e la generazione dell’azione",
+      "event_date": "2026-12-10",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Il preprint separa la ricompensa per la scelta dell’esperto da quella per l’azione generata. A parità di budget rispetto a PA-MoE, gli autori riportano miglioramenti in tutte le nove combinazioni Qwen3 su ALFWorld, WebShop e BFCL v4, con guadagni medi da 3,67 a 13,80 punti percentuali.",
+      "why": "Indica che le prestazioni agentiche possono migliorare intervenendo sul segnale di addestramento del router, non soltanto aumentando il budget.",
+      "limits": "Risultati degli autori. Non è pruning né selezione diretta del tool; non è dimostrato che funzioni su Qwen4 o Inkling esistenti, né che riduca VRAM o latenza.",
+      "test": "Replicare a parità di budget e confrontare anche correttezza degli argomenti, costo per compito e generalizzazione a tool inediti.",
+      "sources": [
+        {
+          "title": "CF-MoE: preprint e appendice tecnica",
+          "url": "https://arxiv.org/abs/2612.16587",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T05:35:00Z"
+    },
+    {
+      "id": "hermes-read-refusal-no-progress-168482",
+      "title": "Hermes propone di riconoscere meglio le letture ripetute senza progresso",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "In un caso riportato, Hermes ha lasciato passare 24 tentativi di rileggere lo stesso file: cambiava il contatore nel messaggio di rifiuto e ogni risultato sembrava nuovo. La PR #168482 ignora il contatore nel confronto preservando l’identità della richiesta, così il controllo può intervenire.",
+      "why": "Limita chiamate inutili e spreco di budget quando il modello insiste su un’azione che non produce nuove informazioni.",
+      "limits": "PR aperta; test di regressione mirato. Non è un benchmark sul successo dei task o sui risparmi complessivi.",
+      "test": "Simulare letture rifiutate ripetute e controlli con richieste davvero diverse, misurando interventi corretti e falsi positivi.",
+      "sources": [
+        {
+          "title": "Hermes PR #168482: rilevazione delle letture ripetute",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168482",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T05:35:00Z"
+    },
     {
       "id": "strata-qwen4-expert-cache-cap-9449",
       "title": "Strata: una correzione elimina 6,8 GiB di cache esperti inutilizzata in un test su RTX 5090",
@@ -435,49 +473,6 @@
         }
       ],
       "observed_at": "2026-12-11T19:35:00Z"
-    },
-    {
-      "id": "inclusionai-ling32-flash-fp8-20261207",
-      "title": "Ling 3.2 Flash: pesi MIT e risultati su codice e flussi scientifici",
-      "event_date": "2026-12-07",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "InclusionAI ha caricato i pesi di Ling 3.2 Flash, MoE multimodale da 560B con 25B attivi secondo la scheda. Contro Ling 3.1 Flash-1019 dichiara 72,1% contro 59,7% su DeepSWE e 19,1% contro 4,3% su Terminal-Bench-Science 0.1.",
-      "why": "Il dato scientifico è più pertinente di un punteggio generico, ma anche dopo il guadagno il modello completa meno di un compito su cinque. Può servire come confronto esterno, non come candidato hardware locale.",
-      "limits": "Punteggi riportati dal produttore, non replicati qui. La ricetta FP8 a 1M di contesto richiede più GPU da datacenter; la scheda consiglia 8 schede di classe H200 o un nodo Blackwell a 4 GPU.",
-      "test": "Confrontare con il predecessore sullo stesso harness, includendo scelta del solver, verifica dei risultati e costo per task concluso.",
-      "sources": [
-        {
-          "title": "Scheda Ling 3.2 Flash e benchmark",
-          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
-          "kind": "primary"
-        },
-        {
-          "title": "Cronologia del caricamento dei pesi",
-          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/commits/main",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T18:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-vram-arena-cold-cache-9395",
-      "title": "Strata: meno VRAM e meno swap all’avvio di Qwen4",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La bozza #9395 raggruppa le allocazioni GPU e libera dalla cache Linux le copie degli esperti già trasferiti. Su RTX 5060 Ti 16 GiB e 16 GiB RAM, Qwen4-35B IQ3_XXS con DFlash2 risparmia 554 MiB di VRAM e passa da 21,1 s a 13,0–13,4 s per l’avvio a freddo. Identici 256 token nel controllo riportato.",
-      "why": "È un intervento su memoria e latenza, non sulla qualità del modello. Può lasciare spazio a più esperti residenti quando la VRAM è il collo di bottiglia.",
-      "limits": "Bozza verificata dall’autore su una sola GPU Linux. Il forte guadagno in decode riguarda uno scenario a freddo con pressione sulla RAM; non dimostra lo stesso beneficio a caldo, su WSL2 o su 12 GB.",
-      "test": "Misurare separatamente primo avvio, riavvio a caldo e latenza a contesto lungo, senza cambiare GGUF, drafter o qualità attesa.",
-      "sources": [
-        {
-          "title": "Strata #9395: misure VRAM e avvio a freddo",
-          "url": "https://github.com/Niko1221/Strata/pull/9395",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T18:35:00Z"
     }
   ]
 }
