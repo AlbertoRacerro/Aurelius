@@ -1,14 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T00:35:00Z",
-  "last_success_at": "2026-12-12T00:35:00Z",
+  "last_attempt_at": "2026-12-12T01:35:00Z",
+  "last_success_at": "2026-12-12T01:35:00Z",
   "new_ids": [
-    "strata-qwen4-x3d-cpu-pool-9433",
-    "strata-qwen4-arc140v-expert-vmm-9429",
-    "llamacpp-parallel-rpc-weight-upload-34444"
+    "strata-qwen4-rdna4-windows-prefill-9436",
+    "strata-qwen4-turing-q8-gemv-9434"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-rdna4-windows-prefill-9436",
+      "title": "Strata: Qwen4 35B legge prompt da 31k più in fretta su RX 9070 XT",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9436 alza il limite automatico dei blocchi di prefill da 6.144 a 32.768 token sulle GPU RDNA4 discrete in Windows. Su RX 9070 XT, Qwen4 35B passa da 2.749 a 3.761 tok/s su prompt da 31k (+37%). Il decode resta invariato; il dato cercato nei test di richiamo è stato trovato a tutte le profondità provate.",
+      "why": "Riduce l’attesa prima del primo token per documenti e sessioni lunghe senza modificare i pesi.",
+      "limits": "Una sola macchina con 64 GB RAM; misure dell’autore col fix applicato a un ramo sperimentale, non sul binario esatto della PR. Non riguarda CUDA o Linux.",
+      "test": "Replicare a 8k e 32k su Windows misurando tempo al primo token, memoria, richiamo e stabilità del backend.",
+      "sources": [
+        {
+          "title": "Strata PR #9436: nuovo limite e misure RDNA4",
+          "url": "https://github.com/Niko1221/Strata/pull/9436",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata issue #9435: esecuzioni Windows",
+          "url": "https://github.com/Niko1221/Strata/issues/9435",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T01:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-turing-q8-gemv-9434",
+      "title": "Strata: piccolo incremento del decode di Qwen4 35B su Tesla T4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9434 estende a Turing un kernel Q8 usato nella verifica speculativa. Su Tesla T4 16 GB, Qwen4 35B UD-IQ3_XXS con offload RAM passa da 63,3–63,8 a 64,6–64,8 tok/s, con gli stessi token in tre coppie A/B. Su Quadro RTX 6000 il guadagno è vicino alla variabilità del test.",
+      "why": "Mostra un miglioramento contenuto su GPU meno recenti senza cambiare la quantizzazione del checkpoint.",
+      "limits": "PR aperta e opt-in; due schede, due pack. Su Quadro almeno una risposta differisce tra repliche in ciascuna configurazione.",
+      "test": "Ripetere su Turing con prompt di diversa lunghezza, misurando output, latenza e throughput oltre il singolo seme.",
+      "sources": [
+        {
+          "title": "Strata PR #9434: kernel Turing e confronti A/B",
+          "url": "https://github.com/Niko1221/Strata/pull/9434",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T01:35:00Z"
+    },
     {
       "id": "strata-qwen4-x3d-cpu-pool-9433",
       "title": "Strata: l’affinità degli esperti CPU accelera Qwen4 su un Ryzen X3D",
@@ -442,44 +484,6 @@
         {
           "title": "Strata #9372: correzione e riproduzione RDNA2",
           "url": "https://github.com/Niko1221/Strata/pull/9372",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T14:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-custom-gguf-mtp-9376",
-      "title": "Strata: il launcher conserva MTP nei GGUF Qwen4 personalizzati",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Il launcher poteva scartare la configurazione MTP già preparata se modello e nome del GGUF non corrispondevano a un pacchetto elencato. La PR conserva la scelta esplicita di attivarlo. La regressione è riprodotta con un test che fallisce prima della correzione; la suite mirata passa 58 test.",
-      "why": "Un confronto tra quantizzazioni personalizzate può sembrare un confronto di velocità del modello quando in realtà una partenza ha perso MTP.",
-      "limits": "Verificata soltanto la generazione della configurazione su Linux con percorso sintetico; avvio reale, GPU e Windows non provati. Nessun dato su velocità o qualità.",
-      "test": "Dopo l’integrazione, controllare nei log che MTP sia attivo per il GGUF personalizzato e confrontare tempi a modello e contesto invariati.",
-      "sources": [
-        {
-          "title": "Strata #9376: test del launcher per MTP",
-          "url": "https://github.com/Niko1221/Strata/pull/9376",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T14:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-prefill-auto-4090-9370",
-      "title": "Qwen4 su RTX 4090: prefill più rapido, risposta non sempre identica",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 4090 24 GB, Linux, UD-IQ4_XS e KV FP16, una PR in bozza confronta chunk da 4096 e selezione automatica: a 64k il tempo al primo token va da 9,30 a 7,92 s, a 124k da 18,37 a 15,16 s. Recupero di codici sintetici: 45/45 in entrambi i casi; testo lungo non sempre identico.",
-      "why": "Mostra un modo per ridurre l’attesa su prompt molto lunghi, ma l’esito di recupero non dimostra che ragionamento e chiamate agli strumenti restino invariati.",
-      "limits": "Una sola GPU, test sintetico per la qualità e nessun confronto indipendente. La regola per i chunk più grandi non si applica ai dispositivi fino a 16,5 GiB.",
-      "test": "Su GPU compatibili ripetere a parità di modello e KV, includendo correttezza e tool use oltre al tempo al primo token.",
-      "sources": [
-        {
-          "title": "Strata #9370: misure e limiti del prefill automatico",
-          "url": "https://github.com/Niko1221/Strata/pull/9370",
           "kind": "primary"
         }
       ],
