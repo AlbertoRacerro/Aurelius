@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "cloudflare-clef2-qwen4-decision-20261211",
+      "title": "Clef 2: Qwen4 specializzato nelle decisioni, con pesi aperti",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Clef 2 restituisce decisioni tipizzate e probabilità. Nei test dichiarati da Cloudflare, contro Clef passa da 72,5 a 96,7 in accuratezza When2Call e da 98,5 a 99,4 in BFCL, ma scende da 69,1 a 65,3 su ToolRet nDCG@10. Pesi Apache 2.0; proposta di supporto llama.cpp aperta.",
+      "why": "A/B: candidato per decidere se chiamare uno strumento, non automaticamente migliore per trovare lo strumento giusto in un catalogo lungo.",
+      "limits": "Non è un assistente conversazionale né un confronto contro Qwen4 stock. Nessuna misura locale verificata su 12 GB; il repo pubblico riporta 57B contando i parametri complessivi.",
+      "test": "Non confondere accuratezza, Decision Score e nDCG; valutare separatamente se chiamare, quale strumento e con quali argomenti.",
+      "sources": [
+        {
+          "title": "Cloudflare: rilascio e confronti",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+          "kind": "primary"
+        },
+        {
+          "title": "Pesi Clef 2 su Hugging Face",
+          "url": "https://huggingface.co/Cloudflare/clef-2",
+          "kind": "primary"
+        },
+        {
+          "title": "llama.cpp #34533: proposta di supporto",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34533",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-photon-prefill-9286",
+      "title": "Strata sperimenta PHOTON per comprimere il prefill di Qwen4 35B",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR propone un adapter che comprime la parte centrale dei prompt lunghi dopo i primi layer. L’autore riporta circa 3.050 → 7.065 tok/s a freddo a 32K su una GPU classe V100 con GSQ-IQ3_XXS. Il decode non cambia.",
+      "why": "A/B: possibile riduzione dell’attesa iniziale su documenti lunghi, distinta dalla qualità delle risposte e dalla velocità di generazione.",
+      "limits": "PR sperimentale; richiede adapter distillato e una GPU. Nessuna validazione completa upstream, nessuna misura di qualità a lungo contesto né prova su laptop Blackwell. L’autore segnala limiti di integrazione ancora aperti.",
+      "test": "Confrontare il recupero a posizioni diverse nel prompt e il tempo al primo token con e senza compressione.",
+      "sources": [
+        {
+          "title": "Strata #9286: port sperimentale e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9286",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-loop-adapter-prefill-ram-9095",
+      "title": "Strata prova a tagliare la memoria del prefill per adapter ricorsivi",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La rimozione di un buffer riduce di 120 MiB la memoria a chunk da 3.072 token nel test su RTX 3080 Ti 12 GB, Qwen3.8-Flash-Next IQ3_S con adapter a due passaggi. A chunk fisso l’output greedy coincide; in auto il chunk cresce e il prefill è +8,1%, ma l’output cambia.",
+      "why": "A/B: prova concreta che l’implementazione dell’adapter può cambiare il costo della ricorsione anche lasciando invariati i pesi.",
+      "limits": "PR aperta; ciascun dato di velocità è una singola corsa su 45.063 token. Il risultato non è un guadagno di ragionamento né una misura per Qwen4 o per più passaggi.",
+      "test": "Confrontare a chunk fisso prima di attribuire differenze all’adapter o alla rimozione del buffer.",
+      "sources": [
+        {
+          "title": "Strata #9095: memoria e parità",
+          "url": "https://github.com/Niko1221/Strata/pull/9095",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
