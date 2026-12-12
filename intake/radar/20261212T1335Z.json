@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-helper-gpu-expert-tier-9508",
+      "title": "Strata propone una seconda GPU come memoria per gli esperti di Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La proposta aggiunge un livello di memoria per gli esperti più usati che non entrano nella GPU principale. La seconda GPU conserva i pesi ma non esegue inferenza: li passa alla principale attraverso RAM, senza collegamento peer-to-peer.",
+      "why": "Potrebbe offrire un’alternativa alle letture da SSD su macchine con due GPU che non possono comunicare direttamente.",
+      "limits": "PR in bozza; compilazione e test di base su HIP, ma niente confronto end-to-end con due schede per velocità, parità dei token o uso della VRAM.",
+      "test": "Confrontare seconda GPU, RAM e SSD sotto lo stesso carico e misurare latenza, tok/s e memoria.",
+      "sources": [
+        {
+          "title": "Bozza Strata per un livello di memoria su una GPU ausiliaria",
+          "url": "https://github.com/Niko1221/Strata/pull/9508",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-imatrix-cpu-moe-fix-34482",
+      "title": "llama.cpp prova a ripristinare la calibrazione dei MoE con esperti in RAM",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una regressione nei nomi delle copie GPU induceva il calibratore llama-imatrix a raggruppare esperti distinti. Nel test dell’autore su Gemma 4 26B-A4B UD-Q8_K_XL con CUDA, il processo torna a completarsi e include gli esperti di tutti i 30 strati.",
+      "why": "Fa la differenza per chi calibra quantizzazioni MoE senza tenere tutti i pesi nella GPU.",
+      "limits": "PR aperta; non accelera l’inferenza e non misura la qualità delle quantizzazioni prodotte. Test su Gemma, non su Qwen4.",
+      "test": "Confrontare la copertura dei tensori di calibrazione con e senza offload sullo stesso checkpoint.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con prova di calibrazione effettiva",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34482",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
