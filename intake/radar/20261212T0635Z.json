@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T06:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-prefix-slot-routing-9452",
+      "title": "Strata: ricerca più rapida della cache quando si modifica una chat lunga",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9452 evita di ricontrollare i token già confrontati quando seleziona lo slot con la cronologia più simile. Su Apple Silicon, quattro slot e cronologia da 128k, una modifica vicina alla fine in uno slot passa da 14,61 a 4,20 ms (mediana di 15 chiamate); lo slot scelto non cambia.",
+      "why": "Riduce il lavoro del server mentre tiene occupato il blocco che protegge gli slot, soprattutto se molte sessioni condividono prefissi lunghi.",
+      "limits": "PR aperta; microbenchmark sintetico sul routing, non TTFT né misure di generazione. Le continuazioni dirette migliorano poco o restano invariate.",
+      "test": "Replicare con sessioni concorrenti e cronologie ramificate, controllando riuso della cache e p95 prima del primo token.",
+      "sources": [
+        {
+          "title": "Strata PR #9452: microbenchmark del routing degli slot",
+          "url": "https://github.com/Niko1221/Strata/pull/9452",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-mid-prefill-cancel-34464",
+      "title": "llama.cpp propone di liberare prima lo slot se il client interrompe il prefill",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34464 riduce il polling della connessione da 1 s a 100 ms. In tre prove CPU con un prompt da 2.005 token, disconnessione a 50 ms e batch da 512, lo slot si libera in 182 anziché 714 ms e non vengono generati token di risposta; con un batch unico il vantaggio è molto minore.",
+      "why": "Riduce il calcolo sprecato quando una richiesta viene abbandonata mentre il modello legge il prompt.",
+      "limits": "PR aperta e test su un modello piccolo. Lo stop avviene al confine tra batch: non è garantito in 100 ms su GPU o con batch grandi.",
+      "test": "Misurare lavoro residuo, tempo di liberazione dello slot e carico CPU dopo annullamento, variando batch e lunghezza dei prompt.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34464: annullamento e test per dimensione del batch",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34464",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
