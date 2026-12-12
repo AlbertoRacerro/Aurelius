@@ -1,13 +1,91 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T19:35:00Z",
-  "last_success_at": "2026-12-12T19:35:00Z",
+  "last_attempt_at": "2026-12-12T22:35:00Z",
+  "last_success_at": "2026-12-12T22:35:00Z",
   "new_ids": [
-    "strata-ssd-restore-ram-refusal-9550",
-    "hermes-adaptive-effort-072-20261212"
+    "strata-qwen4-lora-sm120-9065",
+    "strata-qwen4-gguf-shard-expert-check-9560",
+    "strata-qwen4-q8-six-3060-9568",
+    "strata-qwen4-rdna3-install-tiers-9573"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-lora-sm120-9065",
+      "title": "Strata: una PR prova un adapter LoRA di Qwen4 su Blackwell",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La revisione della PR #9065 carica su CUDA sm_120 un adapter PEFT rank 32 convertito a GGUF: 10 layer, 26,3 MiB per dispositivo secondo l’autore. Si può disattivare l’adapter per singola richiesta, mantenendo separata la cache. I test di parità citati coprono attenzione, testa e prefill.",
+      "why": "A/B: un solo checkpoint residente può servire richieste stock o adattate senza ricaricare tutti i pesi.",
+      "limits": "PR aperta; non dimostra lo scambio a caldo fra più adapter. Sono escluse le matrici degli esperti; nessun benchmark di qualità o latenza dell’adapter.",
+      "test": "Distinguere supporto alle proiezioni, compatibilità con un adapter specifico e correttezza della cache.",
+      "sources": [
+        {
+          "title": "Strata #9065: verifica LoRA su CUDA sm_120",
+          "url": "https://github.com/Niko1221/Strata/pull/9065",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T22:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-gguf-shard-expert-check-9560",
+      "title": "Strata propone di bloccare GGUF e cache esperti incompatibili all’installazione",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La selezione può scambiare i file di un’altra quantizzazione o riutilizzare un pacchetto da 256 esperti con un GGUF da 512. La PR segnala il file mancante o il conteggio diverso, non scrive la configurazione e lascia intatto il pacchetto. Riportati 260 test mirati Linux e verifiche su Windows 11.",
+      "why": "A/B: evita di attribuire al modello un errore causato da file sbagliati o cache non compatibili.",
+      "limits": "PR aperta; la verifica di riavvio del caso reale dopo la ricostruzione del pacchetto non è ancora documentata.",
+      "test": "Verificare il rifiuto della combinazione incompatibile e il mantenimento del pacchetto preesistente.",
+      "sources": [
+        {
+          "title": "Strata #9560: controlli, fixture e risultati",
+          "url": "https://github.com/Niko1221/Strata/pull/9560",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T22:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-q8-six-3060-9568",
+      "title": "Qwen4 35B Q8 su sei RTX 3060: 85 tok/s a 16K nel test comunitario",
+      "event_date": "2026-12-12",
+      "category": "hardware",
+      "evidence": "independent",
+      "summary": "Qwen4 35B UD-Q8_K_XL distribuito per layer su 6 RTX 3060 da 12 GB, Strata 0.1.79, MTP attivo. Mediane di 96,3/88,3/85,4 tok/s a contesto breve/4K/16K; a 16K il primo token arriva in 3,47 s. Si contano 22/22 richieste servite e 10/12 prove di conformità superate.",
+      "why": "A/B: dà un riferimento di prestazioni per un sistema con molte GPU consumer, non per una scheda singola.",
+      "limits": "Una macchina, uno slot. Il confronto aggiuntivo con llama.cpp a circa 108K non include risultati grezzi per singola corsa; non dimostra un vantaggio generale del runtime.",
+      "test": "Confrontare prefill, decode e conformità JSON separatamente; non estrapolare a meno GPU.",
+      "sources": [
+        {
+          "title": "Report comunitario Strata #9568",
+          "url": "https://github.com/Niko1221/Strata/pull/9568",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-12T22:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-rdna3-install-tiers-9573",
+      "title": "Strata propone tre profili con compromessi espliciti su Radeon RDNA3",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RX 7900 XT, Qwen4 35B UD-IQ4_XS e ROCm 10.2, il fork riporta +9,24% decode breve per Balanced e +5,74% prefill 64K per Max, rispetto al suo Exact. Nei test di editing di codice (300 prove per profilo), Balanced +0,2 e Max +1,2 punti contro Exact, con intervalli che comprendono zero.",
+      "why": "A/B: separa le opzioni che possono cambiare le risposte da quelle più conservative, invece di promettere un’accelerazione senza compromessi.",
+      "limits": "PR aperta; i numeri vengono dal fork, non da upstream. Alcune opzioni dei profili non sono disponibili in upstream. Nessuna prova CUDA, Windows o su altre schede.",
+      "test": "Non trasferire i guadagni ai singoli interruttori o alla qualità scientifica; il test misura solo editing di codice.",
+      "sources": [
+        {
+          "title": "Strata #9573: profili, dati e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9573",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T22:35:00Z"
+    },
     {
       "id": "strata-ssd-restore-ram-refusal-9550",
       "title": "Strata propone di conservare la cache su SSD quando manca RAM per riaprirla",
@@ -407,82 +485,6 @@
         }
       ],
       "observed_at": "2026-12-12T12:35:00Z"
-    },
-    {
-      "id": "strata-inkling-sq10-rdna3-prefill-9495",
-      "title": "Inkling 2 Mini: Strata prova un prefill più rapido su Radeon RX 7000",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RX 7900 XT, Inkling 2 Mini SQ-10 e ROCm 10.2, l’autore riporta 1.218→2.216 tok/s a 32k e 1.020→1.911 a 64k, tre prove per caso. Decode pressoché invariato. A 32k, 96,88% di accordo sul token più probabile con il percorso standard.",
-      "why": "La modifica accelera l’ingestione dei prompt lunghi senza modificare il checkpoint.",
-      "limits": "PR aperta e disattivata di default; numeri su un fork, non replicati sulla PR. Il percorso non è bit-identico e non è stato valutato su tool use. Backend HIP, non NVIDIA.",
-      "test": "Replicare su una build aggiornata con prompt reali, confrontando latenza al primo token e accuratezza finale.",
-      "sources": [
-        {
-          "title": "PR Strata con misure SQ-10 e limiti hardware",
-          "url": "https://github.com/Niko1221/Strata/pull/9495",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T11:35:00Z"
-    },
-    {
-      "id": "hermes-compression-effort-low-168656",
-      "title": "Hermes propone riassunti più brevi e con meno ragionamento",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Su una trascrizione di coding da 60 messaggi e 25,6k token, con GPT‑6.3 Astra via Nous Portal, la compattazione passa da 105,32 a 40,12 s e l’output da 9.195 a 3.093 token. Cambiano insieme la lunghezza richiesta e l’effort predefinito (`low`).",
-      "why": "Il riassunto interrompe meno a lungo un flusso di lavoro quando il contesto si riempie.",
-      "limits": "PR aperta; un solo confronto end-to-end con modello cloud. Nessuna misura di fedeltà del riassunto o di qualità delle risposte successive. Il limite è nelle istruzioni, non un tetto rigido dell’API.",
-      "test": "Verificare che dopo il riassunto restino vincoli, decisioni e verifiche pendenti, oltre a misurare il tempo risparmiato.",
-      "sources": [
-        {
-          "title": "PR Hermes sul budget di compattazione",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168656",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T11:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-dflash2-fallback-9497",
-      "title": "Strata prova a evitare che un drafter DFlash‑2 incompatibile blocchi Qwen4",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In modalità Auto il launcher verifica se il motore legge la geometria del drafter. Su RTX 3060 12 GB in Docker, il vecchio Q4 Lite 0.1.74 risponde senza il drafter invece di restituire 503; lo stesso pacchetto resta attivo su 0.1.77.",
-      "why": "Un cambiamento di motore non dovrebbe impedire l’avvio di un modello che può funzionare anche senza generazione speculativa.",
-      "limits": "PR aperta; due richieste per build con contesto 8k, Qwen4 UD-Q4_K_S e senza MTP. Non dimostra vantaggi sulla qualità o sui tempi.",
-      "test": "Avviare lo stesso modello con due versioni del runtime e controllare prima risposta, drafter selezionato e log.",
-      "sources": [
-        {
-          "title": "PR Strata con prova di inferenza sulle due build",
-          "url": "https://github.com/Niko1221/Strata/pull/9497",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T11:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-persistent-slot-files-9483",
-      "title": "Strata prova a salvare e riprendere chat Qwen4 senza rileggere il prompt",
-      "event_date": "2026-12-12",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Su RTX 4070 SUPER, Qwen4 Compact e cache int8, l’autore riporta 0,17 s per ripristinare uno slot da 46.231 token e 0,7 s al turno successivo, contro 22,3 s alla prima lettura. Il file occupa 0,61 GB. Il test copre anche due slot e il riavvio del motore.",
-      "why": "Una chat lunga si può accantonare e riaprire senza rifare il prefill, se la configurazione resta compatibile.",
-      "limits": "PR aperta, funzione su richiesta. Il file era nella cache di Windows: non è una misura del ripristino a freddo da SSD. I numeri non dimostrano maggiore qualità del modello.",
-      "test": "Misurare ripristino a caldo e a freddo e verificare che lo stesso turno produca gli stessi token dopo il riavvio.",
-      "sources": [
-        {
-          "title": "PR Strata con misure e test di ripristino",
-          "url": "https://github.com/Niko1221/Strata/pull/9483",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T10:35:00Z"
     }
   ]
 }
