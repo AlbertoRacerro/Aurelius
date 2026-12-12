@@ -1,14 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T02:35:00Z",
-  "last_success_at": "2026-12-12T02:35:00Z",
+  "last_attempt_at": "2026-12-12T03:35:00Z",
+  "last_success_at": "2026-12-12T03:35:00Z",
   "new_ids": [
-    "thinkingmachines-inkling-2-mini-base-20261211",
-    "llamacpp-report-lazy-ple-34455",
-    "strata-qwen4-q6k-head-bm64-9443"
+    "strata-qwen4-bitplane-logits-9445",
+    "hermes-live-voice-task-steering-168440"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-bitplane-logits-9445",
+      "title": "Strata: una correzione ripristina i punteggi dei token nel decode sperimentale di Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9445 corregge il percorso opzionale bit-plane della testa di output. Su RTX 3090 Windows, con Qwen4 UD-IQ3_XXS, KV int8 e DFlash2, la corrispondenza top-1 con il riferimento risale da 0,90% a 94,25%. Dopo la patch, opzione attiva e disattiva coincidono su 4.995 posizioni.",
+      "why": "Distingue un errore del runtime da una perdita di qualità dovuta alla quantizzazione. Il percorso standard non è interessato.",
+      "limits": "PR aperta; un solo sistema e confronto numerico, non suite scientifica o agentica. Il +3,3% di decode è su un ramo diverso; richiede 285 MiB di VRAM in più.",
+      "test": "Verificare logprob e token su più finestre speculative prima di confrontare velocità e memoria dello stesso pack.",
+      "sources": [
+        {
+          "title": "Strata PR #9445: misure e ambito della correzione",
+          "url": "https://github.com/Niko1221/Strata/pull/9445",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T03:35:00Z"
+    },
+    {
+      "id": "hermes-live-voice-task-steering-168440",
+      "title": "Hermes prova una chat vocale che avvia e corregge task durante la chiamata",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #168440 aggiunge trascrizione in diretta, conferma audio iniziale e controllo vocale dei task su GPT-Live, Grok Voice, Gemini Live e modalità concatenata. Gli autori riportano prime parole in 1,2–2,2 s contro 8,8–12,5 s; in una prova di ricerca sui problemi GitHub il risultato arriva in 8–37 s.",
+      "why": "Separa la reattività percepita dal tempo necessario a completare il lavoro, mantenendo la possibilità di correggere o annullare a voce.",
+      "limits": "PR aperta, misure degli autori. L’avvio audio include una conferma anticipata: non coincide con il tempo alla prima risposta utile. Le nuove turnazioni vocali usano reasoning spento di default.",
+      "test": "Misurare separatamente primo audio, prima informazione utile e fine task; includere interruzioni e correzioni mentre un task è attivo.",
+      "sources": [
+        {
+          "title": "Hermes PR #168440: demo, confronto e limiti",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168440",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T03:35:00Z"
+    },
     {
       "id": "thinkingmachines-inkling-2-mini-base-20261211",
       "title": "Thinking Machines pubblica Inkling 2 Mini Base per ricerca e fine-tuning",
@@ -441,49 +478,6 @@
         }
       ],
       "observed_at": "2026-12-11T17:35:00Z"
-    },
-    {
-      "id": "mimimo-expert-tied-loop-2612-13385",
-      "title": "MiMiMo: loop con esperti condivisi su un MoE da 700B",
-      "event_date": "2026-12-08",
-      "category": "science",
-      "evidence": "author-claim",
-      "summary": "Xiaomi e Shanghai Jiao Tong University ripetono un blocco di 22 strati condividendo gli esperti, ma non tutti i pesi. Dopo fine-tuning sulle stesse traiettorie agentiche, gli autori riportano 23,0% → 44,0% su DeepSWE e dall’11% al 36% di token in meno su tre benchmark. I parametri crescono dello 0,74%, contro il 38% per il secondo passaggio con pesi separati.",
-      "why": "È un esempio controllato di un loop addestrato che migliora il tasso di successo, non una ripetizione di strati al momento dell’inferenza su un checkpoint invariato.",
-      "limits": "Preprint degli autori su HySparse2, non Qwen4. Il confronto a pari FLOP è con la variante a secondo passaggio separato, non con il modello senza loop. Meno token non dimostrano minor latenza; non è un rilascio di pesi.",
-      "test": "In valutazioni su modelli piccoli, confrontare architettura e addestramento separatamente, misurando successo e tempo a parità di budget oltre ai token.",
-      "sources": [
-        {
-          "title": "MiMiMo: preprint e risultati completi",
-          "url": "https://arxiv.org/html/2612.13385v1",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T16:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-luckyspec-coprune-driftguard-9392-9393",
-      "title": "Strata: Qwen4 più veloce con CoPrune, ma una regressione nel coding",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In due PR in bozza, Qwen4-35B Compact con MTP e offload passa da 153 a 163 tok/s con CoPrune safe, e a 174 in balanced. Su 30 GSM8K e 20 HumanEval: 26/30 e 19/20 senza modifiche, 27/30 e 19/20 in safe, 28/30 e 18/20 in balanced. DriftGuard da solo fa +4,3% con tutto in VRAM, ma −3,1% in offload con preset d30.",
-      "why": "La riduzione delle letture degli esperti può aiutare l’offload, ma ricalibra l’instradamento: il preset più veloce non è quello che ha conservato il punteggio di coding.",
-      "limits": "Dati degli autori su RTX 4090 indicata da 48 GB, temperatura zero, KV int8 e MTP. Campioni piccoli; niente suite scientifica o di tool use, né prova su laptop. Velocità riportate su prove distinte dai test di qualità.",
-      "test": "Confrontare CoPrune safe e baseline sul medesimo checkpoint e contesto, verificando formato e significato dei tool call, correttezza numerica e tempo al risultato.",
-      "sources": [
-        {
-          "title": "Strata #9392: CoPrune e risultati",
-          "url": "https://github.com/Niko1221/Strata/pull/9392",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9393: DriftGuard e risultati",
-          "url": "https://github.com/Niko1221/Strata/pull/9393",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T16:35:00Z"
     }
   ]
 }
