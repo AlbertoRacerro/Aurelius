@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-qwen4-sparse-kv-row-fallback-34480",
+      "title": "llama.cpp prova a far entrare più contesto Qwen4 su GPU da 8 GB",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Quando il buffer CUDA non entra, una PR legge solo le righe della cache richieste invece di convertirla tutta. Su RTX 4070 Laptop 8 GB, Qwen4 Q4_K_M a 65.536 token passa da errore di memoria ad avvio e generazione; buffer da 305 a 189 MiB.",
+      "why": "Un buffer temporaneo più piccolo può sbloccare il contesto lungo senza ridurre ulteriormente i bit dei pesi.",
+      "limits": "PR aperta; non è una riduzione dell’intera VRAM né una misura di qualità. Il percorso di riserva legge i prompt più lentamente quando si attiva.",
+      "test": "Replicare a 32k e 64k misurando picco di VRAM e tempo al primo token con la stessa quantizzazione.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con test su più GPU e contesti",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34480",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-qwen4-cpu-index-cache-34481",
+      "title": "Qwen4 in llama.cpp: meno copie tra RAM e GPU con cache su CPU",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nel percorso con cache su CPU, la PR evita di ricopiare sulla GPU l’indice per ogni token. Con Qwen4 35B BF16 e RTX 3060 12 GB, l’autore riporta 4,35→10,81 tok/s con capacità impostata a 65.536 token e 1,52→11,41 a 262.144.",
+      "why": "Può ridurre la penalità quando la cache deve restare in RAM per far spazio ai pesi.",
+      "limits": "PR aperta; server dual Xeon con 768 GB di RAM e prompt breve. Le lunghezze sono capacità allocate, non conversazioni già riempite. Nessuna variazione prevista con cache su GPU.",
+      "test": "Provare con prompt effettivi, una quantizzazione leggera e il budget RAM target.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con confronto CPU/GPU e output greedy",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34481",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-windows-large-page-chunks-9504",
+      "title": "Strata prova ad allocare la RAM degli esperti in blocchi più piccoli su Windows",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows con RTX 2070 8 GB e 32 GB DDR4, una prenotazione unica di circa 20 GB non otteneva pagine grandi; dividendola in blocchi da 512 MiB riesce. Nel test dell’autore il decode passa da 51,56 a 55,39 tok/s, con la stessa accettazione del drafter.",
+      "why": "Riduce la necessità di trovare un unico blocco fisico contiguo per gli esperti in RAM.",
+      "limits": "PR aperta, solo Windows nativo; una macchina e nessun dato di qualità o beneficio dimostrato in WSL2. Se un blocco fallisce, torna alle pagine normali.",
+      "test": "Misurare avvio e decode ripetuti su Windows con RAM frammentata e contesto reale.",
+      "sources": [
+        {
+          "title": "PR Strata con misure prima e dopo",
+          "url": "https://github.com/Niko1221/Strata/pull/9504",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
