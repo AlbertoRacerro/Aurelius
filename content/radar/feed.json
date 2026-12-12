@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T03:35:00Z",
-  "last_success_at": "2026-12-12T03:35:00Z",
+  "last_attempt_at": "2026-12-12T04:35:00Z",
+  "last_success_at": "2026-12-12T04:35:00Z",
   "new_ids": [
-    "strata-qwen4-bitplane-logits-9445",
-    "hermes-live-voice-task-steering-168440"
+    "strata-qwen4-expert-cache-cap-9449",
+    "llamacpp-quant-tensor-override-counters-34458"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-expert-cache-cap-9449",
+      "title": "Strata: una correzione elimina 6,8 GiB di cache esperti inutilizzata in un test su RTX 5090",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9449 limita la cache automatica al numero reale di esperti quando manca il profilo. Nel test su RTX 5090 32 GB con Qwen4 35B RadixArk NVFP4, gli slot passano da 14.365 a 10.240 (23,67→16,88 GiB di cache); i token coincidono in 7/7 prove greedy.",
+      "why": "Recupera memoria che era allocata a slot vuoti, senza comprimere i pesi o cambiare il routing.",
+      "limits": "PR aperta; non libera memoria sulle configurazioni che già usano un profilo o non riescono a caricare tutti gli esperti. I guadagni di prefill sono misurati su un altro ramo con configurazione diversa.",
+      "test": "Su un pack senza profilo, verificare slot, VRAM e parità dei token; usare un pack con profilo come controllo.",
+      "sources": [
+        {
+          "title": "Strata PR #9449: capacità della cache e misure sulla 5090",
+          "url": "https://github.com/Niko1221/Strata/pull/9449",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T04:35:00Z"
+    },
+    {
+      "id": "llamacpp-quant-tensor-override-counters-34458",
+      "title": "llama.cpp: una correzione isola le modifiche di quantizzazione per singolo tensore",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #34458 propone di mantenere il conteggio dei layer anche quando si impone la quantizzazione di un singolo tensore. Nel test di regressione, forzare blk.1.ffn_down a Q4_K_M alterava anche blk.2.ffn_down, che passava da Q6_K a Q4_K. La modifica proposta lascia invariato il secondo tensore.",
+      "why": "Rende più affidabili i confronti tra quantizzazioni miste: il test dovrebbe cambiare solo i tensori scelti.",
+      "limits": "PR aperta. Un test di regressione, nessuna misura di qualità o dimensione su checkpoint completi. Riguarda la generazione dei GGUF con override espliciti.",
+      "test": "Confrontare i tipi di tutti i tensori fra una quantizzazione standard e una con override, prima di misurare qualità e memoria.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34458: selezione dei tipi e test",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34458",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T04:35:00Z"
+    },
     {
       "id": "strata-qwen4-bitplane-logits-9445",
       "title": "Strata: una correzione ripristina i punteggi dei token nel decode sperimentale di Qwen4",
@@ -440,44 +478,6 @@
         }
       ],
       "observed_at": "2026-12-11T18:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-uncertainty-telemetry-9396",
-      "title": "Strata: un segnale di incertezza per Qwen4, non un rilevatore di errori",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La bozza #9396 calcola entropia e margine tra token sulla GPU. Su RTX 5060 Ti 16 GiB, Qwen4-35B IQ3_XXS con DFlash2, l’autore misura overhead vicino a zero e 256/256 token identici in una verifica on/off. Su SimpleQA senza thinking, l’entropia separa risposte corrette ed errate con AUROC 0,86 (IC 0,74–0,96) nelle 77 risposte non rifiutate su 300.",
-      "why": "Potrebbe offrire un segnale a basso costo per decidere quando chiedere verifica, ma misura l’incertezza della generazione, non la correttezza scientifica o dei parametri di un tool.",
-      "limits": "Una GPU, un checkpoint, campione selezionato e test degli autori. Nessuna evidenza che il segnale resti calibrato con thinking, contesti lunghi o chiamate agli strumenti.",
-      "test": "Valutare su compiti tenuti fuori dalla taratura: errori di tool, assunzioni e numeri. Misurare quanti errori un controllo aggiuntivo intercetta e quante risposte corrette ritarda.",
-      "sources": [
-        {
-          "title": "Strata #9396: telemetria di incertezza e SimpleQA",
-          "url": "https://github.com/Niko1221/Strata/pull/9396",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T17:35:00Z"
-    },
-    {
-      "id": "strata-inkling-vulkan-arc-b60-9398",
-      "title": "Strata: Inkling 2 Mini accelera sul backend Vulkan Intel",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9398 cambia come Vulkan legge i pesi MoE allineati, senza ricomprimerli. Su Arc Pro B60 con driver ANV, Inkling-2-Mini SQ-15 a contesto 4096 passa da 6,73 a 7,80 tok/s (+15,9%) in quattro confronti appaiati. L’impronta delle uscite coincide nelle prove.",
-      "why": "È un guadagno del runtime, non una quantizzazione migliore o un cambiamento delle capacità del modello.",
-      "limits": "Misura dell’autore su una sola scheda e una sola quantizzazione; due prove disturbate sono state escluse. Mancano misure su Vulkan AMD e NVIDIA e su contesti più lunghi.",
-      "test": "Su Intel ripetere con contesti e quantizzazioni diverse, controllando la corrispondenza delle uscite e la latenza oltre al throughput.",
-      "sources": [
-        {
-          "title": "Strata #9398: benchmark Vulkan su Arc Pro B60",
-          "url": "https://github.com/Niko1221/Strata/pull/9398",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T17:35:00Z"
     }
   ]
 }
