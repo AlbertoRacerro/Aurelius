@@ -1,14 +1,118 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T17:35:00Z",
-  "last_success_at": "2026-12-12T17:35:00Z",
+  "last_attempt_at": "2026-12-12T19:35:00Z",
+  "last_success_at": "2026-12-12T19:35:00Z",
   "new_ids": [
-    "strata-qwen4-quant-second-machine-9243",
-    "strata-qwen4-hybrid-decode-int8-prefill-9539-9540",
-    "hermes-compact-json-repetition-168814"
+    "strata-ssd-restore-ram-refusal-9550",
+    "hermes-adaptive-effort-072-20261212"
   ],
   "items": [
+    {
+      "id": "strata-ssd-restore-ram-refusal-9550",
+      "title": "Strata propone di conservare la cache su SSD quando manca RAM per riaprirla",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nella prova con Qwen4 35B UD-Q4_K_XL, RTX 5080 e 29 GiB RAM, mancavano 157 MiB per riaprire una cache di 154K token. Il motore rigettava il ripristino e scartava la copia su SSD. Su un altro tentativo il ricalcolo di circa 178K token ha richiesto 27 s. La proposta libera prima cache inattive e preserva la copia SSD se la RAM resta insufficiente.",
+      "why": "A/B: una carenza temporanea di RAM non renderebbe definitiva la perdita del lavoro già fatto. Complementare allo streaming delle scritture.",
+      "limits": "PR aperta: il problema è riprodotto dall’autore; a quella revisione build e prova della correzione erano ancora in corso. Non riduce la RAM minima richiesta per il ripristino.",
+      "test": "Verificare che un rifiuto per RAM non cancelli la copia e che il recupero funzioni quando torna spazio.",
+      "sources": [
+        {
+          "title": "Strata #9550: diagnosi e proposta",
+          "url": "https://github.com/Niko1221/Strata/pull/9550",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T19:35:00Z"
+    },
+    {
+      "id": "hermes-adaptive-effort-072-20261212",
+      "title": "Hermes Adaptive Effort 0.7.2 corregge lo stato che persiste tra sessioni",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La release corregge il reset dello stato Desktop alla chiusura del plugin e la pulizia dei marcatori delle prove di routing per sessione. L’autore riporta 1.755 test senza rete su Windows 11 e una verifica con Hermes 1.0.2. L’aggiornamento della voce di catalogo è proposto nella PR #168871.",
+      "why": "A/B: riduce la possibilità che una sessione erediti segnali dalle precedenti; non introduce un nuovo criterio per assegnare l’effort.",
+      "limits": "Risultati dichiarati dal manutentore. Non misurati qualità del routing, chiamate reali allo scorer né resa sulla UI; PR catalogo aperta.",
+      "test": "Separare la compatibilità della suite dal risultato operativo su sessioni reali.",
+      "sources": [
+        {
+          "title": "Changelog Adaptive Effort alla revisione 0d3bf9f",
+          "url": "https://github.com/atostivint/hermes-adaptive-effort/blob/0d3bf9fc2670159c0bd2a51c90eb23c00948ffee/CHANGELOG.md#072---2026-12-12",
+          "kind": "primary"
+        },
+        {
+          "title": "Hermes #168871: proposta e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168871",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T19:35:00Z"
+    },
+    {
+      "id": "luceqwen4-35b-fast-20261211",
+      "title": "LuceQwen4 35B Fast: metà token con qualità quasi pari nel GGUF testato",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Pesi ritoccati per ragionare meno. L’autore riporta 116/130 contro 117/130 stock, −50,6% token e 2,62× nel tempo aggregato con UD-Q4_K_XL, R9700 32 GB, ROCm, MTP e effort high. In BF16 con limite di 4096 token: 114/130 contro 107/130, con 6 troncamenti stock.",
+      "why": "A/B: alternativa a Swift per ridurre il tempo delle risposte. Il vantaggio BF16 è misurato con un limite che penalizza le risposte lunghe; non prova un aumento generale della qualità.",
+      "limits": "Test dell’autore, non benchmark agentico o scientifico ampio. GGUF misurato: 23,02 GiB più 10,73 GiB di PLE; build dichiarata compatibile con llama.cpp, ma nessuna misura su CUDA laptop da 12 GB.",
+      "test": "Leggere separatamente il risultato GGUF a pari quantizzazione e quello BF16 a budget stretto; non trasferire il 2,62× ad altre schede.",
+      "sources": [
+        {
+          "title": "Lucebox: risultati e rilascio",
+          "url": "https://www.lucebox.com/blog/luceqwen4-fast",
+          "kind": "primary"
+        },
+        {
+          "title": "Modello e file GGUF",
+          "url": "https://huggingface.co/Lucebox/LuceQwen4-35B-Fast-GGUF",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T18:35:00Z"
+    },
+    {
+      "id": "llamacpp-long-context-rope-precision-34498",
+      "title": "llama.cpp: correzione proposta per la precisione della RoPE a 1M token",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 5060 Ti 16 GB in WSL2, la PR riporta 722/722 test CUDA RoPE passati; la base falliva 8/8 nei casi a 1M. La nuova aritmetica evita FP64 sulla GPU, ma un microbenchmark FP32 passa da circa 46 a 57 µs.",
+      "why": "A/B: riduce la deriva numerica del posizionamento a contesti estremi, con un costo misurato molto inferiore a quello di un’implementazione ingenua in doppia precisione.",
+      "limits": "PR aperta e test dell’autore; non è stato eseguito un benchmark completo con un GGUF, quindi il beneficio sulle risposte resta ignoto.",
+      "test": "Distinguere accuratezza numerica del kernel, latenza e qualità di recupero in prompt reali.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34498",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34498",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T18:35:00Z"
+    },
+    {
+      "id": "strata-rtx3080-20gb-qwen4-replay-9549",
+      "title": "Qwen4 35B su RTX 3080 20 GB: dati sui replay di prompt fino a 248K",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Report comunitario su una RTX 3080 modificata, Strata 7db50583 e GSQ-RCO IQ3_XXS. A 248K già in cache, mediane di 378,8 tok/s per sequenze intere e 284,5 per JSON. Il confronto aggiuntivo della soglia #9472 rileva +4,91% a 248K, +1,46% a 131K.",
+      "why": "A/B: nuovo dato su Ampere per distinguere il vantaggio della cache da quello del kernel adattivo già proposto.",
+      "limits": "Una scheda modificata, tre replay a mediana, cache condivisa fra richieste di ciascuna prova; il controllo corto varia già dello 0,90%. Non sono chat a freddo o misure di qualità generale.",
+      "test": "Tenere distinti prefill iniziale, replay e confronto della soglia; 18/18 risposte fissate corrette.",
+      "sources": [
+        {
+          "title": "Report comunitario Strata #9549",
+          "url": "https://github.com/Niko1221/Strata/pull/9549",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-12T18:35:00Z"
+    },
     {
       "id": "strata-qwen4-quant-second-machine-9243",
       "title": "Qwen4 35B: IQ3_XXS e Q8 quasi pari su 550 risposte in un test locale",
@@ -379,106 +483,6 @@
         }
       ],
       "observed_at": "2026-12-12T10:35:00Z"
-    },
-    {
-      "id": "strata-ada-topk-live-context-9472",
-      "title": "Qwen4 35B: Strata prova una selezione adattiva per il decode su Ada",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 4090 da 48 GB con contesto da 1M, l’autore misura 165,7→185,7 tok/s sul primo seguito di coding da 512 token e 192,9→244,7 tok/s come mediana di quattro ripetizioni a caldo. La prima ricerca breve rallenta da 200,8 a 171,2 tok/s.",
-      "why": "Il vantaggio riguarda i turni successivi, non la lettura iniziale che richiede ancora circa 182 s al primo token.",
-      "limits": "PR aperta, opzione disattivata di default. Una GPU Ada, un carico artificiale: non prova benefici su Blackwell né per contesti normali.",
-      "test": "Misurare prefill, primo seguito e ripetizioni separatamente su più lunghezze e controllare la parità dell’output.",
-      "sources": [
-        {
-          "title": "PR Strata con confronto controllato su Ada",
-          "url": "https://github.com/Niko1221/Strata/pull/9472",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T10:35:00Z"
-    },
-    {
-      "id": "llamacpp-speedbench-multiturn-rates-34474",
-      "title": "llama.cpp: una correzione evita di contare come elaborati token già in cache",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In un replay a due turni, con 649 token del prompt riusati, la proposta corregge il prefill riportato da 2.589,5 a 1.347,4 tok/s. Cambia il calcolo di SPEED-Bench, non la velocità del motore.",
-      "why": "I benchmark multi-turno possono altrimenti attribuire alla potenza del motore il lavoro evitato grazie alla cache.",
-      "limits": "PR aperta; test a risposte fisse, non una nuova misura end-to-end con modello e server.",
-      "test": "Ricontrollare le misure multi-turno distinguendo token riusati e token effettivamente elaborati.",
-      "sources": [
-        {
-          "title": "PR llama.cpp con replay e conteggio dei token",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34474",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T10:35:00Z"
-    },
-    {
-      "id": "llamacpp-avx512-vnni-prefill-34472",
-      "title": "llama.cpp: prefill CPU fino a +23% su tre quantizzazioni in un test Windows",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Windows 11 con Ryzen AI 9 365, una modifica al kernel AVX-512 VNNI porta LLaMA 7B IQ2_XXS da 104,56 a 125,01 tok/s nel prefill a 512 token (+19,6%); IQ2_XS sale del 22,7%. Decode invariato entro il rumore e stessa perplexity per IQ2_XXS.",
-      "why": "Migliora la lettura del prompt quando si usa quel percorso CPU, non la generazione della risposta.",
-      "limits": "PR aperta; test degli autori su MSVC e una sola CPU Zen 5. Non dimostra lo stesso guadagno su Intel, WSL2, contesti lunghi o esperti MoE in offload.",
-      "test": "Replicare con la CPU e il runtime target, separando prefill, decode e tempo alla risposta.",
-      "sources": [
-        {
-          "title": "PR llama.cpp con confronto ripetuto e test di perplexity",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34472",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T09:35:00Z"
-    },
-    {
-      "id": "llamacpp-full-swa-slot-restore-34469",
-      "title": "llama.cpp prova a riusare i prompt delle chat salvate anche dopo una biforcazione profonda",
-      "event_date": "2026-12-12",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Con --swa-full, una PR conserva e salva le celle della cache anche fuori dalla finestra scorrevole. In un test, dopo il ripristino dello slot, i token riusati passano da 0 a 301 senza variare la maschera di attenzione.",
-      "why": "Quando si riapre e si modifica una chat lunga, il runtime può evitare di rileggere da zero un prefisso già calcolato.",
-      "limits": "PR aperta; riguarda la cache scorrevole già allocata a dimensione piena. Verifiche dichiarate su Gemma 4 e test server, non su Qwen4 o Inkling né sotto pressione di memoria.",
-      "test": "Su uno slot salvato e poi modificato, confrontare cache riusata, latenza e picco di memoria a parità di modello.",
-      "sources": [
-        {
-          "title": "PR llama.cpp sulla cache delle finestre scorrevoli salvate",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34469",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T09:35:00Z"
-    },
-    {
-      "id": "ukisai-swift-qwen4-gsq-rco-e7d39139",
-      "title": "Swift Qwen4 35B: distillazione con +7 punti di coding nei test degli autori",
-      "event_date": "2026-12-12",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "UkisAI riporta a BF16, xhigh e vLLM: Terminal-Bench 2.1 70,11→77,12% (5 tentativi/task, −54,2% token di thinking mediani), LiveCodeBench 65,03→72,16%, DeepSWE 52,21→53,39%. GPQA 87,07→87,17% a xhigh, ma 84,24→82,22% a low. Rilasciati quattro GGUF GSQ-RCO; la PR Strata #9455 propone di riconoscerli nel launcher.",
-      "why": "Candidato per coding locale. Sul ragionamento scientifico il segnale a xhigh è di efficienza, non di maggiore accuratezza.",
-      "limits": "Benchmark dell’autore a BF16, non sui GGUF. IQ3_XXS: 15,54 GB più PLE BF16 da 40,96 GB o Q8 opzionale da 21,76 GB su disco. Su 12 GB serve offload; supporto di lancio in PR, nessun risultato su quella macchina.",
-      "test": "A/B Swift e ISTA IQ3_XXS a pari PLE, runtime e contesto: test con strumenti e coding, correttezza, RAM/VRAM e tempo a risposta corretta.",
-      "sources": [
-        {
-          "title": "UkisAI: benchmark BF16 e GGUF GSQ-RCO",
-          "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata PR #9455: supporto al launcher, revisione e7d39139",
-          "url": "https://github.com/Niko1221/Strata/pull/9455",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T07:35:00Z"
     }
   ]
 }
