@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T16:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-tool-search-unknown-terms-168785",
+      "title": "Hermes propone di spiegare perché una ricerca di strumenti non trova risultati",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Quando nessuno strumento corrisponde, la ricerca segnala le parole che non compaiono nel catalogo. Per certe richieste lunghe che nominano una fonte, il ripiego limita la ricerca a quella fonte anziché allentare il filtro su tutto il catalogo.",
+      "why": "Dà all’agente un motivo concreto per riformulare la ricerca invece di concludere che lo strumento non esiste.",
+      "limits": "PR aperta; 108 test riportati, senza benchmark su agenti reali o cataloghi multilingue estesi. Non convalida la scelta semantica del tool.",
+      "test": "Misurare recupero dello strumento giusto e falsi positivi con richieste multilingue e cataloghi ampi.",
+      "sources": [
+        {
+          "title": "PR Hermes su ricerche senza corrispondenze",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168785",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-parallel-shared-system-checkpoint-34490",
+      "title": "llama.cpp prova a riusare le istruzioni comuni tra chat parallele",
+      "event_date": "2026-12-12",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Una correzione salva un checkpoint al confine tra istruzioni comuni e primo messaggio utente. Nel test a otto slot, due slot prima riusavano solo parte del prefisso: dopo la patch tutti riusano il prefisso previsto in cinque ripetizioni dei test.",
+      "why": "Evita di ricomputare parte di un prompt identico quando più sessioni vanno avanti in parallelo.",
+      "limits": "PR aperta; test di regressione su modelli minuscoli, senza misura di latenza su carichi reali.",
+      "test": "Misurare token riusati e latenza con molte chat e istruzioni comuni lunghe.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con test su otto slot",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34490",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
