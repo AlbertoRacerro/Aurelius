@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-quality-router-v010-168765",
+      "title": "Un plugin Hermes sceglie il modello delegato in base a compito e quota",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Quality Router v0.1.0 propone di scegliere il modello delegato in base al compito, alla modalità della chat e alla quota residua. Registra il motivo della scelta e permette una revisione con un modello diverso senza cambiare quello della conversazione principale.",
+      "why": "Distingue la capacità del modello dalla scelta operativa di quanto spendere e quando chiedere una revisione.",
+      "limits": "PR di catalogo aperta; test di selezione e permessi, nessuna prova di accuratezza comparativa. Le richieste delegate possono raggiungere provider esterni; non è un filtro per dati riservati.",
+      "test": "Su compiti pubblici, confrontare routing a quota variabile e regole fisse per qualità, costo e latenza.",
+      "sources": [
+        {
+          "title": "PR Hermes sul plugin e relativo perimetro",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168765",
+          "kind": "primary"
+        },
+        {
+          "title": "Documentazione del plugin alla revisione proposta",
+          "url": "https://github.com/brookewhatnall/hermes-quality-router/blob/77e687edbba3241cff6a05784f1335ba67f5c026/README.md",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-prefill-yield-budget-9534",
+      "title": "Strata propone di rendere configurabile la precedenza delle richieste brevi",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In modalità parallela, la lettura di un prompt lungo può fermarsi ai confini dei blocchi per dare precedenza a una richiesta breve. La PR rende configurabile quante volte succede; nei test con motore simulato si osservano i limiti impostati di 0, 2 e 4.",
+      "why": "Permette di scegliere tra servire prima le richieste interattive e completare prima i prompt lunghi.",
+      "limits": "PR aperta; nessuna prova con GPU o guadagno end-to-end misurato. Non interrompe il decode e non si applica al percorso in coda.",
+      "test": "Misurare la coda dei tempi al primo token per richieste brevi e lunghe con traffico misto.",
+      "sources": [
+        {
+          "title": "PR Strata con test del pianificatore",
+          "url": "https://github.com/Niko1221/Strata/pull/9534",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
