@@ -1,13 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T06:35:00Z",
-  "last_success_at": "2026-12-12T06:35:00Z",
+  "last_attempt_at": "2026-12-12T07:35:00Z",
+  "last_success_at": "2026-12-12T07:35:00Z",
   "new_ids": [
-    "strata-prefix-slot-routing-9452",
-    "llamacpp-mid-prefill-cancel-34464"
+    "ukisai-swift-qwen4-gsq-rco-e7d39139",
+    "hermes-gguf-sideload-mmproj-mtp-168538"
   ],
   "items": [
+    {
+      "id": "ukisai-swift-qwen4-gsq-rco-e7d39139",
+      "title": "Swift Qwen4 35B: distillazione con +7 punti di coding nei test degli autori",
+      "event_date": "2026-12-12",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "UkisAI riporta a BF16, xhigh e vLLM: Terminal-Bench 2.1 70,11→77,12% (5 tentativi/task, −54,2% token di thinking mediani), LiveCodeBench 65,03→72,16%, DeepSWE 52,21→53,39%. GPQA 87,07→87,17% a xhigh, ma 84,24→82,22% a low. Rilasciati quattro GGUF GSQ-RCO; la PR Strata #9455 propone di riconoscerli nel launcher.",
+      "why": "Candidato per coding locale. Sul ragionamento scientifico il segnale a xhigh è di efficienza, non di maggiore accuratezza.",
+      "limits": "Benchmark dell’autore a BF16, non sui GGUF. IQ3_XXS: 15,54 GB più PLE BF16 da 40,96 GB o Q8 opzionale da 21,76 GB su disco. Su 12 GB serve offload; supporto di lancio in PR, nessun risultato su quella macchina.",
+      "test": "A/B Swift e ISTA IQ3_XXS a pari PLE, runtime e contesto: test con strumenti e coding, correttezza, RAM/VRAM e tempo a risposta corretta.",
+      "sources": [
+        {
+          "title": "UkisAI: benchmark BF16 e GGUF GSQ-RCO",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata PR #9455: supporto al launcher, revisione e7d39139",
+          "url": "https://github.com/Niko1221/Strata/pull/9455",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T07:35:00Z"
+    },
+    {
+      "id": "hermes-gguf-sideload-mmproj-mtp-168538",
+      "title": "Hermes propone di riconoscere proiettori visivi e teste MTP dei GGUF aggiunti a mano",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #168538 estende il runtime locale Hermes ai GGUF fuori catalogo: può associare il proiettore visivo e il drafter MTP tramite una dichiarazione persistente o nomi riconoscibili. Evita che un modello multimodale venga avviato soltanto in modalità testo.",
+      "why": "Riduce configurazioni manuali perse al riavvio e separa la capacità effettiva del modello da quella che il launcher attiva.",
+      "limits": "PR aperta. Test automatici su Windows, nessun caricamento multimodale dal vivo riportato né misure di qualità o latenza.",
+      "test": "Verificare immagine e MTP prima e dopo riavvio; controllare che in una cartella con più modelli non venga associato un proiettore generico.",
+      "sources": [
+        {
+          "title": "Hermes PR #168538: riconoscimento degli accessori GGUF",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168538",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T07:35:00Z"
+    },
     {
       "id": "strata-prefix-slot-routing-9452",
       "title": "Strata: ricerca più rapida della cache quando si modifica una chat lunga",
@@ -435,44 +478,6 @@
         }
       ],
       "observed_at": "2026-12-11T21:35:00Z"
-    },
-    {
-      "id": "hermes-compression-extra-instructions-168341",
-      "title": "Hermes propone istruzioni per ciò che il riassunto deve preservare",
-      "event_date": "2026-12-11",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La PR #168341 aggiunge l'opzione compression.extra_instructions al prompt del riassunto di contesto. Consente di indicare quali elementi preservare, come identificativi e fatti di dominio, senza modificare il codice. Il focus impostato per la singola sintesi resta prioritario.",
-      "why": "Utile per sessioni lunghe in cui il riassunto tende a perdere vincoli, unità o riferimenti agli output degli strumenti.",
-      "limits": "PR aperta, opzione disattivata di default. Sette test mirati riportati dall'autore, nessun confronto sull'effettiva conservazione delle informazioni.",
-      "test": "A/B su sessioni con più compattazioni: verificare richiamo di vincoli e riferimenti, errori introdotti e lunghezza dei riassunti.",
-      "sources": [
-        {
-          "title": "Hermes PR #168341: opzione e test mirati",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168341",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T21:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-trunk40-5060ti-community-bench-9410",
-      "title": "Qwen4 35B su RTX 5060 Ti 16 GB: misure di chat e sessione agente",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9410 pubblica risultati Strata 0.1.77 per un derivato trunk-40 UD-IQ3_XXS, con PLE Q8_0 fissata in RAM e MTP. Mediane: 134,3 tok/s in chat (n=9), 137,7 in sessioni agente (n=15) e 5,35 s al primo token con prompt fresco da 16k (n=3). Dei 13,2 GiB di esperti, 9,61 risiedevano in VRAM.",
-      "why": "Mostra cosa può fare l'offload degli esperti su una singola GPU consumer, distinguendo il tempo al primo token dalla velocità di generazione.",
-      "limits": "Una sola macchina e una build derivata, non il GGUF originale. Nessun A/B sulla PLE né test a 32k o di qualità agentica. Il run standard è dichiarato non conforme; non usarlo come confronto.",
-      "test": "Replicare a 16k e 32k con prompt freschi, log di cache, memoria e misure di correttezza, tenendo fisso il drafter.",
-      "sources": [
-        {
-          "title": "Strata PR #9410: risultati comunitari e configurazione",
-          "url": "https://github.com/Niko1221/Strata/pull/9410",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T20:35:00Z"
     }
   ]
 }
