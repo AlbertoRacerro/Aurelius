@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-expert-cache-cap-9449",
+      "title": "Strata: una correzione elimina 6,8 GiB di cache esperti inutilizzata in un test su RTX 5090",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9449 limita la cache automatica al numero reale di esperti quando manca il profilo. Nel test su RTX 5090 32 GB con Qwen4 35B RadixArk NVFP4, gli slot passano da 14.365 a 10.240 (23,67→16,88 GiB di cache); i token coincidono in 7/7 prove greedy.",
+      "why": "Recupera memoria che era allocata a slot vuoti, senza comprimere i pesi o cambiare il routing.",
+      "limits": "PR aperta; non libera memoria sulle configurazioni che già usano un profilo o non riescono a caricare tutti gli esperti. I guadagni di prefill sono misurati su un altro ramo con configurazione diversa.",
+      "test": "Su un pack senza profilo, verificare slot, VRAM e parità dei token; usare un pack con profilo come controllo.",
+      "sources": [
+        {
+          "title": "Strata PR #9449: capacità della cache e misure sulla 5090",
+          "url": "https://github.com/Niko1221/Strata/pull/9449",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-quant-tensor-override-counters-34458",
+      "title": "llama.cpp: una correzione isola le modifiche di quantizzazione per singolo tensore",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #34458 propone di mantenere il conteggio dei layer anche quando si impone la quantizzazione di un singolo tensore. Nel test di regressione, forzare blk.1.ffn_down a Q4_K_M alterava anche blk.2.ffn_down, che passava da Q6_K a Q4_K. La modifica proposta lascia invariato il secondo tensore.",
+      "why": "Rende più affidabili i confronti tra quantizzazioni miste: il test dovrebbe cambiare solo i tensori scelti.",
+      "limits": "PR aperta. Un test di regressione, nessuna misura di qualità o dimensione su checkpoint completi. Riguarda la generazione dei GGUF con override espliciti.",
+      "test": "Confrontare i tipi di tutti i tensori fra una quantizzazione standard e una con override, prima di misurare qualità e memoria.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34458: selezione dei tipi e test",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34458",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
