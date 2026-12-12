@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "ukisai-swift-qwen4-gsq-rco-e7d39139",
+      "title": "Swift Qwen4 35B: distillazione con +7 punti di coding nei test degli autori",
+      "event_date": "2026-12-12",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "UkisAI riporta a BF16, xhigh e vLLM: Terminal-Bench 2.1 70,11→77,12% (5 tentativi/task, −54,2% token di thinking mediani), LiveCodeBench 65,03→72,16%, DeepSWE 52,21→53,39%. GPQA 87,07→87,17% a xhigh, ma 84,24→82,22% a low. Rilasciati quattro GGUF GSQ-RCO; la PR Strata #9455 propone di riconoscerli nel launcher.",
+      "why": "Candidato per coding locale. Sul ragionamento scientifico il segnale a xhigh è di efficienza, non di maggiore accuratezza.",
+      "limits": "Benchmark dell’autore a BF16, non sui GGUF. IQ3_XXS: 15,54 GB più PLE BF16 da 40,96 GB o Q8 opzionale da 21,76 GB su disco. Su 12 GB serve offload; supporto di lancio in PR, nessun risultato su quella macchina.",
+      "test": "A/B Swift e ISTA IQ3_XXS a pari PLE, runtime e contesto: test con strumenti e coding, correttezza, RAM/VRAM e tempo a risposta corretta.",
+      "sources": [
+        {
+          "title": "UkisAI: benchmark BF16 e GGUF GSQ-RCO",
+          "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata PR #9455: supporto al launcher, revisione e7d39139",
+          "url": "https://github.com/Niko1221/Strata/pull/9455",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-gguf-sideload-mmproj-mtp-168538",
+      "title": "Hermes propone di riconoscere proiettori visivi e teste MTP dei GGUF aggiunti a mano",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #168538 estende il runtime locale Hermes ai GGUF fuori catalogo: può associare il proiettore visivo e il drafter MTP tramite una dichiarazione persistente o nomi riconoscibili. Evita che un modello multimodale venga avviato soltanto in modalità testo.",
+      "why": "Riduce configurazioni manuali perse al riavvio e separa la capacità effettiva del modello da quella che il launcher attiva.",
+      "limits": "PR aperta. Test automatici su Windows, nessun caricamento multimodale dal vivo riportato né misure di qualità o latenza.",
+      "test": "Verificare immagine e MTP prima e dopo riavvio; controllare che in una cartella con più modelli non venga associato un proiettore generico.",
+      "sources": [
+        {
+          "title": "Hermes PR #168538: riconoscimento degli accessori GGUF",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168538",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
