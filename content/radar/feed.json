@@ -1,13 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T01:35:00Z",
-  "last_success_at": "2026-12-12T01:35:00Z",
+  "last_attempt_at": "2026-12-12T02:35:00Z",
+  "last_success_at": "2026-12-12T02:35:00Z",
   "new_ids": [
-    "strata-qwen4-rdna4-windows-prefill-9436",
-    "strata-qwen4-turing-q8-gemv-9434"
+    "thinkingmachines-inkling-2-mini-base-20261211",
+    "llamacpp-report-lazy-ple-34455",
+    "strata-qwen4-q6k-head-bm64-9443"
   ],
   "items": [
+    {
+      "id": "thinkingmachines-inkling-2-mini-base-20261211",
+      "title": "Thinking Machines pubblica Inkling 2 Mini Base per ricerca e fine-tuning",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "official",
+      "summary": "Disponibili i pesi Apache 2.0 del checkpoint multimodale prima del post-training. Sono circa 20 GB in NVFP4/MXFP8, 26,4B parametri totali e 5,4B attivi contando i tre passaggi dei layer centrali. Il checkpoint è anche disponibile su Tinker per LoRA.",
+      "why": "Offre un punto di partenza diverso dall’assistente già addestrato per isolare gli effetti del post-training su ragionamento e uso dei tool.",
+      "limits": "Non è un upgrade del modello Instruct. Non ha benchmark autonomi pubblicati. Il produttore raccomanda almeno 32 GB di VRAM per GPU alternative al DGX Spark; nessun risultato qui su GPU da 12 GB.",
+      "test": "Confrontare ogni futura derivazione con l’assistente ufficiale allo stesso budget: tool use, istruzioni, correttezza scientifica e regressioni.",
+      "sources": [
+        {
+          "title": "Thinking Machines: scheda ufficiale di Inkling 2 Mini Base",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T02:35:00Z"
+    },
+    {
+      "id": "llamacpp-report-lazy-ple-34455",
+      "title": "llama.cpp separa i pesi letti su richiesta da quelli residenti nel calcolo della RAM",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34455 propone di esporre a parte gli shard letti su richiesta. Con un Qwen4 sperimentale IQ3_S e PLE Q8_0 su CPU, il calcolo passa da 35,28 GiB attribuiti al modello a 15,01 GiB più 20,27 GiB lazy. Il processo caricato occupava 15,8 GiB di RSS nel test.",
+      "why": "Aiuta a distinguere la dimensione su disco della PLE dalla RAM residente, evitando che il calcolo automatico riduca il contesto contando l’intera tabella.",
+      "limits": "PR aperta: cambia i contatori e la stima, non il caricamento. Una prova con 60 GiB di RAM; le pagine effettivamente residenti e la latenza dipendono da accessi e memoria disponibile.",
+      "test": "Confrontare stima, RSS, letture da disco e tempo al primo token con PLE lazy e residente, anche sotto pressione di memoria.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34455: separazione delle letture lazy",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34455",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T02:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-q6k-head-bm64-9443",
+      "title": "Strata: una testa Q6_K più rapida in alcuni test di Qwen4 su RTX 3060 Ti",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9443 propone un nuovo kernel della testa di output nella verifica speculativa. Su RTX 3060 Ti 8 GiB con Qwen4 GSQ-RCO-IQ3_XXS, i sei casi riportati variano da +0% a +12% nel decode; su riscrittura con cache a 256k il guadagno è nullo. L’autore riporta parità esatta nei controlli greedy e nessuna VRAM extra.",
+      "why": "Agisce sulla lettura delle attivazioni, non sui pesi o sul budget di ragionamento; l’effetto dipende dal tipo di richiesta.",
+      "limits": "PR aperta e opzionale. Misure su una sola scheda Ampere; nessun benchmark Ada o Blackwell, né valutazione estesa di qualità.",
+      "test": "Confrontare tempi e token a parità di pack, drafter e cache degli esperti; includere richieste a freddo e in sessione.",
+      "sources": [
+        {
+          "title": "Strata PR #9443: A/B del kernel testa Q6_K",
+          "url": "https://github.com/Niko1221/Strata/pull/9443",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T02:35:00Z"
+    },
     {
       "id": "strata-qwen4-rdna4-windows-prefill-9436",
       "title": "Strata: Qwen4 35B legge prompt da 31k più in fretta su RX 9070 XT",
@@ -426,68 +484,6 @@
         }
       ],
       "observed_at": "2026-12-11T16:35:00Z"
-    },
-    {
-      "id": "ternarynet-t-qwen4-35b-2p10-author-results",
-      "title": "T-Qwen4 2,10 bit: più accurato di IQ1_S a pari peso, sotto BF16",
-      "event_date": "2026-12-10",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Gli autori misurano GPQA Diamond 74,4% contro 67,4% di Unsloth UD-IQ1_S e 83,5% di BF16 con limite di 32k token in uscita. Media di sei prove: 72,5 / 63,8 / 80,9. È una quantizzazione con esperti perlopiù ternari, non un fine-tune. La scheda aggiornata verifica che il cambio della testa MTP di Unsloth non cambia il confronto di accuratezza.",
-      "why": "Candidato interessante se serve comprimere Qwen4 a circa 9,2 GB di pesi principali; non dimostra un vantaggio sulle quantizzazioni meno aggressive. Su H100 senza MTP: 282 vs 261 tok/s col medesimo fork (178 con llama.cpp ufficiale).",
-      "limits": "GPQA: 198 domande ×4 risposte. Test degli autori con tabella PLE a 4 bit; rilascio a 8 bit. File 10,14 + 21,76 GB, circa 10,5 GiB VRAM a 16k e 32 GB di RAM libera indicati. Serve il fork 086ac61; nessuna prova Strata o confronto ISTA.",
-      "test": "Replicare a pari budget con IQ1_S e una quantizzazione meno estrema: correttezza, uso degli strumenti, risposte non concluse e tempo per compito.",
-      "sources": [
-        {
-          "title": "TernaryNet: scheda, benchmark e limiti",
-          "url": "https://huggingface.co/TernaryNet/T-Qwen4-35B-A3B-GGUF#accuracy",
-          "kind": "primary"
-        },
-        {
-          "title": "Fork llama.cpp alla release 086ac61",
-          "url": "https://github.com/TernaryNet/llama.cpp/releases/tag/t-qwen4-v1-086ac61",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T15:35:00Z"
-    },
-    {
-      "id": "strata-opencode-connect-vision-input-9384",
-      "title": "OpenCode: Strata propone di non scartare gli allegati immagine",
-      "event_date": "2026-12-11",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La configurazione OpenCode generata da Strata indicava sempre input solo testuale. In una prova con OpenCode 2.2.3 e un PNG, prima della PR il lettore non riceveva l’immagine; con la correzione la riceve quando il server segnala supporto visivo.",
-      "why": "Distingue un limite di configurazione da un limite del modello: una risposta a un diagramma può essere sbagliata perché il client non gliel’ha inviato.",
-      "limits": "Proposta testata in locale con lettore controllato e generazione simulata. Nessun test su GPU o accuratezza visiva; il fix dipende da ciò che il server dichiara.",
-      "test": "Con un modello visivo realmente in esecuzione, inviare lo stesso diagramma via OpenCode e direttamente al server, controllando consegna e lettura.",
-      "sources": [
-        {
-          "title": "Strata #9384: test con allegato OpenCode",
-          "url": "https://github.com/Niko1221/Strata/pull/9384",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T15:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-peer-int8-short-prefill-9372",
-      "title": "Strata: correzione per risposte corrotte su due GPU AMD",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Con Qwen4-35B-A3B UD-IQ4_XS, alcuni prefill brevi lasciavano righe degli esperti non calcolate sulla seconda GPU. Sul ramo RDNA2 dell’autore, una richiesta con immagine falliva sempre prima della correzione; dopo, due serie hanno dato 8/8 e 6/6 risposte corrette. Il prefill a 20k è rimasto a circa 7 s.",
-      "why": "È una correzione di affidabilità: una richiesta poteva alterare lo stato e compromettere anche quelle successive. Non è un aumento della capacità del modello.",
-      "limits": "Prova dell’autore su RX 6700 XT + RX 6600 con Windows/HIP. Il pacchetto usato non attivava il percorso difettoso su main; non testati altre quantizzazioni su main, CUDA e SYCL.",
-      "test": "Prima di considerare stabile il percorso multi-GPU, ripetere su un pacchetto che attivi il calcolo int8 della seconda scheda e verificare sia i prompt brevi sia la richiesta successiva.",
-      "sources": [
-        {
-          "title": "Strata #9372: correzione e riproduzione RDNA2",
-          "url": "https://github.com/Niko1221/Strata/pull/9372",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T14:35:00Z"
     }
   ]
 }
