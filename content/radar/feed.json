@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T07:35:00Z",
-  "last_success_at": "2026-12-12T07:35:00Z",
+  "last_attempt_at": "2026-12-12T09:35:00Z",
+  "last_success_at": "2026-12-12T09:35:00Z",
   "new_ids": [
-    "ukisai-swift-qwen4-gsq-rco-e7d39139",
-    "hermes-gguf-sideload-mmproj-mtp-168538"
+    "llamacpp-avx512-vnni-prefill-34472",
+    "llamacpp-full-swa-slot-restore-34469"
   ],
   "items": [
+    {
+      "id": "llamacpp-avx512-vnni-prefill-34472",
+      "title": "llama.cpp: prefill CPU fino a +23% su tre quantizzazioni in un test Windows",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows 11 con Ryzen AI 9 365, una modifica al kernel AVX-512 VNNI porta LLaMA 7B IQ2_XXS da 104,56 a 125,01 tok/s nel prefill a 512 token (+19,6%); IQ2_XS sale del 22,7%. Decode invariato entro il rumore e stessa perplexity per IQ2_XXS.",
+      "why": "Migliora la lettura del prompt quando si usa quel percorso CPU, non la generazione della risposta.",
+      "limits": "PR aperta; test degli autori su MSVC e una sola CPU Zen 5. Non dimostra lo stesso guadagno su Intel, WSL2, contesti lunghi o esperti MoE in offload.",
+      "test": "Replicare con la CPU e il runtime target, separando prefill, decode e tempo alla risposta.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con confronto ripetuto e test di perplexity",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34472",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T09:35:00Z"
+    },
+    {
+      "id": "llamacpp-full-swa-slot-restore-34469",
+      "title": "llama.cpp prova a riusare i prompt delle chat salvate anche dopo una biforcazione profonda",
+      "event_date": "2026-12-12",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Con --swa-full, una PR conserva e salva le celle della cache anche fuori dalla finestra scorrevole. In un test, dopo il ripristino dello slot, i token riusati passano da 0 a 301 senza variare la maschera di attenzione.",
+      "why": "Quando si riapre e si modifica una chat lunga, il runtime può evitare di rileggere da zero un prefisso già calcolato.",
+      "limits": "PR aperta; riguarda la cache scorrevole già allocata a dimensione piena. Verifiche dichiarate su Gemma 4 e test server, non su Qwen4 o Inkling né sotto pressione di memoria.",
+      "test": "Su uno slot salvato e poi modificato, confrontare cache riusata, latenza e picco di memoria a parità di modello.",
+      "sources": [
+        {
+          "title": "PR llama.cpp sulla cache delle finestre scorrevoli salvate",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34469",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T09:35:00Z"
+    },
     {
       "id": "ukisai-swift-qwen4-gsq-rco-e7d39139",
       "title": "Swift Qwen4 35B: distillazione con +7 punti di coding nei test degli autori",
@@ -440,44 +478,6 @@
         }
       ],
       "observed_at": "2026-12-11T22:35:00Z"
-    },
-    {
-      "id": "llamacpp-grammar-empty-branch-34438",
-      "title": "llama.cpp: meno lavoro per alcune grammatiche, nessun vantaggio con 512 tool",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #34438 salta l'espansione di un ramo privo di token candidati. Nel replay CPU degli autori, la grammatica SQL è 2,92× più veloce sul singolo candidato e 1,34× con maschera completa. Con 512 tool in stile MCP, la maschera completa è invece 0,994×. I 179 insiemi di token ammessi del test coincidono.",
-      "why": "Il vantaggio dipende dallo schema: velocizzare il vincolo sintattico non risolve la selezione semantica dei tool né il costo di un catalogo grande.",
-      "limits": "PR aperta; microbenchmark CPU su cinque tracce, non inferenza completa. Nessun guadagno end-to-end misurato.",
-      "test": "Verificare maschere identiche e tempo totale su output JSON, tool catalog e schemi realmente usati.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34438: replay, configurazione e risultati",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34438",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T22:35:00Z"
-    },
-    {
-      "id": "strata-reasoning-wrap-9411",
-      "title": "Strata: una proposta fa concludere il reasoning quando resta in loop",
-      "event_date": "2026-12-11",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In modalità recover, la PR #9411 fa passare il modello alla risposta quando il server rileva un loop ma non può rilanciare il ragionamento. Con Qwen3.8-Flash-Next IQ3_M a effort medio su RX 9060 XT 16 GB, l'autore registra una risposta completa in 70 s e un loop fermato a 2.560 token; due run senza fix erano stati interrotti a 400 e 500 s.",
-      "why": "Può ridurre la latenza dei casi peggiori senza abbassare il budget di tutti i prompt. È un intervento del server, non una modifica dei pesi.",
-      "limits": "PR aperta e opt-in. Un solo prompt; non misurata la correttezza su compiti difficili. Il caso Qwen4 a effort high non è stato provato dal vivo.",
-      "test": "Replicare su più prompt con loop noti e controlli difficili senza loop; misurare correttezza, falsi stop e latenza p95.",
-      "sources": [
-        {
-          "title": "Strata PR #9411: fallback di recupero e prove",
-          "url": "https://github.com/Niko1221/Strata/pull/9411",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-11T21:35:00Z"
     }
   ]
 }
