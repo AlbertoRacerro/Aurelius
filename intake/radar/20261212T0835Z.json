@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-hip-7900xtx-long-context-9463",
+      "title": "Qwen4 35B su RX 7900 XTX: un test comunitario fino a 258k token",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Su Strata 0.1.78, Qwen4 35B UD-Q4_K_M legge 3.420 tok/s a 4k e 3.619 a 258.048 token; la generazione scende da 116 a 86 tok/s. Su 106 prove di recupero il codice compare sempre nel ragionamento, ma solo 91 volte nella risposta.",
+      "why": "Il test separa la capacità di rileggere il contesto lungo da quella di fornire davvero l’informazione richiesta.",
+      "limits": "Una sola RX 7900 XTX da 24 GiB su Linux HIP, 32 GiB di RAM, tre prove per lunghezza, risposte da 128 token. Non misura qualità su dialoghi lunghi o velocità su CUDA.",
+      "test": "Replicare a 32k e 128k con richieste reali e misurare correttezza finale, latenza e RAM insieme.",
+      "sources": [
+        {
+          "title": "Report comunitario con contesti lunghi e matrice delle configurazioni",
+          "url": "https://github.com/Niko1221/Strata/pull/9463",
+          "kind": "primary"
+        },
+        {
+          "title": "Due prove pilota con protocollo Strata sulla stessa macchina",
+          "url": "https://github.com/Niko1221/Strata/pull/9460",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-local-context-zero-spill-168583",
+      "title": "Hermes propone di non allungare il contesto se costringe a spostare pesi in RAM",
+      "event_date": "2026-12-12",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Una PR propone di fermare la crescita della finestra se il prossimo gradino sposterebbe pesi dalla GPU alla RAM. All’avvio, una ricerca per passi da 64 token prova a sfruttare lo spazio disponibile senza fermarsi al gradino precedente.",
+      "why": "Con un MoE locale, avere spazio complessivo in RAM e VRAM non garantisce che l’aumento del contesto mantenga la stessa velocità.",
+      "limits": "PR aperta; test sul pianificatore, senza misura del decode su una GPU reale. Vale per configurazioni già senza offload, non promette accelerazioni dove l’offload è necessario.",
+      "test": "Misurare tok/s e memoria prima e dopo l’aumento del contesto su una GPU con poca VRAM libera.",
+      "sources": [
+        {
+          "title": "Proposta Hermes con test del pianificatore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168583",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
