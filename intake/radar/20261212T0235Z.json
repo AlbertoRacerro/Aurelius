@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-12T02:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "thinkingmachines-inkling-2-mini-base-20261211",
+      "title": "Thinking Machines pubblica Inkling 2 Mini Base per ricerca e fine-tuning",
+      "event_date": "2026-12-11",
+      "category": "models",
+      "evidence": "official",
+      "summary": "Disponibili i pesi Apache 2.0 del checkpoint multimodale prima del post-training. Sono circa 20 GB in NVFP4/MXFP8, 26,4B parametri totali e 5,4B attivi contando i tre passaggi dei layer centrali. Il checkpoint è anche disponibile su Tinker per LoRA.",
+      "why": "Offre un punto di partenza diverso dall’assistente già addestrato per isolare gli effetti del post-training su ragionamento e uso dei tool.",
+      "limits": "Non è un upgrade del modello Instruct. Non ha benchmark autonomi pubblicati. Il produttore raccomanda almeno 32 GB di VRAM per GPU alternative al DGX Spark; nessun risultato qui su GPU da 12 GB.",
+      "test": "Confrontare ogni futura derivazione con l’assistente ufficiale allo stesso budget: tool use, istruzioni, correttezza scientifica e regressioni.",
+      "sources": [
+        {
+          "title": "Thinking Machines: scheda ufficiale di Inkling 2 Mini Base",
+          "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-report-lazy-ple-34455",
+      "title": "llama.cpp separa i pesi letti su richiesta da quelli residenti nel calcolo della RAM",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34455 propone di esporre a parte gli shard letti su richiesta. Con un Qwen4 sperimentale IQ3_S e PLE Q8_0 su CPU, il calcolo passa da 35,28 GiB attribuiti al modello a 15,01 GiB più 20,27 GiB lazy. Il processo caricato occupava 15,8 GiB di RSS nel test.",
+      "why": "Aiuta a distinguere la dimensione su disco della PLE dalla RAM residente, evitando che il calcolo automatico riduca il contesto contando l’intera tabella.",
+      "limits": "PR aperta: cambia i contatori e la stima, non il caricamento. Una prova con 60 GiB di RAM; le pagine effettivamente residenti e la latenza dipendono da accessi e memoria disponibile.",
+      "test": "Confrontare stima, RSS, letture da disco e tempo al primo token con PLE lazy e residente, anche sotto pressione di memoria.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34455: separazione delle letture lazy",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34455",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-q6k-head-bm64-9443",
+      "title": "Strata: una testa Q6_K più rapida in alcuni test di Qwen4 su RTX 3060 Ti",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9443 propone un nuovo kernel della testa di output nella verifica speculativa. Su RTX 3060 Ti 8 GiB con Qwen4 GSQ-RCO-IQ3_XXS, i sei casi riportati variano da +0% a +12% nel decode; su riscrittura con cache a 256k il guadagno è nullo. L’autore riporta parità esatta nei controlli greedy e nessuna VRAM extra.",
+      "why": "Agisce sulla lettura delle attivazioni, non sui pesi o sul budget di ragionamento; l’effetto dipende dal tipo di richiesta.",
+      "limits": "PR aperta e opzionale. Misure su una sola scheda Ampere; nessun benchmark Ada o Blackwell, né valutazione estesa di qualità.",
+      "test": "Confrontare tempi e token a parità di pack, drafter e cache degli esperti; includere richieste a freddo e in sessione.",
+      "sources": [
+        {
+          "title": "Strata PR #9443: A/B del kernel testa Q6_K",
+          "url": "https://github.com/Niko1221/Strata/pull/9443",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
