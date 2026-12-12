@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T11:35:00Z",
-  "last_success_at": "2026-12-12T11:35:00Z",
+  "last_attempt_at": "2026-12-12T12:35:00Z",
+  "last_success_at": "2026-12-12T12:35:00Z",
   "new_ids": [
-    "strata-inkling-sq10-rdna3-prefill-9495",
-    "hermes-compression-effort-low-168656",
-    "strata-qwen4-dflash2-fallback-9497"
+    "llamacpp-qwen4-sparse-kv-row-fallback-34480",
+    "llamacpp-qwen4-cpu-index-cache-34481",
+    "strata-windows-large-page-chunks-9504"
   ],
   "items": [
+    {
+      "id": "llamacpp-qwen4-sparse-kv-row-fallback-34480",
+      "title": "llama.cpp prova a far entrare più contesto Qwen4 su GPU da 8 GB",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Quando il buffer CUDA non entra, una PR legge solo le righe della cache richieste invece di convertirla tutta. Su RTX 4070 Laptop 8 GB, Qwen4 Q4_K_M a 65.536 token passa da errore di memoria ad avvio e generazione; buffer da 305 a 189 MiB.",
+      "why": "Un buffer temporaneo più piccolo può sbloccare il contesto lungo senza ridurre ulteriormente i bit dei pesi.",
+      "limits": "PR aperta; non è una riduzione dell’intera VRAM né una misura di qualità. Il percorso di riserva legge i prompt più lentamente quando si attiva.",
+      "test": "Replicare a 32k e 64k misurando picco di VRAM e tempo al primo token con la stessa quantizzazione.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con test su più GPU e contesti",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34480",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T12:35:00Z"
+    },
+    {
+      "id": "llamacpp-qwen4-cpu-index-cache-34481",
+      "title": "Qwen4 in llama.cpp: meno copie tra RAM e GPU con cache su CPU",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nel percorso con cache su CPU, la PR evita di ricopiare sulla GPU l’indice per ogni token. Con Qwen4 35B BF16 e RTX 3060 12 GB, l’autore riporta 4,35→10,81 tok/s con capacità impostata a 65.536 token e 1,52→11,41 a 262.144.",
+      "why": "Può ridurre la penalità quando la cache deve restare in RAM per far spazio ai pesi.",
+      "limits": "PR aperta; server dual Xeon con 768 GB di RAM e prompt breve. Le lunghezze sono capacità allocate, non conversazioni già riempite. Nessuna variazione prevista con cache su GPU.",
+      "test": "Provare con prompt effettivi, una quantizzazione leggera e il budget RAM target.",
+      "sources": [
+        {
+          "title": "PR llama.cpp con confronto CPU/GPU e output greedy",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34481",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T12:35:00Z"
+    },
+    {
+      "id": "strata-windows-large-page-chunks-9504",
+      "title": "Strata prova ad allocare la RAM degli esperti in blocchi più piccoli su Windows",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows con RTX 2070 8 GB e 32 GB DDR4, una prenotazione unica di circa 20 GB non otteneva pagine grandi; dividendola in blocchi da 512 MiB riesce. Nel test dell’autore il decode passa da 51,56 a 55,39 tok/s, con la stessa accettazione del drafter.",
+      "why": "Riduce la necessità di trovare un unico blocco fisico contiguo per gli esperti in RAM.",
+      "limits": "PR aperta, solo Windows nativo; una macchina e nessun dato di qualità o beneficio dimostrato in WSL2. Se un blocco fallisce, torna alle pagine normali.",
+      "test": "Misurare avvio e decode ripetuti su Windows con RAM frammentata e contesto reale.",
+      "sources": [
+        {
+          "title": "PR Strata con misure prima e dopo",
+          "url": "https://github.com/Niko1221/Strata/pull/9504",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-12T12:35:00Z"
+    },
     {
       "id": "strata-inkling-sq10-rdna3-prefill-9495",
       "title": "Inkling 2 Mini: Strata prova un prefill più rapido su Radeon RX 7000",
@@ -412,68 +469,6 @@
         }
       ],
       "observed_at": "2026-12-12T02:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-rdna4-windows-prefill-9436",
-      "title": "Strata: Qwen4 35B legge prompt da 31k più in fretta su RX 9070 XT",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9436 alza il limite automatico dei blocchi di prefill da 6.144 a 32.768 token sulle GPU RDNA4 discrete in Windows. Su RX 9070 XT, Qwen4 35B passa da 2.749 a 3.761 tok/s su prompt da 31k (+37%). Il decode resta invariato; il dato cercato nei test di richiamo è stato trovato a tutte le profondità provate.",
-      "why": "Riduce l’attesa prima del primo token per documenti e sessioni lunghe senza modificare i pesi.",
-      "limits": "Una sola macchina con 64 GB RAM; misure dell’autore col fix applicato a un ramo sperimentale, non sul binario esatto della PR. Non riguarda CUDA o Linux.",
-      "test": "Replicare a 8k e 32k su Windows misurando tempo al primo token, memoria, richiamo e stabilità del backend.",
-      "sources": [
-        {
-          "title": "Strata PR #9436: nuovo limite e misure RDNA4",
-          "url": "https://github.com/Niko1221/Strata/pull/9436",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata issue #9435: esecuzioni Windows",
-          "url": "https://github.com/Niko1221/Strata/issues/9435",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T01:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-turing-q8-gemv-9434",
-      "title": "Strata: piccolo incremento del decode di Qwen4 35B su Tesla T4",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9434 estende a Turing un kernel Q8 usato nella verifica speculativa. Su Tesla T4 16 GB, Qwen4 35B UD-IQ3_XXS con offload RAM passa da 63,3–63,8 a 64,6–64,8 tok/s, con gli stessi token in tre coppie A/B. Su Quadro RTX 6000 il guadagno è vicino alla variabilità del test.",
-      "why": "Mostra un miglioramento contenuto su GPU meno recenti senza cambiare la quantizzazione del checkpoint.",
-      "limits": "PR aperta e opt-in; due schede, due pack. Su Quadro almeno una risposta differisce tra repliche in ciascuna configurazione.",
-      "test": "Ripetere su Turing con prompt di diversa lunghezza, misurando output, latenza e throughput oltre il singolo seme.",
-      "sources": [
-        {
-          "title": "Strata PR #9434: kernel Turing e confronti A/B",
-          "url": "https://github.com/Niko1221/Strata/pull/9434",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T01:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-x3d-cpu-pool-9433",
-      "title": "Strata: l’affinità degli esperti CPU accelera Qwen4 su un Ryzen X3D",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9433 concentra i worker che elaborano gli esperti fuori VRAM sul chiplet col maggior L3. Su 9950X3D e RX 9070 XT, Windows 11, Qwen4 35B UD-IQ3_XXS, i tre confronti alternati riportati portano il decode da 95–118 a 134–147 tok/s. Prefill e token per finestra invariati.",
-      "why": "Mostra che, anche con pochi esperti fuori VRAM, il modo in cui sono assegnati ai core CPU può limitare il decode.",
-      "limits": "Bozza, una sola macchina e una build HIP sperimentale; non applicabile a CPU Intel. Nessuna verifica su prefill a forte carico CPU.",
-      "test": "Su un Ryzen X3D a due chiplet, confrontare affinità automatica e distribuita, misurando tempo CPU, decode e temperatura nei task lunghi.",
-      "sources": [
-        {
-          "title": "Strata PR #9433: affinità X3D e misure",
-          "url": "https://github.com/Niko1221/Strata/pull/9433",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T00:35:00Z"
     }
   ]
 }
