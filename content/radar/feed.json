@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T18:35:00Z",
-  "last_success_at": "2026-12-13T18:35:00Z",
+  "last_attempt_at": "2026-12-13T19:35:00Z",
+  "last_success_at": "2026-12-13T19:35:00Z",
   "new_ids": [
-    "community-qwen4-inkling-multimodal-20-dec13",
-    "strata-rdna2-qwen4-decode-preset-9688",
-    "llamacpp-inkling-small-moe-cache-34602"
+    "strata-qwen4-six-mixed-nvidia-9696",
+    "llamacpp-vision-auto-fit-gpu-margins-34614",
+    "hermes-desktop-reduced-motion-tab-latency-169409"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-six-mixed-nvidia-9696",
+      "title": "Qwen4 35B su sei GPU NVIDIA miste: 126–137 token/s in decodifica",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Un tester riporta 125,7–136,7 token/s in decodifica e 959 token/s di prefill a 16K con Qwen4 35B UD-Q4_K_XL, Strata 0.1.74, MTP a due passi e KV int8. Configurazione: quattro RTX 3060 Ti, una 3080 e una 3070; contesto massimo impostato a 1M.",
+      "why": "Mostra come Strata distribuisce il lavoro su GPU NVIDIA diverse. Non è un confronto con una singola GPU.",
+      "limits": "Circa 50 GiB di VRAM complessivi; il runner remoto non ha verificato gli hash del modello. Tre dei 12 controlli di formato non hanno prodotto JSON conforme. Contesto impostato a 1M, non benchmarkato a 1M.",
+      "test": "Confrontare lo stesso GGUF a 16K con ripartizione fissa e automatica, registrando hash, tempo al primo token e validità JSON.",
+      "sources": [
+        {
+          "title": "Strata PR #9696: report e configurazione",
+          "url": "https://github.com/Niko1221/Strata/pull/9696",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T19:35:00Z"
+    },
+    {
+      "id": "llamacpp-vision-auto-fit-gpu-margins-34614",
+      "title": "llama.cpp corregge il conteggio della memoria del proiettore visivo nell'auto-fit",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una PR propone di attribuire il margine di memoria del proiettore visivo alla GPU effettivamente selezionata. L'autore riporta 6 casi di regressione passati e build di llama-server e llama-fit-params riuscita su Windows x64.",
+      "why": "Rilevante sui laptop con iGPU e NVIDIA discreta e sulle configurazioni che tengono il proiettore in RAM.",
+      "limits": "PR aperta; non riduce i pesi o la VRAM richiesta dal proiettore. Nessuna misurazione su un modello multimodale reale con WSL2.",
+      "test": "Verificare il margine riportato dal server, con la sola GPU discreta e con il proiettore in RAM, a parità di modello e contesto.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34614: auto-fit e test Windows",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34614",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T19:35:00Z"
+    },
+    {
+      "id": "hermes-desktop-reduced-motion-tab-latency-169409",
+      "title": "Hermes Desktop: cambio tra chat lunghe da circa 1,2 s a 0,35 s con movimento ridotto",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR elimina transizioni inutili con il movimento ridotto attivo. Con due chat sintetiche da 2.400 messaggi ciascuna, l'autore misura mediane di 1.203–1.277 ms prima e 343–361 ms dopo, dal clic alla comparsa della risposta più recente.",
+      "why": "Distingue un rallentamento dell'interfaccia nelle chat lunghe dalla latenza effettiva del modello.",
+      "limits": "PR aperta, misure su build di sviluppo arm64 con due run per condizione. Senza movimento ridotto non si osserva il beneficio; laptop del segnalante da verificare.",
+      "test": "Dopo il merge, confrontare il tempo al cambio di scheda con movimento ridotto attivo sulla build Desktop distribuita.",
+      "sources": [
+        {
+          "title": "Hermes PR #169409: benchmark Desktop",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169409",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T19:35:00Z"
+    },
     {
       "id": "community-qwen4-inkling-multimodal-20-dec13",
       "title": "Qwen4 e Inkling 2 Mini quasi pari su 20 prompt multimodali di un tester",
@@ -412,68 +469,6 @@
         }
       ],
       "observed_at": "2026-12-13T11:35:00Z"
-    },
-    {
-      "id": "hermes-json-length-continuation-169188",
-      "title": "Hermes propone di ricomporre il JSON interrotto dal limite di generazione",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "Quando una risposta JSON viene ripresa dopo il limite di lunghezza, il separatore usato per la prosa può spezzare un numero o una stringa. La PR ricompone il testo senza separatore solo se risulta un oggetto o array JSON completo. L'autore riporta 39 test passati e 90 ricomposizioni identiche byte per byte.",
-      "why": "A/B: evita di confondere un errore dell'harness nel ricomporre una risposta con un errore del modello.",
-      "limits": "PR aperta; prove di regressione, non test di accuratezza dello schema o scelta dei tool. Non corregge JSON già invalido.",
-      "test": "Distinguere validità sintattica, conformità allo schema e correttezza semantica.",
-      "sources": [
-        {
-          "title": "Hermes #169188: test delle risposte troncate",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169188",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T11:35:00Z"
-    },
-    {
-      "id": "swiftfly2-qwen4-f16-gguf-adapter-dec13",
-      "title": "Swiftfly 2.0: un adattatore GGUF da 42,4 MB per Qwen4 35B",
-      "event_date": "2026-12-13",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "La conversione F16 separa la LoRA dai pesi stock. Nei test originali di Safasfly su UD-IQ3_S, effort high e tetto 8k, GPQA-D sale da 73,2% a 78,8% (198 casi, −26,3% token di ragionamento). Sui 110 casi difficili di matematica/coding a 32k lo stock resta avanti, 71,8% contro 64,5%.",
-      "why": "A/B: permette di riusare i pesi stock senza scaricare un secondo modello completo; può aiutare quando il budget è stretto.",
-      "limits": "I numeri si riferiscono al GGUF originale degli autori, non alla nuova conversione o al merge GSQ-RCO. Non c'è una misura equivalente in Strata, su 12 GB VRAM o con tool scientifici.",
-      "test": "Non trasferire i risultati a un'altra quantizzazione o a un budget più lungo; distinguere capacità effettiva da minori risposte troncate.",
-      "sources": [
-        {
-          "title": "Adattatore F16 GGUF di ponzles",
-          "url": "https://huggingface.co/ponzles/Swiftfly-2.0-Qwen4-35B-A3B-LoRA-GGUF",
-          "kind": "primary"
-        },
-        {
-          "title": "Swiftfly 2.0: benchmark originali",
-          "url": "https://huggingface.co/Safasfly/Swiftfly-2.0-Qwen4-35B-A3B",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T10:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-download-source-mirror-9642",
-      "title": "Strata propone di rispettare la scelta del mirror per i pacchetti Qwen4",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "Prima, anche scegliendo ModelScope, il setup dei pacchetti Qwen4 poteva fermarsi su un timeout Hugging Face. La PR #9642 instrada i file con lo stesso controllo di dimensione e hash sul mirror selezionato. L'autore ha riprodotto il problema su Windows e verificato i metadati dei file ufficiali su ModelScope.",
-      "why": "A/B: rende più prevedibile il download di pesi e componenti separati come PLE, visione e MTP.",
-      "limits": "PR aperta; non è un acceleratore di inferenza. Il replay del timeout usa un file piccolo; il controllo sul file Compact remoto verifica intestazioni e lettura parziale.",
-      "test": "Distinguere disponibilità del mirror e integrità del file da compatibilità o velocità del modello.",
-      "sources": [
-        {
-          "title": "Strata #9642: selezione sorgente e verifiche su Windows",
-          "url": "https://github.com/Niko1221/Strata/pull/9642",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T10:35:00Z"
     }
   ]
 }
