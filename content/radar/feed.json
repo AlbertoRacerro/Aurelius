@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T13:35:00Z",
-  "last_success_at": "2026-12-13T13:35:00Z",
+  "last_attempt_at": "2026-12-13T14:35:00Z",
+  "last_success_at": "2026-12-13T14:35:00Z",
   "new_ids": [
-    "strata-turing-swift-prefill-independent-9285",
-    "llamacpp-disk-cache-revision-34409-dec13",
-    "hermes-redaction-cache-transcript-169245"
+    "strata-intel-b70-qwen4-main-native-9661",
+    "llamacpp-save-state-pinned-bounded-buffer-34590",
+    "llamacpp-gemma3-dflash-layer-outputs-34589"
   ],
   "items": [
+    {
+      "id": "strata-intel-b70-qwen4-main-native-9661",
+      "title": "Strata: l'anteprima SYCL accelera Qwen4 Compact v3 su Arc Pro B70",
+      "event_date": "2026-12-13",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "A parità di engine SYCL principale su Arc Pro B70 32 GB, la PR riduce il tempo al primo token con Compact v3 da 3,437 a 0,962 s a 4K e da 19,775 a 7,566 s a 32K. In questo confronto le 12 risposte Compact coincidono; sulle due taglie Compact e Balanced i logits coincidono su 1.024 prefissi.",
+      "why": "A/B: tenere gli esperti residenti durante il prefill può togliere molta latenza se la VRAM basta.",
+      "limits": "Anteprima, visione e drafting disattivati; non vale per NVIDIA. Il confronto con l'engine standalone usa layout e cache differenti e non ha prodotto risposte identiche.",
+      "test": "Attribuire i guadagni alla patch usando il confronto nello stesso engine, non quello tra due engine diversi.",
+      "sources": [
+        {
+          "title": "Strata #9661: confronti SYCL sulla Arc Pro B70",
+          "url": "https://github.com/Niko1221/Strata/pull/9661",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T14:35:00Z"
+    },
+    {
+      "id": "llamacpp-save-state-pinned-bounded-buffer-34590",
+      "title": "llama.cpp prova a salvare la cache GPU su file con un buffer temporaneo da 64 MiB",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Su Windows 11 e RTX 4090, Qwen4 35B GSQ-RCO IQ3_S salva 1,25 GiB di stato a circa 69K token in 1,77 s, lo ripristina in 1,55 s e rilegge solo 4 token, contro 12,9 s di prefill da zero. I 24 token della prova greedy coincidono dopo il ripristino.",
+      "why": "A/B: per salvare lo stato non serve più un buffer temporaneo in RAM grande quanto tutto il tensore trasferito.",
+      "limits": "PR aperta e una configurazione misurata. Nessun confronto di velocità con il salvataggio precedente; il crash del driver osservato non prova un bug generalizzato.",
+      "test": "Separare costo del salvataggio, ripristino e prefill evitato per il contesto effettivo.",
+      "sources": [
+        {
+          "title": "llama.cpp #34590: test di salvataggio e ripristino",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34590",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T14:35:00Z"
+    },
+    {
+      "id": "llamacpp-gemma3-dflash-layer-outputs-34589",
+      "title": "llama.cpp sperimenta DFlash su Gemma 3 27B specializzato nella traduzione",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su NVIDIA GB10, la PR espone gli stati dei layer al drafter. Sul fine-tune Bilge-Gemma3 27B Q8_0 con drafter BF16 l'autore misura 7,6→19,1 tok/s su 60 paragrafi. In una prova separata su 24 prompt accetta il 32,1% dei draft e riproduce 20/24 output senza drafter.",
+      "why": "A/B: un drafter specializzato può accelerare anche un modello denso più vecchio, senza cambiare il checkpoint principale.",
+      "limits": "PR aperta, un checkpoint e un dominio. Non dimostra parità testuale o qualità di traduzione, né indica prestazioni su 12 GB.",
+      "test": "Distinguere velocità, tasso di accettazione e accuratezza sul compito.",
+      "sources": [
+        {
+          "title": "llama.cpp #34589: DFlash e benchmark di traduzione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34589",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T14:35:00Z"
+    },
     {
       "id": "strata-turing-swift-prefill-independent-9285",
       "title": "Swift Qwen4 su Turing: una replica misura prefill più rapido, decode quasi invariato",
@@ -427,63 +484,6 @@
         }
       ],
       "observed_at": "2026-12-13T06:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-published-mtp-name-9602",
-      "title": "Strata riconosce il nome ufficiale del sidecar MTP di Qwen4",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La PR #9602 fa riconoscere il sidecar MTP pubblicato insieme a Qwen4 35B Balanced o Compact. Prima, Strata cercava solo il nome del proprio catalogo e poteva avviarsi senza MTP. Nei test di lancio, il file con nome ufficiale viene inoltrato all'engine.",
-      "why": "A/B: un confronto di velocità è fuorviante se la decodifica speculativa resta inattiva nonostante l'opzione selezionata.",
-      "limits": "PR aperta; test sul percorso di avvio con file simulati, non misura throughput su GPU. È distinta dalla correzione della precedenza della profondità MTP in #9601.",
-      "test": "Verificare nel log di avvio che il sidecar sia stato caricato prima di interpretare i tempi.",
-      "sources": [
-        {
-          "title": "Strata #9602: riconoscimento del sidecar pubblicato",
-          "url": "https://github.com/Niko1221/Strata/pull/9602",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T06:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-ep2-deterministic-9420",
-      "title": "Strata sperimenta il decode di Qwen4 su due GPU e corregge la modalità deterministica",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Il prototipo divide tensori ed esperti tra due GTX 1080 Ti. L'autore riporta 106–116 tok/s contro 61–72 con una GPU a 32K, MTP a profondità 2 e cache INT8, su una revisione precedente. Il 13 dicembre ha corretto tre cause per cui la modalità deterministica poteva produrre risposte diverse tra esecuzioni.",
-      "why": "A/B: mostra un'alternativa alla divisione per layer per accelerare una singola richiesta, se sono disponibili due schede CUDA.",
-      "limits": "Bozza, misure non ripetute sulla revisione corrente. Un test precedente segnala prefill più lento del 7% e circa 250 ms in più al primo token. Non applicabile a un laptop con una sola GPU.",
-      "test": "Per una macchina a due schede, confrontare con il layer split usando gli stessi prompt e controllare sia latenza iniziale sia stabilità degli output.",
-      "sources": [
-        {
-          "title": "Strata #9420: prototipo EP2 e aggiornamento",
-          "url": "https://github.com/Niko1221/Strata/pull/9420",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T06:35:00Z"
-    },
-    {
-      "id": "hermes-explicit-offline-background-169052",
-      "title": "Hermes propone di fermare le richieste di rete automatiche",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR introduce un’opzione che blocca controlli di aggiornamento e recupero dei cataloghi in background. Nel confronto attraverso un proxy, i sei host di fondo osservati sulla base non sono contattati con l’opzione attiva; le due chiamate al provider configurato e la risposta esplicitamente richiesta restano.",
-      "why": "A/B: separa il traffico automatico dalle chiamate richieste dall’utente, utile in configurazioni locali con controllo dell’uscita di rete.",
-      "limits": "PR aperta. Non è un firewall: non blocca il provider configurato o gli strumenti di rete richiesti esplicitamente. Una configurazione provata dall’autore.",
-      "test": "Misurare separatamente traffico in avvio, attività periodica e richieste esplicite.",
-      "sources": [
-        {
-          "title": "Hermes #169052: confronto di traffico",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169052",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T05:35:00Z"
     }
   ]
 }
