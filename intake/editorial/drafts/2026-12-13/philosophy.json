@@ -1,0 +1,42 @@
+{
+  "slot": "philosophy",
+  "id": "philosophy-20261213-confucio-imparare",
+  "kind": "synthesis",
+  "title": "La domanda che non ti diminuisce",
+  "basis": "Confucio, Dialoghi, II, 15 e 17; III, 15, nella traduzione inglese di James Legge, in pubblico dominio. Rielaborazione autonoma in italiano; gli esempi contemporanei sono editoriali.",
+  "sections": [
+    {
+      "heading": "Nel tempio",
+      "paragraphs": [
+        "Quando entra nel grande tempio, Confucio domanda spiegazioni su ogni cosa. Qualcuno se ne stupisce: come può essere considerato un conoscitore dei riti un uomo che ha bisogno di chiedere continuamente? Venuto a sapere dell'osservazione, il maestro risponde che proprio questo modo di comportarsi appartiene al rito.",
+        "Immagina di entrare in un luogo dove gli altri si aspettano che tu sappia già come muoverti. Hai studiato a lungo, conosci molte delle regole e forse sei stato invitato proprio per la tua competenza. Ti trovi davanti a un particolare che non riconosci. Potresti imitare chi ti precede e sperare che nessuno si accorga della tua incertezza. Potresti anche chiedere quale significato abbia quel gesto.",
+        "Nel secondo caso riconosci che il luogo in cui sei entrato ha qualcosa da insegnarti. La tua preparazione non viene cancellata dalla domanda: ti permette, semmai, di capire meglio la risposta. Una persona che conosce bene una materia può accorgersi di particolari che un principiante non noterebbe nemmeno. Sarebbe un peccato se proprio la reputazione acquisita le impedisse di approfondirli."
+      ]
+    },
+    {
+      "heading": "Due modi di perdersi",
+      "paragraphs": [
+        "Studiare senza riflettere rende vano il lavoro; riflettere senza studiare espone al pericolo. Le due attività si sostengono a vicenda. Puoi conoscere a memoria la descrizione di un fenomeno e non riuscire a riconoscerlo quando si presenta in condizioni leggermente diverse. Puoi anche costruire una spiegazione molto elegante di ciò che osservi, ignorando che qualcuno ha già raccolto prove incompatibili con la tua ipotesi.",
+        "Considera una conversazione in cui due persone cercano di capire perché un progetto non abbia funzionato. La prima ricorda esattamente le istruzioni ricevute e le ripete, senza domandarsi se fossero adatte alla situazione. La seconda elabora una teoria sulle cause del fallimento senza consultare i risultati disponibili. Entrambe hanno qualcosa da offrire, ma nessuna delle due ha ancora una spiegazione sufficiente.",
+        "Il ragionamento diventa più solido quando le informazioni raccolte possono modificarlo. Anche lo studio acquista profondità quando ci fermiamo a esaminare le conseguenze di ciò che abbiamo letto. Non è necessario avere sempre una risposta originale: talvolta il risultato più importante di una riflessione è una comprensione finalmente precisa di qualcosa che altri avevano già scoperto."
+      ]
+    },
+    {
+      "heading": "Il confine della conoscenza",
+      "paragraphs": [
+        "Confucio propone al discepolo You una distinzione semplice: riconoscere ciò che si conosce e ammettere ciò che non si conosce. La difficoltà sta nel mantenere questa distinzione quando qualcuno attende da noi una risposta.",
+        "Se un collega ti domanda quando sarà terminato un lavoro, puoi conoscere lo stato delle operazioni già svolte senza sapere quanto richiederanno quelle rimanenti. Dire che non hai ancora una stima attendibile non significa che tu non abbia lavorato. Significa che non vuoi trasformare una speranza in un impegno sul quale altri potrebbero fare affidamento.",
+        "Naturalmente non basta dichiararsi incerti per essere scrupolosi. Quando possiamo ottenere una risposta con poco sforzo, vale la pena cercarla. Quando invece non disponiamo dei mezzi per verificare qualcosa, possiamo spiegare su quali elementi si fonda la nostra opinione e quali informazioni potrebbero cambiarla.",
+        "Ripensa allora al maestro nel tempio. Non aveva bisogno di dimostrare la propria ignoranza, né di esibire la propria cultura. Doveva comprendere come comportarsi in quel luogo. Se anche noi riusciamo a conservare questa attenzione per ciò che abbiamo davanti, diventa meno importante apparire preparati in ogni momento. Possiamo dedicare le nostre energie a conoscere meglio le cose, anziché a difendere l'impressione di conoscerle già."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Confucius · The Analects",
+      "url": "https://classics.mit.edu/Confucius/analects.1.1.html",
+      "edition": "James Legge, libri II e III, traduzione inglese storica.",
+      "accessed": "2026-12-13"
+    }
+  ]
+}
