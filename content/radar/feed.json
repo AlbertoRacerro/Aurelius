@@ -1,14 +1,143 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T05:35:00Z",
-  "last_success_at": "2026-12-13T05:35:00Z",
+  "last_attempt_at": "2026-12-13T07:35:00Z",
+  "last_success_at": "2026-12-13T07:35:00Z",
   "new_ids": [
-    "hermes-explicit-offline-background-169052",
-    "strata-standalone-qwen4-mtp-depth-9601",
-    "llamacpp-cpu-tiled-flash-quant-kv-33664"
+    "quasar-qwen4-stock-swift-gguf-dec13",
+    "strata-session-v2-streamed-cache-spill-9613",
+    "llamacpp-lfm3-thinking-off-tool-repeat-34566"
   ],
   "items": [
+    {
+      "id": "quasar-qwen4-stock-swift-gguf-dec13",
+      "title": "QUASAR pubblica nuovi benchmark dei GGUF Qwen4 stock e Swift",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Nel confronto del produttore, QUASAR Q4_K_M stock (~21 GB per il modello) batte Unsloth UD-IQ4_NL di taglia simile: AIME 2025 79% vs 73%, GPQA-D 82% vs 76%. Il GGUF Swift Q4_K_M riporta 79% AIME, 81% GPQA-D e 90% HumanEval+. L'autore annuncia anche uno Swift a circa 10 GB, senza questi stessi punteggi.",
+      "why": "A/B: utile per scegliere quale GGUF scaricare. Il segnale è qualità preservata rispetto a un'altra quantizzazione, non un nuovo fine-tune né un vantaggio provato sul BF16.",
+      "limits": "Dati degli autori, nessuna replica qui. Le belle cifre del Q4 non valgono per la variante più piccola. La tabella PLE è separata; dimensione del modello non significa VRAM richiesta. File Swift annunciati, elenco non verificato direttamente.",
+      "test": "Non trasferire a questi GGUF il punteggio Terminal-Bench del checkpoint Swift BF16, né confrontare questi GPQA con risultati cloud senza parità di budget.",
+      "sources": [
+        {
+          "title": "Annuncio QUASAR e confronto con Unsloth",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yjlh7w/quasar_qwen435ba3b_ggufs_beat_unsloth_across_the/",
+          "kind": "primary"
+        },
+        {
+          "title": "Catalogo Hugging Face QUASAR per Qwen4",
+          "url": "https://huggingface.co/collections/QUASAR-QAT/qwen4-35b-a3b-gguf-quasar-qat-6b1c74d3317a016b75dc527d",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T07:35:00Z"
+    },
+    {
+      "id": "strata-session-v2-streamed-cache-spill-9613",
+      "title": "Strata propone di salvare su SSD la cache delle chat lunghe senza duplicarla in RAM",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La serie v2 salva le pagine di cache modificate e propone cattura e ripristino in streaming. Un prototipo locale precedente ha ripreso circa 990k token in 49,8 s contro 519,3 s di prefill da zero; picco RAM del processo 45,96 GiB. La nuova PR riporta test CPU, non quel benchmark sulla revisione proposta.",
+      "why": "A/B: riprendere una sessione può costare molto meno che rielaborarne l'intero contesto.",
+      "limits": "Serie in bozza, opzioni disattivate di default. La prova non sostiene l'uso a 1M su un host da 32 GB. Il ripristino manuale con il contesto già residente resta limitato dalla memoria.",
+      "test": "Distinguere ripristino automatico e manuale; leggere picco RAM e tempo al primo token con il contesto effettivo.",
+      "sources": [
+        {
+          "title": "Strata #9613: proposta e risultati del prototipo",
+          "url": "https://github.com/Niko1221/Strata/pull/9613",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9609: scrittura incrementale automatica",
+          "url": "https://github.com/Niko1221/Strata/pull/9609",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T07:35:00Z"
+    },
+    {
+      "id": "llamacpp-lfm3-thinking-off-tool-repeat-34566",
+      "title": "llama.cpp: una correzione al template evita chiamate ripetute con LFM3-1.7B",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Su Apple M4 Pro con Metal, LFM3-1.7B-QAD-Q4_0 senza thinking ricadeva nella stessa chiamata in 11/12 replay quando serviva rispondere a testo. Distinguendo nel template i turni passati dal turno da generare, la PR riporta 12/12 risposte testuali nel caso e 12/12 chiamate corrette in un caso troncato.",
+      "why": "A/B: illustra un errore dell'harness che può sembrare un limite del checkpoint, anche con una buona selezione iniziale del tool.",
+      "limits": "Due casi con 12 replay ciascuno, PR aperta. Non è un benchmark generale; Qwen4 non è stato modificato né testato per questo loop.",
+      "test": "Nelle prove già previste, distinguere ripetizione del tool dopo un esito valido ed errore nella scelta iniziale.",
+      "sources": [
+        {
+          "title": "llama.cpp #34566: replay del template LFM3",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34566",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T07:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-json-mask-turing-parser-3800",
+      "title": "Strata: più risposte JSON valide con Qwen4 quantizzato su Turing",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su richieste LobeHub registrate, la maschera grammaticale ha portato il JSON valido da 6/20 a 19/20 con thinking attivo, senza variazioni apprezzabili nella velocità di decode. Un fix separato del parser, provato insieme alla maschera, ha poi ottenuto 46/47 su Tesla T4 UD-IQ3_XXS e 35/35 su Quadro RTX 6000 UD-Q4_K_XL.",
+      "why": "A/B: separa gli errori di formato dagli errori di ragionamento e può evitare retry senza cambiare checkpoint.",
+      "limits": "Replay di un solo client su Strata v0.2.30 con patch Turing; il fix del parser è proposto nella discussione. Non misura scelta semantica dei tool o qualità delle risposte.",
+      "test": "Valutare validità dello schema e tempo al risultato separatamente; tenere fissi checkpoint, quantizzazione ed effort.",
+      "sources": [
+        {
+          "title": "Strata #3800: aggiornamento sui replay Turing",
+          "url": "https://github.com/Niko1221/Strata/pull/3800#issuecomment-7667292582",
+          "kind": "primary"
+        },
+        {
+          "title": "PR di decodifica vincolata con MTP",
+          "url": "https://github.com/Niko1221/Strata/pull/3800",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T06:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-published-mtp-name-9602",
+      "title": "Strata riconosce il nome ufficiale del sidecar MTP di Qwen4",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #9602 fa riconoscere il sidecar MTP pubblicato insieme a Qwen4 35B Balanced o Compact. Prima, Strata cercava solo il nome del proprio catalogo e poteva avviarsi senza MTP. Nei test di lancio, il file con nome ufficiale viene inoltrato all'engine.",
+      "why": "A/B: un confronto di velocità è fuorviante se la decodifica speculativa resta inattiva nonostante l'opzione selezionata.",
+      "limits": "PR aperta; test sul percorso di avvio con file simulati, non misura throughput su GPU. È distinta dalla correzione della precedenza della profondità MTP in #9601.",
+      "test": "Verificare nel log di avvio che il sidecar sia stato caricato prima di interpretare i tempi.",
+      "sources": [
+        {
+          "title": "Strata #9602: riconoscimento del sidecar pubblicato",
+          "url": "https://github.com/Niko1221/Strata/pull/9602",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T06:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-ep2-deterministic-9420",
+      "title": "Strata sperimenta il decode di Qwen4 su due GPU e corregge la modalità deterministica",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il prototipo divide tensori ed esperti tra due GTX 1080 Ti. L'autore riporta 106–116 tok/s contro 61–72 con una GPU a 32K, MTP a profondità 2 e cache INT8, su una revisione precedente. Il 13 dicembre ha corretto tre cause per cui la modalità deterministica poteva produrre risposte diverse tra esecuzioni.",
+      "why": "A/B: mostra un'alternativa alla divisione per layer per accelerare una singola richiesta, se sono disponibili due schede CUDA.",
+      "limits": "Bozza, misure non ripetute sulla revisione corrente. Un test precedente segnala prefill più lento del 7% e circa 250 ms in più al primo token. Non applicabile a un laptop con una sola GPU.",
+      "test": "Per una macchina a due schede, confrontare con il layer split usando gli stessi prompt e controllare sia latenza iniziale sia stabilità degli output.",
+      "sources": [
+        {
+          "title": "Strata #9420: prototipo EP2 e aggiornamento",
+          "url": "https://github.com/Niko1221/Strata/pull/9420",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T06:35:00Z"
+    },
     {
       "id": "hermes-explicit-offline-background-169052",
       "title": "Hermes propone di fermare le richieste di rete automatiche",
@@ -360,120 +489,6 @@
         }
       ],
       "observed_at": "2026-12-12T23:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-photon-prefill-9286",
-      "title": "Strata sperimenta PHOTON per comprimere il prefill di Qwen4 35B",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR propone un adapter che comprime la parte centrale dei prompt lunghi dopo i primi layer. L’autore riporta circa 3.050 → 7.065 tok/s a freddo a 32K su una GPU classe V100 con GSQ-IQ3_XXS. Il decode non cambia.",
-      "why": "A/B: possibile riduzione dell’attesa iniziale su documenti lunghi, distinta dalla qualità delle risposte e dalla velocità di generazione.",
-      "limits": "PR sperimentale; richiede adapter distillato e una GPU. Nessuna validazione completa upstream, nessuna misura di qualità a lungo contesto né prova su laptop Blackwell. L’autore segnala limiti di integrazione ancora aperti.",
-      "test": "Confrontare il recupero a posizioni diverse nel prompt e il tempo al primo token con e senza compressione.",
-      "sources": [
-        {
-          "title": "Strata #9286: port sperimentale e misure",
-          "url": "https://github.com/Niko1221/Strata/pull/9286",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T23:35:00Z"
-    },
-    {
-      "id": "strata-loop-adapter-prefill-ram-9095",
-      "title": "Strata prova a tagliare la memoria del prefill per adapter ricorsivi",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La rimozione di un buffer riduce di 120 MiB la memoria a chunk da 3.072 token nel test su RTX 3080 Ti 12 GB, Qwen3.8-Flash-Next IQ3_S con adapter a due passaggi. A chunk fisso l’output greedy coincide; in auto il chunk cresce e il prefill è +8,1%, ma l’output cambia.",
-      "why": "A/B: prova concreta che l’implementazione dell’adapter può cambiare il costo della ricorsione anche lasciando invariati i pesi.",
-      "limits": "PR aperta; ciascun dato di velocità è una singola corsa su 45.063 token. Il risultato non è un guadagno di ragionamento né una misura per Qwen4 o per più passaggi.",
-      "test": "Confrontare a chunk fisso prima di attribuire differenze all’adapter o alla rimozione del buffer.",
-      "sources": [
-        {
-          "title": "Strata #9095: memoria e parità",
-          "url": "https://github.com/Niko1221/Strata/pull/9095",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T23:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-lora-sm120-9065",
-      "title": "Strata: una PR prova un adapter LoRA di Qwen4 su Blackwell",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La revisione della PR #9065 carica su CUDA sm_120 un adapter PEFT rank 32 convertito a GGUF: 10 layer, 26,3 MiB per dispositivo secondo l’autore. Si può disattivare l’adapter per singola richiesta, mantenendo separata la cache. I test di parità citati coprono attenzione, testa e prefill.",
-      "why": "A/B: un solo checkpoint residente può servire richieste stock o adattate senza ricaricare tutti i pesi.",
-      "limits": "PR aperta; non dimostra lo scambio a caldo fra più adapter. Sono escluse le matrici degli esperti; nessun benchmark di qualità o latenza dell’adapter.",
-      "test": "Distinguere supporto alle proiezioni, compatibilità con un adapter specifico e correttezza della cache.",
-      "sources": [
-        {
-          "title": "Strata #9065: verifica LoRA su CUDA sm_120",
-          "url": "https://github.com/Niko1221/Strata/pull/9065",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T22:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-gguf-shard-expert-check-9560",
-      "title": "Strata propone di bloccare GGUF e cache esperti incompatibili all’installazione",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La selezione può scambiare i file di un’altra quantizzazione o riutilizzare un pacchetto da 256 esperti con un GGUF da 512. La PR segnala il file mancante o il conteggio diverso, non scrive la configurazione e lascia intatto il pacchetto. Riportati 260 test mirati Linux e verifiche su Windows 11.",
-      "why": "A/B: evita di attribuire al modello un errore causato da file sbagliati o cache non compatibili.",
-      "limits": "PR aperta; la verifica di riavvio del caso reale dopo la ricostruzione del pacchetto non è ancora documentata.",
-      "test": "Verificare il rifiuto della combinazione incompatibile e il mantenimento del pacchetto preesistente.",
-      "sources": [
-        {
-          "title": "Strata #9560: controlli, fixture e risultati",
-          "url": "https://github.com/Niko1221/Strata/pull/9560",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T22:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-q8-six-3060-9568",
-      "title": "Qwen4 35B Q8 su sei RTX 3060: 85 tok/s a 16K nel test comunitario",
-      "event_date": "2026-12-12",
-      "category": "hardware",
-      "evidence": "independent",
-      "summary": "Qwen4 35B UD-Q8_K_XL distribuito per layer su 6 RTX 3060 da 12 GB, Strata 0.1.79, MTP attivo. Mediane di 96,3/88,3/85,4 tok/s a contesto breve/4K/16K; a 16K il primo token arriva in 3,47 s. Si contano 22/22 richieste servite e 10/12 prove di conformità superate.",
-      "why": "A/B: dà un riferimento di prestazioni per un sistema con molte GPU consumer, non per una scheda singola.",
-      "limits": "Una macchina, uno slot. Il confronto aggiuntivo con llama.cpp a circa 108K non include risultati grezzi per singola corsa; non dimostra un vantaggio generale del runtime.",
-      "test": "Confrontare prefill, decode e conformità JSON separatamente; non estrapolare a meno GPU.",
-      "sources": [
-        {
-          "title": "Report comunitario Strata #9568",
-          "url": "https://github.com/Niko1221/Strata/pull/9568",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-12T22:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-rdna3-install-tiers-9573",
-      "title": "Strata propone tre profili con compromessi espliciti su Radeon RDNA3",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RX 7900 XT, Qwen4 35B UD-IQ4_XS e ROCm 10.2, il fork riporta +9,24% decode breve per Balanced e +5,74% prefill 64K per Max, rispetto al suo Exact. Nei test di editing di codice (300 prove per profilo), Balanced +0,2 e Max +1,2 punti contro Exact, con intervalli che comprendono zero.",
-      "why": "A/B: separa le opzioni che possono cambiare le risposte da quelle più conservative, invece di promettere un’accelerazione senza compromessi.",
-      "limits": "PR aperta; i numeri vengono dal fork, non da upstream. Alcune opzioni dei profili non sono disponibili in upstream. Nessuna prova CUDA, Windows o su altre schede.",
-      "test": "Non trasferire i guadagni ai singoli interruttori o alla qualità scientifica; il test misura solo editing di codice.",
-      "sources": [
-        {
-          "title": "Strata #9573: profili, dati e limiti",
-          "url": "https://github.com/Niko1221/Strata/pull/9573",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T22:35:00Z"
     }
   ]
 }
