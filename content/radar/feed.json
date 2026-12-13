@@ -1,14 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-12T23:35:00Z",
-  "last_success_at": "2026-12-12T23:35:00Z",
+  "last_attempt_at": "2026-12-13T00:35:00Z",
+  "last_success_at": "2026-12-13T00:35:00Z",
   "new_ids": [
-    "cloudflare-clef2-qwen4-decision-20261211",
-    "strata-qwen4-photon-prefill-9286",
-    "strata-loop-adapter-prefill-ram-9095"
+    "strata-loop-expert-activations-9584",
+    "hermes-voice-missing-delegation-168957"
   ],
   "items": [
+    {
+      "id": "strata-loop-expert-activations-9584",
+      "title": "Strata: una PR corregge attivazioni vecchie negli esperti CPU durante i loop",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Quando un esperto viene spostato dalla GPU alla CPU durante la verifica di un passaggio, il secondo passaggio può usare attivazioni vecchie. In una prova forzata con Qwen3.8-Flash-Next IQ3_S su RTX 3080 Ti l’autore riporta 34/34 discrepanze prima, 0/41 dopo; a 45K in greedy, 75,74 → 75,50 tok/s con output identico.",
+      "why": "A/B: separa un errore del runtime con offload da un’eventuale regressione del modello ricorsivo.",
+      "limits": "PR aperta; non è nota la frequenza su carichi reali. Fixture anche per q4_lite su 3080 Ti, ma nessun confronto end-to-end equivalente pubblicato per Qwen4 o Blackwell.",
+      "test": "Separare prove di trasferimento forzato degli esperti, qualità su richieste normali e throughput.",
+      "sources": [
+        {
+          "title": "Strata #9584: fixture e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9584",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T00:35:00Z"
+    },
+    {
+      "id": "hermes-voice-missing-delegation-168957",
+      "title": "Hermes recupera le richieste che GPT-Live promette di gestire senza avviarle",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La modifica integrata avvia un solo recupero se GPT-Live promette un controllo ma non invia la delega a Hermes entro tre secondi dalla fine della frase. Nella prova dell’autore, due richieste meteo senza evento di delega hanno ricevuto risposta grazie al recupero.",
+      "why": "Evita che la conferma vocale sembri una presa in carico mentre in realtà non è partito alcun lavoro.",
+      "limits": "Test su GPT-Live Desktop e frasi di promessa delimitate; non una garanzia per altri provider, lingue o richieste.",
+      "test": "Distinguere recupero di una richiesta persa da duplicazione di una delega arrivata tardi.",
+      "sources": [
+        {
+          "title": "Hermes #168957: test e tracce live",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168957",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T00:35:00Z"
+    },
     {
       "id": "cloudflare-clef2-qwen4-decision-20261211",
       "title": "Clef 2: Qwen4 specializzato nelle decisioni, con pesi aperti",
@@ -456,44 +493,6 @@
         }
       ],
       "observed_at": "2026-12-12T14:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-helper-gpu-expert-tier-9508",
-      "title": "Strata propone una seconda GPU come memoria per gli esperti di Qwen4",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La proposta aggiunge un livello di memoria per gli esperti più usati che non entrano nella GPU principale. La seconda GPU conserva i pesi ma non esegue inferenza: li passa alla principale attraverso RAM, senza collegamento peer-to-peer.",
-      "why": "Potrebbe offrire un’alternativa alle letture da SSD su macchine con due GPU che non possono comunicare direttamente.",
-      "limits": "PR in bozza; compilazione e test di base su HIP, ma niente confronto end-to-end con due schede per velocità, parità dei token o uso della VRAM.",
-      "test": "Confrontare seconda GPU, RAM e SSD sotto lo stesso carico e misurare latenza, tok/s e memoria.",
-      "sources": [
-        {
-          "title": "Bozza Strata per un livello di memoria su una GPU ausiliaria",
-          "url": "https://github.com/Niko1221/Strata/pull/9508",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T13:35:00Z"
-    },
-    {
-      "id": "llamacpp-imatrix-cpu-moe-fix-34482",
-      "title": "llama.cpp prova a ripristinare la calibrazione dei MoE con esperti in RAM",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Una regressione nei nomi delle copie GPU induceva il calibratore llama-imatrix a raggruppare esperti distinti. Nel test dell’autore su Gemma 4 26B-A4B UD-Q8_K_XL con CUDA, il processo torna a completarsi e include gli esperti di tutti i 30 strati.",
-      "why": "Fa la differenza per chi calibra quantizzazioni MoE senza tenere tutti i pesi nella GPU.",
-      "limits": "PR aperta; non accelera l’inferenza e non misura la qualità delle quantizzazioni prodotte. Test su Gemma, non su Qwen4.",
-      "test": "Confrontare la copertura dei tensori di calibrazione con e senza offload sullo stesso checkpoint.",
-      "sources": [
-        {
-          "title": "PR llama.cpp con prova di calibrazione effettiva",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34482",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T13:35:00Z"
     }
   ]
 }
