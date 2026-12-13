@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T04:35:00Z",
-  "last_success_at": "2026-12-13T04:35:00Z",
+  "last_attempt_at": "2026-12-13T05:35:00Z",
+  "last_success_at": "2026-12-13T05:35:00Z",
   "new_ids": [
-    "strata-json-schema-reference-9599",
-    "hermes-vision-output-truncated-169012",
-    "llamacpp-sycl-q2-moe-kernels-33717"
+    "hermes-explicit-offline-background-169052",
+    "strata-standalone-qwen4-mtp-depth-9601",
+    "llamacpp-cpu-tiled-flash-quant-kv-33664"
   ],
   "items": [
+    {
+      "id": "hermes-explicit-offline-background-169052",
+      "title": "Hermes propone di fermare le richieste di rete automatiche",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR introduce un’opzione che blocca controlli di aggiornamento e recupero dei cataloghi in background. Nel confronto attraverso un proxy, i sei host di fondo osservati sulla base non sono contattati con l’opzione attiva; le due chiamate al provider configurato e la risposta esplicitamente richiesta restano.",
+      "why": "A/B: separa il traffico automatico dalle chiamate richieste dall’utente, utile in configurazioni locali con controllo dell’uscita di rete.",
+      "limits": "PR aperta. Non è un firewall: non blocca il provider configurato o gli strumenti di rete richiesti esplicitamente. Una configurazione provata dall’autore.",
+      "test": "Misurare separatamente traffico in avvio, attività periodica e richieste esplicite.",
+      "sources": [
+        {
+          "title": "Hermes #169052: confronto di traffico",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169052",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T05:35:00Z"
+    },
+    {
+      "id": "strata-standalone-qwen4-mtp-depth-9601",
+      "title": "Strata: una PR conserva la profondità MTP scelta per Qwen4",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con un sidecar MTP installato, il launcher poteva aggiungere il valore predefinito 2 dopo quello esplicito, sovrascrivendolo. Nella verifica del processo figlio, 0, 3 e 4 vengono rispettati con la correzione; il default resta 2.",
+      "why": "A/B: evita di confrontare velocità o accettazione delle bozze con impostazioni diverse da quelle dichiarate.",
+      "limits": "PR aperta. Provato il passaggio degli argomenti, non l’inferenza su GPU; serve comunque un sidecar installato.",
+      "test": "Controllare la profondità effettiva oltre alla presenza del drafter: sono due condizioni separate.",
+      "sources": [
+        {
+          "title": "Strata #9601: verifica del launcher",
+          "url": "https://github.com/Niko1221/Strata/pull/9601",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T05:35:00Z"
+    },
+    {
+      "id": "llamacpp-cpu-tiled-flash-quant-kv-33664",
+      "title": "llama.cpp: prefill CPU più rapido con cache KV quantizzata in un test",
+      "event_date": "2026-12-04",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR usa l’attenzione a blocchi anche con K e V quantizzate o di tipo diverso. Su Xeon Silver 4210R, Qwen3-8B Q4_K_M a 4K e cache Q8/Q4 passa da 8,0 a 29,9 tok/s di prefill; su Snapdragon 8 Elite il range dichiarato passa da 5,2–5,9 a 11,5–14,5 tok/s.",
+      "why": "A/B: rende più pratici alcuni prefill con cache compressa quando l’attenzione gira sulla CPU.",
+      "limits": "PR aperta. Misure a 4K sui dispositivi indicati; non riguarda il percorso GPU e non dimostra lo stesso guadagno in decode o su un Qwen4 35B con offload.",
+      "test": "Tenere distinti prefill con cache quantizzata, decode e percorso CPU/GPU.",
+      "sources": [
+        {
+          "title": "llama.cpp #33664: configurazioni e misure",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33664",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T05:35:00Z"
+    },
     {
       "id": "strata-json-schema-reference-9599",
       "title": "Strata corregge i riferimenti JSON Schema in due casi prima respinti",
@@ -417,73 +474,6 @@
         }
       ],
       "observed_at": "2026-12-12T22:35:00Z"
-    },
-    {
-      "id": "strata-ssd-restore-ram-refusal-9550",
-      "title": "Strata propone di conservare la cache su SSD quando manca RAM per riaprirla",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Nella prova con Qwen4 35B UD-Q4_K_XL, RTX 5080 e 29 GiB RAM, mancavano 157 MiB per riaprire una cache di 154K token. Il motore rigettava il ripristino e scartava la copia su SSD. Su un altro tentativo il ricalcolo di circa 178K token ha richiesto 27 s. La proposta libera prima cache inattive e preserva la copia SSD se la RAM resta insufficiente.",
-      "why": "A/B: una carenza temporanea di RAM non renderebbe definitiva la perdita del lavoro già fatto. Complementare allo streaming delle scritture.",
-      "limits": "PR aperta: il problema è riprodotto dall’autore; a quella revisione build e prova della correzione erano ancora in corso. Non riduce la RAM minima richiesta per il ripristino.",
-      "test": "Verificare che un rifiuto per RAM non cancelli la copia e che il recupero funzioni quando torna spazio.",
-      "sources": [
-        {
-          "title": "Strata #9550: diagnosi e proposta",
-          "url": "https://github.com/Niko1221/Strata/pull/9550",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T19:35:00Z"
-    },
-    {
-      "id": "hermes-adaptive-effort-072-20261212",
-      "title": "Hermes Adaptive Effort 0.7.2 corregge lo stato che persiste tra sessioni",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La release corregge il reset dello stato Desktop alla chiusura del plugin e la pulizia dei marcatori delle prove di routing per sessione. L’autore riporta 1.755 test senza rete su Windows 11 e una verifica con Hermes 1.0.2. L’aggiornamento della voce di catalogo è proposto nella PR #168871.",
-      "why": "A/B: riduce la possibilità che una sessione erediti segnali dalle precedenti; non introduce un nuovo criterio per assegnare l’effort.",
-      "limits": "Risultati dichiarati dal manutentore. Non misurati qualità del routing, chiamate reali allo scorer né resa sulla UI; PR catalogo aperta.",
-      "test": "Separare la compatibilità della suite dal risultato operativo su sessioni reali.",
-      "sources": [
-        {
-          "title": "Changelog Adaptive Effort alla revisione 0d3bf9f",
-          "url": "https://github.com/atostivint/hermes-adaptive-effort/blob/0d3bf9fc2670159c0bd2a51c90eb23c00948ffee/CHANGELOG.md#072---2026-12-12",
-          "kind": "primary"
-        },
-        {
-          "title": "Hermes #168871: proposta e test",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168871",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T19:35:00Z"
-    },
-    {
-      "id": "luceqwen4-35b-fast-20261211",
-      "title": "LuceQwen4 35B Fast: metà token con qualità quasi pari nel GGUF testato",
-      "event_date": "2026-12-11",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Pesi ritoccati per ragionare meno. L’autore riporta 116/130 contro 117/130 stock, −50,6% token e 2,62× nel tempo aggregato con UD-Q4_K_XL, R9700 32 GB, ROCm, MTP e effort high. In BF16 con limite di 4096 token: 114/130 contro 107/130, con 6 troncamenti stock.",
-      "why": "A/B: alternativa a Swift per ridurre il tempo delle risposte. Il vantaggio BF16 è misurato con un limite che penalizza le risposte lunghe; non prova un aumento generale della qualità.",
-      "limits": "Test dell’autore, non benchmark agentico o scientifico ampio. GGUF misurato: 23,02 GiB più 10,73 GiB di PLE; build dichiarata compatibile con llama.cpp, ma nessuna misura su CUDA laptop da 12 GB.",
-      "test": "Leggere separatamente il risultato GGUF a pari quantizzazione e quello BF16 a budget stretto; non trasferire il 2,62× ad altre schede.",
-      "sources": [
-        {
-          "title": "Lucebox: risultati e rilascio",
-          "url": "https://www.lucebox.com/blog/luceqwen4-fast",
-          "kind": "primary"
-        },
-        {
-          "title": "Modello e file GGUF",
-          "url": "https://huggingface.co/Lucebox/LuceQwen4-35B-Fast-GGUF",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T18:35:00Z"
     }
   ]
 }
