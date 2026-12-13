@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-turing-swift-prefill-independent-9285",
+      "title": "Swift Qwen4 su Turing: una replica misura prefill più rapido, decode quasi invariato",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Su RTX 2070 SUPER 8 GB, Swift IQ4_XS con Strata 0.2.30 e la PR #9285 passa da 1.765 a 2.022 tok/s di prefill a 32K (+14,6%), e da 1.654 a 1.852 a 128K (+12,0%). Il decode è 98→96 tok/s a 32K e 93→93 a 128K. Su 39 domande private a effort xhigh, 30/39 stock e media 30/39 con la patch.",
+      "why": "A/B: un confronto sullo stesso modello isola il guadagno del runtime nella lettura dei prompt lunghi.",
+      "limits": "Due prove per configurazione, RTX Turing con 182 GiB di RAM e DFlash2; non trasferibile a Blackwell o al laptop con 32 GB. Output non identico; nessuna conclusione generale sulla qualità.",
+      "test": "Non usare il risultato per stimare un miglioramento di generazione o del checkpoint.",
+      "sources": [
+        {
+          "title": "Strata #9285: replica sulla RTX 2070 SUPER nella discussione",
+          "url": "https://github.com/Niko1221/Strata/pull/9285",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-disk-cache-revision-34409-dec13",
+      "title": "llama.cpp rivede la proposta di cache prompt su disco per i modelli ibridi",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "official",
+      "summary": "La revisione elimina la soglia minima per salvare un singolo stato e ripristina il blocco della directory. La discussione spiega perché un file grande non implica un risparmio: nei modelli ibridi lo stato ricorrente può occupare molto spazio anche quando il prompt è breve.",
+      "why": "A/B: la decisione di salvare su SSD dovrebbe considerare quanto prefill evita il ripristino, non soltanto i byte del file.",
+      "limits": "PR aperta; non stabilisce un nuovo criterio di selezione né misura il punto di pareggio.",
+      "test": "Confrontare tempo di caricamento e tempo di prefill per lo stesso prompt.",
+      "sources": [
+        {
+          "title": "llama.cpp #34409: revisione della cache su disco",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34409",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-redaction-cache-transcript-169245",
+      "title": "Hermes: proposta per riusare l'oscuramento dei dati nei transcript lunghi",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Su una trascrizione di 1.729 messaggi, l'autore misura 35–37 ms per turno dopo il primo con la cache, contro 875–887 ms senza, per la sola fase di oscuramento prima della sincronizzazione. L'output è identico nei sei turni misurati.",
+      "why": "A/B: la preparazione di una storia lunga può pesare sulla latenza anche senza cambiare modello.",
+      "limits": "PR aperta; un transcript, nessuna misura end-to-end. L'autore segnala che l'invalidazione della cache non è ancora garantita in tutte le condizioni concorrenti.",
+      "test": "Non adottare l'ottimizzazione come protezione per dati riservati senza chiarire l'invalidazione concorrente.",
+      "sources": [
+        {
+          "title": "Hermes #169245: misure e limiti della cache",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169245",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
