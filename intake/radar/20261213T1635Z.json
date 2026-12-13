@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T16:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-metal-qsa-long-context-9670",
+      "title": "Strata su M5 Ultra: Qwen4 genera più rapidamente a contesto molto lungo",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B UD-Q6_K_XL, la PR Metal porta il decode da 144,2 a 159,3 tok/s a 512K e da 134,8 a 166,3 a 979K. L'attesa del primo token scende del 2,8% e del 4,0%. I due confronti lunghi riproducono gli output nei campioni esaminati.",
+      "why": "A/B: mostra dove la selezione dell'attenzione diventa un collo di bottiglia, distinto dalla lettura dei pesi.",
+      "limits": "Una macchina Apple, PR aperta, 2–3 run per gruppo ai contesti lunghi. A 116K il guadagno è circa 1%; non è una stima per CUDA o per contesti da 30–60K.",
+      "test": "Non confondere il guadagno di decode con quello sul tempo totale di una richiesta lunga.",
+      "sources": [
+        {
+          "title": "Strata #9670: confronto a 116K, 512K e 979K",
+          "url": "https://github.com/Niko1221/Strata/pull/9670",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-speculative-postsampling-probs-34596",
+      "title": "llama.cpp propone probabilità effettive anche per i token restituiti dal decoding speculativo",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #34596 conserva le probabilità del modello principale durante la verifica di bozze, sostituzioni e token extra. Un test di completamento su CPU passa dal valore segnaposto al dato richiesto; l'autore riporta 75 controlli CTest e 18 del server passati.",
+      "why": "A/B: rende più leggibili i confronti di comportamento tra richieste con e senza un drafter.",
+      "limits": "PR aperta e test su modelli piccoli, CPU. Alcune modalità di sampling sul backend restano escluse. Le probabilità dei token non sono confidenza scientifica calibrata.",
+      "test": "Usare le probabilità come dato diagnostico, non come prova dell'affidabilità di una risposta.",
+      "sources": [
+        {
+          "title": "llama.cpp #34596: probabilità e convalida",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34596",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
