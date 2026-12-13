@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-prefix-overcommit-9255",
+      "title": "Strata: una PR recupera il riuso della cache Qwen4 con DFlash2",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "DFlash2 poteva salvare più posizioni di quante corrispondessero alla risposta, impedendo il riuso nei turni seguenti. In una sessione di otto turni su RTX 4090, profilo Balanced, l’autore riporta 18,1% → 92,7% di riuso e cinque turni senza riuso → zero. La PR aggiunge anche il motivo dei miss nei log.",
+      "why": "A/B: può evitare di ricalcolare più volte il contesto lungo per un problema del runtime, non del modello.",
+      "limits": "PR aperta, una sessione. Non risolve le differenze di tokenizzazione dei client e non quantifica il risparmio medio su altri carichi o GPU.",
+      "test": "Separare un miss causato da storia diversa da un miss dopo un arresto per limite o token di fine.",
+      "sources": [
+        {
+          "title": "Strata #9255: diagnosi e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9255",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-cuda-iq-kernel-correctness-34537",
+      "title": "llama.cpp: correzione proposta per tre quantizzazioni con CUDA 13.2",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR corregge risultati errati dei kernel IQ1_S, IQ2_S e IQ3_S associati a CUDA 13.2.0/13.2.1. Nel confronto dell’autore su RTX 5060 Ti 16 GB e Windows 11, i test MUL_MAT salgono da 2.761/2.903 a 2.903/2.903 e MUL_MAT_ID da 1.489/1.518 a 1.518/1.518.",
+      "why": "A/B: un confronto di qualità tra quantizzazioni può essere falsato da un errore del runtime e della versione del compilatore.",
+      "limits": "PR aperta; test a livello di kernel, non di modello completo. I guadagni di latenza rispetto alla build difettosa non valgono come stima generale.",
+      "test": "Registrare la versione CUDA e non confondere parità numerica del kernel con accuratezza dei task.",
+      "sources": [
+        {
+          "title": "llama.cpp #34537: verifica e confronto",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34537",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-steering-application-receipt-168977",
+      "title": "Hermes propone di distinguere una correzione in coda da una già nel contesto",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La proposta Desktop mostra se un follow-up verrà accodato, correggerà il turno o lo reindirizzerà. Una ricevuta segnala quando la correzione entra nel contesto dell’agente. L’autore riporta 107 test gateway/contratti e 29 test Desktop passati.",
+      "why": "Utile per capire se una correzione è effettivamente disponibile all’agente mentre lavora, senza scambiare la consegna per esecuzione.",
+      "limits": "PR aperta. Test con modello loopback e UI renderizzata, non in una sessione con un provider reale. ‘Nel contesto’ non significa che il modello l’abbia seguita.",
+      "test": "Verificare che due correzioni uguali abbiano ricevute distinte e che l’accettazione non venga mostrata come applicazione.",
+      "sources": [
+        {
+          "title": "Hermes #168977: ricevute e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168977",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
