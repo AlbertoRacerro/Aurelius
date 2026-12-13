@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "qengine-230-qwen4-adaptive-dflash-dec13",
+      "title": "QEngine 2.3 misura DFlash2 adattivo per Qwen4 35B",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Gli autori misurano Qwen4 A-KF a 308 token/s in prosa e 497 in codice su una RTX 3090, oppure 408 e 665 su due, con risposte greedy brevi e 15 prove per misura a flusso singolo. DFlash2 adatta il numero di token proposti.",
+      "why": "Mostra quanto la velocità speculativa dipenda dal tipo di risposta. Non è un fine-tune né un guadagno di qualità.",
+      "limits": "Dati degli autori su 3090 a VRAM piena. A temperatura 0,6 il guadagno sul codice breve è nullo e su un test strutturato lungo la modalità adattiva perde 2,4% rispetto alla 2.2.",
+      "test": "Confrontare modalità adattiva e fissa sullo stesso checkpoint, separando prosa, codice e risposte strutturate lunghe.",
+      "sources": [
+        {
+          "title": "QEngine: benchmark Qwen4 A-KF del 13 dicembre",
+          "url": "https://github.com/bpx03/QEngine/blob/main/docs/models/qwen4-35b-a3b.md#benchmarks",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-ple-two-by-two-9711",
+      "title": "Qwen4 su RTX 5060 Ti: la tabella PLE a 8 bit costa più RAM senza velocizzare stabilmente",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In un confronto su RTX 5060 Ti 16 GB, per Qwen4 UD-IQ3_XXS la decodifica breve passa da 155,8 a 147,2 token/s usando la tabella Q8_0. Su altri casi il vantaggio della tabella più leggera non è uniforme; Q8_0 aggiunge circa 10 GiB di RAM residente. Recupero di dettagli: 6/6 in tutti i gruppi.",
+      "why": "Aiuta a separare il costo della tabella di memoria da quello dei pesi del modello. Nessuna prova che Q8_0 valga lo spazio per il lavoro scientifico.",
+      "limits": "Tre ripetizioni per caso breve, una macchina, protocollo in bozza. Il secondo checkpoint cambia sia pesi sia quantizzatore, quindi non isola la causa delle differenze.",
+      "test": "A parità di pesi, misurare picco RAM, strumenti e qualità al compito con le due tabelle alla stessa lunghezza di contesto.",
+      "sources": [
+        {
+          "title": "Strata PR #9711: confronto a quattro configurazioni",
+          "url": "https://github.com/Niko1221/Strata/pull/9711",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-serve-model-readiness-probe-9714",
+      "title": "Strata distingue server raggiungibile da modello pronto a rispondere",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiunge un controllo di prontezza facoltativo: restituisce HTTP 503 se il modello è scaricato o in avvio, 200 se è pronto. Il controllo esistente resta invariato. In un test locale llama-swap ha atteso lo stato pronto prima di inoltrare la chat.",
+      "why": "Evita che un orchestratore scambi un processo raggiungibile per un modello già disponibile.",
+      "limits": "PR aperta; test HTTP su Linux con un processo di prova che simula il motore. Non aggiunge un riavvio automatico e non è stata provata con inferenza CUDA.",
+      "test": "Verificare il passaggio da scaricato ad avvio a pronto con un modello locale reale e un solo controllo periodico.",
+      "sources": [
+        {
+          "title": "Strata PR #9714: prontezza del modello",
+          "url": "https://github.com/Niko1221/Strata/pull/9714",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
