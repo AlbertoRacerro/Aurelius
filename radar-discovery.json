@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T14:54:50.987Z",
+  "generated_at": "2026-12-13T06:00:01.304Z",
   "window": {
-    "since": "2026-12-05T14:54:50.987Z",
+    "since": "2026-12-06T06:00:01.304Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 68,
+      "records": 70,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -207,7 +207,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-06T19:02:28.000Z"
+      "oldest": "2026-10-06T21:16:31.000Z"
     },
     {
       "source": "hf-created:Qwen",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-12T19:58:35.000Z"
+      "oldest": "2026-11-12T21:19:26.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -387,6 +387,72 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261212T203744Z-v1.0.3",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261212T203744Z-v1.0.3",
+      "title": "Hermes Agent canary canary.20261212T203744Z-v1.0.3",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261212T203744Z-v1.0.3",
+      "date": "2026-12-12T21:13:44.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:v1.0.3",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:v1.0.3",
+      "title": "Hermes Agent v1.0.3",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.3",
+      "date": "2026-12-12T20:35:40.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec:model-card-or-repo-updated:39f3dce71e774b4536bff9977cb1c730a43c2847",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "date": "2026-12-12T19:18:36.000Z",
+      "revision": "39f3dce71e774b4536bff9977cb1c730a43c2847",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen3.8-27B-SoloSpec:model-card-or-repo-updated:7c69021c0db4ff580bee27862e5c7bca42d316be",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen3.8-27B-SoloSpec",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen3.8-27B-SoloSpec",
+      "url": "https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec",
+      "date": "2026-12-12T19:12:57.000Z",
+      "revision": "7c69021c0db4ff580bee27862e5c7bca42d316be",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec:model-card-or-repo-updated:2525123269586cd0a1d677ef45addefc81b5efee",
+      "kind": "hf-updated",
+      "id": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "url": "https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "date": "2026-12-12T19:02:15.000Z",
+      "revision": "2525123269586cd0a1d677ef45addefc81b5efee",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Halos-Safety-Reasoner:model-card-or-repo-updated:1b886dd181da2ee71a91edc1180ae695a620247a",
+      "kind": "hf-updated",
+      "id": "nvidia/Halos-Safety-Reasoner",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Halos-Safety-Reasoner",
+      "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+      "date": "2026-12-12T18:26:32.000Z",
+      "revision": "1b886dd181da2ee71a91edc1180ae695a620247a",
+      "prerelease": null
+    },
     {
       "key": "github:NousResearch/hermes-agent:release:canary.20261212T065149Z-v1.0.2",
       "kind": "github",
@@ -440,17 +506,6 @@
       "url": "https://huggingface.co/nvidia/EgoHand-v2-EA",
       "date": "2026-12-11T20:41:39.000Z",
       "revision": "6989d3c0da0ea683812c5819b711492a635e7c52",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Qwen3.8-27B-SoloSpec:model-card-or-repo-updated:0b1c83a552a49bebcc959b0596f6f085b8bd2b55",
-      "kind": "hf-updated",
-      "id": "nvidia/Qwen3.8-27B-SoloSpec",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Qwen3.8-27B-SoloSpec",
-      "url": "https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec",
-      "date": "2026-12-11T19:59:11.000Z",
-      "revision": "0b1c83a552a49bebcc959b0596f6f085b8bd2b55",
       "prerelease": null
     },
     {
@@ -902,17 +957,6 @@
       "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF",
       "date": "2026-12-10T19:33:34.000Z",
       "revision": "16545e15b5d3a32fb419bc7a35a5874eff7ff830",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Halos-Safety-Reasoner:model-card-or-repo-updated:667a7c5d3423741eb0571f58cb2d23f67f2cdcc3",
-      "kind": "hf-updated",
-      "id": "nvidia/Halos-Safety-Reasoner",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Halos-Safety-Reasoner",
-      "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
-      "date": "2026-12-10T16:45:19.000Z",
-      "revision": "667a7c5d3423741eb0571f58cb2d23f67f2cdcc3",
       "prerelease": null
     },
     {
@@ -2936,237 +2980,6 @@
       "title": "b13026",
       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13026",
       "date": "2026-12-06T11:15:35.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13024",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13024",
-      "title": "b13024",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13024",
-      "date": "2026-12-06T03:52:57.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16:model-card-or-repo-updated:46fc66b26da987151c54697630c33d3ff4b8b4f9",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
-      "date": "2026-12-06T01:22:43.000Z",
-      "revision": "46fc66b26da987151c54697630c33d3ff4b8b4f9",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8:model-card-or-repo-updated:f97bbf6d2d333296241a5587cb03568f6a0e944a",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
-      "date": "2026-12-06T01:22:42.000Z",
-      "revision": "f97bbf6d2d333296241a5587cb03568f6a0e944a",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4:model-card-or-repo-updated:a0d7c889d6087e293857748b5a18c7ce37ed2f10",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
-      "date": "2026-12-06T01:22:41.000Z",
-      "revision": "a0d7c889d6087e293857748b5a18c7ce37ed2f10",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2:model-card-or-repo-updated:22b79cc558b90af79c259b811a56f28ee52addb3",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
-      "date": "2026-12-06T01:22:40.000Z",
-      "revision": "22b79cc558b90af79c259b811a56f28ee52addb3",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16:model-card-or-repo-updated:82add3b03306c79a5c339a51a8534abd3c96ab37",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
-      "date": "2026-12-06T01:22:39.000Z",
-      "revision": "82add3b03306c79a5c339a51a8534abd3c96ab37",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8:model-card-or-repo-updated:7aba5fd3190b026e21ac7864d27010ac2b4590cd",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
-      "date": "2026-12-06T01:22:38.000Z",
-      "revision": "7aba5fd3190b026e21ac7864d27010ac2b4590cd",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4:model-card-or-repo-updated:c57bed9b80e3630c8f11f7c6e0df80884e9279b3",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
-      "date": "2026-12-06T01:22:37.000Z",
-      "revision": "c57bed9b80e3630c8f11f7c6e0df80884e9279b3",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2:model-card-or-repo-updated:851fe8c57132f57efd2c90e9f0c787558cb47eeb",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
-      "date": "2026-12-06T01:22:36.000Z",
-      "revision": "851fe8c57132f57efd2c90e9f0c787558cb47eeb",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-spec-8B:model-card-or-repo-updated:2127d610bf64316807d120420025f1fdd2db78ae",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
-      "date": "2026-12-06T01:21:38.000Z",
-      "revision": "2127d610bf64316807d120420025f1fdd2db78ae",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-spec-3B:model-card-or-repo-updated:a940bf298d9e3a9674b418a73a14c2447061b5a6",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
-      "date": "2026-12-06T01:21:36.000Z",
-      "revision": "a940bf298d9e3a9674b418a73a14c2447061b5a6",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-8B-instruct:model-card-or-repo-updated:cd032e1bb5e3890d285b0e30ea189ebd1f889f12",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct",
-      "date": "2026-12-06T01:21:01.000Z",
-      "revision": "cd032e1bb5e3890d285b0e30ea189ebd1f889f12",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-8B:model-card-or-repo-updated:1ce07d33fb6af06b6d2bf8a60decd360f114caa8",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-8B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-8B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B",
-      "date": "2026-12-06T01:20:58.000Z",
-      "revision": "1ce07d33fb6af06b6d2bf8a60decd360f114caa8",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-3B-instruct:model-card-or-repo-updated:82ec3a7ae90ae4b9d50311ae9cc055202b7d0f30",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B-instruct",
-      "date": "2026-12-06T01:20:56.000Z",
-      "revision": "82ec3a7ae90ae4b9d50311ae9cc055202b7d0f30",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-3B:model-card-or-repo-updated:a1ce62ecb9fcc25e5cfba7eff81e3e6ee5173ebd",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Sigma-3B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Sigma-3B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B",
-      "date": "2026-12-06T01:20:54.000Z",
-      "revision": "a1ce62ecb9fcc25e5cfba7eff81e3e6ee5173ebd",
-      "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13023",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13023",
-      "title": "b13023",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13023",
-      "date": "2026-12-05T22:51:14.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13019",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13019",
-      "title": "b13019",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13019",
-      "date": "2026-12-05T18:27:09.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13018",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13018",
-      "title": "b13018",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13018",
-      "date": "2026-12-05T18:08:21.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13017",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13017",
-      "title": "b13017",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13017",
-      "date": "2026-12-05T17:43:11.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ollama/ollama:release:v0.40.22",
-      "kind": "github",
-      "id": "ollama/ollama",
-      "event": "release:v0.40.22",
-      "title": "v0.40.22",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.22",
-      "date": "2026-12-05T16:41:42.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13016",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13016",
-      "title": "b13016",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13016",
-      "date": "2026-12-05T16:19:37.000Z",
       "revision": null,
       "prerelease": true
     }
