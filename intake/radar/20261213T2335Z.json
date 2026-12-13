@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "qwen4-tablefree-gguf-files-verified-dec13",
+      "title": "Qwen4 TableFree: verificato il file unico da 15,5 GB su Hugging Face",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Il vecchio indirizzo gr0010 ora porta al repo wolledotai, che elenca il Q3_K_XL da 15,52 GB, oltre a Q4, Q8 e proiettore visivo separato. Nei test degli autori a effort high: 27/30 contro 28/30 su AIME 2025 e 94/100 contro 93/100 su ChartQA rispetto allo stock BF16.",
+      "why": "La novità verificata è la disponibilità del file, non un nuovo guadagno di qualità: fa a meno della tabella PLE da 41 GB in BF16.",
+      "limits": "Gli autori misurano 13,69 GiB di VRAM senza MTP: non entra tutto in 12 GB. Nessun dato su offload nel portatile; TriviaQA in BF16 scende da 80,2% a 57,3%.",
+      "test": "Confrontare con uno stock quantizzato a parità di budget, distinguendo RAM, tempi e accuratezza con strumenti e dati esterni.",
+      "sources": [
+        {
+          "title": "Hugging Face: elenco dei GGUF TableFree",
+          "url": "https://huggingface.co/wolledotai/Qwen4-35B-A3B-TableFree-GGUF/tree/main",
+          "kind": "primary"
+        },
+        {
+          "title": "Wolle AI: misure e limiti del GGUF",
+          "url": "https://huggingface.co/wolledotai/Qwen4-35B-A3B-TableFree-GGUF#benchmarks",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-dflash2-selected-nvidia-9718",
+      "title": "Strata: DFlash2 per Qwen4 può usare la GPU selezionata anche se la prima è più vecchia",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In un sistema con Quadro P620 per il display e RTX 8000 per il modello, Strata ripiegava su MTP. Una PR verifica la GPU scelta per l'avvio. Su Linux l'autore ha confermato DFlash2 attivo, con 138,3 token/s su prompt breve e 107,6 a 8K.",
+      "why": "Evita un falso messaggio di incompatibilità nelle configurazioni NVIDIA miste.",
+      "limits": "Bozza; tre passaggi senza confronto di velocità con MTP. I test su Windows 11 riguardano la selezione, non l'inferenza. Nessuna prova per split su più schede.",
+      "test": "Verificare il motore riportato nei log quando il modello usa una GPU diversa da quella del display.",
+      "sources": [
+        {
+          "title": "Strata PR #9718: scelta della GPU per DFlash2",
+          "url": "https://github.com/Niko1221/Strata/pull/9718",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-cuda-graph-reuse-multi-v100-34631",
+      "title": "llama.cpp riusa grafi CUDA: Qwen4 con MTP accelera su due e quattro V100, non su una",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR conserva fino a quattro eseguibili CUDA per ridurre le ricostruzioni tra richieste. Con Qwen4 35B e MTP, l'autore misura +2,7% in decodifica su due V100, +2,3% su quattro e nessun guadagno su una, con testo generato identico nei test.",
+      "why": "I risparmi lato CPU aiutano in questa configurazione multi-GPU; non implicano maggiore velocità su una scheda sola.",
+      "limits": "PR aperta; sei completamenti da 512 token e una sola famiglia GPU. Circa 20–40 MiB di VRAM di picco in più nei test.",
+      "test": "Misurare latenza e VRAM a pari prompt e modello su più GPU, poi ripetere su una sola come controllo.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34631: riuso dei grafi e misure",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34631",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
