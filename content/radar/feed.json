@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T20:35:00Z",
-  "last_success_at": "2026-12-13T20:35:00Z",
+  "last_attempt_at": "2026-12-13T21:35:00Z",
+  "last_success_at": "2026-12-13T21:35:00Z",
   "new_ids": [
-    "qwen4-unbound-14-dec13-tool-eval",
-    "strata-cache-preserve-on-allocation-failure-9703",
-    "hermes-cold-turn-startup-169443"
+    "strata-qwen4-windows-ple-io-9705",
+    "hermes-delegation-budget-redistribution-169461",
+    "llamacpp-qwen4-volta-gdn-prefill-34615"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-windows-ple-io-9705",
+      "title": "Strata: una PR conserva la modalità di lettura PLE scelta per Qwen4 su Radeon RDNA4",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Serve oggi scarta alcune scelte esplicite di lettura della tabella PLE all'avvio di Qwen4 Compact su Windows e Radeon RDNA4. La PR mantiene la scelta se l'eseguibile selezionato la supporta; altrimenti non cambia il comportamento.",
+      "why": "Permette di confrontare le modalità di caricamento senza che il server sostituisca la scelta con quella predefinita.",
+      "limits": "Bozza verificata con adapter Windows simulato e un binario HIP Linux in modalità di verifica argomenti. Nessuna misura di RAM, latenza o avvio su Windows reale.",
+      "test": "Verificare su Windows RDNA4 la modalità effettiva nel log e il picco di RAM durante l'avvio, con lo stesso profilo Qwen4 Compact.",
+      "sources": [
+        {
+          "title": "Strata PR #9705: inoltro della modalità di lettura PLE",
+          "url": "https://github.com/Niko1221/Strata/pull/9705",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T21:35:00Z"
+    },
+    {
+      "id": "hermes-delegation-budget-redistribution-169461",
+      "title": "Hermes: meno risposte delegate troncate quando gli altri agenti usano meno spazio",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR redistribuisce il budget già disponibile tra risposte parallele di lunghezza diversa senza aumentare il tetto. In 2.125 combinazioni di lunghezze, le risposte marcate come troncate scendono da 1.728 a 1.469.",
+      "why": "Il coordinatore può ricevere più risultati completi facendo uso dello spazio che altrimenti resterebbe libero.",
+      "limits": "PR aperta; test su lunghezze simulate, non su risposte reali. Può aumentare il testo effettivamente letto dal coordinatore, non è un risparmio di token.",
+      "test": "Confrontare troncamenti, informazioni conservate e token in ingresso su batch di risposte lunghe e corte.",
+      "sources": [
+        {
+          "title": "Hermes PR #169461: redistribuzione del budget",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169461",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T21:35:00Z"
+    },
+    {
+      "id": "llamacpp-qwen4-volta-gdn-prefill-34615",
+      "title": "llama.cpp: su Tesla V100 il prefill Qwen4 cresce del 3–4%, non del 65%",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su V100 da 32 GB, l'autore di una PR per Volta misura il kernel Gated DeltaNet da 14,65 a 8,87 ms. Il prefill complessivo di Qwen4 35B Q6_K passa da 2.469 a 2.551 token/s a 512 token e da 2.573 a 2.674 a 2.048 token.",
+      "why": "Distingue il miglioramento di un singolo kernel dal beneficio reale durante la lettura del prompt su GPU Volta.",
+      "limits": "PR aperta; misure brevi su una sola V100, 94 test del kernel e perplexity simile. Non dimostra guadagni in generazione né su RTX più recenti.",
+      "test": "Confrontare prefill completo e perplexity su prompt più lunghi, stessa quantizzazione e stessa V100.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34615: benchmark su V100",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34615",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T21:35:00Z"
+    },
     {
       "id": "qwen4-unbound-14-dec13-tool-eval",
       "title": "Qwen4 Unbound 1.4: 94/100 contro 88/100 sulle chiamate BFCL esatte",
@@ -417,63 +474,6 @@
         }
       ],
       "observed_at": "2026-12-13T13:35:00Z"
-    },
-    {
-      "id": "hermes-redaction-cache-transcript-169245",
-      "title": "Hermes: proposta per riusare l'oscuramento dei dati nei transcript lunghi",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Su una trascrizione di 1.729 messaggi, l'autore misura 35–37 ms per turno dopo il primo con la cache, contro 875–887 ms senza, per la sola fase di oscuramento prima della sincronizzazione. L'output è identico nei sei turni misurati.",
-      "why": "A/B: la preparazione di una storia lunga può pesare sulla latenza anche senza cambiare modello.",
-      "limits": "PR aperta; un transcript, nessuna misura end-to-end. L'autore segnala che l'invalidazione della cache non è ancora garantita in tutte le condizioni concorrenti.",
-      "test": "Non adottare l'ottimizzazione come protezione per dati riservati senza chiarire l'invalidazione concorrente.",
-      "sources": [
-        {
-          "title": "Hermes #169245: misure e limiti della cache",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169245",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T13:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-wsl2-k8v4-int8-tensor-8981-dec13",
-      "title": "Qwen4 su WSL2: aggiornato il test della cache k8v4 su RTX 5070 Laptop da 8 GB",
-      "event_date": "2026-12-13",
-      "category": "hardware",
-      "evidence": "independent",
-      "summary": "La revisione del 13 dicembre prova Qwen4 stock UD-IQ4_XS con Strata q4-lite 0.1.79. Il percorso tensor core opzionale accelera il prefill k8v4 del 6,4–8% a 32K e del 6,6% a 128K, su prompt quasi pieni. Otto misure per braccio; nessuna variazione rilevata nell'output dei dieci test needle.",
-      "why": "A/B: confronto sullo stesso laptop e sullo stesso runtime, più informativo del solo picco tok/s con un prompt breve.",
-      "limits": "Una RTX 5070 Laptop da 8 GB, non la Ti. Gli ordini di velocità delle profondità speculative 4/6/8 cambiano tra sessioni. Nessun controllo in giornata a 512K o prova scientifica.",
-      "test": "Non generalizzare la scelta della profondità MTP. Separare prefill, decode e correttezza, usando il contesto effettivo.",
-      "sources": [
-        {
-          "title": "Report comunitario #8981: revisione del 13 dicembre",
-          "url": "https://github.com/Niko1221/Strata/pull/8981",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-13T12:35:00Z"
-    },
-    {
-      "id": "llamacpp-nvfp4-kv-cpu-34582",
-      "title": "llama.cpp propone la cache KV NVFP4 per CPU",
-      "event_date": "2026-12-13",
-      "category": "memory",
-      "evidence": "official",
-      "summary": "La PR #34582 aggiunge NVFP4 come formato della cache KV lato CPU e test per allocazione, copia e attenzione con più combinazioni di formati. L'autore riporta 6.161/6.161 casi di attenzione passati su Ryzen 9 9900X e Windows 11.",
-      "why": "A/B: introduce una scelta a bassa precisione distinta dalla quantizzazione dei pesi del modello.",
-      "limits": "PR aperta, solo CPU. Nessun dato su latenza, memoria in un modello completo o accuratezza a contesti lunghi; non implica supporto CUDA.",
-      "test": "Prima di scegliere la cache più compatta verificare l'effetto sul recupero di informazioni a contesto lungo.",
-      "sources": [
-        {
-          "title": "llama.cpp #34582: backend CPU e regressioni",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34582",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T12:35:00Z"
     }
   ]
 }
