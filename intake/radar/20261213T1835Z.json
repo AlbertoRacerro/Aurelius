@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T18:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "community-qwen4-inkling-multimodal-20-dec13",
+      "title": "Qwen4 e Inkling 2 Mini quasi pari su 20 prompt multimodali di un tester",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "In Unsloth Desktop, effort High su tutti, Qwen4 35B UD-IQ4_XS ottiene 96/100 e impiega 13m37s; Inkling 2 Mini UD-Q4_K_M ottiene 96,5/100 e impiega 50m31s. Qwen3.8 27B UD-Q5_K_XL arriva a 95/100 in 35m22s. Inkling è avanti sul testo e Qwen4 sulla parte visiva.",
+      "why": "A/B: separa un segnale di efficienza al compito dall'accuratezza aggregata, quasi identica in questo test.",
+      "limits": "Suite privata da 15 prompt testuali e 5 visivi, una macchina NVIDIA da 28 GB VRAM/64 GB RAM e quantizzazioni diverse. Lo stesso nome dell'effort non impone lo stesso budget. Non è un confronto con Inkling Q2.",
+      "test": "Non usare questo campione per assegnare un livello assoluto di intelligenza o qualità scientifica.",
+      "sources": [
+        {
+          "title": "Confronto originale del tester indipendente",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yk0y26/qwen_4_35b_vs_qwen_38_27b_vs_inkling_2_mini/",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "strata-rdna2-qwen4-decode-preset-9688",
+      "title": "Strata prova un preset RDNA2 per accelerare Qwen4 su Radeon RX 6700 XT",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RX 6700 XT 12 GB con Ubuntu, Qwen4 GSQ-RCO IQ3_S più DFlash2, il preset opt-in migliora il decode del 27–38% su tre fixture. Nella conversazione passa da 67,4 a 88,8 tok/s; il prefill a 4K e 16K cambia meno dell'1%.",
+      "why": "A/B: un miglioramento di generazione su GPU desktop da 12 GB senza cambiare modello o quantizzazione.",
+      "limits": "PR aperta; mediana di tre run, un solo hardware e generazione greedy. Non è applicabile a CUDA; nessuna prova scientifica.",
+      "test": "Confrontare profili identici per modello, cache, PLE e drafter.",
+      "sources": [
+        {
+          "title": "Strata #9688: benchmark RX 6700 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/9688",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-inkling-small-moe-cache-34602",
+      "title": "llama.cpp riassegna memoria inutilizzata della cache MoE e accelera Inkling in un test",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su GTX 1660 Ti, Inkling 2 Mini GSQ-RCO IQ3_S con cache da 350 MiB passa da circa 9,9–10,2 a 11,0–11,2 tok/s. La patch dà agli altri gruppi la memoria che non basta al gruppo originario per contenere gli esperti di un token.",
+      "why": "A/B: il budget nominale non sempre coincide con quello sfruttato da un GGUF a precisione mista.",
+      "limits": "Due avvii per gruppo e PR aperta. Differenze numeriche con CPU offload; nessuna equivalenza di output dimostrata. Su Gemma 4 non emerge un guadagno netto.",
+      "test": "Separare cache effettivamente assegnata, throughput e qualità dei risultati.",
+      "sources": [
+        {
+          "title": "llama.cpp #34602: Inkling IQ3_S e budget della cache",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34602",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
