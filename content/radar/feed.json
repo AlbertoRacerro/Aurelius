@@ -1,14 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T09:35:00Z",
-  "last_success_at": "2026-12-13T09:35:00Z",
+  "last_attempt_at": "2026-12-13T10:35:00Z",
+  "last_success_at": "2026-12-13T10:35:00Z",
   "new_ids": [
-    "strata-qwen4-preserve-effort-reconfig-9630",
-    "llamacpp-avx2-mxfp4-prefill-34575",
-    "hermes-kanban-write-scope-checkout-169087"
+    "swiftfly2-qwen4-f16-gguf-adapter-dec13",
+    "strata-qwen4-download-source-mirror-9642"
   ],
   "items": [
+    {
+      "id": "swiftfly2-qwen4-f16-gguf-adapter-dec13",
+      "title": "Swiftfly 2.0: un adattatore GGUF da 42,4 MB per Qwen4 35B",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "La conversione F16 separa la LoRA dai pesi stock. Nei test originali di Safasfly su UD-IQ3_S, effort high e tetto 8k, GPQA-D sale da 73,2% a 78,8% (198 casi, −26,3% token di ragionamento). Sui 110 casi difficili di matematica/coding a 32k lo stock resta avanti, 71,8% contro 64,5%.",
+      "why": "A/B: permette di riusare i pesi stock senza scaricare un secondo modello completo; può aiutare quando il budget è stretto.",
+      "limits": "I numeri si riferiscono al GGUF originale degli autori, non alla nuova conversione o al merge GSQ-RCO. Non c'è una misura equivalente in Strata, su 12 GB VRAM o con tool scientifici.",
+      "test": "Non trasferire i risultati a un'altra quantizzazione o a un budget più lungo; distinguere capacità effettiva da minori risposte troncate.",
+      "sources": [
+        {
+          "title": "Adattatore F16 GGUF di ponzles",
+          "url": "https://huggingface.co/ponzles/Swiftfly-2.0-Qwen4-35B-A3B-LoRA-GGUF",
+          "kind": "primary"
+        },
+        {
+          "title": "Swiftfly 2.0: benchmark originali",
+          "url": "https://huggingface.co/Safasfly/Swiftfly-2.0-Qwen4-35B-A3B",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T10:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-download-source-mirror-9642",
+      "title": "Strata propone di rispettare la scelta del mirror per i pacchetti Qwen4",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Prima, anche scegliendo ModelScope, il setup dei pacchetti Qwen4 poteva fermarsi su un timeout Hugging Face. La PR #9642 instrada i file con lo stesso controllo di dimensione e hash sul mirror selezionato. L'autore ha riprodotto il problema su Windows e verificato i metadati dei file ufficiali su ModelScope.",
+      "why": "A/B: rende più prevedibile il download di pesi e componenti separati come PLE, visione e MTP.",
+      "limits": "PR aperta; non è un acceleratore di inferenza. Il replay del timeout usa un file piccolo; il controllo sul file Compact remoto verifica intestazioni e lettura parziale.",
+      "test": "Distinguere disponibilità del mirror e integrità del file da compatibilità o velocità del modello.",
+      "sources": [
+        {
+          "title": "Strata #9642: selezione sorgente e verifiche su Windows",
+          "url": "https://github.com/Niko1221/Strata/pull/9642",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T10:35:00Z"
+    },
     {
       "id": "strata-qwen4-preserve-effort-reconfig-9630",
       "title": "Strata: cambiare il contesto di Qwen4 non fa più perdere l'effort salvato nella PR #9630",
@@ -437,44 +479,6 @@
         {
           "title": "llama.cpp #33130: revisione della cache MoE ricorsiva",
           "url": "https://github.com/ggml-org/llama.cpp/pull/33130",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T02:35:00Z"
-    },
-    {
-      "id": "llamacpp-cpu-sampling-top-p-34538",
-      "title": "llama.cpp prova a ridurre il costo del campionamento CPU su vocabolari ampi",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR filtra i candidati con probabilità trascurabile e riusa i buffer. Nel microbenchmark Apple M3 Max, 131.072 token e logits uniformi, top-p 0,8 passa da 6,00 a 4,07 ms per iterazione; min-p 0,2 da 383 a 106 µs. L’autore riporta test di parità con un riferimento completo.",
-      "why": "A/B: riduce una componente di latenza del runtime, senza intervenire sui pesi o sul numero di token generati.",
-      "limits": "PR aperta, misure sintetiche sulla sola CPU. Il guadagno dipende dalla distribuzione dei logits; nessuna misura end-to-end con Qwen4 o GPU.",
-      "test": "Distinguere costo del sampler e tempo per risposta; confrontare anche input con maschere grammaticali.",
-      "sources": [
-        {
-          "title": "llama.cpp #34538: microbenchmark e test di parità",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34538",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T02:35:00Z"
-    },
-    {
-      "id": "hermes-plugin-auto-update-default-169001",
-      "title": "Hermes propone di attivare di default gli aggiornamenti dei plugin",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Se non è già impostata una preferenza, il controllo giornaliero applicherebbe gli aggiornamenti ammessi e lascerebbe in attesa quelli che ampliano le capacità o richiedono approvazione. Nei test dell’autore, l’opzione off resta effettiva e un aggiornamento che aggiunge uno strumento viene saltato.",
-      "why": "Rilevante perché cambierebbe quando il codice dei plugin installati può aggiornarsi senza un intervento manuale.",
-      "limits": "PR aperta, non comportamento rilasciato. Le verifiche descritte usano ambienti di prova; non equivalgono a una garanzia per ogni aggiornamento.",
-      "test": "Distinguere i casi senza configurazione, con opt-out e con aggiornamento che richiede approvazione.",
-      "sources": [
-        {
-          "title": "Hermes #169001: comportamento e verifiche",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169001",
           "kind": "primary"
         }
       ],
