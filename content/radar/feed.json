@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T07:35:00Z",
-  "last_success_at": "2026-12-13T07:35:00Z",
+  "last_attempt_at": "2026-12-13T08:35:00Z",
+  "last_success_at": "2026-12-13T08:35:00Z",
   "new_ids": [
-    "quasar-qwen4-stock-swift-gguf-dec13",
-    "strata-session-v2-streamed-cache-spill-9613",
-    "llamacpp-lfm3-thinking-off-tool-repeat-34566"
+    "strata-qwen4-sampled-output-head-9624",
+    "strata-gb10-dflash2-flash-next-9620",
+    "hermes-default-local-whisper-no-unexpected-billing-169110"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-sampled-output-head-9624",
+      "title": "Strata prova a velocizzare la verifica speculativa di Qwen4 anche con sampling",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9624 estende a top-k il filtro esatto della testa di output. Su RTX 3090, un microbenchmark sintetico a top-k 20 con 4 token verificati passa da 1,944 a 0,834 ms (2,33×); i test riportano identità dei punteggi per i candidati restituiti.",
+      "why": "A/B: potrebbe ridurre il costo della verifica MTP e DFlash2 senza cambiare i pesi del modello.",
+      "limits": "Opzione disattivata di default. Con distribuzione piatta e top-k 64 il ripiego è più lento. Nessun test end-to-end con i pesi Qwen4 e nessuna esecuzione su Blackwell.",
+      "test": "Non leggere il 2,33× del singolo passaggio come aumento della velocità di generazione.",
+      "sources": [
+        {
+          "title": "Strata #9624: microbenchmark e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9624",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T08:35:00Z"
+    },
+    {
+      "id": "strata-gb10-dflash2-flash-next-9620",
+      "title": "Strata su DGX Spark: prefill e decode più rapidi per Qwen3.8 Flash-Next",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nella PR #9620, su GB10 con Qwen3.8 Flash-Next IQ3_S e DFlash2 Q4_0, a 4K il tempo al primo token scende da 2,41 a 1,92 s. In un A/B greedy a lavoro fisso il decode sale da 48,63 a 57,14 tok/s (+17,5%) con 256/256 token identici.",
+      "why": "A/B: ottimizzare accesso ai pesi e buffer della cache può velocizzare un modello locale senza aumentare la quantizzazione.",
+      "limits": "PR aperta, specifica per GB10 e non trasferibile alla RTX 5070 Ti. Una sessione ha avuto throttling. Parità greedy su un campione ristretto, non qualità misurata su una suite.",
+      "test": "Guardare tempo al primo token e tempo totale, non soltanto decode; tenere fissi lavoro e numero di draft verificati.",
+      "sources": [
+        {
+          "title": "Strata #9620: misure su DGX Spark",
+          "url": "https://github.com/Niko1221/Strata/pull/9620",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T08:35:00Z"
+    },
+    {
+      "id": "hermes-default-local-whisper-no-unexpected-billing-169110",
+      "title": "Hermes: la trascrizione passa a Whisper locale quando non c'è un account Nous idoneo",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #169110 è stata integrata. Se la trascrizione non è configurata, Hermes usa il servizio gestito Nous per un account idoneo, altrimenti Whisper locale. Una semplice chiave API non attiva più un provider a pagamento. Se mancano le librerie CUDA, Whisper ripiega su CPU/int8.",
+      "why": "Una configurazione vocale locale non cambia silenziosamente in un servizio fatturabile per la sola presenza di una chiave.",
+      "limits": "La scelta esplicita del provider prevale. I test Nous simulano l'accesso; il test locale verifica una trascrizione, non qualità o latenza su hardware diversi.",
+      "test": "Controllare il provider effettivo se si richiede che l'audio rimanga sempre locale.",
+      "sources": [
+        {
+          "title": "Hermes #169110: default della trascrizione e fallback CPU",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169110",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T08:35:00Z"
+    },
     {
       "id": "quasar-qwen4-stock-swift-gguf-dec13",
       "title": "QUASAR pubblica nuovi benchmark dei GGUF Qwen4 stock e Swift",
@@ -422,73 +479,6 @@
         }
       ],
       "observed_at": "2026-12-13T01:35:00Z"
-    },
-    {
-      "id": "strata-loop-expert-activations-9584",
-      "title": "Strata: una PR corregge attivazioni vecchie negli esperti CPU durante i loop",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Quando un esperto viene spostato dalla GPU alla CPU durante la verifica di un passaggio, il secondo passaggio può usare attivazioni vecchie. In una prova forzata con Qwen3.8-Flash-Next IQ3_S su RTX 3080 Ti l’autore riporta 34/34 discrepanze prima, 0/41 dopo; a 45K in greedy, 75,74 → 75,50 tok/s con output identico.",
-      "why": "A/B: separa un errore del runtime con offload da un’eventuale regressione del modello ricorsivo.",
-      "limits": "PR aperta; non è nota la frequenza su carichi reali. Fixture anche per q4_lite su 3080 Ti, ma nessun confronto end-to-end equivalente pubblicato per Qwen4 o Blackwell.",
-      "test": "Separare prove di trasferimento forzato degli esperti, qualità su richieste normali e throughput.",
-      "sources": [
-        {
-          "title": "Strata #9584: fixture e misure",
-          "url": "https://github.com/Niko1221/Strata/pull/9584",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T00:35:00Z"
-    },
-    {
-      "id": "hermes-voice-missing-delegation-168957",
-      "title": "Hermes recupera le richieste che GPT-Live promette di gestire senza avviarle",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La modifica integrata avvia un solo recupero se GPT-Live promette un controllo ma non invia la delega a Hermes entro tre secondi dalla fine della frase. Nella prova dell’autore, due richieste meteo senza evento di delega hanno ricevuto risposta grazie al recupero.",
-      "why": "Evita che la conferma vocale sembri una presa in carico mentre in realtà non è partito alcun lavoro.",
-      "limits": "Test su GPT-Live Desktop e frasi di promessa delimitate; non una garanzia per altri provider, lingue o richieste.",
-      "test": "Distinguere recupero di una richiesta persa da duplicazione di una delega arrivata tardi.",
-      "sources": [
-        {
-          "title": "Hermes #168957: test e tracce live",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168957",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T00:35:00Z"
-    },
-    {
-      "id": "cloudflare-clef2-qwen4-decision-20261211",
-      "title": "Clef 2: Qwen4 specializzato nelle decisioni, con pesi aperti",
-      "event_date": "2026-12-11",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Clef 2 restituisce decisioni tipizzate e probabilità. Nei test dichiarati da Cloudflare, contro Clef passa da 72,5 a 96,7 in accuratezza When2Call e da 98,5 a 99,4 in BFCL, ma scende da 69,1 a 65,3 su ToolRet nDCG@10. Pesi Apache 2.0; proposta di supporto llama.cpp aperta.",
-      "why": "A/B: candidato per decidere se chiamare uno strumento, non automaticamente migliore per trovare lo strumento giusto in un catalogo lungo.",
-      "limits": "Non è un assistente conversazionale né un confronto contro Qwen4 stock. Nessuna misura locale verificata su 12 GB; il repo pubblico riporta 57B contando i parametri complessivi.",
-      "test": "Non confondere accuratezza, Decision Score e nDCG; valutare separatamente se chiamare, quale strumento e con quali argomenti.",
-      "sources": [
-        {
-          "title": "Cloudflare: rilascio e confronti",
-          "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
-          "kind": "primary"
-        },
-        {
-          "title": "Pesi Clef 2 su Hugging Face",
-          "url": "https://huggingface.co/Cloudflare/clef-2",
-          "kind": "primary"
-        },
-        {
-          "title": "llama.cpp #34533: proposta di supporto",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34533",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T23:35:00Z"
     }
   ]
 }
