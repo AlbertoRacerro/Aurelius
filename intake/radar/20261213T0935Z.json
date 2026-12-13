@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-preserve-effort-reconfig-9630",
+      "title": "Strata: cambiare il contesto di Qwen4 non fa più perdere l'effort salvato nella PR #9630",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Nel replay di Setup, passando Qwen4 Compact da 32K a 64K la versione attuale sostituiva X-High con High. La correzione proposta mantiene X-High, anche nel prompt mostrato al modello, ma rispetta un override esplicito.",
+      "why": "A/B: evita di attribuire al contesto o alla quantizzazione differenze di qualità dovute in realtà all'effort.",
+      "limits": "PR aperta; test di configurazione e server Linux con modello simulato. Non è stato provato su GPU o sull'app Windows.",
+      "test": "Prima di confrontare i risultati, controllare l'effort effettivo dopo una modifica alla configurazione.",
+      "sources": [
+        {
+          "title": "Strata #9630: replay della riconfigurazione",
+          "url": "https://github.com/Niko1221/Strata/pull/9630",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-avx2-mxfp4-prefill-34575",
+      "title": "llama.cpp accelera la dequantizzazione MXFP4 su CPU AVX2",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "L'autore riporta 69,91→82,76 tok/s (+18,4%) nel prefill preliminare di GPT-OSS-20B con 18 thread su Xeon E5-2697 v4. L'implementazione AVX2 conserva il percorso scalare e ha passato il controllo di correttezza bit per bit.",
+      "why": "A/B: segnale di un possibile risparmio nel lavoro CPU quando il modello usa MXFP4.",
+      "limits": "PR aperta, un host. Il guadagno end-to-end riguarda il prefill, non decode, GGUF di altro formato o esecuzione mista CPU/GPU.",
+      "test": "Separare il prefill dalla generazione e verificare che la quantizzazione usi davvero MXFP4.",
+      "sources": [
+        {
+          "title": "llama.cpp #34575: AVX2 e misure preliminari",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34575",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-kanban-write-scope-checkout-169087",
+      "title": "Hermes propone di separare i lavori concorrenti per percorsi e checkout",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Una bozza aggiunge percorsi di scrittura dichiarati e un blocco temporaneo per checkout Git. I lavori con percorsi sovrapposti o lo stesso checkout attendono e il Kanban espone il motivo. L'autore riporta 11 test passati con la modifica e falliti senza.",
+      "why": "B: fa emergere i conflitti durante la pianificazione, anziché scoprire modifiche concorrenti dopo l'esecuzione.",
+      "limits": "Funzioni disattivate di default. Test mirati, documentazione non ancora inclusa. Non è una barriera che impedisce a un agente di scrivere fuori dai percorsi dichiarati.",
+      "test": "Distinguere il perimetro dichiarato a fini di pianificazione dai permessi di scrittura imposti a runtime.",
+      "sources": [
+        {
+          "title": "Hermes #169087: ambiti di scrittura e blocchi dei checkout",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169087",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
