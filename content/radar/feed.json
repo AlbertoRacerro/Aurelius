@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T15:35:00Z",
-  "last_success_at": "2026-12-13T15:35:00Z",
+  "last_attempt_at": "2026-12-13T16:35:00Z",
+  "last_success_at": "2026-12-13T16:35:00Z",
   "new_ids": [
-    "strata-kvarn-asymmetric-kv-9421",
-    "strata-park-wait-ssd-writer-9668"
+    "strata-metal-qsa-long-context-9670",
+    "llamacpp-speculative-postsampling-probs-34596"
   ],
   "items": [
+    {
+      "id": "strata-metal-qsa-long-context-9670",
+      "title": "Strata su M5 Ultra: Qwen4 genera più rapidamente a contesto molto lungo",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B UD-Q6_K_XL, la PR Metal porta il decode da 144,2 a 159,3 tok/s a 512K e da 134,8 a 166,3 a 979K. L'attesa del primo token scende del 2,8% e del 4,0%. I due confronti lunghi riproducono gli output nei campioni esaminati.",
+      "why": "A/B: mostra dove la selezione dell'attenzione diventa un collo di bottiglia, distinto dalla lettura dei pesi.",
+      "limits": "Una macchina Apple, PR aperta, 2–3 run per gruppo ai contesti lunghi. A 116K il guadagno è circa 1%; non è una stima per CUDA o per contesti da 30–60K.",
+      "test": "Non confondere il guadagno di decode con quello sul tempo totale di una richiesta lunga.",
+      "sources": [
+        {
+          "title": "Strata #9670: confronto a 116K, 512K e 979K",
+          "url": "https://github.com/Niko1221/Strata/pull/9670",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T16:35:00Z"
+    },
+    {
+      "id": "llamacpp-speculative-postsampling-probs-34596",
+      "title": "llama.cpp propone probabilità effettive anche per i token restituiti dal decoding speculativo",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #34596 conserva le probabilità del modello principale durante la verifica di bozze, sostituzioni e token extra. Un test di completamento su CPU passa dal valore segnaposto al dato richiesto; l'autore riporta 75 controlli CTest e 18 del server passati.",
+      "why": "A/B: rende più leggibili i confronti di comportamento tra richieste con e senza un drafter.",
+      "limits": "PR aperta e test su modelli piccoli, CPU. Alcune modalità di sampling sul backend restano escluse. Le probabilità dei token non sono confidenza scientifica calibrata.",
+      "test": "Usare le probabilità come dato diagnostico, non come prova dell'affidabilità di una risposta.",
+      "sources": [
+        {
+          "title": "llama.cpp #34596: probabilità e convalida",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34596",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T16:35:00Z"
+    },
     {
       "id": "strata-kvarn-asymmetric-kv-9421",
       "title": "Strata sperimenta precisioni diverse per chiavi e valori della cache Qwen4",
@@ -435,54 +473,6 @@
         }
       ],
       "observed_at": "2026-12-13T08:35:00Z"
-    },
-    {
-      "id": "quasar-qwen4-stock-swift-gguf-dec13",
-      "title": "QUASAR pubblica nuovi benchmark dei GGUF Qwen4 stock e Swift",
-      "event_date": "2026-12-13",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Nel confronto del produttore, QUASAR Q4_K_M stock (~21 GB per il modello) batte Unsloth UD-IQ4_NL di taglia simile: AIME 2025 79% vs 73%, GPQA-D 82% vs 76%. Il GGUF Swift Q4_K_M riporta 79% AIME, 81% GPQA-D e 90% HumanEval+. L'autore annuncia anche uno Swift a circa 10 GB, senza questi stessi punteggi.",
-      "why": "A/B: utile per scegliere quale GGUF scaricare. Il segnale è qualità preservata rispetto a un'altra quantizzazione, non un nuovo fine-tune né un vantaggio provato sul BF16.",
-      "limits": "Dati degli autori, nessuna replica qui. Le belle cifre del Q4 non valgono per la variante più piccola. La tabella PLE è separata; dimensione del modello non significa VRAM richiesta. File Swift annunciati, elenco non verificato direttamente.",
-      "test": "Non trasferire a questi GGUF il punteggio Terminal-Bench del checkpoint Swift BF16, né confrontare questi GPQA con risultati cloud senza parità di budget.",
-      "sources": [
-        {
-          "title": "Annuncio QUASAR e confronto con Unsloth",
-          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yjlh7w/quasar_qwen435ba3b_ggufs_beat_unsloth_across_the/",
-          "kind": "primary"
-        },
-        {
-          "title": "Catalogo Hugging Face QUASAR per Qwen4",
-          "url": "https://huggingface.co/collections/QUASAR-QAT/qwen4-35b-a3b-gguf-quasar-qat-6b1c74d3317a016b75dc527d",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T07:35:00Z"
-    },
-    {
-      "id": "strata-session-v2-streamed-cache-spill-9613",
-      "title": "Strata propone di salvare su SSD la cache delle chat lunghe senza duplicarla in RAM",
-      "event_date": "2026-12-13",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La serie v2 salva le pagine di cache modificate e propone cattura e ripristino in streaming. Un prototipo locale precedente ha ripreso circa 990k token in 49,8 s contro 519,3 s di prefill da zero; picco RAM del processo 45,96 GiB. La nuova PR riporta test CPU, non quel benchmark sulla revisione proposta.",
-      "why": "A/B: riprendere una sessione può costare molto meno che rielaborarne l'intero contesto.",
-      "limits": "Serie in bozza, opzioni disattivate di default. La prova non sostiene l'uso a 1M su un host da 32 GB. Il ripristino manuale con il contesto già residente resta limitato dalla memoria.",
-      "test": "Distinguere ripristino automatico e manuale; leggere picco RAM e tempo al primo token con il contesto effettivo.",
-      "sources": [
-        {
-          "title": "Strata #9613: proposta e risultati del prototipo",
-          "url": "https://github.com/Niko1221/Strata/pull/9613",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9609: scrittura incrementale automatica",
-          "url": "https://github.com/Niko1221/Strata/pull/9609",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T07:35:00Z"
     }
   ]
 }
