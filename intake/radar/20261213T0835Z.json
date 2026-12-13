@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-sampled-output-head-9624",
+      "title": "Strata prova a velocizzare la verifica speculativa di Qwen4 anche con sampling",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9624 estende a top-k il filtro esatto della testa di output. Su RTX 3090, un microbenchmark sintetico a top-k 20 con 4 token verificati passa da 1,944 a 0,834 ms (2,33×); i test riportano identità dei punteggi per i candidati restituiti.",
+      "why": "A/B: potrebbe ridurre il costo della verifica MTP e DFlash2 senza cambiare i pesi del modello.",
+      "limits": "Opzione disattivata di default. Con distribuzione piatta e top-k 64 il ripiego è più lento. Nessun test end-to-end con i pesi Qwen4 e nessuna esecuzione su Blackwell.",
+      "test": "Non leggere il 2,33× del singolo passaggio come aumento della velocità di generazione.",
+      "sources": [
+        {
+          "title": "Strata #9624: microbenchmark e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9624",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-gb10-dflash2-flash-next-9620",
+      "title": "Strata su DGX Spark: prefill e decode più rapidi per Qwen3.8 Flash-Next",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nella PR #9620, su GB10 con Qwen3.8 Flash-Next IQ3_S e DFlash2 Q4_0, a 4K il tempo al primo token scende da 2,41 a 1,92 s. In un A/B greedy a lavoro fisso il decode sale da 48,63 a 57,14 tok/s (+17,5%) con 256/256 token identici.",
+      "why": "A/B: ottimizzare accesso ai pesi e buffer della cache può velocizzare un modello locale senza aumentare la quantizzazione.",
+      "limits": "PR aperta, specifica per GB10 e non trasferibile alla RTX 5070 Ti. Una sessione ha avuto throttling. Parità greedy su un campione ristretto, non qualità misurata su una suite.",
+      "test": "Guardare tempo al primo token e tempo totale, non soltanto decode; tenere fissi lavoro e numero di draft verificati.",
+      "sources": [
+        {
+          "title": "Strata #9620: misure su DGX Spark",
+          "url": "https://github.com/Niko1221/Strata/pull/9620",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-default-local-whisper-no-unexpected-billing-169110",
+      "title": "Hermes: la trascrizione passa a Whisper locale quando non c'è un account Nous idoneo",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #169110 è stata integrata. Se la trascrizione non è configurata, Hermes usa il servizio gestito Nous per un account idoneo, altrimenti Whisper locale. Una semplice chiave API non attiva più un provider a pagamento. Se mancano le librerie CUDA, Whisper ripiega su CPU/int8.",
+      "why": "Una configurazione vocale locale non cambia silenziosamente in un servizio fatturabile per la sola presenza di una chiave.",
+      "limits": "La scelta esplicita del provider prevale. I test Nous simulano l'accesso; il test locale verifica una trascrizione, non qualità o latenza su hardware diversi.",
+      "test": "Controllare il provider effettivo se si richiede che l'audio rimanga sempre locale.",
+      "sources": [
+        {
+          "title": "Hermes #169110: default della trascrizione e fallback CPU",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169110",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
