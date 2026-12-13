@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T11:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-iq3-xxs-rtx5060-laptop-9646",
+      "title": "Qwen4 35B GSQ-RCO: misure su RTX 5060 Laptop da 8 GB e 32 GB di RAM",
+      "event_date": "2026-12-13",
+      "category": "hardware",
+      "evidence": "independent",
+      "summary": "In tre sessioni su CachyOS con Strata 0.2.29 e Qwen4 stock IQ3_XXS, contesto configurato a 128K, i prompt da 16K hanno prodotto 96,6 e 103,2 tok/s di decode con MTP; 119,8 con DFlash2 e visione disattivata. Il prefill mediano a 4K e 16K era 2.162–2.347 tok/s. Tutte le richieste sono finite, ma solo 8–10/12 controlli di correttezza per run sono passati.",
+      "why": "A/B: indicazione concreta che una GPU laptop da 8 GB può usare questa quantizzazione con RAM di supporto, senza implicare che tutti i pesi siano in VRAM.",
+      "limits": "Un portatile, tre ripetizioni per caso, temperatura fino a 89 °C; non è WSL2. La visione cambia insieme al drafter e non c'è una misura equivalente con prompt da 128K. I controlli mancati riguardano soprattutto il formato.",
+      "test": "Non usare il risultato come stima certa su altro hardware o come prova della qualità scientifica.",
+      "sources": [
+        {
+          "title": "Report comunitario Strata #9646 con log e protocollo",
+          "url": "https://github.com/Niko1221/Strata/pull/9646",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-moe-cache-mmap-pinned-34577",
+      "title": "llama.cpp propone di attivare la cache MoE nel grafo anche con i pesi mappati",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 2080 Ti e Qwen-AgentWorld-35B-A3B UD-Q3_K_M con 13,3 GiB di esperti in RAM, la PR mostra che tutti i 40 layer passano al nuovo percorso della cache quando la memoria degli esperti è bloccata. La versione di partenza non lo attivava con mmap.",
+      "why": "A/B: un confronto di offload può misurare un percorso diverso da quello atteso, anche se la cache sembra attiva.",
+      "limits": "PR aperta; i log confermano il percorso ma non misurano il guadagno dopo la patch. I test su Inkling controllano correttezza, non velocità.",
+      "test": "Verificare il percorso nei log prima di attribuire differenze di throughput alla dimensione della cache.",
+      "sources": [
+        {
+          "title": "llama.cpp #34577: test della cache mmap",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34577",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-json-length-continuation-169188",
+      "title": "Hermes propone di ricomporre il JSON interrotto dal limite di generazione",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Quando una risposta JSON viene ripresa dopo il limite di lunghezza, il separatore usato per la prosa può spezzare un numero o una stringa. La PR ricompone il testo senza separatore solo se risulta un oggetto o array JSON completo. L'autore riporta 39 test passati e 90 ricomposizioni identiche byte per byte.",
+      "why": "A/B: evita di confondere un errore dell'harness nel ricomporre una risposta con un errore del modello.",
+      "limits": "PR aperta; prove di regressione, non test di accuratezza dello schema o scelta dei tool. Non corregge JSON già invalido.",
+      "test": "Distinguere validità sintattica, conformità allo schema e correttezza semantica.",
+      "sources": [
+        {
+          "title": "Hermes #169188: test delle risposte troncate",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169188",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
