@@ -1,14 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T19:35:00Z",
-  "last_success_at": "2026-12-13T19:35:00Z",
+  "last_attempt_at": "2026-12-13T20:35:00Z",
+  "last_success_at": "2026-12-13T20:35:00Z",
   "new_ids": [
-    "strata-qwen4-six-mixed-nvidia-9696",
-    "llamacpp-vision-auto-fit-gpu-margins-34614",
-    "hermes-desktop-reduced-motion-tab-latency-169409"
+    "qwen4-unbound-14-dec13-tool-eval",
+    "strata-cache-preserve-on-allocation-failure-9703",
+    "hermes-cold-turn-startup-169443"
   ],
   "items": [
+    {
+      "id": "qwen4-unbound-14-dec13-tool-eval",
+      "title": "Qwen4 Unbound 1.4: 94/100 contro 88/100 sulle chiamate BFCL esatte",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Gli autori misurano 94/100 chiamate BFCL esatte contro 88/100 di Qwen4 stock in BF16. Rispetto alla 1.3, a effort basso LiveCodeBench passa da 64 a 73 su 150; le domande di chiarimento corrette passano da 11 a 15 su 23 casi ambigui.",
+      "why": "Candidato per la selezione degli strumenti e la gestione delle ambiguità. Non ci sono dati che dimostrino un vantaggio nel ragionamento scientifico.",
+      "limits": "Test degli autori in BF16, non validati sul GGUF Q4_K_M da 37,31 GB. Il fine-tune riduce anche i rifiuti del modello: mantenere approvazioni e limiti indipendenti prima di collegare strumenti di scrittura.",
+      "test": "Nel proprio harness, confrontare con stock a pari quantizzazione ed effort, distinguendo scelta del tool, argomenti e domande di chiarimento.",
+      "sources": [
+        {
+          "title": "nokeep labs: scheda del modello e benchmark BF16",
+          "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound",
+          "kind": "primary"
+        },
+        {
+          "title": "nokeep labs: GGUF Unbound 1.4",
+          "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T20:35:00Z"
+    },
+    {
+      "id": "strata-cache-preserve-on-allocation-failure-9703",
+      "title": "Strata protegge la cache delle chat se una nuova allocazione fallisce",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR alloca la nuova voce prima di rimuovere i dati salvati. In 441 fallimenti di allocazione simulati, i dati precedenti sono rimasti intatti. In due prove con Qwen4 35B su Radeon PRO R9700, il motore ha anche ripreso correttamente una chat da 25.215 token salvata su file.",
+      "why": "Con RAM al limite, un singolo salvataggio fallito non dovrebbe costringere a rielaborare da zero un'altra conversazione.",
+      "limits": "PR aperta e basata su un'altra PR. Le prove hardware non simulano gli stessi fallimenti; nessun dato su CUDA o WSL2 per questa revisione.",
+      "test": "Verificare sotto pressione di memoria che la vecchia chat resti riapribile dopo l'impossibilità di salvare quella nuova.",
+      "sources": [
+        {
+          "title": "Strata PR #9703: test di allocazione e ripresa",
+          "url": "https://github.com/Niko1221/Strata/pull/9703",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T20:35:00Z"
+    },
+    {
+      "id": "hermes-cold-turn-startup-169443",
+      "title": "Hermes: una PR riduce da 6,64 s a 1,23 s l'avvio a freddo nel test dell'autore",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Con 185 skill e 66 KB di configurazione, la mediana di sette avvii a freddo scende da 6.641 a 1.226 ms; la memoria di picco passa da circa 239 a 109 MB. L'intervento riduce import iniziali e riutilizza la lettura della configurazione.",
+      "why": "Potenziale vantaggio per comandi brevi e processi avviati spesso. Non cambia la velocità del modello in una sessione già aperta.",
+      "limits": "Misura dell'autore in un solo ambiente con Python 3.14; PR non ancora unita. Nessun dato su avvii a freddo in Windows o WSL2.",
+      "test": "Confrontare tempi e RAM di un avvio freddo e di un turno a caldo sullo stesso profilo con lo stesso modello.",
+      "sources": [
+        {
+          "title": "Hermes PR #169443: benchmark di avvio",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169443",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T20:35:00Z"
+    },
     {
       "id": "strata-qwen4-six-mixed-nvidia-9696",
       "title": "Qwen4 35B su sei GPU NVIDIA miste: 126–137 token/s in decodifica",
@@ -412,63 +474,6 @@
         }
       ],
       "observed_at": "2026-12-13T12:35:00Z"
-    },
-    {
-      "id": "hermes-desktop-wsl-file-preview-169205",
-      "title": "Hermes corregge in una PR l'anteprima file con Desktop Windows e gateway WSL",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La PR #169205 traduce i percorsi Windows nella forma leggibile dal gateway WSL. Su un file, due forme Windows prima restituivano 404 mentre la forma Linux funzionava; con la correzione tutte e tre davano 200 con lo stesso percorso normalizzato e la stessa dimensione.",
-      "why": "A/B: evita di scambiare un errore del ponte Windows–WSL per un file mancante o un problema di permessi.",
-      "limits": "PR aperta; un riscontro su file e test di regressione. Il backend Windows nativo resta invariato.",
-      "test": "Se l'anteprima non si apre su WSL, confrontare con l'accesso allo stesso file da percorso Linux.",
-      "sources": [
-        {
-          "title": "Hermes #169205: anteprime file via WSL",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169205",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T12:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-iq3-xxs-rtx5060-laptop-9646",
-      "title": "Qwen4 35B GSQ-RCO: misure su RTX 5060 Laptop da 8 GB e 32 GB di RAM",
-      "event_date": "2026-12-13",
-      "category": "hardware",
-      "evidence": "independent",
-      "summary": "In tre sessioni su CachyOS con Strata 0.2.29 e Qwen4 stock IQ3_XXS, contesto configurato a 128K, i prompt da 16K hanno prodotto 96,6 e 103,2 tok/s di decode con MTP; 119,8 con DFlash2 e visione disattivata. Il prefill mediano a 4K e 16K era 2.162–2.347 tok/s. Tutte le richieste sono finite, ma solo 8–10/12 controlli di correttezza per run sono passati.",
-      "why": "A/B: indicazione concreta che una GPU laptop da 8 GB può usare questa quantizzazione con RAM di supporto, senza implicare che tutti i pesi siano in VRAM.",
-      "limits": "Un portatile, tre ripetizioni per caso, temperatura fino a 89 °C; non è WSL2. La visione cambia insieme al drafter e non c'è una misura equivalente con prompt da 128K. I controlli mancati riguardano soprattutto il formato.",
-      "test": "Non usare il risultato come stima certa su altro hardware o come prova della qualità scientifica.",
-      "sources": [
-        {
-          "title": "Report comunitario Strata #9646 con log e protocollo",
-          "url": "https://github.com/Niko1221/Strata/pull/9646",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-13T11:35:00Z"
-    },
-    {
-      "id": "llamacpp-moe-cache-mmap-pinned-34577",
-      "title": "llama.cpp propone di attivare la cache MoE nel grafo anche con i pesi mappati",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 2080 Ti e Qwen-AgentWorld-35B-A3B UD-Q3_K_M con 13,3 GiB di esperti in RAM, la PR mostra che tutti i 40 layer passano al nuovo percorso della cache quando la memoria degli esperti è bloccata. La versione di partenza non lo attivava con mmap.",
-      "why": "A/B: un confronto di offload può misurare un percorso diverso da quello atteso, anche se la cache sembra attiva.",
-      "limits": "PR aperta; i log confermano il percorso ma non misurano il guadagno dopo la patch. I test su Inkling controllano correttezza, non velocità.",
-      "test": "Verificare il percorso nei log prima di attribuire differenze di throughput alla dimensione della cache.",
-      "sources": [
-        {
-          "title": "llama.cpp #34577: test della cache mmap",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34577",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T11:35:00Z"
     }
   ]
 }
