@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-wsl2-k8v4-int8-tensor-8981-dec13",
+      "title": "Qwen4 su WSL2: aggiornato il test della cache k8v4 su RTX 5070 Laptop da 8 GB",
+      "event_date": "2026-12-13",
+      "category": "hardware",
+      "evidence": "independent",
+      "summary": "La revisione del 13 dicembre prova Qwen4 stock UD-IQ4_XS con Strata q4-lite 0.1.79. Il percorso tensor core opzionale accelera il prefill k8v4 del 6,4–8% a 32K e del 6,6% a 128K, su prompt quasi pieni. Otto misure per braccio; nessuna variazione rilevata nell'output dei dieci test needle.",
+      "why": "A/B: confronto sullo stesso laptop e sullo stesso runtime, più informativo del solo picco tok/s con un prompt breve.",
+      "limits": "Una RTX 5070 Laptop da 8 GB, non la Ti. Gli ordini di velocità delle profondità speculative 4/6/8 cambiano tra sessioni. Nessun controllo in giornata a 512K o prova scientifica.",
+      "test": "Non generalizzare la scelta della profondità MTP. Separare prefill, decode e correttezza, usando il contesto effettivo.",
+      "sources": [
+        {
+          "title": "Report comunitario #8981: revisione del 13 dicembre",
+          "url": "https://github.com/Niko1221/Strata/pull/8981",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-nvfp4-kv-cpu-34582",
+      "title": "llama.cpp propone la cache KV NVFP4 per CPU",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "official",
+      "summary": "La PR #34582 aggiunge NVFP4 come formato della cache KV lato CPU e test per allocazione, copia e attenzione con più combinazioni di formati. L'autore riporta 6.161/6.161 casi di attenzione passati su Ryzen 9 9900X e Windows 11.",
+      "why": "A/B: introduce una scelta a bassa precisione distinta dalla quantizzazione dei pesi del modello.",
+      "limits": "PR aperta, solo CPU. Nessun dato su latenza, memoria in un modello completo o accuratezza a contesti lunghi; non implica supporto CUDA.",
+      "test": "Prima di scegliere la cache più compatta verificare l'effetto sul recupero di informazioni a contesto lungo.",
+      "sources": [
+        {
+          "title": "llama.cpp #34582: backend CPU e regressioni",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34582",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-desktop-wsl-file-preview-169205",
+      "title": "Hermes corregge in una PR l'anteprima file con Desktop Windows e gateway WSL",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #169205 traduce i percorsi Windows nella forma leggibile dal gateway WSL. Su un file, due forme Windows prima restituivano 404 mentre la forma Linux funzionava; con la correzione tutte e tre davano 200 con lo stesso percorso normalizzato e la stessa dimensione.",
+      "why": "A/B: evita di scambiare un errore del ponte Windows–WSL per un file mancante o un problema di permessi.",
+      "limits": "PR aperta; un riscontro su file e test di regressione. Il backend Windows nativo resta invariato.",
+      "test": "Se l'anteprima non si apre su WSL, confrontare con l'accesso allo stesso file da percorso Linux.",
+      "sources": [
+        {
+          "title": "Hermes #169205: anteprime file via WSL",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169205",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
