@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-kvarn-asymmetric-kv-9421",
+      "title": "Strata sperimenta precisioni diverse per chiavi e valori della cache Qwen4",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La serie KVarN consente di scegliere separatamente i bit di K e V. Nella validazione aggiornata di #9421, a 128K su due RTX 3090 con Qwen4 UD-IQ4_XS il profilo 6/4 fa 182,79 tok/s contro 190,97 del 5/5, con accettazione MTP diversa. Entrambi usano in media 5 bit per componente.",
+      "why": "A/B: separare le due precisioni può cambiare il compromesso tra qualità, memoria e velocità anche a budget simile.",
+      "limits": "Serie sperimentale; cache target tutta in GPU, singola sequenza CUDA. Il test non stabilisce un vantaggio di qualità: mancano misure KLD e needle per i formati misti.",
+      "test": "Non scegliere il formato soltanto dai tok/s; confrontare il recupero su contesti lunghi a parità di memoria.",
+      "sources": [
+        {
+          "title": "Strata #9421: cache asimmetrica e validazione aggiornata",
+          "url": "https://github.com/Niko1221/Strata/pull/9421",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9221: base KVarN e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9221",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-park-wait-ssd-writer-9668",
+      "title": "Strata propone di attendere le scritture SSD prima di scartare una sessione per RAM",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "official",
+      "summary": "Nel caso riportato, una chat da 202K token è stata scartata circa 0,4 s prima che la scrittura su SSD liberasse 1.440 MiB. La PR aspetta e rivaluta la RAM soltanto quando il trasferimento in corso può coprire lo spazio mancante; negli altri casi non aggiunge attesa.",
+      "why": "A/B: riduce la possibilità di dover rileggere una chat lunga solo perché il trasferimento è ancora in corso.",
+      "limits": "PR aperta. I test CPU coprono la decisione di attendere o meno; il caso originale non è una misura comparativa di latenza.",
+      "test": "Distinguere RAM insufficiente da RAM temporaneamente occupata dal salvataggio.",
+      "sources": [
+        {
+          "title": "Strata #9668: gestione della RAM durante scritture SSD",
+          "url": "https://github.com/Niko1221/Strata/pull/9668",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
