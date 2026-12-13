@@ -1,13 +1,128 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T00:35:00Z",
-  "last_success_at": "2026-12-13T00:35:00Z",
+  "last_attempt_at": "2026-12-13T02:35:00Z",
+  "last_success_at": "2026-12-13T02:35:00Z",
   "new_ids": [
-    "strata-loop-expert-activations-9584",
-    "hermes-voice-missing-delegation-168957"
+    "llamacpp-looped-moe-expert-bank-dedup-33130",
+    "llamacpp-cpu-sampling-top-p-34538",
+    "hermes-plugin-auto-update-default-169001"
   ],
   "items": [
+    {
+      "id": "llamacpp-looped-moe-expert-bank-dedup-33130",
+      "title": "llama.cpp: una PR evita di contare più volte gli esperti condivisi di Inkling",
+      "event_date": "2026-11-26",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Nelle architetture MoE ricorsive come Inkling 2, più layer virtuali possono condividere gli stessi tensori. La PR, aggiornata dopo le modifiche alla cache integrate il 9 dicembre, fa riferire questi layer alla stessa cache fisica invece di registrare gli stessi esperti più volte.",
+      "why": "A/B: condividere i pesi non basta se il runtime ripete la contabilità e la cache a ogni passaggio.",
+      "limits": "PR aperta; non modifica routing o priorità di espulsione. Nessuna misura di VRAM o velocità su un modello completo pubblicata nella PR.",
+      "test": "Verificare il conteggio degli esperti fisici rispetto ai layer virtuali prima di stimare il risparmio.",
+      "sources": [
+        {
+          "title": "llama.cpp #33130: revisione della cache MoE ricorsiva",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33130",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T02:35:00Z"
+    },
+    {
+      "id": "llamacpp-cpu-sampling-top-p-34538",
+      "title": "llama.cpp prova a ridurre il costo del campionamento CPU su vocabolari ampi",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR filtra i candidati con probabilità trascurabile e riusa i buffer. Nel microbenchmark Apple M3 Max, 131.072 token e logits uniformi, top-p 0,8 passa da 6,00 a 4,07 ms per iterazione; min-p 0,2 da 383 a 106 µs. L’autore riporta test di parità con un riferimento completo.",
+      "why": "A/B: riduce una componente di latenza del runtime, senza intervenire sui pesi o sul numero di token generati.",
+      "limits": "PR aperta, misure sintetiche sulla sola CPU. Il guadagno dipende dalla distribuzione dei logits; nessuna misura end-to-end con Qwen4 o GPU.",
+      "test": "Distinguere costo del sampler e tempo per risposta; confrontare anche input con maschere grammaticali.",
+      "sources": [
+        {
+          "title": "llama.cpp #34538: microbenchmark e test di parità",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34538",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T02:35:00Z"
+    },
+    {
+      "id": "hermes-plugin-auto-update-default-169001",
+      "title": "Hermes propone di attivare di default gli aggiornamenti dei plugin",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Se non è già impostata una preferenza, il controllo giornaliero applicherebbe gli aggiornamenti ammessi e lascerebbe in attesa quelli che ampliano le capacità o richiedono approvazione. Nei test dell’autore, l’opzione off resta effettiva e un aggiornamento che aggiunge uno strumento viene saltato.",
+      "why": "Rilevante perché cambierebbe quando il codice dei plugin installati può aggiornarsi senza un intervento manuale.",
+      "limits": "PR aperta, non comportamento rilasciato. Le verifiche descritte usano ambienti di prova; non equivalgono a una garanzia per ogni aggiornamento.",
+      "test": "Distinguere i casi senza configurazione, con opt-out e con aggiornamento che richiede approvazione.",
+      "sources": [
+        {
+          "title": "Hermes #169001: comportamento e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169001",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T02:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-prefix-overcommit-9255",
+      "title": "Strata: una PR recupera il riuso della cache Qwen4 con DFlash2",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "DFlash2 poteva salvare più posizioni di quante corrispondessero alla risposta, impedendo il riuso nei turni seguenti. In una sessione di otto turni su RTX 4090, profilo Balanced, l’autore riporta 18,1% → 92,7% di riuso e cinque turni senza riuso → zero. La PR aggiunge anche il motivo dei miss nei log.",
+      "why": "A/B: può evitare di ricalcolare più volte il contesto lungo per un problema del runtime, non del modello.",
+      "limits": "PR aperta, una sessione. Non risolve le differenze di tokenizzazione dei client e non quantifica il risparmio medio su altri carichi o GPU.",
+      "test": "Separare un miss causato da storia diversa da un miss dopo un arresto per limite o token di fine.",
+      "sources": [
+        {
+          "title": "Strata #9255: diagnosi e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9255",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T01:35:00Z"
+    },
+    {
+      "id": "llamacpp-cuda-iq-kernel-correctness-34537",
+      "title": "llama.cpp: correzione proposta per tre quantizzazioni con CUDA 13.2",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR corregge risultati errati dei kernel IQ1_S, IQ2_S e IQ3_S associati a CUDA 13.2.0/13.2.1. Nel confronto dell’autore su RTX 5060 Ti 16 GB e Windows 11, i test MUL_MAT salgono da 2.761/2.903 a 2.903/2.903 e MUL_MAT_ID da 1.489/1.518 a 1.518/1.518.",
+      "why": "A/B: un confronto di qualità tra quantizzazioni può essere falsato da un errore del runtime e della versione del compilatore.",
+      "limits": "PR aperta; test a livello di kernel, non di modello completo. I guadagni di latenza rispetto alla build difettosa non valgono come stima generale.",
+      "test": "Registrare la versione CUDA e non confondere parità numerica del kernel con accuratezza dei task.",
+      "sources": [
+        {
+          "title": "llama.cpp #34537: verifica e confronto",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34537",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T01:35:00Z"
+    },
+    {
+      "id": "hermes-steering-application-receipt-168977",
+      "title": "Hermes propone di distinguere una correzione in coda da una già nel contesto",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La proposta Desktop mostra se un follow-up verrà accodato, correggerà il turno o lo reindirizzerà. Una ricevuta segnala quando la correzione entra nel contesto dell’agente. L’autore riporta 107 test gateway/contratti e 29 test Desktop passati.",
+      "why": "Utile per capire se una correzione è effettivamente disponibile all’agente mentre lavora, senza scambiare la consegna per esecuzione.",
+      "limits": "PR aperta. Test con modello loopback e UI renderizzata, non in una sessione con un provider reale. ‘Nel contesto’ non significa che il modello l’abbia seguita.",
+      "test": "Verificare che due correzioni uguali abbiano ricevute distinte e che l’accettazione non venga mostrata come applicazione.",
+      "sources": [
+        {
+          "title": "Hermes #168977: ricevute e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168977",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T01:35:00Z"
+    },
     {
       "id": "strata-loop-expert-activations-9584",
       "title": "Strata: una PR corregge attivazioni vecchie negli esperti CPU durante i loop",
@@ -374,125 +489,6 @@
         }
       ],
       "observed_at": "2026-12-12T16:35:00Z"
-    },
-    {
-      "id": "llamacpp-parallel-shared-system-checkpoint-34490",
-      "title": "llama.cpp prova a riusare le istruzioni comuni tra chat parallele",
-      "event_date": "2026-12-12",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Una correzione salva un checkpoint al confine tra istruzioni comuni e primo messaggio utente. Nel test a otto slot, due slot prima riusavano solo parte del prefisso: dopo la patch tutti riusano il prefisso previsto in cinque ripetizioni dei test.",
-      "why": "Evita di ricomputare parte di un prompt identico quando più sessioni vanno avanti in parallelo.",
-      "limits": "PR aperta; test di regressione su modelli minuscoli, senza misura di latenza su carichi reali.",
-      "test": "Misurare token riusati e latenza con molte chat e istruzioni comuni lunghe.",
-      "sources": [
-        {
-          "title": "PR llama.cpp con test su otto slot",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34490",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T16:35:00Z"
-    },
-    {
-      "id": "hermes-quality-router-v010-168765",
-      "title": "Un plugin Hermes sceglie il modello delegato in base a compito e quota",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Quality Router v0.1.0 propone di scegliere il modello delegato in base al compito, alla modalità della chat e alla quota residua. Registra il motivo della scelta e permette una revisione con un modello diverso senza cambiare quello della conversazione principale.",
-      "why": "Distingue la capacità del modello dalla scelta operativa di quanto spendere e quando chiedere una revisione.",
-      "limits": "PR di catalogo aperta; test di selezione e permessi, nessuna prova di accuratezza comparativa. Le richieste delegate possono raggiungere provider esterni; non è un filtro per dati riservati.",
-      "test": "Su compiti pubblici, confrontare routing a quota variabile e regole fisse per qualità, costo e latenza.",
-      "sources": [
-        {
-          "title": "PR Hermes sul plugin e relativo perimetro",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168765",
-          "kind": "primary"
-        },
-        {
-          "title": "Documentazione del plugin alla revisione proposta",
-          "url": "https://github.com/brookewhatnall/hermes-quality-router/blob/77e687edbba3241cff6a05784f1335ba67f5c026/README.md",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T15:35:00Z"
-    },
-    {
-      "id": "strata-prefill-yield-budget-9534",
-      "title": "Strata propone di rendere configurabile la precedenza delle richieste brevi",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In modalità parallela, la lettura di un prompt lungo può fermarsi ai confini dei blocchi per dare precedenza a una richiesta breve. La PR rende configurabile quante volte succede; nei test con motore simulato si osservano i limiti impostati di 0, 2 e 4.",
-      "why": "Permette di scegliere tra servire prima le richieste interattive e completare prima i prompt lunghi.",
-      "limits": "PR aperta; nessuna prova con GPU o guadagno end-to-end misurato. Non interrompe il decode e non si applica al percorso in coda.",
-      "test": "Misurare la coda dei tempi al primo token per richieste brevi e lunghe con traffico misto.",
-      "sources": [
-        {
-          "title": "PR Strata con test del pianificatore",
-          "url": "https://github.com/Niko1221/Strata/pull/9534",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T15:35:00Z"
-    },
-    {
-      "id": "strata-serve-grammar-guard-9525",
-      "title": "Strata propone un controllo di grammatica per tool call e JSON",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Dopo ogni finestra di generazione, il motore verifica l’output contro lo schema e ricalcola il primo token non valido. Su RTX 3060, tre richieste JSON e una tool call risultano valide; costo dichiarato 0,3–0,8 ms per richiesta.",
-      "why": "Può ridurre gli errori di formato. Non corregge la scelta dello strumento o il significato degli argomenti.",
-      "limits": "PR aperta e disattivata di default; quattro prove hardware su un fork, nessun benchmark agentico. Il client deve passare lo schema e la PR non aggiorna i client.",
-      "test": "Separare validità sintattica, selezione semantica e latenza su una suite con molti tool.",
-      "sources": [
-        {
-          "title": "PR Strata con misure e limiti del controllo sintattico",
-          "url": "https://github.com/Niko1221/Strata/pull/9525",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T14:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-reuse-local-files-context-9524",
-      "title": "Strata prova a riusare i GGUF locali quando cambia il contesto di Qwen4",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Cambiando il contesto da 128k a 96k, il launcher poteva dimenticare la cartella sorgente e tentare di riscaricare 38,2 GB nella riproduzione GSQ-RCO. La PR mantiene i percorsi registrati; una prova offline con shard Unsloth già presenti ha riusato tutti e tre i file.",
-      "why": "Cambiare la finestra non dovrebbe obbligare a scaricare di nuovo un checkpoint già installato.",
-      "limits": "PR aperta; test sul launcher e sui file, non sull’inferenza. Se la cartella è stata spostata non la ritrova da sola.",
-      "test": "Cambiare il contesto di un’installazione locale e verificare che download e file restino invariati.",
-      "sources": [
-        {
-          "title": "PR Strata con regressione riprodotta e prova offline",
-          "url": "https://github.com/Niko1221/Strata/pull/9524",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T14:35:00Z"
-    },
-    {
-      "id": "strata-stream-conversation-spill-9521",
-      "title": "Strata propone di salvare su SSD le chat troppo grandi per la cache RAM",
-      "event_date": "2026-12-12",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Una proposta scrive la cache della chat direttamente su SSD senza duplicarla tutta in RAM. Il report originale cita 3,9–9,5 s per cambiare tra chat da 208k e 217k token, contro 150–165 s senza l’opzione, su RX 7900 XTX e Flash-Next IQ3_S.",
-      "why": "Potrebbe evitare di rileggere prompt molto lunghi quando si torna a una conversazione accantonata.",
-      "limits": "PR aperta, opzione sperimentale; tempi ripresi da un commit, non replicati sulla PR. Il costo del ripristino dipende anche da SSD e RAM disponibile.",
-      "test": "Confrontare ripristino da SSD e nuovo prefill, a caldo e a freddo, con le stesse chat.",
-      "sources": [
-        {
-          "title": "PR Strata con limiti e report originale",
-          "url": "https://github.com/Niko1221/Strata/pull/9521",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T14:35:00Z"
     }
   ]
 }
