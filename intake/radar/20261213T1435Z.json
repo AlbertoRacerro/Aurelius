@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-intel-b70-qwen4-main-native-9661",
+      "title": "Strata: l'anteprima SYCL accelera Qwen4 Compact v3 su Arc Pro B70",
+      "event_date": "2026-12-13",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "A parità di engine SYCL principale su Arc Pro B70 32 GB, la PR riduce il tempo al primo token con Compact v3 da 3,437 a 0,962 s a 4K e da 19,775 a 7,566 s a 32K. In questo confronto le 12 risposte Compact coincidono; sulle due taglie Compact e Balanced i logits coincidono su 1.024 prefissi.",
+      "why": "A/B: tenere gli esperti residenti durante il prefill può togliere molta latenza se la VRAM basta.",
+      "limits": "Anteprima, visione e drafting disattivati; non vale per NVIDIA. Il confronto con l'engine standalone usa layout e cache differenti e non ha prodotto risposte identiche.",
+      "test": "Attribuire i guadagni alla patch usando il confronto nello stesso engine, non quello tra due engine diversi.",
+      "sources": [
+        {
+          "title": "Strata #9661: confronti SYCL sulla Arc Pro B70",
+          "url": "https://github.com/Niko1221/Strata/pull/9661",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-save-state-pinned-bounded-buffer-34590",
+      "title": "llama.cpp prova a salvare la cache GPU su file con un buffer temporaneo da 64 MiB",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Su Windows 11 e RTX 4090, Qwen4 35B GSQ-RCO IQ3_S salva 1,25 GiB di stato a circa 69K token in 1,77 s, lo ripristina in 1,55 s e rilegge solo 4 token, contro 12,9 s di prefill da zero. I 24 token della prova greedy coincidono dopo il ripristino.",
+      "why": "A/B: per salvare lo stato non serve più un buffer temporaneo in RAM grande quanto tutto il tensore trasferito.",
+      "limits": "PR aperta e una configurazione misurata. Nessun confronto di velocità con il salvataggio precedente; il crash del driver osservato non prova un bug generalizzato.",
+      "test": "Separare costo del salvataggio, ripristino e prefill evitato per il contesto effettivo.",
+      "sources": [
+        {
+          "title": "llama.cpp #34590: test di salvataggio e ripristino",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34590",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-gemma3-dflash-layer-outputs-34589",
+      "title": "llama.cpp sperimenta DFlash su Gemma 3 27B specializzato nella traduzione",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su NVIDIA GB10, la PR espone gli stati dei layer al drafter. Sul fine-tune Bilge-Gemma3 27B Q8_0 con drafter BF16 l'autore misura 7,6→19,1 tok/s su 60 paragrafi. In una prova separata su 24 prompt accetta il 32,1% dei draft e riproduce 20/24 output senza drafter.",
+      "why": "A/B: un drafter specializzato può accelerare anche un modello denso più vecchio, senza cambiare il checkpoint principale.",
+      "limits": "PR aperta, un checkpoint e un dominio. Non dimostra parità testuale o qualità di traduzione, né indica prestazioni su 12 GB.",
+      "test": "Distinguere velocità, tasso di accettazione e accuratezza sul compito.",
+      "sources": [
+        {
+          "title": "llama.cpp #34589: DFlash e benchmark di traduzione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34589",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
