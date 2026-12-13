@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T00:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-loop-expert-activations-9584",
+      "title": "Strata: una PR corregge attivazioni vecchie negli esperti CPU durante i loop",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Quando un esperto viene spostato dalla GPU alla CPU durante la verifica di un passaggio, il secondo passaggio può usare attivazioni vecchie. In una prova forzata con Qwen3.8-Flash-Next IQ3_S su RTX 3080 Ti l’autore riporta 34/34 discrepanze prima, 0/41 dopo; a 45K in greedy, 75,74 → 75,50 tok/s con output identico.",
+      "why": "A/B: separa un errore del runtime con offload da un’eventuale regressione del modello ricorsivo.",
+      "limits": "PR aperta; non è nota la frequenza su carichi reali. Fixture anche per q4_lite su 3080 Ti, ma nessun confronto end-to-end equivalente pubblicato per Qwen4 o Blackwell.",
+      "test": "Separare prove di trasferimento forzato degli esperti, qualità su richieste normali e throughput.",
+      "sources": [
+        {
+          "title": "Strata #9584: fixture e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9584",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-voice-missing-delegation-168957",
+      "title": "Hermes recupera le richieste che GPT-Live promette di gestire senza avviarle",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La modifica integrata avvia un solo recupero se GPT-Live promette un controllo ma non invia la delega a Hermes entro tre secondi dalla fine della frase. Nella prova dell’autore, due richieste meteo senza evento di delega hanno ricevuto risposta grazie al recupero.",
+      "why": "Evita che la conferma vocale sembri una presa in carico mentre in realtà non è partito alcun lavoro.",
+      "limits": "Test su GPT-Live Desktop e frasi di promessa delimitate; non una garanzia per altri provider, lingue o richieste.",
+      "test": "Distinguere recupero di una richiesta persa da duplicazione di una delega arrivata tardi.",
+      "sources": [
+        {
+          "title": "Hermes #168957: test e tracce live",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168957",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
