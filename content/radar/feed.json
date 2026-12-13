@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T08:35:00Z",
-  "last_success_at": "2026-12-13T08:35:00Z",
+  "last_attempt_at": "2026-12-13T09:35:00Z",
+  "last_success_at": "2026-12-13T09:35:00Z",
   "new_ids": [
-    "strata-qwen4-sampled-output-head-9624",
-    "strata-gb10-dflash2-flash-next-9620",
-    "hermes-default-local-whisper-no-unexpected-billing-169110"
+    "strata-qwen4-preserve-effort-reconfig-9630",
+    "llamacpp-avx2-mxfp4-prefill-34575",
+    "hermes-kanban-write-scope-checkout-169087"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-preserve-effort-reconfig-9630",
+      "title": "Strata: cambiare il contesto di Qwen4 non fa più perdere l'effort salvato nella PR #9630",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Nel replay di Setup, passando Qwen4 Compact da 32K a 64K la versione attuale sostituiva X-High con High. La correzione proposta mantiene X-High, anche nel prompt mostrato al modello, ma rispetta un override esplicito.",
+      "why": "A/B: evita di attribuire al contesto o alla quantizzazione differenze di qualità dovute in realtà all'effort.",
+      "limits": "PR aperta; test di configurazione e server Linux con modello simulato. Non è stato provato su GPU o sull'app Windows.",
+      "test": "Prima di confrontare i risultati, controllare l'effort effettivo dopo una modifica alla configurazione.",
+      "sources": [
+        {
+          "title": "Strata #9630: replay della riconfigurazione",
+          "url": "https://github.com/Niko1221/Strata/pull/9630",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T09:35:00Z"
+    },
+    {
+      "id": "llamacpp-avx2-mxfp4-prefill-34575",
+      "title": "llama.cpp accelera la dequantizzazione MXFP4 su CPU AVX2",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "L'autore riporta 69,91→82,76 tok/s (+18,4%) nel prefill preliminare di GPT-OSS-20B con 18 thread su Xeon E5-2697 v4. L'implementazione AVX2 conserva il percorso scalare e ha passato il controllo di correttezza bit per bit.",
+      "why": "A/B: segnale di un possibile risparmio nel lavoro CPU quando il modello usa MXFP4.",
+      "limits": "PR aperta, un host. Il guadagno end-to-end riguarda il prefill, non decode, GGUF di altro formato o esecuzione mista CPU/GPU.",
+      "test": "Separare il prefill dalla generazione e verificare che la quantizzazione usi davvero MXFP4.",
+      "sources": [
+        {
+          "title": "llama.cpp #34575: AVX2 e misure preliminari",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34575",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T09:35:00Z"
+    },
+    {
+      "id": "hermes-kanban-write-scope-checkout-169087",
+      "title": "Hermes propone di separare i lavori concorrenti per percorsi e checkout",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Una bozza aggiunge percorsi di scrittura dichiarati e un blocco temporaneo per checkout Git. I lavori con percorsi sovrapposti o lo stesso checkout attendono e il Kanban espone il motivo. L'autore riporta 11 test passati con la modifica e falliti senza.",
+      "why": "B: fa emergere i conflitti durante la pianificazione, anziché scoprire modifiche concorrenti dopo l'esecuzione.",
+      "limits": "Funzioni disattivate di default. Test mirati, documentazione non ancora inclusa. Non è una barriera che impedisce a un agente di scrivere fuori dai percorsi dichiarati.",
+      "test": "Distinguere il perimetro dichiarato a fini di pianificazione dai permessi di scrittura imposti a runtime.",
+      "sources": [
+        {
+          "title": "Hermes #169087: ambiti di scrittura e blocchi dei checkout",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169087",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T09:35:00Z"
+    },
     {
       "id": "strata-qwen4-sampled-output-head-9624",
       "title": "Strata prova a velocizzare la verifica speculativa di Qwen4 anche con sampling",
@@ -422,63 +479,6 @@
         }
       ],
       "observed_at": "2026-12-13T02:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-prefix-overcommit-9255",
-      "title": "Strata: una PR recupera il riuso della cache Qwen4 con DFlash2",
-      "event_date": "2026-12-10",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "DFlash2 poteva salvare più posizioni di quante corrispondessero alla risposta, impedendo il riuso nei turni seguenti. In una sessione di otto turni su RTX 4090, profilo Balanced, l’autore riporta 18,1% → 92,7% di riuso e cinque turni senza riuso → zero. La PR aggiunge anche il motivo dei miss nei log.",
-      "why": "A/B: può evitare di ricalcolare più volte il contesto lungo per un problema del runtime, non del modello.",
-      "limits": "PR aperta, una sessione. Non risolve le differenze di tokenizzazione dei client e non quantifica il risparmio medio su altri carichi o GPU.",
-      "test": "Separare un miss causato da storia diversa da un miss dopo un arresto per limite o token di fine.",
-      "sources": [
-        {
-          "title": "Strata #9255: diagnosi e misure",
-          "url": "https://github.com/Niko1221/Strata/pull/9255",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T01:35:00Z"
-    },
-    {
-      "id": "llamacpp-cuda-iq-kernel-correctness-34537",
-      "title": "llama.cpp: correzione proposta per tre quantizzazioni con CUDA 13.2",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR corregge risultati errati dei kernel IQ1_S, IQ2_S e IQ3_S associati a CUDA 13.2.0/13.2.1. Nel confronto dell’autore su RTX 5060 Ti 16 GB e Windows 11, i test MUL_MAT salgono da 2.761/2.903 a 2.903/2.903 e MUL_MAT_ID da 1.489/1.518 a 1.518/1.518.",
-      "why": "A/B: un confronto di qualità tra quantizzazioni può essere falsato da un errore del runtime e della versione del compilatore.",
-      "limits": "PR aperta; test a livello di kernel, non di modello completo. I guadagni di latenza rispetto alla build difettosa non valgono come stima generale.",
-      "test": "Registrare la versione CUDA e non confondere parità numerica del kernel con accuratezza dei task.",
-      "sources": [
-        {
-          "title": "llama.cpp #34537: verifica e confronto",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34537",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T01:35:00Z"
-    },
-    {
-      "id": "hermes-steering-application-receipt-168977",
-      "title": "Hermes propone di distinguere una correzione in coda da una già nel contesto",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La proposta Desktop mostra se un follow-up verrà accodato, correggerà il turno o lo reindirizzerà. Una ricevuta segnala quando la correzione entra nel contesto dell’agente. L’autore riporta 107 test gateway/contratti e 29 test Desktop passati.",
-      "why": "Utile per capire se una correzione è effettivamente disponibile all’agente mentre lavora, senza scambiare la consegna per esecuzione.",
-      "limits": "PR aperta. Test con modello loopback e UI renderizzata, non in una sessione con un provider reale. ‘Nel contesto’ non significa che il modello l’abbia seguita.",
-      "test": "Verificare che due correzioni uguali abbiano ricevute distinte e che l’accettazione non venga mostrata come applicazione.",
-      "sources": [
-        {
-          "title": "Hermes #168977: ricevute e test",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168977",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T01:35:00Z"
     }
   ]
 }
