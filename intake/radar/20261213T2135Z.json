@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-windows-ple-io-9705",
+      "title": "Strata: una PR conserva la modalità di lettura PLE scelta per Qwen4 su Radeon RDNA4",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Serve oggi scarta alcune scelte esplicite di lettura della tabella PLE all'avvio di Qwen4 Compact su Windows e Radeon RDNA4. La PR mantiene la scelta se l'eseguibile selezionato la supporta; altrimenti non cambia il comportamento.",
+      "why": "Permette di confrontare le modalità di caricamento senza che il server sostituisca la scelta con quella predefinita.",
+      "limits": "Bozza verificata con adapter Windows simulato e un binario HIP Linux in modalità di verifica argomenti. Nessuna misura di RAM, latenza o avvio su Windows reale.",
+      "test": "Verificare su Windows RDNA4 la modalità effettiva nel log e il picco di RAM durante l'avvio, con lo stesso profilo Qwen4 Compact.",
+      "sources": [
+        {
+          "title": "Strata PR #9705: inoltro della modalità di lettura PLE",
+          "url": "https://github.com/Niko1221/Strata/pull/9705",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-delegation-budget-redistribution-169461",
+      "title": "Hermes: meno risposte delegate troncate quando gli altri agenti usano meno spazio",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR redistribuisce il budget già disponibile tra risposte parallele di lunghezza diversa senza aumentare il tetto. In 2.125 combinazioni di lunghezze, le risposte marcate come troncate scendono da 1.728 a 1.469.",
+      "why": "Il coordinatore può ricevere più risultati completi facendo uso dello spazio che altrimenti resterebbe libero.",
+      "limits": "PR aperta; test su lunghezze simulate, non su risposte reali. Può aumentare il testo effettivamente letto dal coordinatore, non è un risparmio di token.",
+      "test": "Confrontare troncamenti, informazioni conservate e token in ingresso su batch di risposte lunghe e corte.",
+      "sources": [
+        {
+          "title": "Hermes PR #169461: redistribuzione del budget",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169461",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-qwen4-volta-gdn-prefill-34615",
+      "title": "llama.cpp: su Tesla V100 il prefill Qwen4 cresce del 3–4%, non del 65%",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su V100 da 32 GB, l'autore di una PR per Volta misura il kernel Gated DeltaNet da 14,65 a 8,87 ms. Il prefill complessivo di Qwen4 35B Q6_K passa da 2.469 a 2.551 token/s a 512 token e da 2.573 a 2.674 a 2.048 token.",
+      "why": "Distingue il miglioramento di un singolo kernel dal beneficio reale durante la lettura del prompt su GPU Volta.",
+      "limits": "PR aperta; misure brevi su una sola V100, 94 test del kernel e perplexity simile. Non dimostra guadagni in generazione né su RTX più recenti.",
+      "test": "Confrontare prefill completo e perplexity su prompt più lunghi, stessa quantizzazione e stessa V100.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34615: benchmark su V100",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34615",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
