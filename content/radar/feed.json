@@ -1,14 +1,128 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T11:35:00Z",
-  "last_success_at": "2026-12-13T11:35:00Z",
+  "last_attempt_at": "2026-12-13T13:35:00Z",
+  "last_success_at": "2026-12-13T13:35:00Z",
   "new_ids": [
-    "strata-qwen4-iq3-xxs-rtx5060-laptop-9646",
-    "llamacpp-moe-cache-mmap-pinned-34577",
-    "hermes-json-length-continuation-169188"
+    "strata-turing-swift-prefill-independent-9285",
+    "llamacpp-disk-cache-revision-34409-dec13",
+    "hermes-redaction-cache-transcript-169245"
   ],
   "items": [
+    {
+      "id": "strata-turing-swift-prefill-independent-9285",
+      "title": "Swift Qwen4 su Turing: una replica misura prefill più rapido, decode quasi invariato",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Su RTX 2070 SUPER 8 GB, Swift IQ4_XS con Strata 0.2.30 e la PR #9285 passa da 1.765 a 2.022 tok/s di prefill a 32K (+14,6%), e da 1.654 a 1.852 a 128K (+12,0%). Il decode è 98→96 tok/s a 32K e 93→93 a 128K. Su 39 domande private a effort xhigh, 30/39 stock e media 30/39 con la patch.",
+      "why": "A/B: un confronto sullo stesso modello isola il guadagno del runtime nella lettura dei prompt lunghi.",
+      "limits": "Due prove per configurazione, RTX Turing con 182 GiB di RAM e DFlash2; non trasferibile a Blackwell o al laptop con 32 GB. Output non identico; nessuna conclusione generale sulla qualità.",
+      "test": "Non usare il risultato per stimare un miglioramento di generazione o del checkpoint.",
+      "sources": [
+        {
+          "title": "Strata #9285: replica sulla RTX 2070 SUPER nella discussione",
+          "url": "https://github.com/Niko1221/Strata/pull/9285",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-13T13:35:00Z"
+    },
+    {
+      "id": "llamacpp-disk-cache-revision-34409-dec13",
+      "title": "llama.cpp rivede la proposta di cache prompt su disco per i modelli ibridi",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "official",
+      "summary": "La revisione elimina la soglia minima per salvare un singolo stato e ripristina il blocco della directory. La discussione spiega perché un file grande non implica un risparmio: nei modelli ibridi lo stato ricorrente può occupare molto spazio anche quando il prompt è breve.",
+      "why": "A/B: la decisione di salvare su SSD dovrebbe considerare quanto prefill evita il ripristino, non soltanto i byte del file.",
+      "limits": "PR aperta; non stabilisce un nuovo criterio di selezione né misura il punto di pareggio.",
+      "test": "Confrontare tempo di caricamento e tempo di prefill per lo stesso prompt.",
+      "sources": [
+        {
+          "title": "llama.cpp #34409: revisione della cache su disco",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34409",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T13:35:00Z"
+    },
+    {
+      "id": "hermes-redaction-cache-transcript-169245",
+      "title": "Hermes: proposta per riusare l'oscuramento dei dati nei transcript lunghi",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Su una trascrizione di 1.729 messaggi, l'autore misura 35–37 ms per turno dopo il primo con la cache, contro 875–887 ms senza, per la sola fase di oscuramento prima della sincronizzazione. L'output è identico nei sei turni misurati.",
+      "why": "A/B: la preparazione di una storia lunga può pesare sulla latenza anche senza cambiare modello.",
+      "limits": "PR aperta; un transcript, nessuna misura end-to-end. L'autore segnala che l'invalidazione della cache non è ancora garantita in tutte le condizioni concorrenti.",
+      "test": "Non adottare l'ottimizzazione come protezione per dati riservati senza chiarire l'invalidazione concorrente.",
+      "sources": [
+        {
+          "title": "Hermes #169245: misure e limiti della cache",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169245",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T13:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-wsl2-k8v4-int8-tensor-8981-dec13",
+      "title": "Qwen4 su WSL2: aggiornato il test della cache k8v4 su RTX 5070 Laptop da 8 GB",
+      "event_date": "2026-12-13",
+      "category": "hardware",
+      "evidence": "independent",
+      "summary": "La revisione del 13 dicembre prova Qwen4 stock UD-IQ4_XS con Strata q4-lite 0.1.79. Il percorso tensor core opzionale accelera il prefill k8v4 del 6,4–8% a 32K e del 6,6% a 128K, su prompt quasi pieni. Otto misure per braccio; nessuna variazione rilevata nell'output dei dieci test needle.",
+      "why": "A/B: confronto sullo stesso laptop e sullo stesso runtime, più informativo del solo picco tok/s con un prompt breve.",
+      "limits": "Una RTX 5070 Laptop da 8 GB, non la Ti. Gli ordini di velocità delle profondità speculative 4/6/8 cambiano tra sessioni. Nessun controllo in giornata a 512K o prova scientifica.",
+      "test": "Non generalizzare la scelta della profondità MTP. Separare prefill, decode e correttezza, usando il contesto effettivo.",
+      "sources": [
+        {
+          "title": "Report comunitario #8981: revisione del 13 dicembre",
+          "url": "https://github.com/Niko1221/Strata/pull/8981",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-13T12:35:00Z"
+    },
+    {
+      "id": "llamacpp-nvfp4-kv-cpu-34582",
+      "title": "llama.cpp propone la cache KV NVFP4 per CPU",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "official",
+      "summary": "La PR #34582 aggiunge NVFP4 come formato della cache KV lato CPU e test per allocazione, copia e attenzione con più combinazioni di formati. L'autore riporta 6.161/6.161 casi di attenzione passati su Ryzen 9 9900X e Windows 11.",
+      "why": "A/B: introduce una scelta a bassa precisione distinta dalla quantizzazione dei pesi del modello.",
+      "limits": "PR aperta, solo CPU. Nessun dato su latenza, memoria in un modello completo o accuratezza a contesti lunghi; non implica supporto CUDA.",
+      "test": "Prima di scegliere la cache più compatta verificare l'effetto sul recupero di informazioni a contesto lungo.",
+      "sources": [
+        {
+          "title": "llama.cpp #34582: backend CPU e regressioni",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34582",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T12:35:00Z"
+    },
+    {
+      "id": "hermes-desktop-wsl-file-preview-169205",
+      "title": "Hermes corregge in una PR l'anteprima file con Desktop Windows e gateway WSL",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La PR #169205 traduce i percorsi Windows nella forma leggibile dal gateway WSL. Su un file, due forme Windows prima restituivano 404 mentre la forma Linux funzionava; con la correzione tutte e tre davano 200 con lo stesso percorso normalizzato e la stessa dimensione.",
+      "why": "A/B: evita di scambiare un errore del ponte Windows–WSL per un file mancante o un problema di permessi.",
+      "limits": "PR aperta; un riscontro su file e test di regressione. Il backend Windows nativo resta invariato.",
+      "test": "Se l'anteprima non si apre su WSL, confrontare con l'accesso allo stesso file da percorso Linux.",
+      "sources": [
+        {
+          "title": "Hermes #169205: anteprime file via WSL",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169205",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T12:35:00Z"
+    },
     {
       "id": "strata-qwen4-iq3-xxs-rtx5060-laptop-9646",
       "title": "Qwen4 35B GSQ-RCO: misure su RTX 5060 Laptop da 8 GB e 32 GB di RAM",
@@ -370,120 +484,6 @@
         }
       ],
       "observed_at": "2026-12-13T05:35:00Z"
-    },
-    {
-      "id": "strata-standalone-qwen4-mtp-depth-9601",
-      "title": "Strata: una PR conserva la profondità MTP scelta per Qwen4",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Con un sidecar MTP installato, il launcher poteva aggiungere il valore predefinito 2 dopo quello esplicito, sovrascrivendolo. Nella verifica del processo figlio, 0, 3 e 4 vengono rispettati con la correzione; il default resta 2.",
-      "why": "A/B: evita di confrontare velocità o accettazione delle bozze con impostazioni diverse da quelle dichiarate.",
-      "limits": "PR aperta. Provato il passaggio degli argomenti, non l’inferenza su GPU; serve comunque un sidecar installato.",
-      "test": "Controllare la profondità effettiva oltre alla presenza del drafter: sono due condizioni separate.",
-      "sources": [
-        {
-          "title": "Strata #9601: verifica del launcher",
-          "url": "https://github.com/Niko1221/Strata/pull/9601",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T05:35:00Z"
-    },
-    {
-      "id": "llamacpp-cpu-tiled-flash-quant-kv-33664",
-      "title": "llama.cpp: prefill CPU più rapido con cache KV quantizzata in un test",
-      "event_date": "2026-12-04",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR usa l’attenzione a blocchi anche con K e V quantizzate o di tipo diverso. Su Xeon Silver 4210R, Qwen3-8B Q4_K_M a 4K e cache Q8/Q4 passa da 8,0 a 29,9 tok/s di prefill; su Snapdragon 8 Elite il range dichiarato passa da 5,2–5,9 a 11,5–14,5 tok/s.",
-      "why": "A/B: rende più pratici alcuni prefill con cache compressa quando l’attenzione gira sulla CPU.",
-      "limits": "PR aperta. Misure a 4K sui dispositivi indicati; non riguarda il percorso GPU e non dimostra lo stesso guadagno in decode o su un Qwen4 35B con offload.",
-      "test": "Tenere distinti prefill con cache quantizzata, decode e percorso CPU/GPU.",
-      "sources": [
-        {
-          "title": "llama.cpp #33664: configurazioni e misure",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33664",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T05:35:00Z"
-    },
-    {
-      "id": "strata-json-schema-reference-9599",
-      "title": "Strata corregge i riferimenti JSON Schema in due casi prima respinti",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR fa risolvere a Chat Completions i riferimenti locali che attraversano un array o usano nomi codificati. I due casi validi passano da HTTP 400 a 200; continuano a essere respinti i riferimenti a indici non validi o a uno schema che ammette null invece di richiedere un oggetto. L’autore riporta 91 test mirati passati su macOS.",
-      "why": "A/B: rende accettabili più schemi validi senza modificare il modello o la semantica dei risultati.",
-      "limits": "PR aperta; test HTTP con motore simulato, non verifica la qualità degli output generati o le build native.",
-      "test": "Distinguere supporto allo schema da correttezza semantica dei dati generati.",
-      "sources": [
-        {
-          "title": "Strata #9599: casi corretti e convalida",
-          "url": "https://github.com/Niko1221/Strata/pull/9599",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T04:35:00Z"
-    },
-    {
-      "id": "hermes-vision-output-truncated-169012",
-      "title": "Hermes propone di segnalare quando un’analisi visiva si interrompe",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR conserva il testo parziale e dice all’agente quando lo strumento raggiunge il limite di output. In una prova dell’autore con GPT-4.1 mini e limite di 40 token, una pagina di 12 righe restituisce tre righe con l’avviso; alzando il limite compaiono tutte e 12 senza avviso.",
-      "why": "A: una trascrizione incompleta di dati o documenti non dovrebbe sembrare una lettura completa.",
-      "limits": "PR aperta; una prova su un’immagine e un provider. La correzione non recupera da sola le parti mancanti.",
-      "test": "Tenere distinto il testo disponibile dalla verifica di completezza, anche quando lo strumento restituisce successo.",
-      "sources": [
-        {
-          "title": "Hermes #169012: prova con limite di output",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169012",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T04:35:00Z"
-    },
-    {
-      "id": "llamacpp-sycl-q2-moe-kernels-33717",
-      "title": "llama.cpp: kernel Q2_0 più rapidi su Arc B390, ma la quant di prova degrada il testo",
-      "event_date": "2026-12-04",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Arc B390 con driver 26.31, in due round su Qwen4 35B con esperti riquantizzati Q2_0, la PR riporta circa 29,4 → 34,1 tok/s senza drafter e circa 25,6 → 38,7 con MTP; prefill quasi invariato. L’autore precisa che il testo di questa riquantizzazione è ripetitivo e non utilizzabile.",
-      "why": "A/B: utile per misurare il kernel su GPU Intel; non è un GGUF da scegliere in base ai soli tok/s.",
-      "limits": "PR aperta, una iGPU, driver specifico e nessuna affermazione di qualità. Il percorso modificato riguarda gli esperti MoE Q2_0, non i modelli densi.",
-      "test": "Interpretare separatamente benchmark kernel, accettazione MTP e qualità delle risposte.",
-      "sources": [
-        {
-          "title": "llama.cpp #33717: benchmark SYCL e configurazione",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33717",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T04:35:00Z"
-    },
-    {
-      "id": "typed-plans-selective-judges-2612-17231",
-      "title": "Piani tipizzati e revisione selettiva: meno chiamate al revisore su BFCL",
-      "event_date": "2026-12-10",
-      "category": "science",
-      "evidence": "author-claim",
-      "summary": "Un preprint usa Qwen3-4B per scrivere piani tipizzati, un modello decisionale per filtrarli e un revisore 27B solo sui casi segnalati. Su BFCL Non-Live gli autori riportano rilevanza 91,2 vs 91,8 del sistema GPT-4o con revisore o3-mini, con 9,5 volte meno chiamate al revisore; il planner con LoRA raggiunge 94,9.",
-      "why": "A/B: separa pianificazione, verifica e correzione senza obbligare un modello grande a rivedere ogni decisione.",
-      "limits": "Preprint senza replica indipendente. Misura rilevanza nel protocollo degli autori, non accuratezza di solver o sicurezza operativa; meno chiamate non equivale a pari risparmio di latenza.",
-      "test": "Attribuire separatamente il beneficio al piano tipizzato, al filtro e al fine-tuning; mantenere controlli deterministici indipendenti.",
-      "sources": [
-        {
-          "title": "Preprint arXiv 2612.17231, v1",
-          "url": "https://arxiv.org/abs/2612.17231v1",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T03:35:00Z"
     }
   ]
 }
