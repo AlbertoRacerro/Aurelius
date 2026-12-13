@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-explicit-offline-background-169052",
+      "title": "Hermes propone di fermare le richieste di rete automatiche",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR introduce un’opzione che blocca controlli di aggiornamento e recupero dei cataloghi in background. Nel confronto attraverso un proxy, i sei host di fondo osservati sulla base non sono contattati con l’opzione attiva; le due chiamate al provider configurato e la risposta esplicitamente richiesta restano.",
+      "why": "A/B: separa il traffico automatico dalle chiamate richieste dall’utente, utile in configurazioni locali con controllo dell’uscita di rete.",
+      "limits": "PR aperta. Non è un firewall: non blocca il provider configurato o gli strumenti di rete richiesti esplicitamente. Una configurazione provata dall’autore.",
+      "test": "Misurare separatamente traffico in avvio, attività periodica e richieste esplicite.",
+      "sources": [
+        {
+          "title": "Hermes #169052: confronto di traffico",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169052",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-standalone-qwen4-mtp-depth-9601",
+      "title": "Strata: una PR conserva la profondità MTP scelta per Qwen4",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con un sidecar MTP installato, il launcher poteva aggiungere il valore predefinito 2 dopo quello esplicito, sovrascrivendolo. Nella verifica del processo figlio, 0, 3 e 4 vengono rispettati con la correzione; il default resta 2.",
+      "why": "A/B: evita di confrontare velocità o accettazione delle bozze con impostazioni diverse da quelle dichiarate.",
+      "limits": "PR aperta. Provato il passaggio degli argomenti, non l’inferenza su GPU; serve comunque un sidecar installato.",
+      "test": "Controllare la profondità effettiva oltre alla presenza del drafter: sono due condizioni separate.",
+      "sources": [
+        {
+          "title": "Strata #9601: verifica del launcher",
+          "url": "https://github.com/Niko1221/Strata/pull/9601",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-cpu-tiled-flash-quant-kv-33664",
+      "title": "llama.cpp: prefill CPU più rapido con cache KV quantizzata in un test",
+      "event_date": "2026-12-04",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR usa l’attenzione a blocchi anche con K e V quantizzate o di tipo diverso. Su Xeon Silver 4210R, Qwen3-8B Q4_K_M a 4K e cache Q8/Q4 passa da 8,0 a 29,9 tok/s di prefill; su Snapdragon 8 Elite il range dichiarato passa da 5,2–5,9 a 11,5–14,5 tok/s.",
+      "why": "A/B: rende più pratici alcuni prefill con cache compressa quando l’attenzione gira sulla CPU.",
+      "limits": "PR aperta. Misure a 4K sui dispositivi indicati; non riguarda il percorso GPU e non dimostra lo stesso guadagno in decode o su un Qwen4 35B con offload.",
+      "test": "Tenere distinti prefill con cache quantizzata, decode e percorso CPU/GPU.",
+      "sources": [
+        {
+          "title": "llama.cpp #33664: configurazioni e misure",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33664",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
