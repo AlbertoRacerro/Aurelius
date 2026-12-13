@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T17:35:00Z",
-  "last_success_at": "2026-12-13T17:35:00Z",
+  "last_attempt_at": "2026-12-13T18:35:00Z",
+  "last_success_at": "2026-12-13T18:35:00Z",
   "new_ids": [
-    "llamacpp-hybrid-cpu-expert-work-sharing-34600",
-    "strata-qwen4-wyn-runtime-experts-9680",
-    "strata-gdn-fused-prefill-9681"
+    "community-qwen4-inkling-multimodal-20-dec13",
+    "strata-rdna2-qwen4-decode-preset-9688",
+    "llamacpp-inkling-small-moe-cache-34602"
   ],
   "items": [
+    {
+      "id": "community-qwen4-inkling-multimodal-20-dec13",
+      "title": "Qwen4 e Inkling 2 Mini quasi pari su 20 prompt multimodali di un tester",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "In Unsloth Desktop, effort High su tutti, Qwen4 35B UD-IQ4_XS ottiene 96/100 e impiega 13m37s; Inkling 2 Mini UD-Q4_K_M ottiene 96,5/100 e impiega 50m31s. Qwen3.8 27B UD-Q5_K_XL arriva a 95/100 in 35m22s. Inkling è avanti sul testo e Qwen4 sulla parte visiva.",
+      "why": "A/B: separa un segnale di efficienza al compito dall'accuratezza aggregata, quasi identica in questo test.",
+      "limits": "Suite privata da 15 prompt testuali e 5 visivi, una macchina NVIDIA da 28 GB VRAM/64 GB RAM e quantizzazioni diverse. Lo stesso nome dell'effort non impone lo stesso budget. Non è un confronto con Inkling Q2.",
+      "test": "Non usare questo campione per assegnare un livello assoluto di intelligenza o qualità scientifica.",
+      "sources": [
+        {
+          "title": "Confronto originale del tester indipendente",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yk0y26/qwen_4_35b_vs_qwen_38_27b_vs_inkling_2_mini/",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-13T18:35:00Z"
+    },
+    {
+      "id": "strata-rdna2-qwen4-decode-preset-9688",
+      "title": "Strata prova un preset RDNA2 per accelerare Qwen4 su Radeon RX 6700 XT",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RX 6700 XT 12 GB con Ubuntu, Qwen4 GSQ-RCO IQ3_S più DFlash2, il preset opt-in migliora il decode del 27–38% su tre fixture. Nella conversazione passa da 67,4 a 88,8 tok/s; il prefill a 4K e 16K cambia meno dell'1%.",
+      "why": "A/B: un miglioramento di generazione su GPU desktop da 12 GB senza cambiare modello o quantizzazione.",
+      "limits": "PR aperta; mediana di tre run, un solo hardware e generazione greedy. Non è applicabile a CUDA; nessuna prova scientifica.",
+      "test": "Confrontare profili identici per modello, cache, PLE e drafter.",
+      "sources": [
+        {
+          "title": "Strata #9688: benchmark RX 6700 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/9688",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T18:35:00Z"
+    },
+    {
+      "id": "llamacpp-inkling-small-moe-cache-34602",
+      "title": "llama.cpp riassegna memoria inutilizzata della cache MoE e accelera Inkling in un test",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su GTX 1660 Ti, Inkling 2 Mini GSQ-RCO IQ3_S con cache da 350 MiB passa da circa 9,9–10,2 a 11,0–11,2 tok/s. La patch dà agli altri gruppi la memoria che non basta al gruppo originario per contenere gli esperti di un token.",
+      "why": "A/B: il budget nominale non sempre coincide con quello sfruttato da un GGUF a precisione mista.",
+      "limits": "Due avvii per gruppo e PR aperta. Differenze numeriche con CPU offload; nessuna equivalenza di output dimostrata. Su Gemma 4 non emerge un guadagno netto.",
+      "test": "Separare cache effettivamente assegnata, throughput e qualità dei risultati.",
+      "sources": [
+        {
+          "title": "llama.cpp #34602: Inkling IQ3_S e budget della cache",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34602",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T18:35:00Z"
+    },
     {
       "id": "llamacpp-hybrid-cpu-expert-work-sharing-34600",
       "title": "llama.cpp: +17% di decode Qwen4 con esperti in offload su CPU ibrida",
@@ -417,63 +474,6 @@
         }
       ],
       "observed_at": "2026-12-13T10:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-preserve-effort-reconfig-9630",
-      "title": "Strata: cambiare il contesto di Qwen4 non fa più perdere l'effort salvato nella PR #9630",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "Nel replay di Setup, passando Qwen4 Compact da 32K a 64K la versione attuale sostituiva X-High con High. La correzione proposta mantiene X-High, anche nel prompt mostrato al modello, ma rispetta un override esplicito.",
-      "why": "A/B: evita di attribuire al contesto o alla quantizzazione differenze di qualità dovute in realtà all'effort.",
-      "limits": "PR aperta; test di configurazione e server Linux con modello simulato. Non è stato provato su GPU o sull'app Windows.",
-      "test": "Prima di confrontare i risultati, controllare l'effort effettivo dopo una modifica alla configurazione.",
-      "sources": [
-        {
-          "title": "Strata #9630: replay della riconfigurazione",
-          "url": "https://github.com/Niko1221/Strata/pull/9630",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T09:35:00Z"
-    },
-    {
-      "id": "llamacpp-avx2-mxfp4-prefill-34575",
-      "title": "llama.cpp accelera la dequantizzazione MXFP4 su CPU AVX2",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "L'autore riporta 69,91→82,76 tok/s (+18,4%) nel prefill preliminare di GPT-OSS-20B con 18 thread su Xeon E5-2697 v4. L'implementazione AVX2 conserva il percorso scalare e ha passato il controllo di correttezza bit per bit.",
-      "why": "A/B: segnale di un possibile risparmio nel lavoro CPU quando il modello usa MXFP4.",
-      "limits": "PR aperta, un host. Il guadagno end-to-end riguarda il prefill, non decode, GGUF di altro formato o esecuzione mista CPU/GPU.",
-      "test": "Separare il prefill dalla generazione e verificare che la quantizzazione usi davvero MXFP4.",
-      "sources": [
-        {
-          "title": "llama.cpp #34575: AVX2 e misure preliminari",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34575",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T09:35:00Z"
-    },
-    {
-      "id": "hermes-kanban-write-scope-checkout-169087",
-      "title": "Hermes propone di separare i lavori concorrenti per percorsi e checkout",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "Una bozza aggiunge percorsi di scrittura dichiarati e un blocco temporaneo per checkout Git. I lavori con percorsi sovrapposti o lo stesso checkout attendono e il Kanban espone il motivo. L'autore riporta 11 test passati con la modifica e falliti senza.",
-      "why": "B: fa emergere i conflitti durante la pianificazione, anziché scoprire modifiche concorrenti dopo l'esecuzione.",
-      "limits": "Funzioni disattivate di default. Test mirati, documentazione non ancora inclusa. Non è una barriera che impedisce a un agente di scrivere fuori dai percorsi dichiarati.",
-      "test": "Distinguere il perimetro dichiarato a fini di pianificazione dai permessi di scrittura imposti a runtime.",
-      "sources": [
-        {
-          "title": "Hermes #169087: ambiti di scrittura e blocchi dei checkout",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169087",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T09:35:00Z"
     }
   ]
 }
