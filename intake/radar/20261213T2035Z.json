@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T20:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "qwen4-unbound-14-dec13-tool-eval",
+      "title": "Qwen4 Unbound 1.4: 94/100 contro 88/100 sulle chiamate BFCL esatte",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Gli autori misurano 94/100 chiamate BFCL esatte contro 88/100 di Qwen4 stock in BF16. Rispetto alla 1.3, a effort basso LiveCodeBench passa da 64 a 73 su 150; le domande di chiarimento corrette passano da 11 a 15 su 23 casi ambigui.",
+      "why": "Candidato per la selezione degli strumenti e la gestione delle ambiguità. Non ci sono dati che dimostrino un vantaggio nel ragionamento scientifico.",
+      "limits": "Test degli autori in BF16, non validati sul GGUF Q4_K_M da 37,31 GB. Il fine-tune riduce anche i rifiuti del modello: mantenere approvazioni e limiti indipendenti prima di collegare strumenti di scrittura.",
+      "test": "Nel proprio harness, confrontare con stock a pari quantizzazione ed effort, distinguendo scelta del tool, argomenti e domande di chiarimento.",
+      "sources": [
+        {
+          "title": "nokeep labs: scheda del modello e benchmark BF16",
+          "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound",
+          "kind": "primary"
+        },
+        {
+          "title": "nokeep labs: GGUF Unbound 1.4",
+          "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-cache-preserve-on-allocation-failure-9703",
+      "title": "Strata protegge la cache delle chat se una nuova allocazione fallisce",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR alloca la nuova voce prima di rimuovere i dati salvati. In 441 fallimenti di allocazione simulati, i dati precedenti sono rimasti intatti. In due prove con Qwen4 35B su Radeon PRO R9700, il motore ha anche ripreso correttamente una chat da 25.215 token salvata su file.",
+      "why": "Con RAM al limite, un singolo salvataggio fallito non dovrebbe costringere a rielaborare da zero un'altra conversazione.",
+      "limits": "PR aperta e basata su un'altra PR. Le prove hardware non simulano gli stessi fallimenti; nessun dato su CUDA o WSL2 per questa revisione.",
+      "test": "Verificare sotto pressione di memoria che la vecchia chat resti riapribile dopo l'impossibilità di salvare quella nuova.",
+      "sources": [
+        {
+          "title": "Strata PR #9703: test di allocazione e ripresa",
+          "url": "https://github.com/Niko1221/Strata/pull/9703",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-cold-turn-startup-169443",
+      "title": "Hermes: una PR riduce da 6,64 s a 1,23 s l'avvio a freddo nel test dell'autore",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Con 185 skill e 66 KB di configurazione, la mediana di sette avvii a freddo scende da 6.641 a 1.226 ms; la memoria di picco passa da circa 239 a 109 MB. L'intervento riduce import iniziali e riutilizza la lettura della configurazione.",
+      "why": "Potenziale vantaggio per comandi brevi e processi avviati spesso. Non cambia la velocità del modello in una sessione già aperta.",
+      "limits": "Misura dell'autore in un solo ambiente con Python 3.14; PR non ancora unita. Nessun dato su avvii a freddo in Windows o WSL2.",
+      "test": "Confrontare tempi e RAM di un avvio freddo e di un turno a caldo sullo stesso profilo con lo stesso modello.",
+      "sources": [
+        {
+          "title": "Hermes PR #169443: benchmark di avvio",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169443",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
