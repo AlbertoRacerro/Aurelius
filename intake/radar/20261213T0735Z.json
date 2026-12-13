@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "quasar-qwen4-stock-swift-gguf-dec13",
+      "title": "QUASAR pubblica nuovi benchmark dei GGUF Qwen4 stock e Swift",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Nel confronto del produttore, QUASAR Q4_K_M stock (~21 GB per il modello) batte Unsloth UD-IQ4_NL di taglia simile: AIME 2025 79% vs 73%, GPQA-D 82% vs 76%. Il GGUF Swift Q4_K_M riporta 79% AIME, 81% GPQA-D e 90% HumanEval+. L'autore annuncia anche uno Swift a circa 10 GB, senza questi stessi punteggi.",
+      "why": "A/B: utile per scegliere quale GGUF scaricare. Il segnale è qualità preservata rispetto a un'altra quantizzazione, non un nuovo fine-tune né un vantaggio provato sul BF16.",
+      "limits": "Dati degli autori, nessuna replica qui. Le belle cifre del Q4 non valgono per la variante più piccola. La tabella PLE è separata; dimensione del modello non significa VRAM richiesta. File Swift annunciati, elenco non verificato direttamente.",
+      "test": "Non trasferire a questi GGUF il punteggio Terminal-Bench del checkpoint Swift BF16, né confrontare questi GPQA con risultati cloud senza parità di budget.",
+      "sources": [
+        {
+          "title": "Annuncio QUASAR e confronto con Unsloth",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yjlh7w/quasar_qwen435ba3b_ggufs_beat_unsloth_across_the/",
+          "kind": "primary"
+        },
+        {
+          "title": "Catalogo Hugging Face QUASAR per Qwen4",
+          "url": "https://huggingface.co/collections/QUASAR-QAT/qwen4-35b-a3b-gguf-quasar-qat-6b1c74d3317a016b75dc527d",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-session-v2-streamed-cache-spill-9613",
+      "title": "Strata propone di salvare su SSD la cache delle chat lunghe senza duplicarla in RAM",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La serie v2 salva le pagine di cache modificate e propone cattura e ripristino in streaming. Un prototipo locale precedente ha ripreso circa 990k token in 49,8 s contro 519,3 s di prefill da zero; picco RAM del processo 45,96 GiB. La nuova PR riporta test CPU, non quel benchmark sulla revisione proposta.",
+      "why": "A/B: riprendere una sessione può costare molto meno che rielaborarne l'intero contesto.",
+      "limits": "Serie in bozza, opzioni disattivate di default. La prova non sostiene l'uso a 1M su un host da 32 GB. Il ripristino manuale con il contesto già residente resta limitato dalla memoria.",
+      "test": "Distinguere ripristino automatico e manuale; leggere picco RAM e tempo al primo token con il contesto effettivo.",
+      "sources": [
+        {
+          "title": "Strata #9613: proposta e risultati del prototipo",
+          "url": "https://github.com/Niko1221/Strata/pull/9613",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9609: scrittura incrementale automatica",
+          "url": "https://github.com/Niko1221/Strata/pull/9609",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-lfm3-thinking-off-tool-repeat-34566",
+      "title": "llama.cpp: una correzione al template evita chiamate ripetute con LFM3-1.7B",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Su Apple M4 Pro con Metal, LFM3-1.7B-QAD-Q4_0 senza thinking ricadeva nella stessa chiamata in 11/12 replay quando serviva rispondere a testo. Distinguendo nel template i turni passati dal turno da generare, la PR riporta 12/12 risposte testuali nel caso e 12/12 chiamate corrette in un caso troncato.",
+      "why": "A/B: illustra un errore dell'harness che può sembrare un limite del checkpoint, anche con una buona selezione iniziale del tool.",
+      "limits": "Due casi con 12 replay ciascuno, PR aperta. Non è un benchmark generale; Qwen4 non è stato modificato né testato per questo loop.",
+      "test": "Nelle prove già previste, distinguere ripetizione del tool dopo un esito valido ed errore nella scelta iniziale.",
+      "sources": [
+        {
+          "title": "llama.cpp #34566: replay del template LFM3",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34566",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
