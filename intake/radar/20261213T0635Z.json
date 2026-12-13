@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T06:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-json-mask-turing-parser-3800",
+      "title": "Strata: più risposte JSON valide con Qwen4 quantizzato su Turing",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su richieste LobeHub registrate, la maschera grammaticale ha portato il JSON valido da 6/20 a 19/20 con thinking attivo, senza variazioni apprezzabili nella velocità di decode. Un fix separato del parser, provato insieme alla maschera, ha poi ottenuto 46/47 su Tesla T4 UD-IQ3_XXS e 35/35 su Quadro RTX 6000 UD-Q4_K_XL.",
+      "why": "A/B: separa gli errori di formato dagli errori di ragionamento e può evitare retry senza cambiare checkpoint.",
+      "limits": "Replay di un solo client su Strata v0.2.30 con patch Turing; il fix del parser è proposto nella discussione. Non misura scelta semantica dei tool o qualità delle risposte.",
+      "test": "Valutare validità dello schema e tempo al risultato separatamente; tenere fissi checkpoint, quantizzazione ed effort.",
+      "sources": [
+        {
+          "title": "Strata #3800: aggiornamento sui replay Turing",
+          "url": "https://github.com/Niko1221/Strata/pull/3800#issuecomment-7667292582",
+          "kind": "primary"
+        },
+        {
+          "title": "PR di decodifica vincolata con MTP",
+          "url": "https://github.com/Niko1221/Strata/pull/3800",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-published-mtp-name-9602",
+      "title": "Strata riconosce il nome ufficiale del sidecar MTP di Qwen4",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #9602 fa riconoscere il sidecar MTP pubblicato insieme a Qwen4 35B Balanced o Compact. Prima, Strata cercava solo il nome del proprio catalogo e poteva avviarsi senza MTP. Nei test di lancio, il file con nome ufficiale viene inoltrato all'engine.",
+      "why": "A/B: un confronto di velocità è fuorviante se la decodifica speculativa resta inattiva nonostante l'opzione selezionata.",
+      "limits": "PR aperta; test sul percorso di avvio con file simulati, non misura throughput su GPU. È distinta dalla correzione della precedenza della profondità MTP in #9601.",
+      "test": "Verificare nel log di avvio che il sidecar sia stato caricato prima di interpretare i tempi.",
+      "sources": [
+        {
+          "title": "Strata #9602: riconoscimento del sidecar pubblicato",
+          "url": "https://github.com/Niko1221/Strata/pull/9602",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-ep2-deterministic-9420",
+      "title": "Strata sperimenta il decode di Qwen4 su due GPU e corregge la modalità deterministica",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il prototipo divide tensori ed esperti tra due GTX 1080 Ti. L'autore riporta 106–116 tok/s contro 61–72 con una GPU a 32K, MTP a profondità 2 e cache INT8, su una revisione precedente. Il 13 dicembre ha corretto tre cause per cui la modalità deterministica poteva produrre risposte diverse tra esecuzioni.",
+      "why": "A/B: mostra un'alternativa alla divisione per layer per accelerare una singola richiesta, se sono disponibili due schede CUDA.",
+      "limits": "Bozza, misure non ripetute sulla revisione corrente. Un test precedente segnala prefill più lento del 7% e circa 250 ms in più al primo token. Non applicabile a un laptop con una sola GPU.",
+      "test": "Per una macchina a due schede, confrontare con il layer split usando gli stessi prompt e controllare sia latenza iniziale sia stabilità degli output.",
+      "sources": [
+        {
+          "title": "Strata #9420: prototipo EP2 e aggiornamento",
+          "url": "https://github.com/Niko1221/Strata/pull/9420",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
