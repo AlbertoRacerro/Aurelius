@@ -1,14 +1,128 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T02:35:00Z",
-  "last_success_at": "2026-12-13T02:35:00Z",
+  "last_attempt_at": "2026-12-13T04:35:00Z",
+  "last_success_at": "2026-12-13T04:35:00Z",
   "new_ids": [
-    "llamacpp-looped-moe-expert-bank-dedup-33130",
-    "llamacpp-cpu-sampling-top-p-34538",
-    "hermes-plugin-auto-update-default-169001"
+    "strata-json-schema-reference-9599",
+    "hermes-vision-output-truncated-169012",
+    "llamacpp-sycl-q2-moe-kernels-33717"
   ],
   "items": [
+    {
+      "id": "strata-json-schema-reference-9599",
+      "title": "Strata corregge i riferimenti JSON Schema in due casi prima respinti",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR fa risolvere a Chat Completions i riferimenti locali che attraversano un array o usano nomi codificati. I due casi validi passano da HTTP 400 a 200; continuano a essere respinti i riferimenti a indici non validi o a uno schema che ammette null invece di richiedere un oggetto. L’autore riporta 91 test mirati passati su macOS.",
+      "why": "A/B: rende accettabili più schemi validi senza modificare il modello o la semantica dei risultati.",
+      "limits": "PR aperta; test HTTP con motore simulato, non verifica la qualità degli output generati o le build native.",
+      "test": "Distinguere supporto allo schema da correttezza semantica dei dati generati.",
+      "sources": [
+        {
+          "title": "Strata #9599: casi corretti e convalida",
+          "url": "https://github.com/Niko1221/Strata/pull/9599",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T04:35:00Z"
+    },
+    {
+      "id": "hermes-vision-output-truncated-169012",
+      "title": "Hermes propone di segnalare quando un’analisi visiva si interrompe",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR conserva il testo parziale e dice all’agente quando lo strumento raggiunge il limite di output. In una prova dell’autore con GPT-4.1 mini e limite di 40 token, una pagina di 12 righe restituisce tre righe con l’avviso; alzando il limite compaiono tutte e 12 senza avviso.",
+      "why": "A: una trascrizione incompleta di dati o documenti non dovrebbe sembrare una lettura completa.",
+      "limits": "PR aperta; una prova su un’immagine e un provider. La correzione non recupera da sola le parti mancanti.",
+      "test": "Tenere distinto il testo disponibile dalla verifica di completezza, anche quando lo strumento restituisce successo.",
+      "sources": [
+        {
+          "title": "Hermes #169012: prova con limite di output",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169012",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T04:35:00Z"
+    },
+    {
+      "id": "llamacpp-sycl-q2-moe-kernels-33717",
+      "title": "llama.cpp: kernel Q2_0 più rapidi su Arc B390, ma la quant di prova degrada il testo",
+      "event_date": "2026-12-04",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Arc B390 con driver 26.31, in due round su Qwen4 35B con esperti riquantizzati Q2_0, la PR riporta circa 29,4 → 34,1 tok/s senza drafter e circa 25,6 → 38,7 con MTP; prefill quasi invariato. L’autore precisa che il testo di questa riquantizzazione è ripetitivo e non utilizzabile.",
+      "why": "A/B: utile per misurare il kernel su GPU Intel; non è un GGUF da scegliere in base ai soli tok/s.",
+      "limits": "PR aperta, una iGPU, driver specifico e nessuna affermazione di qualità. Il percorso modificato riguarda gli esperti MoE Q2_0, non i modelli densi.",
+      "test": "Interpretare separatamente benchmark kernel, accettazione MTP e qualità delle risposte.",
+      "sources": [
+        {
+          "title": "llama.cpp #33717: benchmark SYCL e configurazione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33717",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T04:35:00Z"
+    },
+    {
+      "id": "typed-plans-selective-judges-2612-17231",
+      "title": "Piani tipizzati e revisione selettiva: meno chiamate al revisore su BFCL",
+      "event_date": "2026-12-10",
+      "category": "science",
+      "evidence": "author-claim",
+      "summary": "Un preprint usa Qwen3-4B per scrivere piani tipizzati, un modello decisionale per filtrarli e un revisore 27B solo sui casi segnalati. Su BFCL Non-Live gli autori riportano rilevanza 91,2 vs 91,8 del sistema GPT-4o con revisore o3-mini, con 9,5 volte meno chiamate al revisore; il planner con LoRA raggiunge 94,9.",
+      "why": "A/B: separa pianificazione, verifica e correzione senza obbligare un modello grande a rivedere ogni decisione.",
+      "limits": "Preprint senza replica indipendente. Misura rilevanza nel protocollo degli autori, non accuratezza di solver o sicurezza operativa; meno chiamate non equivale a pari risparmio di latenza.",
+      "test": "Attribuire separatamente il beneficio al piano tipizzato, al filtro e al fine-tuning; mantenere controlli deterministici indipendenti.",
+      "sources": [
+        {
+          "title": "Preprint arXiv 2612.17231, v1",
+          "url": "https://arxiv.org/abs/2612.17231v1",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T03:35:00Z"
+    },
+    {
+      "id": "hindsight-qwen4-decision-system-20261208",
+      "title": "Qwen4 35B sale da 86,8% a 90,5% nelle prove di memoria Hindsight",
+      "event_date": "2026-12-08",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Su Hindsight 1.2.0, due passaggi su 104 casi, Qwen4 stock a effort high ottiene 86,8%; con hs-decide-1-flash arriva a 90,5% e da 4,8 a 3,1 chiamate LLM per caso. Con lo stesso decisore, Haiku 5.5 è a 88,5% e Luna a 87,0%; per gli autori i divari rientrano nella variabilità.",
+      "why": "A/B: caso di miglioramento del sistema senza modificare il checkpoint, con riferimenti cloud sullo stesso incarico di memoria.",
+      "limits": "Suite e decisore di Hindsight, giudice Gemini 3.1 Flash Lite, provider API con effort predefiniti. Non è un confronto di intelligenza generale, coding o GGUF locali.",
+      "test": "Distinguere il risultato nella memoria del sistema dal risultato del modello isolato.",
+      "sources": [
+        {
+          "title": "Hindsight: confronto, protocollo e dataset",
+          "url": "https://hindsight.ai/oss/blog/2026/12/08/qwen4-35b-a3b-in-hindsight",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T03:35:00Z"
+    },
+    {
+      "id": "llamacpp-unmap-offloaded-ranges-34541",
+      "title": "llama.cpp prova a liberare RAM prima trattenuta dai GGUF mappati",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR smappa anche gli intervalli inutilizzati all’interno di un file GGUF, non solo ai bordi. Su M3 Max, Qwen2.5 0.5B Q4_0 e Gemma 3 1B Q4_K_M con CPU_REPACK, l’autore riporta 111–202 MiB in meno di RSS, con caricamento e throughput entro il rumore.",
+      "why": "A/B: riduce la memoria residente senza cambiare peso file o quantizzazione.",
+      "limits": "PR aperta; test su modelli piccoli, macOS. Nessuna misura su WSL2 o Qwen4 35B. La funzione equivalente resta inattiva su Windows nativo.",
+      "test": "Separare RAM residente, spazio virtuale e VRAM e non estrapolare il risparmio ai checkpoint più grandi.",
+      "sources": [
+        {
+          "title": "llama.cpp #34541: metodo e misure di memoria",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34541",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T03:35:00Z"
+    },
     {
       "id": "llamacpp-looped-moe-expert-bank-dedup-33130",
       "title": "llama.cpp: una PR evita di contare più volte gli esperti condivisi di Inkling",
@@ -370,125 +484,6 @@
         }
       ],
       "observed_at": "2026-12-12T18:35:00Z"
-    },
-    {
-      "id": "llamacpp-long-context-rope-precision-34498",
-      "title": "llama.cpp: correzione proposta per la precisione della RoPE a 1M token",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 5060 Ti 16 GB in WSL2, la PR riporta 722/722 test CUDA RoPE passati; la base falliva 8/8 nei casi a 1M. La nuova aritmetica evita FP64 sulla GPU, ma un microbenchmark FP32 passa da circa 46 a 57 µs.",
-      "why": "A/B: riduce la deriva numerica del posizionamento a contesti estremi, con un costo misurato molto inferiore a quello di un’implementazione ingenua in doppia precisione.",
-      "limits": "PR aperta e test dell’autore; non è stato eseguito un benchmark completo con un GGUF, quindi il beneficio sulle risposte resta ignoto.",
-      "test": "Distinguere accuratezza numerica del kernel, latenza e qualità di recupero in prompt reali.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #34498",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34498",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T18:35:00Z"
-    },
-    {
-      "id": "strata-rtx3080-20gb-qwen4-replay-9549",
-      "title": "Qwen4 35B su RTX 3080 20 GB: dati sui replay di prompt fino a 248K",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Report comunitario su una RTX 3080 modificata, Strata 7db50583 e GSQ-RCO IQ3_XXS. A 248K già in cache, mediane di 378,8 tok/s per sequenze intere e 284,5 per JSON. Il confronto aggiuntivo della soglia #9472 rileva +4,91% a 248K, +1,46% a 131K.",
-      "why": "A/B: nuovo dato su Ampere per distinguere il vantaggio della cache da quello del kernel adattivo già proposto.",
-      "limits": "Una scheda modificata, tre replay a mediana, cache condivisa fra richieste di ciascuna prova; il controllo corto varia già dello 0,90%. Non sono chat a freddo o misure di qualità generale.",
-      "test": "Tenere distinti prefill iniziale, replay e confronto della soglia; 18/18 risposte fissate corrette.",
-      "sources": [
-        {
-          "title": "Report comunitario Strata #9549",
-          "url": "https://github.com/Niko1221/Strata/pull/9549",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-12T18:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-quant-second-machine-9243",
-      "title": "Qwen4 35B: IQ3_XXS e Q8 quasi pari su 550 risposte in un test locale",
-      "event_date": "2026-12-12",
-      "category": "models",
-      "evidence": "independent",
-      "summary": "Su RTX 5090 Laptop 24 GB, Strata 0.2.29: GSQ-RCO IQ3_XXS 92,1% contro UD-Q8_K_XL 91,9% su 550 risposte appaiate. Decode a ragionamento disattivato: 479 contro 160 tok/s. A circa 1M token: 19/22 contro 22/22 nel recupero, divario non significativo.",
-      "why": "A/B: una seconda macchina conferma la parità sui compiti misurati; il risultato estremo a 1M resta meno solido.",
-      "limits": "Due round per build, DFlash2; Q8 non è BF16. Non dimostra lo stesso risultato su 12 GB o su benchmark scientifici e di coding agentico.",
-      "test": "Distinguere i task appaiati dal piccolo campione di recupero a 1M.",
-      "sources": [
-        {
-          "title": "Misure e metodologia del secondo test Strata",
-          "url": "https://github.com/Niko1221/Strata/pull/9243#issuecomment-7655735163",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-12T17:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-hybrid-decode-int8-prefill-9539-9540",
-      "title": "Strata prova due ottimizzazioni CUDA per Qwen4 35B con poca VRAM",
-      "event_date": "2026-12-12",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 3060 Ti 8 GiB, Qwen4 GSQ-RCO IQ3_XXS: la PR #9539 dichiara +1,9–6,2% di decode ibrido CPU/GPU su cinque carichi. La #9540 riduce del 12–13% la sola fase GPU di attenzione INT8 nel prefill a 256K. Nessuna VRAM extra nelle misure riportate.",
-      "why": "A/B: una modifica agisce quando gli esperti non sono in VRAM, l’altra sull’attesa per prompt lunghi. Non cambiano i pesi.",
-      "limits": "PR aperte, opzioni disattivate per default. Confronti dell’autore su una sola scheda; nessuna misura Blackwell o guadagno end-to-end equivalente al −12–13%.",
-      "test": "Separare tempo al primo token e decode; controllare la parità a cache esperti invariata.",
-      "sources": [
-        {
-          "title": "Strata #9539: decode con offload esperti",
-          "url": "https://github.com/Niko1221/Strata/pull/9539",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9540: prefill con cache INT8",
-          "url": "https://github.com/Niko1221/Strata/pull/9540",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T17:35:00Z"
-    },
-    {
-      "id": "hermes-compact-json-repetition-168814",
-      "title": "Hermes: proposta per non troncare JSON compatti con record distinti",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La guardia antiripetizione può scambiare un array JSON su una sola riga per un loop quando molti record condividono lo stesso prefisso. La PR distingue gli oggetti anche in streaming e mantiene il blocco per record davvero identici.",
-      "why": "A/B: evita di perdere output strutturati validi solo perché il modello li produce senza ritorni a capo.",
-      "limits": "PR aperta; test sintetici dell’autore. Nessuna misura di frequenza del problema su modelli reali.",
-      "test": "Confrontare record diversi e identici, sia in streaming sia a testo completo.",
-      "sources": [
-        {
-          "title": "Hermes #168814: implementazione e test",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168814",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T17:35:00Z"
-    },
-    {
-      "id": "hermes-tool-search-unknown-terms-168785",
-      "title": "Hermes propone di spiegare perché una ricerca di strumenti non trova risultati",
-      "event_date": "2026-12-12",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Quando nessuno strumento corrisponde, la ricerca segnala le parole che non compaiono nel catalogo. Per certe richieste lunghe che nominano una fonte, il ripiego limita la ricerca a quella fonte anziché allentare il filtro su tutto il catalogo.",
-      "why": "Dà all’agente un motivo concreto per riformulare la ricerca invece di concludere che lo strumento non esiste.",
-      "limits": "PR aperta; 108 test riportati, senza benchmark su agenti reali o cataloghi multilingue estesi. Non convalida la scelta semantica del tool.",
-      "test": "Misurare recupero dello strumento giusto e falsi positivi con richieste multilingue e cataloghi ampi.",
-      "sources": [
-        {
-          "title": "PR Hermes su ricerche senza corrispondenze",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/168785",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-12T16:35:00Z"
     }
   ]
 }
