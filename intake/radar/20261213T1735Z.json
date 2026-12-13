@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T17:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-hybrid-cpu-expert-work-sharing-34600",
+      "title": "llama.cpp: +17% di decode Qwen4 con esperti in offload su CPU ibrida",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows 11 con i7-13650HX e RTX 4060 Laptop 8 GB, la PR ripartisce dinamicamente i piccoli blocchi di lavoro tra core P ed E. Qwen4 35B con esperti K-quant su CPU passa da 19,34 a 22,68 tok/s nella generazione di 128 token, a 14 thread; nessun guadagno chiaro nel prefill.",
+      "why": "A/B: utile per l'offload perché il lavoro non resta vincolato a quote uguali per core di velocità diversa.",
+      "limits": "PR aperta, un laptop e quattro round alternati. Non è un test su Core Ultra o WSL2, né una misura di qualità.",
+      "test": "Non trasferire il +17% all'intera richiesta o al caso con esperti tutti in VRAM.",
+      "sources": [
+        {
+          "title": "llama.cpp #34600: misure con esperti su CPU",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34600",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-wyn-runtime-experts-9680",
+      "title": "Strata sperimenta Qwen4 con quattro esperti per token invece di otto",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La bozza WYN modifica il routing al runtime, mantenendo la massa del routing a otto come riferimento di normalizzazione. Qwen4 GSQ-RCO IQ3_XXS completa una generazione da 64 token con quattro esperti instradati e MTP; la prova a otto serve da controllo funzionale.",
+      "why": "A/B: modifica reversibile del numero di esperti attivi; non comporta la rimozione dei pesi del checkpoint.",
+      "limits": "Una sola prova breve e 6 test mirati. Nessun confronto controllato di velocità o accuratezza e nessun risparmio di VRAM dimostrato.",
+      "test": "L'accettazione delle bozze non dimostra né qualità né maggiore velocità con quattro esperti.",
+      "sources": [
+        {
+          "title": "Strata #9680: Watch Your Norms e prova a 64 token",
+          "url": "https://github.com/Niko1221/Strata/pull/9680",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-gdn-fused-prefill-9681",
+      "title": "Strata riduce il tempo di una fase di prefill di Qwen4 su RTX 3060 Ti",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Qwen4 GSQ-RCO IQ3_XXS e RTX 3060 Ti 8 GiB, la fusione CUDA riduce la fase combinata GDN da 4,65 s a 4,21–4,26 s a circa 256K token. Il controllo greedy produce gli stessi hash a 32K e 256K; nessun buffer extra di VRAM riportato.",
+      "why": "A/B: ottimizzazione compatibile con una GPU da 8 GiB nel caso misurato e senza un nuovo checkpoint.",
+      "limits": "PR aperta e disattivata di default; il −8–9% riguarda una fase, non il prefill complessivo. Nessuna misura su RTX 5070 Ti.",
+      "test": "Per valutare il vantaggio pratico serve il tempo al primo token, non soltanto il tempo del kernel.",
+      "sources": [
+        {
+          "title": "Strata #9681: profilazione su RTX 3060 Ti",
+          "url": "https://github.com/Niko1221/Strata/pull/9681",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
