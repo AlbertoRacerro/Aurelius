@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-json-schema-reference-9599",
+      "title": "Strata corregge i riferimenti JSON Schema in due casi prima respinti",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR fa risolvere a Chat Completions i riferimenti locali che attraversano un array o usano nomi codificati. I due casi validi passano da HTTP 400 a 200; continuano a essere respinti i riferimenti a indici non validi o a uno schema che ammette null invece di richiedere un oggetto. L’autore riporta 91 test mirati passati su macOS.",
+      "why": "A/B: rende accettabili più schemi validi senza modificare il modello o la semantica dei risultati.",
+      "limits": "PR aperta; test HTTP con motore simulato, non verifica la qualità degli output generati o le build native.",
+      "test": "Distinguere supporto allo schema da correttezza semantica dei dati generati.",
+      "sources": [
+        {
+          "title": "Strata #9599: casi corretti e convalida",
+          "url": "https://github.com/Niko1221/Strata/pull/9599",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-vision-output-truncated-169012",
+      "title": "Hermes propone di segnalare quando un’analisi visiva si interrompe",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR conserva il testo parziale e dice all’agente quando lo strumento raggiunge il limite di output. In una prova dell’autore con GPT-4.1 mini e limite di 40 token, una pagina di 12 righe restituisce tre righe con l’avviso; alzando il limite compaiono tutte e 12 senza avviso.",
+      "why": "A: una trascrizione incompleta di dati o documenti non dovrebbe sembrare una lettura completa.",
+      "limits": "PR aperta; una prova su un’immagine e un provider. La correzione non recupera da sola le parti mancanti.",
+      "test": "Tenere distinto il testo disponibile dalla verifica di completezza, anche quando lo strumento restituisce successo.",
+      "sources": [
+        {
+          "title": "Hermes #169012: prova con limite di output",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169012",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-sycl-q2-moe-kernels-33717",
+      "title": "llama.cpp: kernel Q2_0 più rapidi su Arc B390, ma la quant di prova degrada il testo",
+      "event_date": "2026-12-04",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Arc B390 con driver 26.31, in due round su Qwen4 35B con esperti riquantizzati Q2_0, la PR riporta circa 29,4 → 34,1 tok/s senza drafter e circa 25,6 → 38,7 con MTP; prefill quasi invariato. L’autore precisa che il testo di questa riquantizzazione è ripetitivo e non utilizzabile.",
+      "why": "A/B: utile per misurare il kernel su GPU Intel; non è un GGUF da scegliere in base ai soli tok/s.",
+      "limits": "PR aperta, una iGPU, driver specifico e nessuna affermazione di qualità. Il percorso modificato riguarda gli esperti MoE Q2_0, non i modelli densi.",
+      "test": "Interpretare separatamente benchmark kernel, accettazione MTP e qualità delle risposte.",
+      "sources": [
+        {
+          "title": "llama.cpp #33717: benchmark SYCL e configurazione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33717",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
