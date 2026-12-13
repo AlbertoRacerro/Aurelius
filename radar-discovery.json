@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T06:00:01.304Z",
+  "generated_at": "2026-12-13T21:55:41.393Z",
   "window": {
-    "since": "2026-12-06T06:00:01.304Z",
+    "since": "2026-12-06T21:55:41.393Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -388,6 +388,50 @@
   ],
   "candidates": [
     {
+      "key": "hf-updated:nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec:model-card-or-repo-updated:99b85d533207adb2a31359ebc4f82083e9f47ec9",
+      "kind": "hf-updated",
+      "id": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "url": "https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "date": "2026-12-13T18:04:21.000Z",
+      "revision": "99b85d533207adb2a31359ebc4f82083e9f47ec9",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec:model-card-or-repo-updated:b46892ae0e98f316ca64ca6adaee3e23d0e14ca2",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "date": "2026-12-13T18:04:02.000Z",
+      "revision": "b46892ae0e98f316ca64ca6adaee3e23d0e14ca2",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen3.8-27B-SoloSpec:model-card-or-repo-updated:a8af889f85a6b2d2c0fe481c1227a18277075a4a",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen3.8-27B-SoloSpec",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen3.8-27B-SoloSpec",
+      "url": "https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec",
+      "date": "2026-12-13T16:40:18.000Z",
+      "revision": "a8af889f85a6b2d2c0fe481c1227a18277075a4a",
+      "prerelease": null
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261213T065224Z-v1.0.3",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261213T065224Z-v1.0.3",
+      "title": "Hermes Agent canary canary.20261213T065224Z-v1.0.3",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3",
+      "date": "2026-12-13T07:29:29.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
       "key": "github:NousResearch/hermes-agent:release:canary.20261212T203744Z-v1.0.3",
       "kind": "github",
       "id": "NousResearch/hermes-agent",
@@ -408,39 +452,6 @@
       "date": "2026-12-12T20:35:40.000Z",
       "revision": null,
       "prerelease": false
-    },
-    {
-      "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec:model-card-or-repo-updated:39f3dce71e774b4536bff9977cb1c730a43c2847",
-      "kind": "hf-updated",
-      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
-      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
-      "date": "2026-12-12T19:18:36.000Z",
-      "revision": "39f3dce71e774b4536bff9977cb1c730a43c2847",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Qwen3.8-27B-SoloSpec:model-card-or-repo-updated:7c69021c0db4ff580bee27862e5c7bca42d316be",
-      "kind": "hf-updated",
-      "id": "nvidia/Qwen3.8-27B-SoloSpec",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Qwen3.8-27B-SoloSpec",
-      "url": "https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec",
-      "date": "2026-12-12T19:12:57.000Z",
-      "revision": "7c69021c0db4ff580bee27862e5c7bca42d316be",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec:model-card-or-repo-updated:2525123269586cd0a1d677ef45addefc81b5efee",
-      "kind": "hf-updated",
-      "id": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
-      "url": "https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
-      "date": "2026-12-12T19:02:15.000Z",
-      "revision": "2525123269586cd0a1d677ef45addefc81b5efee",
-      "prerelease": null
     },
     {
       "key": "hf-updated:nvidia/Halos-Safety-Reasoner:model-card-or-repo-updated:1b886dd181da2ee71a91edc1180ae695a620247a",
@@ -2903,83 +2914,6 @@
       "title": "b13035",
       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13035",
       "date": "2026-12-06T22:16:10.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13034",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13034",
-      "title": "b13034",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13034",
-      "date": "2026-12-06T19:13:04.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13033",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13033",
-      "title": "b13033",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13033",
-      "date": "2026-12-06T18:53:07.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13032",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13032",
-      "title": "b13032",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13032",
-      "date": "2026-12-06T15:24:54.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13030",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13030",
-      "title": "b13030",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13030",
-      "date": "2026-12-06T13:51:59.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13029",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13029",
-      "title": "b13029",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13029",
-      "date": "2026-12-06T13:34:21.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13028",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13028",
-      "title": "b13028",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13028",
-      "date": "2026-12-06T13:12:38.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13026",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13026",
-      "title": "b13026",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13026",
-      "date": "2026-12-06T11:15:35.000Z",
       "revision": null,
       "prerelease": true
     }
