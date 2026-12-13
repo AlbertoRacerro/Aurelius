@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-13T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "typed-plans-selective-judges-2612-17231",
+      "title": "Piani tipizzati e revisione selettiva: meno chiamate al revisore su BFCL",
+      "event_date": "2026-12-10",
+      "category": "science",
+      "evidence": "author-claim",
+      "summary": "Un preprint usa Qwen3-4B per scrivere piani tipizzati, un modello decisionale per filtrarli e un revisore 27B solo sui casi segnalati. Su BFCL Non-Live gli autori riportano rilevanza 91,2 vs 91,8 del sistema GPT-4o con revisore o3-mini, con 9,5 volte meno chiamate al revisore; il planner con LoRA raggiunge 94,9.",
+      "why": "A/B: separa pianificazione, verifica e correzione senza obbligare un modello grande a rivedere ogni decisione.",
+      "limits": "Preprint senza replica indipendente. Misura rilevanza nel protocollo degli autori, non accuratezza di solver o sicurezza operativa; meno chiamate non equivale a pari risparmio di latenza.",
+      "test": "Attribuire separatamente il beneficio al piano tipizzato, al filtro e al fine-tuning; mantenere controlli deterministici indipendenti.",
+      "sources": [
+        {
+          "title": "Preprint arXiv 2612.17231, v1",
+          "url": "https://arxiv.org/abs/2612.17231v1",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hindsight-qwen4-decision-system-20261208",
+      "title": "Qwen4 35B sale da 86,8% a 90,5% nelle prove di memoria Hindsight",
+      "event_date": "2026-12-08",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Su Hindsight 1.2.0, due passaggi su 104 casi, Qwen4 stock a effort high ottiene 86,8%; con hs-decide-1-flash arriva a 90,5% e da 4,8 a 3,1 chiamate LLM per caso. Con lo stesso decisore, Haiku 5.5 è a 88,5% e Luna a 87,0%; per gli autori i divari rientrano nella variabilità.",
+      "why": "A/B: caso di miglioramento del sistema senza modificare il checkpoint, con riferimenti cloud sullo stesso incarico di memoria.",
+      "limits": "Suite e decisore di Hindsight, giudice Gemini 3.1 Flash Lite, provider API con effort predefiniti. Non è un confronto di intelligenza generale, coding o GGUF locali.",
+      "test": "Distinguere il risultato nella memoria del sistema dal risultato del modello isolato.",
+      "sources": [
+        {
+          "title": "Hindsight: confronto, protocollo e dataset",
+          "url": "https://hindsight.ai/oss/blog/2026/12/08/qwen4-35b-a3b-in-hindsight",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-unmap-offloaded-ranges-34541",
+      "title": "llama.cpp prova a liberare RAM prima trattenuta dai GGUF mappati",
+      "event_date": "2026-12-13",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR smappa anche gli intervalli inutilizzati all’interno di un file GGUF, non solo ai bordi. Su M3 Max, Qwen2.5 0.5B Q4_0 e Gemma 3 1B Q4_K_M con CPU_REPACK, l’autore riporta 111–202 MiB in meno di RSS, con caricamento e throughput entro il rumore.",
+      "why": "A/B: riduce la memoria residente senza cambiare peso file o quantizzazione.",
+      "limits": "PR aperta; test su modelli piccoli, macOS. Nessuna misura su WSL2 o Qwen4 35B. La funzione equivalente resta inattiva su Windows nativo.",
+      "test": "Separare RAM residente, spazio virtuale e VRAM e non estrapolare il risparmio ai checkpoint più grandi.",
+      "sources": [
+        {
+          "title": "llama.cpp #34541: metodo e misure di memoria",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34541",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
