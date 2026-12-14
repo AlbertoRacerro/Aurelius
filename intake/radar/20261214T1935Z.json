@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T19:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34340-inkling-dspark-argmax",
+      "title": "Inkling 2 Mini: DSpark guadagna il 3,7% in generazione greedy su RTX 5090",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata elimina operazioni ridondanti nel drafter DSpark. Con Inkling 2 Mini UD-Q4_K_XL su Windows e RTX 5090, tre round alternati su 16 prompt di coding danno +3,7% in decode greedy, con lo stesso testo e gli stessi token accettati. Con draft probabilistico il guadagno è +0,4%.",
+      "why": "Ottimizzazione del runtime senza nuovi pesi; l'effetto dipende dalla modalità di sampling.",
+      "limits": "PR aperta; una GPU e sequenze da 512 token. Non misura né qualità dei task né velocità della Q2_K_XL.",
+      "test": "Replicare con la quantizzazione Q2 e con le impostazioni di sampling d'uso comune.",
+      "sources": [
+        {
+          "title": "llama.cpp #34340, misure DSpark e parità",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34340",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9236-qwen4-pascal-gtx1070",
+      "title": "Qwen4-35B-A3B su GTX 1070 da 8 GB: 54 tok/s con prompt da 16K",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Un report Strata aggiornato misura ISTA GSQ-RCO IQ3_XXS con MTP su Windows 11 e 48 GB RAM: mediane di 60,8 / 58,6 / 54,0 tok/s su prompt breve / 4K / 16K in tre avvii. Solo 2835 dei 10240 slot esperti risiedono nella GPU; a 16K il primo token arriva dopo circa 32 s.",
+      "why": "Documenta il compromesso tra RAM offload, tempo al primo token e generazione sostenuta su hardware datato.",
+      "limits": "Una macchina; benchmark di velocità, non prova di ragionamento. I check di formato riescono in 8–9 casi su 12; in altre prove si sono verificati timeout.",
+      "test": "Misurare latenza totale e stabilità sui contesti lunghi con la stessa quantizzazione e versione MTP.",
+      "sources": [
+        {
+          "title": "Strata #9236, report comunitario GTX 1070",
+          "url": "https://github.com/Niko1221/Strata/pull/9236",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "hermes-169949-cron-manual-skip",
+      "title": "Hermes: un avvio manuale saltato non deve risultare consegnato",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata riporta il motivo per cui lo script preliminare ha deciso di non avviare l'agente e lega l'esito alla singola esecuzione. Un avvio saltato non viene indicato come consegnato e non riutilizza il report precedente. Il seguito aggiunge verifiche sul dispatch in coda, con 61 test passati e uno saltato.",
+      "why": "Evita di scambiare una mancata pubblicazione intenzionale per un report appena generato.",
+      "limits": "PR aperta; la verifica Telegram usa il percorso del gateway senza chiamare il servizio live. L'avvio manuale non scavalca il controllo.",
+      "test": "Confrontare tre casi: nuova consegna, skip deliberato e fallimento dello script preliminare.",
+      "sources": [
+        {
+          "title": "Hermes #169949, esiti cron per singola esecuzione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169949",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
