@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T02:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-rx5700xt-8gb-9723",
+      "title": "Qwen4 35B gira su Radeon RX 5700 XT da 8 GB: circa 51 token/s nel test breve",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Un tester usa Qwen4 UD-IQ4_XS, Strata 0.1.66, Ryzen 5 3600 e 31,3 GiB di RAM. Senza thinking, la chat breve ha una mediana di 50,6 token/s e 0,61 s al primo token; con 32K token in ingresso il primo token richiede 58,55 s nel test lungo.",
+      "why": "Mostra che la generazione può essere rapida anche quando la lettura di un contesto lungo è il collo di bottiglia.",
+      "limits": "Una sola macchina Manjaro, tipicamente tre ripetizioni; suite standard non conforme per assenza del riferimento al commit. Solo 12 controlli di contenuto; nessun test visivo.",
+      "test": "Confrontare tempi a 4K e 32K con thinking attivo e registrare RAM e VRAM, non solo il tasso di generazione.",
+      "sources": [
+        {
+          "title": "Strata PR #9723: benchmark su RX 5700 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/9723",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-resume-distinct-user-bursts-169543",
+      "title": "Hermes: ripresa della cronologia più rapida in sequenze di molti messaggi consecutivi",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Con 1.000 messaggi utente consecutivi in un archivio SQLite sintetico, la PR riduce la lettura della cronologia da 1.272 a 71 ms. Su 10.000 messaggi alternati il vantaggio si ferma a circa il 5%. Gli output coincidono nelle 96 misure.",
+      "why": "Un intervento sulla rilettura della cronologia, utile per sequenze anomale; non accelera il modello.",
+      "limits": "PR aperta; un host con Python 3.14 e dati sintetici. Nessuna misura dell'interfaccia o della latenza di rete; la suite più ampia non è terminata.",
+      "test": "Misurare la riapertura di cronologie reali con più messaggi consecutivi, includendo chat a turni alternati come controllo.",
+      "sources": [
+        {
+          "title": "Hermes PR #169543: misure sulla lettura della cronologia",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169543",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-responses-reasoning-input-34645",
+      "title": "llama.cpp propone compatibilità con riepiloghi di ragionamento in Responses",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR accetta gli elementi di reasoning con un riepilogo al posto del testo completo. Se non c'è testo, salta l'elemento anziché bloccare il turno con HTTP 400. L'autore riporta 81 test del componente e 10 test di compatibilità passati.",
+      "why": "Riduce gli errori passando conversazioni a più turni da client Responses a un server locale.",
+      "limits": "PR aperta. Non decifra né ripristina ragionamento cifrato senza testo; i test di compatibilità sono su TinyLlama, non una misura di qualità con Qwen4.",
+      "test": "Verificare turni normali con riepilogo o senza testo, poi controllare la continuità del contesto con il proprio client.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34645: compatibilità Responses",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34645",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
