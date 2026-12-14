@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "openbeast-rtx5090-qwen4-inkling-71-dec13",
+      "title": "Qwen4 e Inkling su RTX 5090: qualità vicina, Inkling più veloce con Basalt",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "Nel confronto OpenBeast su una RTX 5090, le build Qwen4 e Inkling sono a 2–4 prove di distanza su 71 nel medesimo harness, entro la variabilità rilevata. Inkling Basalt NVFP4-MX8 misura circa 419–457 token/s su un flusso; Qwen4 Strata Balanced 303.",
+      "why": "La graduatoria di velocità cambia con hardware, quantizzazione e motore: non contraddice automaticamente il test dell'altro utente su un PC diverso.",
+      "limits": "Non è un A/B a identica quantizzazione o motore. Niente misure visive, su 12 GB o su più flussi Inkling. OpenBeast misura il proprio sistema commerciale, non i pesi ufficiali isolati.",
+      "test": "Confrontare qualità e tempo al risultato su una suite comune, a parità di budget, indicando esattamente variante e runtime.",
+      "sources": [
+        {
+          "title": "OpenBeast: confronto e misure sulla propria RTX 5090",
+          "url": "https://openbeast.ai/hardware/qwen4-vs-inkling-2-mini/",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "hermes-compaction-path-index-169726",
+      "title": "Hermes: l'indice dei riferimenti ai file usa circa il 30% di CPU in meno",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Una PR riduce le scansioni ripetute di testo durante la compattazione. Su due gruppi di 83 e 66 finestre ricostruite, il tempo CPU aggregato dell'indice cala del 29,6% e 31,8%; i risultati dell'indice coincidono in tutti i casi.",
+      "why": "Riduce il lavoro locale su cronologie lunghe senza modificare i riferimenti conservati.",
+      "limits": "PR aperta, misure da un solo archivio. Riguarda l'indice, non il tempo totale di compattazione né la chiamata al modello.",
+      "test": "Misurare separatamente il tempo totale e quello dell'indice su cronologie con riferimenti a molti file.",
+      "sources": [
+        {
+          "title": "Hermes PR #169726: benchmark dell'indice di compattazione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169726",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-realtime-utf8-34676",
+      "title": "llama.cpp propone di non spezzare i caratteri UTF-8 nello streaming realtime",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aspetta che un carattere sia completo prima di inviarlo. Con LFM3-Audio-2B Q8_0 e una richiesta in giapponese, l'autore osserva quattro frammenti con caratteri di sostituzione su 56 prima, zero dopo, anche con testo e audio attivi insieme.",
+      "why": "Corregge il testo mostrato durante lo streaming senza richiedere un modello diverso.",
+      "limits": "PR aperta; un solo modello e una lingua nel test. Non riguarda qualità della trascrizione o dell'audio.",
+      "test": "Verificare testo e audio con caratteri multibyte, includendo il testo ricevuto a fine risposta.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34676: testo UTF-8 in realtime",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34676",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
