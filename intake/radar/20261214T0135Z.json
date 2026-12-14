@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-system-prefix-checkpoint-9729",
+      "title": "Strata riusa il prompt di sistema tra nuove chat Qwen4 con gli stessi strumenti",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR salva anche il punto in cui termina il prompt di sistema, non solo il blocco degli strumenti. Su Tesla T4 con Qwen4 UD-IQ3_XXS e 45 tool, il riuso passa da 5.640 a 10.105 token e la lettura del prompt da 3,53 s a 0,30 s.",
+      "why": "Riduce il prefill ripetuto quando si aprono chat nuove con istruzioni e strumenti identici.",
+      "limits": "PR aperta; un run per configurazione, con riuso attivo. Non cambia la velocità di generazione e non evita il primo caricamento di un prompt nuovo.",
+      "test": "Misurare token riusati e latenza su più chat nuove, includendo il caso in cui cambiano le istruzioni di sistema.",
+      "sources": [
+        {
+          "title": "Strata PR #9729: checkpoint del prompt di sistema",
+          "url": "https://github.com/Niko1221/Strata/pull/9729",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-bench-host-peak-rss-34641",
+      "title": "llama-bench propone di misurare la RAM di processo insieme alla velocità",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una PR aggiunge il picco di memoria residente durante il benchmark. Su Windows 11 con Qwen3 0.6B Q4_K_M in CPU, l'autore osserva 742 MiB nel prefill e 685 MiB in decodifica, a fronte di 373 MiB di pesi.",
+      "why": "Consente di confrontare quantizzazioni e offload senza scambiare la dimensione del GGUF per la RAM effettiva.",
+      "limits": "PR aperta; prova su Windows con un solo piccolo modello. Non misura la VRAM e la finestra campionata non include il caricamento iniziale.",
+      "test": "Registrare RSS e VRAM separatamente con offload diversi, includendo il picco d'avvio se interessa la compatibilità.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34641: misura del picco RSS",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34641",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-laptop-thunderbolt-split-9730",
+      "title": "Qwen4 Compact v3 ripartito tra GPU del portatile e 3090 esterna via Thunderbolt",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Un tester su Windows 11 verifica lo split automatico su RTX 4080 Laptop e RTX 3090 eGPU. I 40 strati sono assegnati una sola volta in tutti i sei avvii. Con riserva display di 4 GiB, la memoria libera minima sul portatile è 6.869 MiB se la sua GPU è elencata prima, 3.433 MiB se è ultima.",
+      "why": "Segnale concreto per assetti con eGPU e GPU di capacità diversa. L'ordine cambia la memoria residua sul display.",
+      "limits": "Un solo sistema, sei avvii e output prevedibili. Nessun confronto con singola GPU, test visivo o sessione lunga.",
+      "test": "Confrontare con una sola scheda e misurare latenza, memoria display e qualità con richieste reali.",
+      "sources": [
+        {
+          "title": "Strata PR #9730: rapporto Windows con eGPU",
+          "url": "https://github.com/Niko1221/Strata/pull/9730",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
