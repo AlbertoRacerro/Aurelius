@@ -1,14 +1,101 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T11:35:00Z",
-  "last_success_at": "2026-12-14T11:35:00Z",
+  "last_attempt_at": "2026-12-14T12:35:00Z",
+  "last_success_at": "2026-12-14T12:35:00Z",
   "new_ids": [
-    "strata-qwen4-semantic-gravity-fields-9762",
-    "qwen4-one-h100-mtp-runtime-ab-2612-17856",
-    "tencent-wemm-omni-09b-gguf-2dad52f"
+    "darwin-35b-ztc-adaptive-gpqa-dec09",
+    "llamacpp-shared-speculative-buffers-34202",
+    "hermes-frozen-second-opinion-169731",
+    "strata-qwen4-explicit-mtp-profiles-9754-9755"
   ],
   "items": [
+    {
+      "id": "darwin-35b-ztc-adaptive-gpqa-dec09",
+      "title": "Darwin 35B: GPQA sale da 168 a 176 risposte corrette con i tentativi mirati",
+      "event_date": "2026-12-09",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Il derivato FP8 di Qwen4 35B modifica 130 tensori di attenzione e lascia invariati esperti e router. Gli autori riportano 168/198 su GPQA Diamond al primo tentativo (budget 49.152 token). Dopo una stima di confidenza, ripetono quattro volte 67 domande a budget doppio e votano: 176/198.",
+      "why": "Mostra come allocare più calcolo solo ai quesiti incerti; non dimostra che il checkpoint isolato sia più forte dello stock.",
+      "limits": "Il confronto con il punteggio stock dichiarato dal vendor non è a pari budget o harness. Nessun controllo con retry casuale o uniforme riportato qui. Pesi FP8 pubblici, ma non una misura locale su 12 GB.",
+      "test": "Cercare confronti con stock, retry casuale e voto uniforme a parità di token totali e latenza.",
+      "sources": [
+        {
+          "title": "Model card Darwin e protocollo GPQA",
+          "url": "https://huggingface.co/FINAL-Bench/Darwin-35B-ZTC-ColdWeight",
+          "kind": "primary"
+        },
+        {
+          "title": "VIDRAFT: catalogo e data del rilascio",
+          "url": "https://www.vidraft.net/",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T12:35:00Z"
+    },
+    {
+      "id": "llamacpp-shared-speculative-buffers-34202",
+      "title": "llama.cpp propone di condividere i buffer di calcolo fra modello e drafter",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34202 riusa lo stesso buffer quando modello e drafter non calcolano simultaneamente. Nelle misure riportate su RTX PRO 6000, il test greedy Qwen4 35B Q4_K_M con MTP passa da 651+644 MiB di buffer CUDA a 645 MiB, con output identico e velocità di generazione invariata.",
+      "why": "Riduce il margine di VRAM richiesto dal decoding speculativo senza cambiare pesi o quantizzazione.",
+      "limits": "PR aperta. La misura MTP citata è sulla prima versione dell'API; dopo la revisione gli autori riportano di aver ripetuto DFlash, non quel benchmark MTP. Non riduce pesi o cache KV e non dimostra il fit su laptop.",
+      "test": "Cercare un confronto sulla revisione finale con picchi VRAM complessivi, contesti lunghi e più richieste concorrenti.",
+      "sources": [
+        {
+          "title": "llama.cpp #34202 e tabella delle misure",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34202",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T12:35:00Z"
+    },
+    {
+      "id": "hermes-frozen-second-opinion-169731",
+      "title": "Hermes propone un secondo parere su uno snapshot, senza cambiare modello alla sessione",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #169731 congela diff, test, vincoli e risposta iniziale, mostra prima il materiale da inviare e poi fa, previo consenso, una sola chiamata senza strumenti al modello scelto. Il report separa accordi, divergenze e test non eseguiti. Il prototipo rifiuta l'invio con tetto di spesa se il prezzo non è noto.",
+      "why": "Permette il confronto fra due risposte sugli stessi elementi senza dare al secondo modello accesso operativo al repository.",
+      "limits": "PR aperta; test da CLI con provider locali simulati, senza valutazione della qualità del parere. Il diff resta incluso nella richiesta approvata: una revisione in sola lettura non equivale a nessuna divulgazione.",
+      "test": "Verificare il riepilogo prima dell'invio, la corrispondenza delle citazioni e il blocco se il materiale è riservato.",
+      "sources": [
+        {
+          "title": "Hermes #169731: flusso e prove del prototipo",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169731",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T12:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-explicit-mtp-profiles-9754-9755",
+      "title": "Strata corregge due opzioni MTP perse dai profili Qwen4 GGUF",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Le PR #9754 e #9755 fanno arrivare al motore la profondità di drafting scelta e l'opzione di batch MTP. Nei test su WSL2, RTX 4070 Ti SUPER e UD-Q4_K_XL 32K, la prima ripristina la profondità esplicita 4 anziché 3; la seconda attiva due slot che accettano complessivamente 113/140 proposte.",
+      "why": "Prima di confrontare due configurazioni MTP conviene controllare nei log che il motore riceva davvero le impostazioni richieste.",
+      "limits": "Due PR aperte; 157 test mirati passano, ma sono riportati errori nella suite macOS più ampia. Prove di avvio e generazione breve, non misure di accelerazione o di qualità.",
+      "test": "Verificare nei log profondità, slot e risposte incluse prima di confrontare latenza e throughput.",
+      "sources": [
+        {
+          "title": "Strata #9754: profondità esplicita",
+          "url": "https://github.com/Niko1221/Strata/pull/9754",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9755: batch MTP",
+          "url": "https://github.com/Niko1221/Strata/pull/9755",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T12:35:00Z"
+    },
     {
       "id": "strata-qwen4-semantic-gravity-fields-9762",
       "title": "Strata sperimenta una cache KV da 30 MiB per Qwen4 a 128K",
@@ -408,82 +495,6 @@
         }
       ],
       "observed_at": "2026-12-14T05:35:00Z"
-    },
-    {
-      "id": "llamacpp-qwen35-4b-native-hexagon-plugin-34657",
-      "title": "Qwen3.5 4B su NPU Hexagon: da 34 a 38 token/s nel test di un plugin llama.cpp",
-      "event_date": "2026-12-14",
-      "category": "hardware",
-      "evidence": "author-claim",
-      "summary": "Il backend specializzato proposto per Qwen3.5 4B Q4_0, con cache Q8, porta la decodifica da 34,17 a 38,11 token/s su una NPU v85. Dopo un contesto di 4K passa da 30,09 a 36,24 token/s. Gli autori misurano entrambi i percorsi nello stesso binario.",
-      "why": "Mostra una via per accelerare piccoli modelli su hardware diverso dalla GPU, senza cambiare i pesi.",
-      "limits": "PR aperta, tre ripetizioni per benchmark. Non è un modello distillato né un risultato per Intel NPU; nessuna prova di qualità al compito.",
-      "test": "Confrontare tempi, RAM ed energia per la stessa richiesta su backend di riferimento e plugin, con identici pesi.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34657: backend Qwen3.5 e benchmark Hexagon",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34657",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T05:35:00Z"
-    },
-    {
-      "id": "strata-short-waiter-prefill-yield-9743",
-      "title": "Strata propone di far passare prima un prompt breve quando si libera uno slot",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Nel caso a due slot, il prefill lungo poteva riprendere mentre una richiesta breve non aveva ancora spazio. La PR attende che un pronto turno breve possa usare lo slot; nella prova HTTP passa prima del secondo segmento lungo. L'autore riporta 105 test mirati passati.",
-      "why": "Può ridurre la coda percepita in chat concorrenti senza rendere più veloce il calcolo del modello.",
-      "limits": "PR aperta; verifica su macOS con scenario controllato, non benchmark di latenza su GPU. Il caso distinto con prompt a circa 350K resta aperto.",
-      "test": "Misurare la latenza del primo token per richieste brevi e lunghe inviate in contemporanea.",
-      "sources": [
-        {
-          "title": "Strata PR #9743: ordine delle richieste concorrenti",
-          "url": "https://github.com/Niko1221/Strata/pull/9743",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T05:35:00Z"
-    },
-    {
-      "id": "hermes-vllm-cache-write-usage-169521",
-      "title": "Hermes corregge il conteggio dei token scritti nella cache di vLLM",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Una PR distingue i token appena aggiunti alla cache dall'input ordinario. In una prova su Ubuntu con vLLM e Qwen4 35B, Hermes registra 1.088 token di scrittura cache dove prima riportava zero. L'autore riporta 66 test passati.",
-      "why": "Utile per distinguere input, riuso e popolamento della cache nei confronti di costo e di efficienza.",
-      "limits": "PR aperta; corregge la telemetria di un campo facoltativo di vLLM, non la fatturazione, il funzionamento della cache o la velocità.",
-      "test": "Confrontare il primo turno con la stessa richiesta ripetuta e verificare i contatori di scrittura e lettura.",
-      "sources": [
-        {
-          "title": "Hermes PR #169521: cache write da vLLM",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169521",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T04:35:00Z"
-    },
-    {
-      "id": "hermes-checkpoint-unreadable-paths-169632",
-      "title": "Hermes propone di salvare il checkpoint parziale invece di perdere tutto per un file illeggibile",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR conserva i file leggibili e lascia fuori quelli a cui il processo non può accedere. L'autore riporta 80 interruzioni del salvataggio in tre giorni su un host e tre nuovi test mirati.",
-      "why": "Una copia parziale può preservare il lavoro, purché non venga trattata come una copia completa per il ripristino.",
-      "limits": "PR aperta; l'osservazione proviene da un solo host. I file esclusi non vengono salvati e non devono essere considerati recuperabili.",
-      "test": "Verificare che il checkpoint salvi i file leggibili e che il ripristino non modifichi quelli esclusi.",
-      "sources": [
-        {
-          "title": "Hermes PR #169632: checkpoint con file illeggibili",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169632",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T04:35:00Z"
     }
   ]
 }
