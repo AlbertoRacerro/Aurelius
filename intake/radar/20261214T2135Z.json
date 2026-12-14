@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T21:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9813-metal-tool-json-masks",
+      "title": "Strata: una PR porta su Metal i vincoli sui nomi dei tool e sul JSON",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Nel test Apple Silicon del fork, i nomi di tool non dichiarati scendono da 10/10 a 0/10 nei casi mirati; i test JSON salgono da 3/10 a 9/10. Con tool e JSON insieme, 0/3 → 3/3. Dopo il rebase su Strata 0.2.31 l'autore riporta 78 test mirati superati.",
+      "why": "Impedisce al campionatore di emettere nomi fuori elenco, ma non determina quale tool sia semanticamente corretto.",
+      "limits": "PR aperta; misure hardware raccolte sul fork basato su 0.2.24, non ripetute sul rebase. Campioni mirati piccoli; JSON non infallibile.",
+      "test": "Separare nomi validi, conformità allo schema e scelta del tool; ripetere su 0.2.31 con richieste reali.",
+      "sources": [
+        {
+          "title": "Strata #9813, vincoli e verifiche su Metal",
+          "url": "https://github.com/Niko1221/Strata/pull/9813",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34734-swift-dflash-12g",
+      "title": "Swift Qwen4 IQ3_S con DFlash2 provato in llama.cpp su RTX 4070 SUPER da 12 GB",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR verifica Swift GSQ-RCO IQ3_S con PLE Q8 su CPU e cache esperti GPU da 5000 MiB. Su RTX 4070 SUPER, decode a circa 126 tok/s per codice e 69 tok/s con un prompt da 32K. La modifica al selettore DFlash2 dà testo e accettazione identici, con velocità entro la variabilità.",
+      "why": "La configurazione del report conta più della patch: è un esempio concreto di Swift con offload su una GPU da 12 GB.",
+      "limits": "Una GPU desktop, pochi prompt su una build specifica. Il contesto configurato di 131K non è quello effettivamente misurato; non dimostra la stessa velocità su una GPU Laptop né la qualità del checkpoint.",
+      "test": "Controllare memoria host e latenza end-to-end con prompt lunghi sulla macchina di destinazione.",
+      "sources": [
+        {
+          "title": "llama.cpp #34734, benchmark Swift e configurazione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34734",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9814-tool-image-cache-retention",
+      "title": "Strata: meno doppie codifiche quando i tool restituiscono molte immagini",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR trattiene temporaneamente le immagini codificate durante la preparazione del prompt. Nei test HTTP con 81 immagini di tool le chiamate all'encoder passano da 98 a 17; dopo la preparazione la cache torna al limite di 64.",
+      "why": "Evita lavoro ripetuto quando una sessione conserva molti risultati visivi.",
+      "limits": "PR aperta; encoder e motore simulati. Il conteggio delle chiamate non misura latenza o memoria effettive su GPU.",
+      "test": "Misurare latenza e picco di memoria con un encoder reale verificando che le immagini restino nell'ordine corretto.",
+      "sources": [
+        {
+          "title": "Strata #9814, cache immagini di tool",
+          "url": "https://github.com/Niko1221/Strata/pull/9814",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
