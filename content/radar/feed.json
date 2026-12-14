@@ -1,14 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T19:35:00Z",
-  "last_success_at": "2026-12-14T19:35:00Z",
+  "last_attempt_at": "2026-12-14T20:35:00Z",
+  "last_success_at": "2026-12-14T20:35:00Z",
   "new_ids": [
-    "llamacpp-34340-inkling-dspark-argmax",
-    "strata-9236-qwen4-pascal-gtx1070",
-    "hermes-169949-cron-manual-skip"
+    "strata-9807-9808-rx6700xt-qwen4-elastic-kv",
+    "llamacpp-34730-embedded-mtp-diagnostic"
   ],
   "items": [
+    {
+      "id": "strata-9807-9808-rx6700xt-qwen4-elastic-kv",
+      "title": "Strata: Qwen4 a quasi 240K token su RX 6700 XT da 12 GiB",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Due PR riportano Qwen4-35B-A3B GSQ-RCO IQ3_XXS su RX 6700 XT, Linux e 31,3 GiB RAM. La correzione della cache elastica evita l'arresto e recupera un dato sentinella a 239.991 token; il profilo rocBLAS riporta 1217 tok/s in prefill a 16K e 104–128 tok/s di decode su un prompt di codice a 16K.",
+      "why": "Una prova concreta di uso con 12 GiB GPU e RAM di supporto, con cache KV che cresce mentre si riduce quella degli esperti.",
+      "limits": "Due PR aperte, una macchina, profilo legato alla versione rocBLAS; nessun confronto end-to-end con e senza tuning, nessuna verifica di ragionamento lungo o su NVIDIA.",
+      "test": "Replicare velocità e stabilità sui contesti lunghi con più richieste, non solo il recupero del dato sentinella.",
+      "sources": [
+        {
+          "title": "Strata #9807, verifica cache elastica su RX 6700 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/9807",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9808, tuning e misure rocBLAS",
+          "url": "https://github.com/Niko1221/Strata/pull/9808",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T20:35:00Z"
+    },
+    {
+      "id": "llamacpp-34730-embedded-mtp-diagnostic",
+      "title": "llama.cpp distingue MTP non richiesto da MTP non supportato",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR propone un messaggio unico quando un GGUF contiene teste MTP che non vengono caricate. Distingue l'opzione non attivata da un'architettura priva del percorso MTP. L'autore verifica la diagnostica caricando Qwen4-35B-A3B Q6_K in due parti su CPU.",
+      "why": "Evita di attribuire al checkpoint la lentezza di un avvio in cui il drafter integrato non è stato caricato.",
+      "limits": "PR aperta; non aggiunge supporto MTP né ne misura il guadagno. Non rileva i file MTP separati.",
+      "test": "Verificare log e effettiva attivazione del drafter per GGUF con MTP integrato, separato e non supportato.",
+      "sources": [
+        {
+          "title": "llama.cpp #34730, diagnostica delle teste MTP",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34730",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T20:35:00Z"
+    },
     {
       "id": "llamacpp-34340-inkling-dspark-argmax",
       "title": "Inkling 2 Mini: DSpark guadagna il 3,7% in generazione greedy su RTX 5090",
@@ -447,49 +489,6 @@
         {
           "title": "Fork llama.cpp del produttore",
           "url": "https://github.com/TernaryNet/llama.cpp/tree/qwen4",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T13:35:00Z"
-    },
-    {
-      "id": "llamacpp-ptq1-0-merged-29672",
-      "title": "llama.cpp integra PTQ1_0: 1,75 bit per peso per tensori già ternari",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La PR #29672 è stata integrata. PTQ1_0 codifica 128 pesi ternari e una scala FP16 in 28 byte. La validazione CPU x86-64 riporta 42 casi backend e 7 test GGUF; non sostituisce TQ1_0 e non rende senza perdita la conversione di pesi generici.",
-      "why": "Aggiunge una rappresentazione nativa nel runtime per modelli addestrati o compressi in pesi ternari.",
-      "limits": "Il merge non include il supporto CUDA della PR separata. Non sono stati verificati generazione di un modello reale, qualità o velocità end-to-end con questa revisione. Non carica automaticamente i formati del fork TernaryNet.",
-      "test": "Verificare il primo modello generabile e misure appaiate di qualità e throughput CPU prima di attribuire vantaggi pratici.",
-      "sources": [
-        {
-          "title": "llama.cpp #29672: merge, formato e validazione",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/29672",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T13:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-ultra-cold-rx7900xt-9770",
-      "title": "Qwen4 Ultra su RX 7900 XT: il primo token a freddo arriva prima",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La bozza #9770 misura RX 7900 XT, HIP q4-lite 0.1.80, Qwen4 Ultra con MTP, effort high e cache int8. A 36.037 token non in cache il primo token passa da 22,88 a 19,44 s e la prima risposta visibile da 23,26 a 19,82 s. Ai 5.016 token, mediana di tre prove, il primo token passa da 3,96 a 3,61 s.",
-      "why": "Separa il tempo di preparazione del prompt dal tempo di generazione e dal primo testo effettivamente visibile.",
-      "limits": "Bozza opt-in: un solo campione lungo per configurazione. Output e ragionamento identici sui sette casi, ma il breve test di decode rallenta. Nessuna verifica su CUDA o su laptop da 12 GB.",
-      "test": "Ripetere le misure lunghe a prompt non in cache e confrontare il tempo al risultato completo, incluso il decode.",
-      "sources": [
-        {
-          "title": "Strata #9770: test sullo stesso eseguibile",
-          "url": "https://github.com/Niko1221/Strata/pull/9770",
-          "kind": "primary"
-        },
-        {
-          "title": "Risultati grezzi e controlli precedenti",
-          "url": "https://github.com/Niko1221/Strata/pull/9768",
           "kind": "primary"
         }
       ],
