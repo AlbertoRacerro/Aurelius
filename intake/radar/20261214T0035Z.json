@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T00:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-web-prefix-reuse-9728",
+      "title": "Strata web: il secondo turno di Qwen4 riusa la cache e mostra testo in 0,6 s nel test",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In tre prove A/B su RX 7900 XT con Qwen4 Ultra, effort alto e MTP, la PR porta il primo testo visibile da 7,8–7,9 s a 0,57–0,67 s. Il browser conserva la corrispondenza con il prefisso già in memoria: da zero a circa 7.500 token riusati.",
+      "why": "Il guadagno deriva dal non rileggere una conversazione, non da maggiore velocità di generazione o qualità del modello.",
+      "limits": "PR aperta; tre coppie sintetiche, Linux e una GPU. Vale nello stesso browser, senza tool, modifiche, ripristino della chat o cambio di effort.",
+      "test": "Verificare token riusati e latenza al secondo turno della stessa chat, poi provare separatamente tool e cambio di effort.",
+      "sources": [
+        {
+          "title": "Strata PR #9728: riuso del prefisso nel client web",
+          "url": "https://github.com/Niko1221/Strata/pull/9728",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-adaptive-expert-profile-dump-9722",
+      "title": "Strata rende osservabile quali esperti MoE usa davvero una sessione",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una PR permette al server di esportare la classifica degli esperti osservati, separandola dal profilo che decide quali tenere in cache. Il test ROCm ha ricaricato la classifica da 10.240 coppie strato–esperto e ottenuto 99,9% di hit in tre richieste brevi.",
+      "why": "Utile per capire se un carico reale riusa spesso gli stessi esperti e quanto margine resta quando non entrano tutti in VRAM.",
+      "limits": "PR aperta; circa 9.000 slot disponibili nel test e baseline già al 99,0–99,7%. Nessuna prova di accelerazione né misura su CUDA.",
+      "test": "Confrontare profilo generico e profilo osservato con pochi slot, su richieste nuove, misurando hit e tempo totale.",
+      "sources": [
+        {
+          "title": "Strata PR #9722: esportazione del profilo esperti",
+          "url": "https://github.com/Niko1221/Strata/pull/9722",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-kanban-metered-usage-169548",
+      "title": "Hermes propone di registrare token e stima di costo sulle schede Kanban",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Alla chiusura di una scheda, la PR salva chiamate, token e stima di costo trovati nella sessione del worker. Un modello senza prezzo rende la stima parziale; dati mancanti non diventano zero. L'autore riporta sei test mirati passati.",
+      "why": "Rende più facile confrontare il costo operativo dei lavori delegati e vedere quali stime sono incomplete.",
+      "limits": "PR aperta; il totale proviene dalla sessione, quindi non è un costo esatto a scheda se più schede condividono la stessa sessione. Non sono dati di fatturazione.",
+      "test": "Controllare la corrispondenza tra scheda e sessione per lavori separati e per schede con sessione condivisa.",
+      "sources": [
+        {
+          "title": "Hermes PR #169548: uso e costo sulle schede",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169548",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
