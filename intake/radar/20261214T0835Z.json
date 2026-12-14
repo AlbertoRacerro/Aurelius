@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-qwen4-metal-ssd-stream-34663",
+      "title": "llama.cpp propone lo streaming da SSD per Qwen4 35B su Apple Silicon",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Un backend Metal 4 specializzato carica su richiesta gli esperti di Qwen4 IQ4_NL da 34,7 GB. Su M4 Pro, con cache GPU limitata a 8–10 GiB, l'autore riporta 668–670 token/s di prefill a 4K senza MTP e 32–47 token/s in generazione tra le configurazioni.",
+      "why": "Mostra come uno stesso checkpoint possa girare con una parte dei pesi fuori memoria. Non è un nuovo fine-tune.",
+      "limits": "PR aperta; test su M4 Pro da 48 GB con cache limitata, non su Mac reale da 16 GB. Un prompt breve; velocità legata anche all'SSD.",
+      "test": "Verificare su un Mac da 16 GB RAM totale, latenza e throughput dopo più turni, con gli stessi pesi.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34663: backend Metal e misure",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34663",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-report-citation-provenance-169713",
+      "title": "Hermes propone fonti separate per rapporto e una nota su evidenze e limiti",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Una PR separa i registri delle citazioni delle ricerche concorrenti. Distingue risultati di ricerca da letture parziali o complete, conta le ripubblicazioni come una sola origine e conserva le affermazioni controverse con le fonti che le sostengono.",
+      "why": "Aiuta a vedere dove una ricerca si appoggia a un solo autore o a una pagina letta a metà.",
+      "limits": "PR aperta. Registra la provenienza e lo stato delle letture; non accerta che un'affermazione sia vera né sostituisce la verifica delle fonti.",
+      "test": "Controllare un rapporto con una fonte originale, due ripubblicazioni e un dato contestato, senza esporre percorsi locali.",
+      "sources": [
+        {
+          "title": "Hermes PR #169713: provenienza per rapporto",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169713",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-first-api-turn-mcp-rebased-167977",
+      "title": "Hermes: nuovo test conferma che gli strumenti MCP possono comparire già al primo turno API",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Nel controllo ripetuto il 14 dicembre con un server MCP reale, prima erano registrati cinque strumenti ma nessuno compariva al modello nel primo turno. Con la PR compaiono tutti e cinque e la chiamata di prova riesce. I quattro casi di avvio passano sui runner Linux e Windows.",
+      "why": "Un elenco vuoto al primo turno può dipendere dall'avvio del server, non dalla capacità del modello di scegliere.",
+      "limits": "PR aperta; prova su profilo nominato e trasporto stdio. Due test Windows non pertinenti falliscono anche sulla base; non è una validazione di tutti i trasporti.",
+      "test": "Avviare da zero un profilo con MCP e controllare elenco e prima chiamata senza attendere la riconciliazione.",
+      "sources": [
+        {
+          "title": "Hermes PR #167977: aggiornamento dei test di avvio MCP",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/167977",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
