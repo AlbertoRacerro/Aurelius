@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T22:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9819-qwen4-explicit-mtp-setup",
+      "title": "Strata: l'MTP richiesto esplicitamente non viene più ignorato su Qwen4 Compact",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR fa ripartire Setup se un tier Compact già installato non ha un drafter pronto. Il sidecar ufficiale, verificato con SHA-256, viene convertito nel formato atteso dal motore anziché passargli il file grezzo. L'autore riporta 402 test mirati superati e prova il passaggio del drafter convertito a Serve.",
+      "why": "Distingue la presenza del file MTP dal suo effettivo utilizzo: senza la conversione corretta la generazione può procedere senza drafter.",
+      "limits": "PR aperta; non misura il guadagno in decode. I test più ampi hanno errori riproducibili anche sulla base.",
+      "test": "Verificare il primo avvio, il riuso del drafter e le modalità Auto e Off.",
+      "sources": [
+        {
+          "title": "Strata #9819, preparazione MTP per i tier convertiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9819",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170069-reviewable-research-brief",
+      "title": "Hermes propone un brief da approvare prima di avviare una ricerca web",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR introduce un brief modificabile con domanda, confini, condizione di arresto e domini. Finché resta in bozza gli strumenti non cercano; dopo l'approvazione applicano le restrizioni. Il test CLI mostra zero chiamate al provider simulato prima dell'approvazione e rifiuto se il backend non può applicare il filtro obbligatorio.",
+      "why": "Rende i limiti della ricerca verificabili negli strumenti e non solo nel prompt.",
+      "limits": "PR aperta; prova con modello e provider web simulati, non una validazione generale di tutti i backend.",
+      "test": "Controllare sottodomini, modifiche del brief a ricerca in corso e backend privi di filtri.",
+      "sources": [
+        {
+          "title": "Hermes #170069, brief e filtri web",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170069",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34224-moe-cache-runtime-release",
+      "title": "llama.cpp: una PR libera la cache esperti senza scartare il contesto",
+      "event_date": "2026-12-14",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La revisione propone di liberare e ricaricare a runtime la cache MoE, conservando il contesto. Rifiuta il rilascio se gli esperti non sono accessibili dalla RAM. Nei test dell'autore 64 MiB vengono liberati durante quattro stream; i quattro terminano senza errori e il test di parità dei logit passa.",
+      "why": "Potrebbe consentire a un secondo modello di usare parte della VRAM senza dover ricostruire il contesto del primo.",
+      "limits": "PR aperta, API disattivata per impostazione predefinita. Il test è su pesi sintetici; non prova il passaggio fra due modelli completi.",
+      "test": "Misurare VRAM liberata, latenza di ripristino e parità degli output con due modelli e contesti reali.",
+      "sources": [
+        {
+          "title": "llama.cpp #34224, rilascio e ripristino della cache MoE",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34224",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170066-monitor-snapshot-rollback",
+      "title": "Hermes: il monitor conserva il confronto se il salvataggio fallisce",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Se il salvataggio dello stato falliva dopo aver scritto il nuovo snapshot, il ciclo successivo poteva confrontare il nuovo output con se stesso. La PR ripristina lo snapshot precedente in caso di errore; l'autore riporta 19 test mirati superati.",
+      "why": "Riduce il rischio di perdere un cambiamento tra due controlli programmati.",
+      "limits": "PR aperta; è una correzione di rollback su errore, non una garanzia contro ogni interruzione del processo.",
+      "test": "Forzare un errore di salvataggio e verificare che al ciclo successivo riappaia la differenza corretta.",
+      "sources": [
+        {
+          "title": "Hermes #170066, rollback dello snapshot",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170066",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
