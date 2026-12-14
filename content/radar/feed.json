@@ -1,14 +1,108 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T01:35:00Z",
-  "last_success_at": "2026-12-14T01:35:00Z",
+  "last_attempt_at": "2026-12-14T03:35:00Z",
+  "last_success_at": "2026-12-14T03:35:00Z",
   "new_ids": [
-    "strata-qwen4-system-prefix-checkpoint-9729",
-    "llamacpp-bench-host-peak-rss-34641",
-    "strata-qwen4-laptop-thunderbolt-split-9730"
+    "strata-qwen4-vision-layer-streaming-9739",
+    "llamacpp-qwen4-hadamard-folded-loader-34647"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-vision-layer-streaming-9739",
+      "title": "Strata: proiettore visivo Qwen4 da 951 a 195 MiB di VRAM con streaming",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una PR propone di tenere in RAM i pesi del proiettore e spostare sulla GPU uno strato alla volta. Su RTX 3060 Ti il picco scende da 951 a 195 MiB; uno screenshot 1920×1032 richiede 1,31–1,40 s contro 38,5–41,3 s in CPU. I risultati dell'encoder coincidono byte per byte su tre immagini.",
+      "why": "Libera VRAM per contesto ed esperti senza passare alla sola CPU per le immagini.",
+      "limits": "Modalità facoltativa, PR aperta. Su immagini molto piccole può essere più lenta della CPU; nulla indica un risparmio di RAM totale o di memoria del modello testuale.",
+      "test": "Confrontare picco VRAM combinato e latenza con immagini reali a contesto lungo, sia con proiettore residente sia in streaming.",
+      "sources": [
+        {
+          "title": "Strata PR #9739: misure del proiettore in streaming",
+          "url": "https://github.com/Niko1221/Strata/pull/9739",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T03:35:00Z"
+    },
+    {
+      "id": "llamacpp-qwen4-hadamard-folded-loader-34647",
+      "title": "llama.cpp propone il caricamento di Qwen4 con pesi ruotati Hadamard",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il caricatore oggi rifiuta questi GGUF Qwen4-Exp. L'autore della PR carica in CPU 342 tensori di un V6-Clean H512 da 2,5 bit per peso con tabella PLE Q8_0 separata e ottiene la risposta attesa a una domanda semplice.",
+      "why": "Sblocca una verifica di compatibilità per alcune quantizzazioni sperimentali, senza dover attribuire il risultato a un fine-tune.",
+      "limits": "PR aperta; test minimo in CPU. Non dimostra equivalenza numerica, qualità al compito, velocità né compatibilità CUDA.",
+      "test": "Prima di valutare la qualità, confrontare caricamento e output con una build verificata sullo stesso GGUF e la stessa tabella PLE.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34647: caricamento e test Qwen4-Exp",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34647",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T03:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-rx5700xt-8gb-9723",
+      "title": "Qwen4 35B gira su Radeon RX 5700 XT da 8 GB: circa 51 token/s nel test breve",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Un tester usa Qwen4 UD-IQ4_XS, Strata 0.1.66, Ryzen 5 3600 e 31,3 GiB di RAM. Senza thinking, la chat breve ha una mediana di 50,6 token/s e 0,61 s al primo token; con 32K token in ingresso il primo token richiede 58,55 s nel test lungo.",
+      "why": "Mostra che la generazione può essere rapida anche quando la lettura di un contesto lungo è il collo di bottiglia.",
+      "limits": "Una sola macchina Manjaro, tipicamente tre ripetizioni; suite standard non conforme per assenza del riferimento al commit. Solo 12 controlli di contenuto; nessun test visivo.",
+      "test": "Confrontare tempi a 4K e 32K con thinking attivo e registrare RAM e VRAM, non solo il tasso di generazione.",
+      "sources": [
+        {
+          "title": "Strata PR #9723: benchmark su RX 5700 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/9723",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T02:35:00Z"
+    },
+    {
+      "id": "hermes-resume-distinct-user-bursts-169543",
+      "title": "Hermes: ripresa della cronologia più rapida in sequenze di molti messaggi consecutivi",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Con 1.000 messaggi utente consecutivi in un archivio SQLite sintetico, la PR riduce la lettura della cronologia da 1.272 a 71 ms. Su 10.000 messaggi alternati il vantaggio si ferma a circa il 5%. Gli output coincidono nelle 96 misure.",
+      "why": "Un intervento sulla rilettura della cronologia, utile per sequenze anomale; non accelera il modello.",
+      "limits": "PR aperta; un host con Python 3.14 e dati sintetici. Nessuna misura dell'interfaccia o della latenza di rete; la suite più ampia non è terminata.",
+      "test": "Misurare la riapertura di cronologie reali con più messaggi consecutivi, includendo chat a turni alternati come controllo.",
+      "sources": [
+        {
+          "title": "Hermes PR #169543: misure sulla lettura della cronologia",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169543",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T02:35:00Z"
+    },
+    {
+      "id": "llamacpp-responses-reasoning-input-34645",
+      "title": "llama.cpp propone compatibilità con riepiloghi di ragionamento in Responses",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR accetta gli elementi di reasoning con un riepilogo al posto del testo completo. Se non c'è testo, salta l'elemento anziché bloccare il turno con HTTP 400. L'autore riporta 81 test del componente e 10 test di compatibilità passati.",
+      "why": "Riduce gli errori passando conversazioni a più turni da client Responses a un server locale.",
+      "limits": "PR aperta. Non decifra né ripristina ragionamento cifrato senza testo; i test di compatibilità sono su TinyLlama, non una misura di qualità con Qwen4.",
+      "test": "Verificare turni normali con riepilogo o senza testo, poi controllare la continuità del contesto con il proprio client.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34645: compatibilità Responses",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34645",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T02:35:00Z"
+    },
     {
       "id": "strata-qwen4-system-prefix-checkpoint-9729",
       "title": "Strata riusa il prompt di sistema tra nuove chat Qwen4 con gli stessi strumenti",
@@ -379,101 +473,6 @@
         }
       ],
       "observed_at": "2026-12-13T19:35:00Z"
-    },
-    {
-      "id": "llamacpp-vision-auto-fit-gpu-margins-34614",
-      "title": "llama.cpp corregge il conteggio della memoria del proiettore visivo nell'auto-fit",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Una PR propone di attribuire il margine di memoria del proiettore visivo alla GPU effettivamente selezionata. L'autore riporta 6 casi di regressione passati e build di llama-server e llama-fit-params riuscita su Windows x64.",
-      "why": "Rilevante sui laptop con iGPU e NVIDIA discreta e sulle configurazioni che tengono il proiettore in RAM.",
-      "limits": "PR aperta; non riduce i pesi o la VRAM richiesta dal proiettore. Nessuna misurazione su un modello multimodale reale con WSL2.",
-      "test": "Verificare il margine riportato dal server, con la sola GPU discreta e con il proiettore in RAM, a parità di modello e contesto.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34614: auto-fit e test Windows",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34614",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T19:35:00Z"
-    },
-    {
-      "id": "hermes-desktop-reduced-motion-tab-latency-169409",
-      "title": "Hermes Desktop: cambio tra chat lunghe da circa 1,2 s a 0,35 s con movimento ridotto",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR elimina transizioni inutili con il movimento ridotto attivo. Con due chat sintetiche da 2.400 messaggi ciascuna, l'autore misura mediane di 1.203–1.277 ms prima e 343–361 ms dopo, dal clic alla comparsa della risposta più recente.",
-      "why": "Distingue un rallentamento dell'interfaccia nelle chat lunghe dalla latenza effettiva del modello.",
-      "limits": "PR aperta, misure su build di sviluppo arm64 con due run per condizione. Senza movimento ridotto non si osserva il beneficio; laptop del segnalante da verificare.",
-      "test": "Dopo il merge, confrontare il tempo al cambio di scheda con movimento ridotto attivo sulla build Desktop distribuita.",
-      "sources": [
-        {
-          "title": "Hermes PR #169409: benchmark Desktop",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169409",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T19:35:00Z"
-    },
-    {
-      "id": "community-qwen4-inkling-multimodal-20-dec13",
-      "title": "Qwen4 e Inkling 2 Mini quasi pari su 20 prompt multimodali di un tester",
-      "event_date": "2026-12-13",
-      "category": "models",
-      "evidence": "independent",
-      "summary": "In Unsloth Desktop, effort High su tutti, Qwen4 35B UD-IQ4_XS ottiene 96/100 e impiega 13m37s; Inkling 2 Mini UD-Q4_K_M ottiene 96,5/100 e impiega 50m31s. Qwen3.8 27B UD-Q5_K_XL arriva a 95/100 in 35m22s. Inkling è avanti sul testo e Qwen4 sulla parte visiva.",
-      "why": "A/B: separa un segnale di efficienza al compito dall'accuratezza aggregata, quasi identica in questo test.",
-      "limits": "Suite privata da 15 prompt testuali e 5 visivi, una macchina NVIDIA da 28 GB VRAM/64 GB RAM e quantizzazioni diverse. Lo stesso nome dell'effort non impone lo stesso budget. Non è un confronto con Inkling Q2.",
-      "test": "Non usare questo campione per assegnare un livello assoluto di intelligenza o qualità scientifica.",
-      "sources": [
-        {
-          "title": "Confronto originale del tester indipendente",
-          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yk0y26/qwen_4_35b_vs_qwen_38_27b_vs_inkling_2_mini/",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-13T18:35:00Z"
-    },
-    {
-      "id": "strata-rdna2-qwen4-decode-preset-9688",
-      "title": "Strata prova un preset RDNA2 per accelerare Qwen4 su Radeon RX 6700 XT",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RX 6700 XT 12 GB con Ubuntu, Qwen4 GSQ-RCO IQ3_S più DFlash2, il preset opt-in migliora il decode del 27–38% su tre fixture. Nella conversazione passa da 67,4 a 88,8 tok/s; il prefill a 4K e 16K cambia meno dell'1%.",
-      "why": "A/B: un miglioramento di generazione su GPU desktop da 12 GB senza cambiare modello o quantizzazione.",
-      "limits": "PR aperta; mediana di tre run, un solo hardware e generazione greedy. Non è applicabile a CUDA; nessuna prova scientifica.",
-      "test": "Confrontare profili identici per modello, cache, PLE e drafter.",
-      "sources": [
-        {
-          "title": "Strata #9688: benchmark RX 6700 XT",
-          "url": "https://github.com/Niko1221/Strata/pull/9688",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T18:35:00Z"
-    },
-    {
-      "id": "llamacpp-inkling-small-moe-cache-34602",
-      "title": "llama.cpp riassegna memoria inutilizzata della cache MoE e accelera Inkling in un test",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su GTX 1660 Ti, Inkling 2 Mini GSQ-RCO IQ3_S con cache da 350 MiB passa da circa 9,9–10,2 a 11,0–11,2 tok/s. La patch dà agli altri gruppi la memoria che non basta al gruppo originario per contenere gli esperti di un token.",
-      "why": "A/B: il budget nominale non sempre coincide con quello sfruttato da un GGUF a precisione mista.",
-      "limits": "Due avvii per gruppo e PR aperta. Differenze numeriche con CPU offload; nessuna equivalenza di output dimostrata. Su Gemma 4 non emerge un guadagno netto.",
-      "test": "Separare cache effettivamente assegnata, throughput e qualità dei risultati.",
-      "sources": [
-        {
-          "title": "llama.cpp #34602: Inkling IQ3_S e budget della cache",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34602",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T18:35:00Z"
     }
   ]
 }
