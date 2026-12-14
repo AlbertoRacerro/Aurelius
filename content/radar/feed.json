@@ -1,15 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T22:35:00Z",
-  "last_success_at": "2026-12-14T22:35:00Z",
+  "last_attempt_at": "2026-12-14T23:35:00Z",
+  "last_success_at": "2026-12-14T23:35:00Z",
   "new_ids": [
-    "strata-9819-qwen4-explicit-mtp-setup",
-    "hermes-170069-reviewable-research-brief",
-    "llamacpp-34224-moe-cache-runtime-release",
-    "hermes-170066-monitor-snapshot-rollback"
+    "strata-9822-ista-q2-cuda-hip-catalog",
+    "strata-9821-fnx-prefill-concurrent-decode",
+    "hermes-170105-scheduled-worktrees"
   ],
   "items": [
+    {
+      "id": "strata-9822-ista-q2-cuda-hip-catalog",
+      "title": "Strata propone ISTA Qwen4 Q2_K_XL nel catalogo CUDA e HIP",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La bozza rende selezionabile la quantizzazione ISTA da 3 bit medi anche su CUDA e HIP; non modifica i pesi né include il Q2 di Swift. Il file principale è 14,46 GB, esclusa la tabella n-gram. Nei test ISTA perde 3,2 punti medi su cinque benchmark rispetto a IQ3_XXS, risparmiando circa 1,1 GB.",
+      "why": "È un'opzione di memoria, non un miglioramento di qualità. Utile se IQ3_XXS non lascia margine per contesto e offload.",
+      "limits": "Bozza aperta; un utente riporta esecuzione su RTX 5070 Ti senza velocità misurata nel repo. Nessuna prova hardware HIP; 14,46 GB è spazio disco del file, non VRAM minima.",
+      "test": "Verificare il margine di memoria a pari contesto rispetto a IQ3_XXS senza interpretare il catalogo come un benchmark.",
+      "sources": [
+        {
+          "title": "Strata #9822, proposta di estensione del catalogo",
+          "url": "https://github.com/Niko1221/Strata/pull/9822",
+          "kind": "primary"
+        },
+        {
+          "title": "ISTA-DASLab, pesi e benchmark GSQ-RCO",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF#results",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T23:35:00Z"
+    },
+    {
+      "id": "strata-9821-fnx-prefill-concurrent-decode",
+      "title": "Strata: meno interruzioni dello streaming quando arriva un prompt lungo",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su tre TITAN RTX con Qwen3.8-Flash-Next IQ3_S, due stream concorrenti durante un prefill da 12,5K passano da 2,3 a 15,3 tok/s nel profilo intermedio; la pausa massima scende da 2,9 a 1,1 s. Il primo token della nuova richiesta arriva però dopo 8,8 s anziché 5,1.",
+      "why": "Rende esplicito il compromesso tra fluidità delle risposte in corso e rapidità di una nuova richiesta.",
+      "limits": "PR aperta, opzioni disattivate per default. Tre ripetizioni per configurazione, una macchina multi-GPU; con una richiesta non emerge un guadagno.",
+      "test": "Misurare pause massime e tempo al primo token con il carico concorrente effettivo.",
+      "sources": [
+        {
+          "title": "Strata #9821, prefill concorrente e benchmark",
+          "url": "https://github.com/Niko1221/Strata/pull/9821",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T23:35:00Z"
+    },
+    {
+      "id": "hermes-170105-scheduled-worktrees",
+      "title": "Hermes propone un worktree separato per ogni esecuzione cron di coding",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR assegna a ogni esecuzione pianificata un checkout Git separato. Se non ci sono modifiche lo rimuove; se ci sono, lo conserva per revisione. Nel test dell'autore due processi cron sovrapposti lavorano senza toccare la modifica non salvata del checkout principale.",
+      "why": "Riduce i conflitti tra automazioni concorrenti e lavoro manuale senza fondere le modifiche automaticamente.",
+      "limits": "PR aperta, funzione CLI facoltativa e locale. Il worktree separa i file del checkout, non è un isolamento di rete o di permessi.",
+      "test": "Verificare due esecuzioni concorrenti, una senza modifiche e una con modifiche conservate per la revisione.",
+      "sources": [
+        {
+          "title": "Hermes #170105, worktree isolati per cron",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170105",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T23:35:00Z"
+    },
     {
       "id": "strata-9819-qwen4-explicit-mtp-setup",
       "title": "Strata: l'MTP richiesto esplicitamente non viene più ignorato su Qwen4 Compact",
@@ -413,73 +474,6 @@
         }
       ],
       "observed_at": "2026-12-14T16:35:00Z"
-    },
-    {
-      "id": "strata-9783-sycl-ssd-resume",
-      "title": "Strata: ripresa da SSD senza arresto del motore Intel SYCL",
-      "event_date": "2026-12-14",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Su Arc Pro B70 32 GB con Qwen4-35B-A3B IQ4_XS, la PR riprende la conversazione da SSD dove la versione base si arrestava. L'autore riporta 72 riprese da SSD su 782 richieste, incluse 15 dallo stato vivo, senza errori di ripristino.",
-      "why": "Riduce un rischio pratico per conversazioni lunghe che escono dalla cache RAM e devono riprendere dopo il riavvio.",
-      "limits": "Una GPU Intel e una build; sei test generali fallivano anche sul controllo. PR aperta, non release né prova su CUDA.",
-      "test": "Verificare ripresa dopo espulsione e riavvio, confrontando i token con un ricalcolo a freddo.",
-      "sources": [
-        {
-          "title": "Strata #9783, ripristino SYCL da SSD",
-          "url": "https://github.com/Niko1221/Strata/pull/9783",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T16:35:00Z"
-    },
-    {
-      "id": "hermes-169915-source-freshness",
-      "title": "Hermes propone di trattenere briefing basati su fonti vecchie o senza data",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Una regola facoltativa valuta la data dichiarata dalla fonte, non l'ora di generazione del briefing. Può mostrare un avviso oppure fermare l'esecuzione prima di chiamare il modello. La PR mostra un test Desktop con fonte di ieri, fonte senza data e fonte di oggi.",
-      "why": "Distingue un'automazione puntuale da un aggiornamento realmente fresco e evita di spendere token su materiale non aggiornato.",
-      "limits": "PR aperta; non verifica autonomamente la correttezza della data dichiarata dal produttore della fonte.",
-      "test": "Provare una fonte fresca, una scaduta, una senza data e un rilancio sulla stessa fonte.",
-      "sources": [
-        {
-          "title": "Hermes #169915, controllo di freschezza",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169915",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T16:35:00Z"
-    },
-    {
-      "id": "deepseek-v41-flash-1214-open-dec14",
-      "title": "DeepSeek V4.1 Flash 1214 pubblica i pesi e alza i punteggi agentici dichiarati",
-      "event_date": "2026-12-14",
-      "category": "models",
-      "evidence": "official",
-      "summary": "DeepSeek rilascia 1214 con pesi MIT e aggiorna l'API deepseek-flash. Nella tabella del produttore, contro 1017, Terminal-Bench 4.1 sale da 39,2 a 61,1, Terminal-Bench Science 0.1 da 11,3 a 46,5 e SWE-sweep da 4,9 a 13,1. DeepSeek attribuisce parte della riduzione dei tempi a chiamate parallele, con lunghezza dell'output simile.",
-      "why": "Nuovo riferimento open-weight per flussi lunghi di coding e scienza assistita, non un modello da laptop.",
-      "limits": "Risultati del produttore; il coding su 1214 usa Claude Code. Non confondere Terminal-Bench 4.1 con la 2.1, né leggere i confronti con altri modelli come un A/B controllato. Repository ufficiale da circa 510 GB.",
-      "test": "Cercare repliche pubbliche con lo stesso harness, effort, budget e versione dei test, distinguendo qualità e tempo end-to-end.",
-      "sources": [
-        {
-          "title": "Model card ufficiale e confronto con 1017",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "kind": "primary"
-        },
-        {
-          "title": "Pesi pubblicati a revisione 1589eba",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main",
-          "kind": "primary"
-        },
-        {
-          "title": "Changelog ufficiale DeepSeek",
-          "url": "https://api-docs.deepseek.com/updates/",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T15:35:00Z"
     }
   ]
 }
