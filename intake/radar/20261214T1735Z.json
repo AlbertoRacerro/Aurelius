@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T17:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9244-native-schema-mask",
+      "title": "Strata: JSON Schema imposto durante la generazione, anche con decoding speculativo",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata integra llguidance nel campionatore nativo. Su RTX 4090 D 24 GB, Qwen4-35B-A3B ha rispettato lo schema al primo tentativo in 4356/4356 richieste vision, contro 43 errori senza maschera; tempo totale +8,78%.",
+      "why": "Può ridurre i retry per output malformati senza rinunciare al decoding speculativo; non dice se il modello abbia scelto il tool giusto.",
+      "limits": "PR aperta; test hardware su una revisione precedente al rebase, schema booleano e una GPU. Le richieste vincolate sono serializzate; niente percorso nativo su Metal o SYCL.",
+      "test": "Separare validità dello schema, scelta semantica del tool e latenza con richieste concorrenti.",
+      "sources": [
+        {
+          "title": "Strata #9244, vincoli nativi e test",
+          "url": "https://github.com/Niko1221/Strata/pull/9244",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9798-expert-cache-region-startup",
+      "title": "Strata: avvio Qwen4 da circa 50 a 29 secondi con letture SSD più grandi",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4-35B-A3B UD-IQ3_S, Windows 10, RX 7800 XT, NVMe e 32 GiB RAM, l'autore riduce il tempo di avvio da circa 50 a 29 s raggruppando le letture degli esperti per layer ed evitando un'attesa RAM nei processi isolati. La copia complementare da 6,79 GiB passa da 10 a 5–6 s.",
+      "why": "Aiuta quando il modello non entra nell'area RAM prevista e si appoggia al file mappato.",
+      "limits": "PR aperta, una macchina HIP, un solo prompt di verifica dopo l'avvio; parte del guadagno deriva dall'attesa evitata. Nessun aumento della qualità o della velocità a regime dimostrato.",
+      "test": "Misurare avvio a freddo e a caldo separando attesa RAM, trasferimenti e primo prompt.",
+      "sources": [
+        {
+          "title": "Strata #9798, riempimento cache per regioni",
+          "url": "https://github.com/Niko1221/Strata/pull/9798",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34718-granite-switch-small-batch",
+      "title": "llama.cpp: Granite-Switch da 68 a 99 tok/s con un nuovo percorso CUDA",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 5070 Ti, l'autore misura Granite-Switch 4.1 8B Q4_K_S a 68,19 → 98,98 tok/s in generazione tg128 in sei confronti alternati. Il prefill pp512 resta entro la variabilità; la modifica accelera fra l'altro gli adapter BF16 selezionati dal modello.",
+      "why": "È un esempio misurato di specializzazione tramite adapter per cui il costo di inferenza dipende anche dal kernel che li esegue.",
+      "limits": "PR aperta; una RTX 5070 Ti, senza prova sulla versione Laptop. Granite-3.1-3B-A800M BF16 non accelera in decode; dato non trasferibile a Qwen4 o agli esperti quantizzati.",
+      "test": "Verificare il guadagno su contesti e numeri di stream differenti prima di generalizzarlo.",
+      "sources": [
+        {
+          "title": "llama.cpp #34718, esperti float su CUDA",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34718",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-169941-worktree-project",
+      "title": "Hermes: le chat nei worktree adiacenti conservano il progetto",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR usa i metadati Git del worktree per collegarlo al clone principale anche se le directory sono affiancate. Il test TUI mostra che il progetto riappare; un clone separato dello stesso remote rimane distinto.",
+      "why": "Mantiene il contesto di progetto quando si lavora su più rami senza mescolare cloni indipendenti.",
+      "limits": "PR aperta; prova con TUI reale in ambiente di test, senza chiamate al modello.",
+      "test": "Verificare worktree fratello, progetto annidato e clone separato.",
+      "sources": [
+        {
+          "title": "Hermes #169941, identificazione dei worktree",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169941",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
