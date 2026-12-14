@@ -1,13 +1,128 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T04:35:00Z",
-  "last_success_at": "2026-12-14T04:35:00Z",
+  "last_attempt_at": "2026-12-14T06:35:00Z",
+  "last_success_at": "2026-12-14T06:35:00Z",
   "new_ids": [
-    "hermes-vllm-cache-write-usage-169521",
-    "hermes-checkpoint-unreadable-paths-169632"
+    "strata-qwen4-dflash-batch-4090d-9748",
+    "strata-ssd-restore-unrelated-writes-9744",
+    "strata-qwen4-mixed-3060-5060-long-context-9745"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-dflash-batch-4090d-9748",
+      "title": "Strata raggruppa il lavoro di DFlash2 per tre richieste concorrenti",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In prove precedenti su RTX 4090 D con Qwen4 35B, una configurazione cumulativa passa da 395 a 462 token/s totali su tre richieste. Raggruppare anche le proiezioni del modello di bozza e gli aggiornamenti di stato aggiunge circa 1,6% sulla nuova baseline; la richiesta singola resta invariata.",
+      "why": "Il vantaggio riguarda la concorrenza. I dati separano il guadagno cumulativo dal contributo incrementale.",
+      "limits": "PR aperta; tre coppie A/B e misure sulla build storica. La revisione proposta compila, ma velocità e parità su GPU non sono ancora state misurate sulla nuova base.",
+      "test": "Ripetere le misure sulla revisione proposta con una e tre richieste, controllando output e latenza per richiesta.",
+      "sources": [
+        {
+          "title": "Strata PR #9748: misure DFlash2 a tre richieste",
+          "url": "https://github.com/Niko1221/Strata/pull/9748",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T06:35:00Z"
+    },
+    {
+      "id": "strata-ssd-restore-unrelated-writes-9744",
+      "title": "Strata: riprendere una chat non deve attendere la scrittura SSD di un'altra",
+      "event_date": "2026-12-14",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR limita l'attesa allo snapshot scelto per il ripristino. In una prova nativa con due snapshot da 4 MiB, lo snapshot richiesto torna disponibile prima che termini la scrittura non pertinente. L'autore riporta 201 test CPU passati e cinque saltati.",
+      "why": "Riduce il rischio che una coda di salvataggi rallenti il recupero di una conversazione.",
+      "limits": "PR aperta; nessuna misura di latenza su inferenza reale. Il ripristino può ancora attendere la scrittura dello snapshot richiesto; non provato su Windows.",
+      "test": "Misurare la ripresa di una chat mentre ne viene salvata un'altra, verificando latenza e contenuto ripristinato.",
+      "sources": [
+        {
+          "title": "Strata PR #9744: concorrenza tra ripristino e scritture",
+          "url": "https://github.com/Niko1221/Strata/pull/9744",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T06:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-mixed-3060-5060-long-context-9745",
+      "title": "Qwen4 Q8 su quattro GPU miste: 120K token di prefill in circa 27 secondi",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Un tester usa due RTX 3060 e due RTX 5060, Qwen4 UD-Q8_K_XL, tabella PLE BF16, effort xhigh e DFlash2. Misura 26,66 s di prefill per 120.594 token e 91,4 token/s in decodifica greedy; con campionamento a temperatura 1 il test a caldo scende a 78,1.",
+      "why": "Un esempio di contesto lungo misurato su hardware misto; il limite impostato a 512K è distinto dai 120K effettivamente provati.",
+      "limits": "Una sola prova lunga, configurazione con 40 GB di VRAM complessivi e circa 248 GiB di RAM. Non isola l'effetto del drafter né misura la qualità.",
+      "test": "Ripetere con impostazioni identiche e più richieste, variando soltanto il drafter e misurando anche il tempo totale.",
+      "sources": [
+        {
+          "title": "Strata PR #9745: rapporto su RTX 3060 e RTX 5060",
+          "url": "https://github.com/Niko1221/Strata/pull/9745",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T06:35:00Z"
+    },
+    {
+      "id": "llamacpp-tool-parser-unordered-json-34653",
+      "title": "llama.cpp propone di accettare chiamate con chiavi JSON in ordine diverso",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR riconosce le chiamate anche se gli argomenti precedono il nome dello strumento o se segue testo. Le chiavi obbligatorie restano tali. L'autore riporta 46 test del parser e 112 del generatore passati in WSL.",
+      "why": "Distingue un'uscita valida scartata dal parser da un errore effettivo nella scelta dello strumento.",
+      "limits": "PR aperta; test sul parsing, non su scelte end-to-end con Qwen4 o Inkling. Non rende corretti gli argomenti semanticamente sbagliati.",
+      "test": "Rigiocare chiamate valide scartate, poi controllare separatamente intenzione, schema e argomenti.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34653: ordine delle chiavi e parser",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34653",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T05:35:00Z"
+    },
+    {
+      "id": "llamacpp-qwen35-4b-native-hexagon-plugin-34657",
+      "title": "Qwen3.5 4B su NPU Hexagon: da 34 a 38 token/s nel test di un plugin llama.cpp",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Il backend specializzato proposto per Qwen3.5 4B Q4_0, con cache Q8, porta la decodifica da 34,17 a 38,11 token/s su una NPU v85. Dopo un contesto di 4K passa da 30,09 a 36,24 token/s. Gli autori misurano entrambi i percorsi nello stesso binario.",
+      "why": "Mostra una via per accelerare piccoli modelli su hardware diverso dalla GPU, senza cambiare i pesi.",
+      "limits": "PR aperta, tre ripetizioni per benchmark. Non è un modello distillato né un risultato per Intel NPU; nessuna prova di qualità al compito.",
+      "test": "Confrontare tempi, RAM ed energia per la stessa richiesta su backend di riferimento e plugin, con identici pesi.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34657: backend Qwen3.5 e benchmark Hexagon",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34657",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T05:35:00Z"
+    },
+    {
+      "id": "strata-short-waiter-prefill-yield-9743",
+      "title": "Strata propone di far passare prima un prompt breve quando si libera uno slot",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nel caso a due slot, il prefill lungo poteva riprendere mentre una richiesta breve non aveva ancora spazio. La PR attende che un pronto turno breve possa usare lo slot; nella prova HTTP passa prima del secondo segmento lungo. L'autore riporta 105 test mirati passati.",
+      "why": "Può ridurre la coda percepita in chat concorrenti senza rendere più veloce il calcolo del modello.",
+      "limits": "PR aperta; verifica su macOS con scenario controllato, non benchmark di latenza su GPU. Il caso distinto con prompt a circa 350K resta aperto.",
+      "test": "Misurare la latenza del primo token per richieste brevi e lunghe inviate in contemporanea.",
+      "sources": [
+        {
+          "title": "Strata PR #9743: ordine delle richieste concorrenti",
+          "url": "https://github.com/Niko1221/Strata/pull/9743",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T05:35:00Z"
+    },
     {
       "id": "hermes-vllm-cache-write-usage-169521",
       "title": "Hermes corregge il conteggio dei token scritti nella cache di vLLM",
@@ -354,125 +469,6 @@
         }
       ],
       "observed_at": "2026-12-13T22:35:00Z"
-    },
-    {
-      "id": "strata-serve-model-readiness-probe-9714",
-      "title": "Strata distingue server raggiungibile da modello pronto a rispondere",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR aggiunge un controllo di prontezza facoltativo: restituisce HTTP 503 se il modello è scaricato o in avvio, 200 se è pronto. Il controllo esistente resta invariato. In un test locale llama-swap ha atteso lo stato pronto prima di inoltrare la chat.",
-      "why": "Evita che un orchestratore scambi un processo raggiungibile per un modello già disponibile.",
-      "limits": "PR aperta; test HTTP su Linux con un processo di prova che simula il motore. Non aggiunge un riavvio automatico e non è stata provata con inferenza CUDA.",
-      "test": "Verificare il passaggio da scaricato ad avvio a pronto con un modello locale reale e un solo controllo periodico.",
-      "sources": [
-        {
-          "title": "Strata PR #9714: prontezza del modello",
-          "url": "https://github.com/Niko1221/Strata/pull/9714",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T22:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-windows-ple-io-9705",
-      "title": "Strata: una PR conserva la modalità di lettura PLE scelta per Qwen4 su Radeon RDNA4",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Serve oggi scarta alcune scelte esplicite di lettura della tabella PLE all'avvio di Qwen4 Compact su Windows e Radeon RDNA4. La PR mantiene la scelta se l'eseguibile selezionato la supporta; altrimenti non cambia il comportamento.",
-      "why": "Permette di confrontare le modalità di caricamento senza che il server sostituisca la scelta con quella predefinita.",
-      "limits": "Bozza verificata con adapter Windows simulato e un binario HIP Linux in modalità di verifica argomenti. Nessuna misura di RAM, latenza o avvio su Windows reale.",
-      "test": "Verificare su Windows RDNA4 la modalità effettiva nel log e il picco di RAM durante l'avvio, con lo stesso profilo Qwen4 Compact.",
-      "sources": [
-        {
-          "title": "Strata PR #9705: inoltro della modalità di lettura PLE",
-          "url": "https://github.com/Niko1221/Strata/pull/9705",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T21:35:00Z"
-    },
-    {
-      "id": "hermes-delegation-budget-redistribution-169461",
-      "title": "Hermes: meno risposte delegate troncate quando gli altri agenti usano meno spazio",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR redistribuisce il budget già disponibile tra risposte parallele di lunghezza diversa senza aumentare il tetto. In 2.125 combinazioni di lunghezze, le risposte marcate come troncate scendono da 1.728 a 1.469.",
-      "why": "Il coordinatore può ricevere più risultati completi facendo uso dello spazio che altrimenti resterebbe libero.",
-      "limits": "PR aperta; test su lunghezze simulate, non su risposte reali. Può aumentare il testo effettivamente letto dal coordinatore, non è un risparmio di token.",
-      "test": "Confrontare troncamenti, informazioni conservate e token in ingresso su batch di risposte lunghe e corte.",
-      "sources": [
-        {
-          "title": "Hermes PR #169461: redistribuzione del budget",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169461",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T21:35:00Z"
-    },
-    {
-      "id": "llamacpp-qwen4-volta-gdn-prefill-34615",
-      "title": "llama.cpp: su Tesla V100 il prefill Qwen4 cresce del 3–4%, non del 65%",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su V100 da 32 GB, l'autore di una PR per Volta misura il kernel Gated DeltaNet da 14,65 a 8,87 ms. Il prefill complessivo di Qwen4 35B Q6_K passa da 2.469 a 2.551 token/s a 512 token e da 2.573 a 2.674 a 2.048 token.",
-      "why": "Distingue il miglioramento di un singolo kernel dal beneficio reale durante la lettura del prompt su GPU Volta.",
-      "limits": "PR aperta; misure brevi su una sola V100, 94 test del kernel e perplexity simile. Non dimostra guadagni in generazione né su RTX più recenti.",
-      "test": "Confrontare prefill completo e perplexity su prompt più lunghi, stessa quantizzazione e stessa V100.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34615: benchmark su V100",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34615",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T21:35:00Z"
-    },
-    {
-      "id": "qwen4-unbound-14-dec13-tool-eval",
-      "title": "Qwen4 Unbound 1.4: 94/100 contro 88/100 sulle chiamate BFCL esatte",
-      "event_date": "2026-12-13",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Gli autori misurano 94/100 chiamate BFCL esatte contro 88/100 di Qwen4 stock in BF16. Rispetto alla 1.3, a effort basso LiveCodeBench passa da 64 a 73 su 150; le domande di chiarimento corrette passano da 11 a 15 su 23 casi ambigui.",
-      "why": "Candidato per la selezione degli strumenti e la gestione delle ambiguità. Non ci sono dati che dimostrino un vantaggio nel ragionamento scientifico.",
-      "limits": "Test degli autori in BF16, non validati sul GGUF Q4_K_M da 37,31 GB. Il fine-tune riduce anche i rifiuti del modello: mantenere approvazioni e limiti indipendenti prima di collegare strumenti di scrittura.",
-      "test": "Nel proprio harness, confrontare con stock a pari quantizzazione ed effort, distinguendo scelta del tool, argomenti e domande di chiarimento.",
-      "sources": [
-        {
-          "title": "nokeep labs: scheda del modello e benchmark BF16",
-          "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound",
-          "kind": "primary"
-        },
-        {
-          "title": "nokeep labs: GGUF Unbound 1.4",
-          "url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T20:35:00Z"
-    },
-    {
-      "id": "strata-cache-preserve-on-allocation-failure-9703",
-      "title": "Strata protegge la cache delle chat se una nuova allocazione fallisce",
-      "event_date": "2026-12-13",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La PR alloca la nuova voce prima di rimuovere i dati salvati. In 441 fallimenti di allocazione simulati, i dati precedenti sono rimasti intatti. In due prove con Qwen4 35B su Radeon PRO R9700, il motore ha anche ripreso correttamente una chat da 25.215 token salvata su file.",
-      "why": "Con RAM al limite, un singolo salvataggio fallito non dovrebbe costringere a rielaborare da zero un'altra conversazione.",
-      "limits": "PR aperta e basata su un'altra PR. Le prove hardware non simulano gli stessi fallimenti; nessun dato su CUDA o WSL2 per questa revisione.",
-      "test": "Verificare sotto pressione di memoria che la vecchia chat resti riapribile dopo l'impossibilità di salvare quella nuova.",
-      "sources": [
-        {
-          "title": "Strata PR #9703: test di allocazione e ripresa",
-          "url": "https://github.com/Niko1221/Strata/pull/9703",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T20:35:00Z"
     }
   ]
 }
