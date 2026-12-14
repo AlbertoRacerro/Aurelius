@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T23:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9822-ista-q2-cuda-hip-catalog",
+      "title": "Strata propone ISTA Qwen4 Q2_K_XL nel catalogo CUDA e HIP",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La bozza rende selezionabile la quantizzazione ISTA da 3 bit medi anche su CUDA e HIP; non modifica i pesi né include il Q2 di Swift. Il file principale è 14,46 GB, esclusa la tabella n-gram. Nei test ISTA perde 3,2 punti medi su cinque benchmark rispetto a IQ3_XXS, risparmiando circa 1,1 GB.",
+      "why": "È un'opzione di memoria, non un miglioramento di qualità. Utile se IQ3_XXS non lascia margine per contesto e offload.",
+      "limits": "Bozza aperta; un utente riporta esecuzione su RTX 5070 Ti senza velocità misurata nel repo. Nessuna prova hardware HIP; 14,46 GB è spazio disco del file, non VRAM minima.",
+      "test": "Verificare il margine di memoria a pari contesto rispetto a IQ3_XXS senza interpretare il catalogo come un benchmark.",
+      "sources": [
+        {
+          "title": "Strata #9822, proposta di estensione del catalogo",
+          "url": "https://github.com/Niko1221/Strata/pull/9822",
+          "kind": "primary"
+        },
+        {
+          "title": "ISTA-DASLab, pesi e benchmark GSQ-RCO",
+          "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF#results",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9821-fnx-prefill-concurrent-decode",
+      "title": "Strata: meno interruzioni dello streaming quando arriva un prompt lungo",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su tre TITAN RTX con Qwen3.8-Flash-Next IQ3_S, due stream concorrenti durante un prefill da 12,5K passano da 2,3 a 15,3 tok/s nel profilo intermedio; la pausa massima scende da 2,9 a 1,1 s. Il primo token della nuova richiesta arriva però dopo 8,8 s anziché 5,1.",
+      "why": "Rende esplicito il compromesso tra fluidità delle risposte in corso e rapidità di una nuova richiesta.",
+      "limits": "PR aperta, opzioni disattivate per default. Tre ripetizioni per configurazione, una macchina multi-GPU; con una richiesta non emerge un guadagno.",
+      "test": "Misurare pause massime e tempo al primo token con il carico concorrente effettivo.",
+      "sources": [
+        {
+          "title": "Strata #9821, prefill concorrente e benchmark",
+          "url": "https://github.com/Niko1221/Strata/pull/9821",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170105-scheduled-worktrees",
+      "title": "Hermes propone un worktree separato per ogni esecuzione cron di coding",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR assegna a ogni esecuzione pianificata un checkout Git separato. Se non ci sono modifiche lo rimuove; se ci sono, lo conserva per revisione. Nel test dell'autore due processi cron sovrapposti lavorano senza toccare la modifica non salvata del checkout principale.",
+      "why": "Riduce i conflitti tra automazioni concorrenti e lavoro manuale senza fondere le modifiche automaticamente.",
+      "limits": "PR aperta, funzione CLI facoltativa e locale. Il worktree separa i file del checkout, non è un isolamento di rete o di permessi.",
+      "test": "Verificare due esecuzioni concorrenti, una senza modifiche e una con modifiche conservate per la revisione.",
+      "sources": [
+        {
+          "title": "Hermes #170105, worktree isolati per cron",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170105",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
