@@ -1,15 +1,101 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T12:35:00Z",
-  "last_success_at": "2026-12-14T12:35:00Z",
+  "last_attempt_at": "2026-12-14T13:35:00Z",
+  "last_success_at": "2026-12-14T13:35:00Z",
   "new_ids": [
-    "darwin-35b-ztc-adaptive-gpqa-dec09",
-    "llamacpp-shared-speculative-buffers-34202",
-    "hermes-frozen-second-opinion-169731",
-    "strata-qwen4-explicit-mtp-profiles-9754-9755"
+    "ternarynet-t-qwen4-gguf-matched-quality",
+    "llamacpp-ptq1-0-merged-29672",
+    "strata-qwen4-ultra-cold-rx7900xt-9770",
+    "hermes-route-billing-preview-169725"
   ],
   "items": [
+    {
+      "id": "ternarynet-t-qwen4-gguf-matched-quality",
+      "title": "Qwen4 ternario: recupera qualità rispetto a IQ1_S, non rispetto al BF16",
+      "event_date": "2026-12-08",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "TernaryNet comprime soprattutto gli esperti di Qwen4 35B. Nei suoi test a 32k di output, GPQA è 74,4 contro 67,4 per Unsloth UD-IQ1_S e 83,5 per BF16. La media su sei prove è 72,5 contro 63,8 e 80,9. Il GGUF distribuito ha file da 10,14 GB per il modello e 21,76 GB per la tabella n-gram.",
+      "why": "È un miglioramento di qualità a parità di peso del nucleo rispetto a una quantizzazione estrema, non un fine-tune più capace della base.",
+      "limits": "Richiede il fork TernaryNet, non llama.cpp standard. Le misure usano la stessa tabella PLE a 4 bit, diversa da quella Q8 distribuita. Gli autori indicano circa 32 GB di RAM host libera nel percorso con offload; non basta avere 32 GB installati.",
+      "test": "Valutare una tabella più leggera e cercare misure indipendenti con identico motore, 12 GB di VRAM e budget di output realistico.",
+      "sources": [
+        {
+          "title": "Model card T-Qwen4, dati delle valutazioni e file",
+          "url": "https://huggingface.co/TernaryNet/T-Qwen4-35B-A3B-GGUF",
+          "kind": "primary"
+        },
+        {
+          "title": "Fork llama.cpp del produttore",
+          "url": "https://github.com/TernaryNet/llama.cpp/tree/qwen4",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T13:35:00Z"
+    },
+    {
+      "id": "llamacpp-ptq1-0-merged-29672",
+      "title": "llama.cpp integra PTQ1_0: 1,75 bit per peso per tensori già ternari",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #29672 è stata integrata. PTQ1_0 codifica 128 pesi ternari e una scala FP16 in 28 byte. La validazione CPU x86-64 riporta 42 casi backend e 7 test GGUF; non sostituisce TQ1_0 e non rende senza perdita la conversione di pesi generici.",
+      "why": "Aggiunge una rappresentazione nativa nel runtime per modelli addestrati o compressi in pesi ternari.",
+      "limits": "Il merge non include il supporto CUDA della PR separata. Non sono stati verificati generazione di un modello reale, qualità o velocità end-to-end con questa revisione. Non carica automaticamente i formati del fork TernaryNet.",
+      "test": "Verificare il primo modello generabile e misure appaiate di qualità e throughput CPU prima di attribuire vantaggi pratici.",
+      "sources": [
+        {
+          "title": "llama.cpp #29672: merge, formato e validazione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/29672",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T13:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-ultra-cold-rx7900xt-9770",
+      "title": "Qwen4 Ultra su RX 7900 XT: il primo token a freddo arriva prima",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La bozza #9770 misura RX 7900 XT, HIP q4-lite 0.1.80, Qwen4 Ultra con MTP, effort high e cache int8. A 36.037 token non in cache il primo token passa da 22,88 a 19,44 s e la prima risposta visibile da 23,26 a 19,82 s. Ai 5.016 token, mediana di tre prove, il primo token passa da 3,96 a 3,61 s.",
+      "why": "Separa il tempo di preparazione del prompt dal tempo di generazione e dal primo testo effettivamente visibile.",
+      "limits": "Bozza opt-in: un solo campione lungo per configurazione. Output e ragionamento identici sui sette casi, ma il breve test di decode rallenta. Nessuna verifica su CUDA o su laptop da 12 GB.",
+      "test": "Ripetere le misure lunghe a prompt non in cache e confrontare il tempo al risultato completo, incluso il decode.",
+      "sources": [
+        {
+          "title": "Strata #9770: test sullo stesso eseguibile",
+          "url": "https://github.com/Niko1221/Strata/pull/9770",
+          "kind": "primary"
+        },
+        {
+          "title": "Risultati grezzi e controlli precedenti",
+          "url": "https://github.com/Niko1221/Strata/pull/9768",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T13:35:00Z"
+    },
+    {
+      "id": "hermes-route-billing-preview-169725",
+      "title": "Hermes propone di mostrare chi paga quando il modello cambia percorso",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #169725 aggiunge un'anteprima locale per modello principale, worker e fallback: distingue piano, tariffazione a token, locale e costo sconosciuto. Evidenzia se il primo fallback disponibile passa dal piano al consumo e rileva cambiamenti di account o configurazione dopo il controllo.",
+      "why": "Un fallback tecnicamente disponibile non è sempre gratuito: vedere la tariffazione prima di usarlo evita di confondere capienza del piano e spesa API.",
+      "limits": "PR aperta; dimostrazione con credenziali fittizie, nessun invio al provider. La funzione è informativa: non impone un tetto e non blocca un fallback a pagamento.",
+      "test": "Verificare le classificazioni con configurazioni locali e controllare separatamente limiti e politiche di fallback.",
+      "sources": [
+        {
+          "title": "Hermes #169725: anteprima di tariffazione e prove",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169725",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T13:35:00Z"
+    },
     {
       "id": "darwin-35b-ztc-adaptive-gpqa-dec09",
       "title": "Darwin 35B: GPQA sale da 168 a 176 risposte corrette con i tentativi mirati",
@@ -419,82 +505,6 @@
         }
       ],
       "observed_at": "2026-12-14T07:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-dflash-batch-4090d-9748",
-      "title": "Strata raggruppa il lavoro di DFlash2 per tre richieste concorrenti",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In prove precedenti su RTX 4090 D con Qwen4 35B, una configurazione cumulativa passa da 395 a 462 token/s totali su tre richieste. Raggruppare anche le proiezioni del modello di bozza e gli aggiornamenti di stato aggiunge circa 1,6% sulla nuova baseline; la richiesta singola resta invariata.",
-      "why": "Il vantaggio riguarda la concorrenza. I dati separano il guadagno cumulativo dal contributo incrementale.",
-      "limits": "PR aperta; tre coppie A/B e misure sulla build storica. La revisione proposta compila, ma velocità e parità su GPU non sono ancora state misurate sulla nuova base.",
-      "test": "Ripetere le misure sulla revisione proposta con una e tre richieste, controllando output e latenza per richiesta.",
-      "sources": [
-        {
-          "title": "Strata PR #9748: misure DFlash2 a tre richieste",
-          "url": "https://github.com/Niko1221/Strata/pull/9748",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T06:35:00Z"
-    },
-    {
-      "id": "strata-ssd-restore-unrelated-writes-9744",
-      "title": "Strata: riprendere una chat non deve attendere la scrittura SSD di un'altra",
-      "event_date": "2026-12-14",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La PR limita l'attesa allo snapshot scelto per il ripristino. In una prova nativa con due snapshot da 4 MiB, lo snapshot richiesto torna disponibile prima che termini la scrittura non pertinente. L'autore riporta 201 test CPU passati e cinque saltati.",
-      "why": "Riduce il rischio che una coda di salvataggi rallenti il recupero di una conversazione.",
-      "limits": "PR aperta; nessuna misura di latenza su inferenza reale. Il ripristino può ancora attendere la scrittura dello snapshot richiesto; non provato su Windows.",
-      "test": "Misurare la ripresa di una chat mentre ne viene salvata un'altra, verificando latenza e contenuto ripristinato.",
-      "sources": [
-        {
-          "title": "Strata PR #9744: concorrenza tra ripristino e scritture",
-          "url": "https://github.com/Niko1221/Strata/pull/9744",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T06:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-mixed-3060-5060-long-context-9745",
-      "title": "Qwen4 Q8 su quattro GPU miste: 120K token di prefill in circa 27 secondi",
-      "event_date": "2026-12-14",
-      "category": "hardware",
-      "evidence": "author-claim",
-      "summary": "Un tester usa due RTX 3060 e due RTX 5060, Qwen4 UD-Q8_K_XL, tabella PLE BF16, effort xhigh e DFlash2. Misura 26,66 s di prefill per 120.594 token e 91,4 token/s in decodifica greedy; con campionamento a temperatura 1 il test a caldo scende a 78,1.",
-      "why": "Un esempio di contesto lungo misurato su hardware misto; il limite impostato a 512K è distinto dai 120K effettivamente provati.",
-      "limits": "Una sola prova lunga, configurazione con 40 GB di VRAM complessivi e circa 248 GiB di RAM. Non isola l'effetto del drafter né misura la qualità.",
-      "test": "Ripetere con impostazioni identiche e più richieste, variando soltanto il drafter e misurando anche il tempo totale.",
-      "sources": [
-        {
-          "title": "Strata PR #9745: rapporto su RTX 3060 e RTX 5060",
-          "url": "https://github.com/Niko1221/Strata/pull/9745",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T06:35:00Z"
-    },
-    {
-      "id": "llamacpp-tool-parser-unordered-json-34653",
-      "title": "llama.cpp propone di accettare chiamate con chiavi JSON in ordine diverso",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR riconosce le chiamate anche se gli argomenti precedono il nome dello strumento o se segue testo. Le chiavi obbligatorie restano tali. L'autore riporta 46 test del parser e 112 del generatore passati in WSL.",
-      "why": "Distingue un'uscita valida scartata dal parser da un errore effettivo nella scelta dello strumento.",
-      "limits": "PR aperta; test sul parsing, non su scelte end-to-end con Qwen4 o Inkling. Non rende corretti gli argomenti semanticamente sbagliati.",
-      "test": "Rigiocare chiamate valide scartate, poi controllare separatamente intenzione, schema e argomenti.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34653: ordine delle chiavi e parser",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34653",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T05:35:00Z"
     }
   ]
 }
