@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-vllm-cache-write-usage-169521",
+      "title": "Hermes corregge il conteggio dei token scritti nella cache di vLLM",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Una PR distingue i token appena aggiunti alla cache dall'input ordinario. In una prova su Ubuntu con vLLM e Qwen4 35B, Hermes registra 1.088 token di scrittura cache dove prima riportava zero. L'autore riporta 66 test passati.",
+      "why": "Utile per distinguere input, riuso e popolamento della cache nei confronti di costo e di efficienza.",
+      "limits": "PR aperta; corregge la telemetria di un campo facoltativo di vLLM, non la fatturazione, il funzionamento della cache o la velocità.",
+      "test": "Confrontare il primo turno con la stessa richiesta ripetuta e verificare i contatori di scrittura e lettura.",
+      "sources": [
+        {
+          "title": "Hermes PR #169521: cache write da vLLM",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169521",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-checkpoint-unreadable-paths-169632",
+      "title": "Hermes propone di salvare il checkpoint parziale invece di perdere tutto per un file illeggibile",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR conserva i file leggibili e lascia fuori quelli a cui il processo non può accedere. L'autore riporta 80 interruzioni del salvataggio in tre giorni su un host e tre nuovi test mirati.",
+      "why": "Una copia parziale può preservare il lavoro, purché non venga trattata come una copia completa per il ripristino.",
+      "limits": "PR aperta; l'osservazione proviene da un solo host. I file esclusi non vengono salvati e non devono essere considerati recuperabili.",
+      "test": "Verificare che il checkpoint salvi i file leggibili e che il ripristino non modifichi quelli esclusi.",
+      "sources": [
+        {
+          "title": "Hermes PR #169632: checkpoint con file illeggibili",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169632",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
