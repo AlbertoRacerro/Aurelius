@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T03:35:00Z",
-  "last_success_at": "2026-12-14T03:35:00Z",
+  "last_attempt_at": "2026-12-14T04:35:00Z",
+  "last_success_at": "2026-12-14T04:35:00Z",
   "new_ids": [
-    "strata-qwen4-vision-layer-streaming-9739",
-    "llamacpp-qwen4-hadamard-folded-loader-34647"
+    "hermes-vllm-cache-write-usage-169521",
+    "hermes-checkpoint-unreadable-paths-169632"
   ],
   "items": [
+    {
+      "id": "hermes-vllm-cache-write-usage-169521",
+      "title": "Hermes corregge il conteggio dei token scritti nella cache di vLLM",
+      "event_date": "2026-12-13",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Una PR distingue i token appena aggiunti alla cache dall'input ordinario. In una prova su Ubuntu con vLLM e Qwen4 35B, Hermes registra 1.088 token di scrittura cache dove prima riportava zero. L'autore riporta 66 test passati.",
+      "why": "Utile per distinguere input, riuso e popolamento della cache nei confronti di costo e di efficienza.",
+      "limits": "PR aperta; corregge la telemetria di un campo facoltativo di vLLM, non la fatturazione, il funzionamento della cache o la velocità.",
+      "test": "Confrontare il primo turno con la stessa richiesta ripetuta e verificare i contatori di scrittura e lettura.",
+      "sources": [
+        {
+          "title": "Hermes PR #169521: cache write da vLLM",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169521",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T04:35:00Z"
+    },
+    {
+      "id": "hermes-checkpoint-unreadable-paths-169632",
+      "title": "Hermes propone di salvare il checkpoint parziale invece di perdere tutto per un file illeggibile",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR conserva i file leggibili e lascia fuori quelli a cui il processo non può accedere. L'autore riporta 80 interruzioni del salvataggio in tre giorni su un host e tre nuovi test mirati.",
+      "why": "Una copia parziale può preservare il lavoro, purché non venga trattata come una copia completa per il ripristino.",
+      "limits": "PR aperta; l'osservazione proviene da un solo host. I file esclusi non vengono salvati e non devono essere considerati recuperabili.",
+      "test": "Verificare che il checkpoint salvi i file leggibili e che il ripristino non modifichi quelli esclusi.",
+      "sources": [
+        {
+          "title": "Hermes PR #169632: checkpoint con file illeggibili",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169632",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T04:35:00Z"
+    },
     {
       "id": "strata-qwen4-vision-layer-streaming-9739",
       "title": "Strata: proiettore visivo Qwen4 da 951 a 195 MiB di VRAM con streaming",
@@ -435,44 +473,6 @@
         }
       ],
       "observed_at": "2026-12-13T20:35:00Z"
-    },
-    {
-      "id": "hermes-cold-turn-startup-169443",
-      "title": "Hermes: una PR riduce da 6,64 s a 1,23 s l'avvio a freddo nel test dell'autore",
-      "event_date": "2026-12-13",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Con 185 skill e 66 KB di configurazione, la mediana di sette avvii a freddo scende da 6.641 a 1.226 ms; la memoria di picco passa da circa 239 a 109 MB. L'intervento riduce import iniziali e riutilizza la lettura della configurazione.",
-      "why": "Potenziale vantaggio per comandi brevi e processi avviati spesso. Non cambia la velocità del modello in una sessione già aperta.",
-      "limits": "Misura dell'autore in un solo ambiente con Python 3.14; PR non ancora unita. Nessun dato su avvii a freddo in Windows o WSL2.",
-      "test": "Confrontare tempi e RAM di un avvio freddo e di un turno a caldo sullo stesso profilo con lo stesso modello.",
-      "sources": [
-        {
-          "title": "Hermes PR #169443: benchmark di avvio",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169443",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T20:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-six-mixed-nvidia-9696",
-      "title": "Qwen4 35B su sei GPU NVIDIA miste: 126–137 token/s in decodifica",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Un tester riporta 125,7–136,7 token/s in decodifica e 959 token/s di prefill a 16K con Qwen4 35B UD-Q4_K_XL, Strata 0.1.74, MTP a due passi e KV int8. Configurazione: quattro RTX 3060 Ti, una 3080 e una 3070; contesto massimo impostato a 1M.",
-      "why": "Mostra come Strata distribuisce il lavoro su GPU NVIDIA diverse. Non è un confronto con una singola GPU.",
-      "limits": "Circa 50 GiB di VRAM complessivi; il runner remoto non ha verificato gli hash del modello. Tre dei 12 controlli di formato non hanno prodotto JSON conforme. Contesto impostato a 1M, non benchmarkato a 1M.",
-      "test": "Confrontare lo stesso GGUF a 16K con ripartizione fissa e automatica, registrando hash, tempo al primo token e validità JSON.",
-      "sources": [
-        {
-          "title": "Strata PR #9696: report e configurazione",
-          "url": "https://github.com/Niko1221/Strata/pull/9696",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T19:35:00Z"
     }
   ]
 }
