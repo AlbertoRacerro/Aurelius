@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "darwin-35b-ztc-adaptive-gpqa-dec09",
+      "title": "Darwin 35B: GPQA sale da 168 a 176 risposte corrette con i tentativi mirati",
+      "event_date": "2026-12-09",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Il derivato FP8 di Qwen4 35B modifica 130 tensori di attenzione e lascia invariati esperti e router. Gli autori riportano 168/198 su GPQA Diamond al primo tentativo (budget 49.152 token). Dopo una stima di confidenza, ripetono quattro volte 67 domande a budget doppio e votano: 176/198.",
+      "why": "Mostra come allocare più calcolo solo ai quesiti incerti; non dimostra che il checkpoint isolato sia più forte dello stock.",
+      "limits": "Il confronto con il punteggio stock dichiarato dal vendor non è a pari budget o harness. Nessun controllo con retry casuale o uniforme riportato qui. Pesi FP8 pubblici, ma non una misura locale su 12 GB.",
+      "test": "Cercare confronti con stock, retry casuale e voto uniforme a parità di token totali e latenza.",
+      "sources": [
+        {
+          "title": "Model card Darwin e protocollo GPQA",
+          "url": "https://huggingface.co/FINAL-Bench/Darwin-35B-ZTC-ColdWeight",
+          "kind": "primary"
+        },
+        {
+          "title": "VIDRAFT: catalogo e data del rilascio",
+          "url": "https://www.vidraft.net/",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-shared-speculative-buffers-34202",
+      "title": "llama.cpp propone di condividere i buffer di calcolo fra modello e drafter",
+      "event_date": "2026-12-09",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34202 riusa lo stesso buffer quando modello e drafter non calcolano simultaneamente. Nelle misure riportate su RTX PRO 6000, il test greedy Qwen4 35B Q4_K_M con MTP passa da 651+644 MiB di buffer CUDA a 645 MiB, con output identico e velocità di generazione invariata.",
+      "why": "Riduce il margine di VRAM richiesto dal decoding speculativo senza cambiare pesi o quantizzazione.",
+      "limits": "PR aperta. La misura MTP citata è sulla prima versione dell'API; dopo la revisione gli autori riportano di aver ripetuto DFlash, non quel benchmark MTP. Non riduce pesi o cache KV e non dimostra il fit su laptop.",
+      "test": "Cercare un confronto sulla revisione finale con picchi VRAM complessivi, contesti lunghi e più richieste concorrenti.",
+      "sources": [
+        {
+          "title": "llama.cpp #34202 e tabella delle misure",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34202",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-frozen-second-opinion-169731",
+      "title": "Hermes propone un secondo parere su uno snapshot, senza cambiare modello alla sessione",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #169731 congela diff, test, vincoli e risposta iniziale, mostra prima il materiale da inviare e poi fa, previo consenso, una sola chiamata senza strumenti al modello scelto. Il report separa accordi, divergenze e test non eseguiti. Il prototipo rifiuta l'invio con tetto di spesa se il prezzo non è noto.",
+      "why": "Permette il confronto fra due risposte sugli stessi elementi senza dare al secondo modello accesso operativo al repository.",
+      "limits": "PR aperta; test da CLI con provider locali simulati, senza valutazione della qualità del parere. Il diff resta incluso nella richiesta approvata: una revisione in sola lettura non equivale a nessuna divulgazione.",
+      "test": "Verificare il riepilogo prima dell'invio, la corrispondenza delle citazioni e il blocco se il materiale è riservato.",
+      "sources": [
+        {
+          "title": "Hermes #169731: flusso e prove del prototipo",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169731",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-explicit-mtp-profiles-9754-9755",
+      "title": "Strata corregge due opzioni MTP perse dai profili Qwen4 GGUF",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Le PR #9754 e #9755 fanno arrivare al motore la profondità di drafting scelta e l'opzione di batch MTP. Nei test su WSL2, RTX 4070 Ti SUPER e UD-Q4_K_XL 32K, la prima ripristina la profondità esplicita 4 anziché 3; la seconda attiva due slot che accettano complessivamente 113/140 proposte.",
+      "why": "Prima di confrontare due configurazioni MTP conviene controllare nei log che il motore riceva davvero le impostazioni richieste.",
+      "limits": "Due PR aperte; 157 test mirati passano, ma sono riportati errori nella suite macOS più ampia. Prove di avvio e generazione breve, non misure di accelerazione o di qualità.",
+      "test": "Verificare nei log profondità, slot e risposte incluse prima di confrontare latenza e throughput.",
+      "sources": [
+        {
+          "title": "Strata #9754: profondità esplicita",
+          "url": "https://github.com/Niko1221/Strata/pull/9754",
+          "kind": "primary"
+        },
+        {
+          "title": "Strata #9755: batch MTP",
+          "url": "https://github.com/Niko1221/Strata/pull/9755",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
