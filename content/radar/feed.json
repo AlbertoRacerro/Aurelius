@@ -1,14 +1,91 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T21:35:00Z",
-  "last_success_at": "2026-12-14T21:35:00Z",
+  "last_attempt_at": "2026-12-14T22:35:00Z",
+  "last_success_at": "2026-12-14T22:35:00Z",
   "new_ids": [
-    "strata-9813-metal-tool-json-masks",
-    "llamacpp-34734-swift-dflash-12g",
-    "strata-9814-tool-image-cache-retention"
+    "strata-9819-qwen4-explicit-mtp-setup",
+    "hermes-170069-reviewable-research-brief",
+    "llamacpp-34224-moe-cache-runtime-release",
+    "hermes-170066-monitor-snapshot-rollback"
   ],
   "items": [
+    {
+      "id": "strata-9819-qwen4-explicit-mtp-setup",
+      "title": "Strata: l'MTP richiesto esplicitamente non viene più ignorato su Qwen4 Compact",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR fa ripartire Setup se un tier Compact già installato non ha un drafter pronto. Il sidecar ufficiale, verificato con SHA-256, viene convertito nel formato atteso dal motore anziché passargli il file grezzo. L'autore riporta 402 test mirati superati e prova il passaggio del drafter convertito a Serve.",
+      "why": "Distingue la presenza del file MTP dal suo effettivo utilizzo: senza la conversione corretta la generazione può procedere senza drafter.",
+      "limits": "PR aperta; non misura il guadagno in decode. I test più ampi hanno errori riproducibili anche sulla base.",
+      "test": "Verificare il primo avvio, il riuso del drafter e le modalità Auto e Off.",
+      "sources": [
+        {
+          "title": "Strata #9819, preparazione MTP per i tier convertiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9819",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T22:35:00Z"
+    },
+    {
+      "id": "hermes-170069-reviewable-research-brief",
+      "title": "Hermes propone un brief da approvare prima di avviare una ricerca web",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR introduce un brief modificabile con domanda, confini, condizione di arresto e domini. Finché resta in bozza gli strumenti non cercano; dopo l'approvazione applicano le restrizioni. Il test CLI mostra zero chiamate al provider simulato prima dell'approvazione e rifiuto se il backend non può applicare il filtro obbligatorio.",
+      "why": "Rende i limiti della ricerca verificabili negli strumenti e non solo nel prompt.",
+      "limits": "PR aperta; prova con modello e provider web simulati, non una validazione generale di tutti i backend.",
+      "test": "Controllare sottodomini, modifiche del brief a ricerca in corso e backend privi di filtri.",
+      "sources": [
+        {
+          "title": "Hermes #170069, brief e filtri web",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170069",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T22:35:00Z"
+    },
+    {
+      "id": "llamacpp-34224-moe-cache-runtime-release",
+      "title": "llama.cpp: una PR libera la cache esperti senza scartare il contesto",
+      "event_date": "2026-12-14",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La revisione propone di liberare e ricaricare a runtime la cache MoE, conservando il contesto. Rifiuta il rilascio se gli esperti non sono accessibili dalla RAM. Nei test dell'autore 64 MiB vengono liberati durante quattro stream; i quattro terminano senza errori e il test di parità dei logit passa.",
+      "why": "Potrebbe consentire a un secondo modello di usare parte della VRAM senza dover ricostruire il contesto del primo.",
+      "limits": "PR aperta, API disattivata per impostazione predefinita. Il test è su pesi sintetici; non prova il passaggio fra due modelli completi.",
+      "test": "Misurare VRAM liberata, latenza di ripristino e parità degli output con due modelli e contesti reali.",
+      "sources": [
+        {
+          "title": "llama.cpp #34224, rilascio e ripristino della cache MoE",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34224",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T22:35:00Z"
+    },
+    {
+      "id": "hermes-170066-monitor-snapshot-rollback",
+      "title": "Hermes: il monitor conserva il confronto se il salvataggio fallisce",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Se il salvataggio dello stato falliva dopo aver scritto il nuovo snapshot, il ciclo successivo poteva confrontare il nuovo output con se stesso. La PR ripristina lo snapshot precedente in caso di errore; l'autore riporta 19 test mirati superati.",
+      "why": "Riduce il rischio di perdere un cambiamento tra due controlli programmati.",
+      "limits": "PR aperta; è una correzione di rollback su errore, non una garanzia contro ogni interruzione del processo.",
+      "test": "Forzare un errore di salvataggio e verificare che al ciclo successivo riappaia la differenza corretta.",
+      "sources": [
+        {
+          "title": "Hermes #170066, rollback dello snapshot",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170066",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T22:35:00Z"
+    },
     {
       "id": "strata-9813-metal-tool-json-masks",
       "title": "Strata: una PR porta su Metal i vincoli sui nomi dei tool e sul JSON",
@@ -403,87 +480,6 @@
         }
       ],
       "observed_at": "2026-12-14T15:35:00Z"
-    },
-    {
-      "id": "strata-release-0231-swift-gsq-rco",
-      "title": "Strata 0.2.31 porta Swift Qwen4 GSQ-RCO nel catalogo stabile",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "App 0.2.31 e Control 0.1.80 aggiungono quattro build Swift GSQ-RCO di UkisAI, correggono aggiornamenti Qwen4 da 0.2.29 e preservano il drafter MTP dei GGUF personalizzati. Cambiare contesto o cache KV con file locali non dovrebbe più avviare il download di un altro modello.",
-      "why": "Delta verificabile di installazione rispetto alla precedente PR e ai pesi già disponibili. Riduce il rischio di testare per errore un altro GGUF o perdere MTP.",
-      "limits": "Non modifica i pesi Swift e non trasferisce il punteggio BF16 alla build GGUF. Le note indicano 16–24 GB GPU per quelle voci di catalogo; non provano il fit o la velocità con offload su 12 GB.",
-      "test": "Prima di confrontare prestazioni controllare identificativo UkisAI, quantizzazione, PLE e presenza effettiva di MTP nella configurazione avviata.",
-      "sources": [
-        {
-          "title": "Note di rilascio Strata 0.2.31",
-          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.31",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T15:35:00Z"
-    },
-    {
-      "id": "hermes-spend-reserve-cron-169744",
-      "title": "Hermes propone di riservare budget locale alle routine e condividere il limite tra subagenti",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #169744 introduce un plugin disattivato di default. Registra il costo stimato prima delle chiamate, accantona una quota per routine nominate e applica un limite comune alla sessione e ai suoi subagenti. Nella prova degli autori, la quinta chiamata ad hoc viene trattenuta e la routine conserva la sua riserva.",
-      "why": "È un controllo di spesa locale, distinto dall'anteprima che indica quali credenziali pagano.",
-      "limits": "PR aperta e verifiche con provider di prova. Una riserva locale non riserva capacità o crediti dal provider, e i retry interni al trasporto possono restare nella stessa prenotazione.",
-      "test": "Controllare attribuzione, concorrenza, prezzi sconosciuti e risposta al limite del provider con chiamate di prova.",
-      "sources": [
-        {
-          "title": "Hermes #169744: plugin e registri delle prove",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169744",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T15:35:00Z"
-    },
-    {
-      "id": "aleph-alpha-bienenelfe-mini-quant-dec12",
-      "title": "Bienenelfe-Mini: MoE da 0,65B attivi con misure anche sui GGUF",
-      "event_date": "2026-12-12",
-      "category": "models",
-      "evidence": "official",
-      "summary": "Aleph Alpha pubblica Bienenelfe-Mini (11,9B totali, 0,65B attivi), con checkpoint Base, SFT e RL. Nei test del produttore a effort massimo: GPQA inglese 73,9 contro 87,2 di Inkling 2 Mini; SWE-bench Verified 57,8 contro 74,0. Il GGUF Q4_K_M da 8 GB perde 1,9 punti su GPQA rispetto alla base post-addestrata; IQ3_XXS da 5,37 GB ne perde 12,5.",
-      "why": "Candidato compatto da ricerca con un confronto esplicito tra quantizzazioni, utile per capire il costo della compressione su compiti scientifici.",
-      "limits": "Benchmark del produttore con impostazioni documentate per ciascun modello, non prova del fit a contesto lungo. Ottimizzato per inglese e tedesco, destinato dagli autori alla ricerca e non a integrazione o produzione.",
-      "test": "Cercare repliche pubbliche di GPQA e tool use sulle quantizzazioni intermedie e su hardware consumer.",
-      "sources": [
-        {
-          "title": "Model card Aleph Alpha, rilascio e confronti",
-          "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
-          "kind": "primary"
-        },
-        {
-          "title": "GGUF ufficiali e punteggi per quantizzazione",
-          "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-GGUF",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T14:35:00Z"
-    },
-    {
-      "id": "strata-pascal-qwen4-1050ti-v025-dec14",
-      "title": "Qwen4 35B gira su GTX 1050 Ti Mobile da 4 GB, con compromessi misurati",
-      "event_date": "2026-12-14",
-      "category": "hardware",
-      "evidence": "author-claim",
-      "summary": "Un fork Strata misura Qwen4 35B UD-IQ3_S su GTX 1050 Ti Mobile da 4 GB. Su un prompt di coding a 16K, aggiornando dalla v0.2.4 alla v0.2.5 il prefill passa da 215,53 a 264,14 tok/s e il decode da 17,15 a 17,54. Il batch di prefill cresce usando la VRAM disponibile.",
-      "why": "È un dato su una GPU piccola reale: memoria e latenza di prefill si possono migliorare senza presumere un pari guadagno in decodifica.",
-      "limits": "Dati degli autori del fork, una richiesta per cella, non benchmark della qualità. I campioni di coding si fermano a 512 token e i test di sintesi più lunghi riportano errori di conteggio.",
-      "test": "Verificare il tempo al risultato corretto e i picchi di memoria su più prompt, non soltanto il tasso di generazione.",
-      "sources": [
-        {
-          "title": "Report e CSV del fork Pascal",
-          "url": "https://github.com/SirDebugALot/Strata-Qwen3.6-35B-A3B-Pascal-Optimized/blob/main/docs/qwen4-pascal-benchmark.md",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T14:35:00Z"
     }
   ]
 }
