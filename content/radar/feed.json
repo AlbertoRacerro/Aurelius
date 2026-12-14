@@ -1,14 +1,162 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T09:35:00Z",
-  "last_success_at": "2026-12-14T09:35:00Z",
+  "last_attempt_at": "2026-12-14T11:35:00Z",
+  "last_success_at": "2026-12-14T11:35:00Z",
   "new_ids": [
-    "openbeast-rtx5090-qwen4-inkling-71-dec13",
-    "hermes-compaction-path-index-169726",
-    "llamacpp-realtime-utf8-34676"
+    "strata-qwen4-semantic-gravity-fields-9762",
+    "qwen4-one-h100-mtp-runtime-ab-2612-17856",
+    "tencent-wemm-omni-09b-gguf-2dad52f"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-semantic-gravity-fields-9762",
+      "title": "Strata sperimenta una cache KV da 30 MiB per Qwen4 a 128K",
+      "event_date": "2026-12-14",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR #9762 applica Semantic Gravity Fields a Qwen4 35B Ultra senza cambiare i pesi: cache GPU fissa da 30,35 MiB e recupero di dettagli da disco. Su V100 32 GB a 128K, gli autori riportano 82,47 contro 70,59 tok/s con cache int8 completa, e 30/30 prove RULER contro 29/30 in int8 e 30/30 in FP16.",
+      "why": "Possibile alternativa tra cache completa e finestra corta: conserva più margine VRAM e cerca di recuperare fatti lontani.",
+      "limits": "PR aperta e opt-in, misure dell'autore. La dimensione riguarda la sola KV GPU, non tutto lo stato né lo storage. Nessuna prova che mantenga la stessa qualità su lunghe analisi, o che risolva il fit del modello su 12 GB.",
+      "test": "Cercare repliche su documenti e conversazioni lunghe con richieste di citazione, poi misurare latenza di recupero e risorse complessive.",
+      "sources": [
+        {
+          "title": "Implementazione e misure Strata #9762",
+          "url": "https://github.com/Niko1221/Strata/pull/9762",
+          "kind": "primary"
+        },
+        {
+          "title": "Preprint Semantic Gravity Fields",
+          "url": "https://arxiv.org/abs/2612.17084",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T11:35:00Z"
+    },
+    {
+      "id": "qwen4-one-h100-mtp-runtime-ab-2612-17856",
+      "title": "Qwen4 su H100: il vantaggio di MTP dipende dal motore e dal carico",
+      "event_date": "2026-12-11",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Un preprint confronta vLLM, SGLang, TokenSpeed e llama.cpp su H100 NVL, tre repliche per configurazione e prompt fino a 256K. MTP accelera il singolo utente del 15–88% nei primi tre motori, ma non in llama.cpp nelle condizioni testate. In vLLM con MTP, il dato a utente singolo su richieste conversazionali è 355 tok/s; tre proposte non battono due nelle prove.",
+      "why": "Il vantaggio del decoding speculativo dipende dal motore e dal traffico: il risultato su un singolo flusso non decide la configurazione per più utenti.",
+      "limits": "Preprint su una sola GPU server, non su GPU consumer. Lo studio misura inferenza e memoria, non un aumento di qualità. Con tabella n-gram in RAM, i pesi sul dispositivo occupano comunque 39,7 GB nella configurazione riportata.",
+      "test": "Usare log e configurazioni pubblicati per confrontare MTP attivo e spento a parità di modello e tipo di richieste.",
+      "sources": [
+        {
+          "title": "Preprint con riferimenti a codice e log",
+          "url": "https://arxiv.org/abs/2612.17856",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T11:35:00Z"
+    },
+    {
+      "id": "tencent-wemm-omni-09b-gguf-2dad52f",
+      "title": "WeMM-Embedding Omni 0,9B in GGUF per ricerca fra testo, immagini e audio",
+      "event_date": "2026-12-14",
+      "category": "memory",
+      "evidence": "official",
+      "summary": "Il pacchetto ufficiale Tencent contiene il modello linguistico GGUF in Q4_K_M, Q6_K e Q8_0 e file separati per visione e audio. Il solo file linguistico Q4_K_M pesa 1,07 GiB. La famiglia mappa testo, documenti visivi, audio e video nello stesso spazio; il modello 0,9B BF16 dichiara 58,1 medio su 190 prove MMEB-v3.",
+      "why": "Un encoder compatto può recuperare materiale eterogeneo con un solo indice senza chiedere al modello generativo di leggere l'intero archivio.",
+      "limits": "Il punteggio è del BF16, non del GGUF; la dimensione citata non include i componenti multimediali. Per audio e video il percorso nativo usa il runner Tencent. Non è un modello che sceglie o invoca strumenti.",
+      "test": "Confrontare il recupero su testi tecnici e diagrammi con un encoder testuale più semplice, misurando richiamo e latenza.",
+      "sources": [
+        {
+          "title": "Model card e formati locali Tencent",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF",
+          "kind": "primary"
+        },
+        {
+          "title": "Pesi e revisione del pacchetto",
+          "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF/tree/main",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T11:35:00Z"
+    },
+    {
+      "id": "rapid-mlx-qwen4-adaptive-loop-32k-ca472ca",
+      "title": "Qwen4 con loop adattivo: tre problemi di coding in più su 60, ma vLLM rallenta",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Nel confronto pubblicato a budget 32k sulla stessa base FP8 congelata, Rapid-MLX passa da 44/60 a 47/60 su LiveCodeBench v6 e da 81/90 a 82/90 su AIME 2024. Nel coding il modo adattivo usa il 12,1% di token di ragionamento in meno ma richiede 1,70 volte il tempo in vLLM; GPQA a 8k sale da 159/198 a 161/198.",
+      "why": "Distingue il beneficio della ricorrenza per coding dal guadagno scientifico più piccolo e mostra perché meno token non significa meno latenza.",
+      "limits": "Dati degli autori. Il sidecar e il plugin NVIDIA sono pubblici, ma il test non dimostra l'esecuzione su 12 GB o in Strata. Il loop fisso a tre passaggi scende a 152/198 su GPQA.",
+      "test": "Verificare il vantaggio su set non usati per calibrare il loop e confrontare tempo end-to-end con identico budget.",
+      "sources": [
+        {
+          "title": "Revisione del confronto a 32k",
+          "url": "https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B/commit/ca472ca03b3ce3028adb041d2e768bde036cde47",
+          "kind": "primary"
+        },
+        {
+          "title": "Model card e configurazioni",
+          "url": "https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T10:35:00Z"
+    },
+    {
+      "id": "swiftfly2-senntech-independent-dec10",
+      "title": "Swiftfly 2.0: un confronto indipendente trova meno token, non più task risolti",
+      "event_date": "2026-12-10",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "Senn-tech ha provato Swiftfly 2.0 afe5072d su Qwen4 35B a 4 bit in Radiance 2.8.0, due Radeon AI PRO R9700. Con Swiftfly risolve 95/127 task e produce 227 mila token; il riferimento, con il solo adattatore linguistico, risolve 101/127 con 318 mila token. Due run con Kvark-Sparkle 2.1 ottengono 101/127 e 96/127.",
+      "why": "Un controllo esterno separa il risparmio di output dalla qualità pratica su compiti misti.",
+      "limits": "Una sola esecuzione Swiftfly. La fusione con un adattatore linguistico e la promozione di alcuni tensori a 8 bit impediscono di isolare l'effetto. Non misura il GGUF LoRA su GPU da 12 GB.",
+      "test": "Cercare un confronto ripetuto a parità di pesi, quantizzazione e budget, con un adattatore alla volta.",
+      "sources": [
+        {
+          "title": "Misure indipendenti di Senn-tech",
+          "url": "https://senn-tech.com/en/blog/qwen4-35b-a3b-self-hosted-numbers",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-14T10:35:00Z"
+    },
+    {
+      "id": "strata-qwen4-ista-effort-tesla-p4-9555",
+      "title": "Su Tesla P4, più effort non supera low in 23 quesiti Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Report comunitario su Strata q4-lite 0.1.77, Tesla P4 8 GB e GGUF ISTA GSQ-RCO: 13/23 senza thinking e 18/23 a low, medium e xhigh con temperatura zero e budget 16.384. A effort superiore aumenta il tempo. Nelle prove di formato, esiti 11/12 IQ3_S e 9/12 IQ3_XXS, con errori come JSON dentro un blocco Markdown.",
+      "why": "Un piccolo test riproducibile distingue il ragionamento aggiuntivo dalla correttezza e dal rispetto dei contratti dei tool.",
+      "limits": "PR documentale aperta; non verifica gli hash dei pesi del server. I 23 casi includono solo tre AIME e le celle principali hanno una run. Nessun dato di velocità trasferibile a Blackwell o WSL2.",
+      "test": "Esaminare JSONL e ripetizioni pubbliche; cercare campioni più ampi e più seed prima di scegliere un effort di default.",
+      "sources": [
+        {
+          "title": "Report comunitario Strata #9555 e artefatti",
+          "url": "https://github.com/Niko1221/Strata/pull/9555",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-14T10:35:00Z"
+    },
+    {
+      "id": "strata-wsl2-qwen4-4070ti-super-9756",
+      "title": "Qwen4 su WSL2 e RTX 4070 Ti SUPER: circa 141–152 token/s, con errori di formato",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "independent",
+      "summary": "Un report Strata misura due corse a server caldo su RTX 4070 Ti SUPER 16 GB, Ryzen 5900X e WSL2: Qwen4 35B SC117 UD-Q4_K_XL, MTP nativo, cache int8 32K, Strata 0.2.30. Nella ripetizione le mediane di generazione breve/4K/16K sono 145,2/140,9/152,1 token/s, ma passano solo 10/12 controlli di correttezza.",
+      "why": "Misura WSL2 con configurazione dichiarata e mostra lo scarto fra generazione rapida e rispetto del formato.",
+      "limits": "PR documentale aperta; prima corsa non conforme per un metadato mancante. I test di prestazione si fermano a 512 token mentre il modello ragiona: non misurano il tempo alla prima risposta visibile. Scheda desktop 16 GB, non laptop 12 GB.",
+      "test": "Usare solo come riferimento WSL2; cercare misure con picchi RAM/VRAM e tempo alla risposta utile su 12 GB.",
+      "sources": [
+        {
+          "title": "Report Strata #9756 con le due corse",
+          "url": "https://github.com/Niko1221/Strata/pull/9756",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-14T10:35:00Z"
+    },
     {
       "id": "openbeast-rtx5090-qwen4-inkling-71-dec13",
       "title": "Qwen4 e Inkling su RTX 5090: qualità vicina, Inkling più veloce con Basalt",
@@ -336,139 +484,6 @@
         }
       ],
       "observed_at": "2026-12-14T04:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-vision-layer-streaming-9739",
-      "title": "Strata: proiettore visivo Qwen4 da 951 a 195 MiB di VRAM con streaming",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Una PR propone di tenere in RAM i pesi del proiettore e spostare sulla GPU uno strato alla volta. Su RTX 3060 Ti il picco scende da 951 a 195 MiB; uno screenshot 1920×1032 richiede 1,31–1,40 s contro 38,5–41,3 s in CPU. I risultati dell'encoder coincidono byte per byte su tre immagini.",
-      "why": "Libera VRAM per contesto ed esperti senza passare alla sola CPU per le immagini.",
-      "limits": "Modalità facoltativa, PR aperta. Su immagini molto piccole può essere più lenta della CPU; nulla indica un risparmio di RAM totale o di memoria del modello testuale.",
-      "test": "Confrontare picco VRAM combinato e latenza con immagini reali a contesto lungo, sia con proiettore residente sia in streaming.",
-      "sources": [
-        {
-          "title": "Strata PR #9739: misure del proiettore in streaming",
-          "url": "https://github.com/Niko1221/Strata/pull/9739",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T03:35:00Z"
-    },
-    {
-      "id": "llamacpp-qwen4-hadamard-folded-loader-34647",
-      "title": "llama.cpp propone il caricamento di Qwen4 con pesi ruotati Hadamard",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Il caricatore oggi rifiuta questi GGUF Qwen4-Exp. L'autore della PR carica in CPU 342 tensori di un V6-Clean H512 da 2,5 bit per peso con tabella PLE Q8_0 separata e ottiene la risposta attesa a una domanda semplice.",
-      "why": "Sblocca una verifica di compatibilità per alcune quantizzazioni sperimentali, senza dover attribuire il risultato a un fine-tune.",
-      "limits": "PR aperta; test minimo in CPU. Non dimostra equivalenza numerica, qualità al compito, velocità né compatibilità CUDA.",
-      "test": "Prima di valutare la qualità, confrontare caricamento e output con una build verificata sullo stesso GGUF e la stessa tabella PLE.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34647: caricamento e test Qwen4-Exp",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34647",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T03:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-rx5700xt-8gb-9723",
-      "title": "Qwen4 35B gira su Radeon RX 5700 XT da 8 GB: circa 51 token/s nel test breve",
-      "event_date": "2026-12-14",
-      "category": "hardware",
-      "evidence": "author-claim",
-      "summary": "Un tester usa Qwen4 UD-IQ4_XS, Strata 0.1.66, Ryzen 5 3600 e 31,3 GiB di RAM. Senza thinking, la chat breve ha una mediana di 50,6 token/s e 0,61 s al primo token; con 32K token in ingresso il primo token richiede 58,55 s nel test lungo.",
-      "why": "Mostra che la generazione può essere rapida anche quando la lettura di un contesto lungo è il collo di bottiglia.",
-      "limits": "Una sola macchina Manjaro, tipicamente tre ripetizioni; suite standard non conforme per assenza del riferimento al commit. Solo 12 controlli di contenuto; nessun test visivo.",
-      "test": "Confrontare tempi a 4K e 32K con thinking attivo e registrare RAM e VRAM, non solo il tasso di generazione.",
-      "sources": [
-        {
-          "title": "Strata PR #9723: benchmark su RX 5700 XT",
-          "url": "https://github.com/Niko1221/Strata/pull/9723",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T02:35:00Z"
-    },
-    {
-      "id": "hermes-resume-distinct-user-bursts-169543",
-      "title": "Hermes: ripresa della cronologia più rapida in sequenze di molti messaggi consecutivi",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Con 1.000 messaggi utente consecutivi in un archivio SQLite sintetico, la PR riduce la lettura della cronologia da 1.272 a 71 ms. Su 10.000 messaggi alternati il vantaggio si ferma a circa il 5%. Gli output coincidono nelle 96 misure.",
-      "why": "Un intervento sulla rilettura della cronologia, utile per sequenze anomale; non accelera il modello.",
-      "limits": "PR aperta; un host con Python 3.14 e dati sintetici. Nessuna misura dell'interfaccia o della latenza di rete; la suite più ampia non è terminata.",
-      "test": "Misurare la riapertura di cronologie reali con più messaggi consecutivi, includendo chat a turni alternati come controllo.",
-      "sources": [
-        {
-          "title": "Hermes PR #169543: misure sulla lettura della cronologia",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169543",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T02:35:00Z"
-    },
-    {
-      "id": "llamacpp-responses-reasoning-input-34645",
-      "title": "llama.cpp propone compatibilità con riepiloghi di ragionamento in Responses",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR accetta gli elementi di reasoning con un riepilogo al posto del testo completo. Se non c'è testo, salta l'elemento anziché bloccare il turno con HTTP 400. L'autore riporta 81 test del componente e 10 test di compatibilità passati.",
-      "why": "Riduce gli errori passando conversazioni a più turni da client Responses a un server locale.",
-      "limits": "PR aperta. Non decifra né ripristina ragionamento cifrato senza testo; i test di compatibilità sono su TinyLlama, non una misura di qualità con Qwen4.",
-      "test": "Verificare turni normali con riepilogo o senza testo, poi controllare la continuità del contesto con il proprio client.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34645: compatibilità Responses",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34645",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T02:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-system-prefix-checkpoint-9729",
-      "title": "Strata riusa il prompt di sistema tra nuove chat Qwen4 con gli stessi strumenti",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR salva anche il punto in cui termina il prompt di sistema, non solo il blocco degli strumenti. Su Tesla T4 con Qwen4 UD-IQ3_XXS e 45 tool, il riuso passa da 5.640 a 10.105 token e la lettura del prompt da 3,53 s a 0,30 s.",
-      "why": "Riduce il prefill ripetuto quando si aprono chat nuove con istruzioni e strumenti identici.",
-      "limits": "PR aperta; un run per configurazione, con riuso attivo. Non cambia la velocità di generazione e non evita il primo caricamento di un prompt nuovo.",
-      "test": "Misurare token riusati e latenza su più chat nuove, includendo il caso in cui cambiano le istruzioni di sistema.",
-      "sources": [
-        {
-          "title": "Strata PR #9729: checkpoint del prompt di sistema",
-          "url": "https://github.com/Niko1221/Strata/pull/9729",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T01:35:00Z"
-    },
-    {
-      "id": "llamacpp-bench-host-peak-rss-34641",
-      "title": "llama-bench propone di misurare la RAM di processo insieme alla velocità",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Una PR aggiunge il picco di memoria residente durante il benchmark. Su Windows 11 con Qwen3 0.6B Q4_K_M in CPU, l'autore osserva 742 MiB nel prefill e 685 MiB in decodifica, a fronte di 373 MiB di pesi.",
-      "why": "Consente di confrontare quantizzazioni e offload senza scambiare la dimensione del GGUF per la RAM effettiva.",
-      "limits": "PR aperta; prova su Windows con un solo piccolo modello. Non misura la VRAM e la finestra campionata non include il caricamento iniziale.",
-      "test": "Registrare RSS e VRAM separatamente con offload diversi, includendo il picco d'avvio se interessa la compatibilità.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34641: misura del picco RSS",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34641",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T01:35:00Z"
     }
   ]
 }
