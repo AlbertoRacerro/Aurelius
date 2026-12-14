@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "aleph-alpha-bienenelfe-mini-quant-dec12",
+      "title": "Bienenelfe-Mini: MoE da 0,65B attivi con misure anche sui GGUF",
+      "event_date": "2026-12-12",
+      "category": "models",
+      "evidence": "official",
+      "summary": "Aleph Alpha pubblica Bienenelfe-Mini (11,9B totali, 0,65B attivi), con checkpoint Base, SFT e RL. Nei test del produttore a effort massimo: GPQA inglese 73,9 contro 87,2 di Inkling 2 Mini; SWE-bench Verified 57,8 contro 74,0. Il GGUF Q4_K_M da 8 GB perde 1,9 punti su GPQA rispetto alla base post-addestrata; IQ3_XXS da 5,37 GB ne perde 12,5.",
+      "why": "Candidato compatto da ricerca con un confronto esplicito tra quantizzazioni, utile per capire il costo della compressione su compiti scientifici.",
+      "limits": "Benchmark del produttore con impostazioni documentate per ciascun modello, non prova del fit a contesto lungo. Ottimizzato per inglese e tedesco, destinato dagli autori alla ricerca e non a integrazione o produzione.",
+      "test": "Cercare repliche pubbliche di GPQA e tool use sulle quantizzazioni intermedie e su hardware consumer.",
+      "sources": [
+        {
+          "title": "Model card Aleph Alpha, rilascio e confronti",
+          "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini",
+          "kind": "primary"
+        },
+        {
+          "title": "GGUF ufficiali e punteggi per quantizzazione",
+          "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini-GGUF",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-pascal-qwen4-1050ti-v025-dec14",
+      "title": "Qwen4 35B gira su GTX 1050 Ti Mobile da 4 GB, con compromessi misurati",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Un fork Strata misura Qwen4 35B UD-IQ3_S su GTX 1050 Ti Mobile da 4 GB. Su un prompt di coding a 16K, aggiornando dalla v0.2.4 alla v0.2.5 il prefill passa da 215,53 a 264,14 tok/s e il decode da 17,15 a 17,54. Il batch di prefill cresce usando la VRAM disponibile.",
+      "why": "È un dato su una GPU piccola reale: memoria e latenza di prefill si possono migliorare senza presumere un pari guadagno in decodifica.",
+      "limits": "Dati degli autori del fork, una richiesta per cella, non benchmark della qualità. I campioni di coding si fermano a 512 token e i test di sintesi più lunghi riportano errori di conteggio.",
+      "test": "Verificare il tempo al risultato corretto e i picchi di memoria su più prompt, non soltanto il tasso di generazione.",
+      "sources": [
+        {
+          "title": "Report e CSV del fork Pascal",
+          "url": "https://github.com/SirDebugALot/Strata-Qwen3.6-35B-A3B-Pascal-Optimized/blob/main/docs/qwen4-pascal-benchmark.md",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-connector-unknown-write-state-169862",
+      "title": "Hermes distingue una scrittura mai inviata da una con esito sconosciuto",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #169862 aggiunge un esito esplicito agli errori dei connettori. In una prova con gateway simulato, una chiamata rifiutata risulta non inviata, mentre una risposta persa dopo una modifica già applicata risulta sconosciuta e invita a rileggere il dato prima di riprovare.",
+      "why": "Evita di scambiare l'assenza di una conferma per un'operazione non eseguita, riducendo il rischio di scritture duplicate.",
+      "limits": "PR aperta; backend simulato e Desktop di test, nessun servizio reale. L'indicazione di rileggere non è una garanzia che l'agente lo faccia.",
+      "test": "Con dati di prova, verificare sia il rifiuto prima dell'invio sia una risposta persa dopo una singola scrittura.",
+      "sources": [
+        {
+          "title": "Hermes #169862: classificazione degli errori e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169862",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-delta-kl-inkling-33794",
+      "title": "Inkling 2 Mini: Delta-KL misura quali tensori tollerano meno bit",
+      "event_date": "2026-12-05",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #33794 propone di abbassare la precisione di un tensore alla volta e misurarne la distorsione dei logits, poi ripartire i bit in base al budget. Nei GGUF dell'autore, la perplexity WikiText-2 è 6,24 in F16, 6,44 nel DKL Q3_K da 10,62 GB, ma sale a 15,41 nel DKL Q2_K da 7,72 GB.",
+      "why": "Dà un controllo empirico per scegliere la precisione, ma mostra anche che una quantizzazione molto aggressiva può perdere qualità pur usando lo stesso metodo.",
+      "limits": "PR aperta e test dell'autore. I nomi Q2_K e Q3_K non implicano gli stessi bit effettivi dei preset standard. Nessuna prova che superi GSQ-RCO Q2_K_XL nelle chiamate a tool o nel ragionamento lungo.",
+      "test": "Confrontare varianti allo stesso peso effettivo, sullo stesso motore e con compiti agentici oltre a perplexity e KL.",
+      "sources": [
+        {
+          "title": "llama.cpp #33794: algoritmo proposto",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33794",
+          "kind": "primary"
+        },
+        {
+          "title": "Inkling 2 Mini DKL: pesi e misure",
+          "url": "https://huggingface.co/eaddario/Inkling-2-Mini-DKL",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
