@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T16:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9788-r9700-qwen4",
+      "title": "Qwen4 su Radeon R9700: GGUF più veloce in generazione, Ultra in prefill",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Su Windows 11 e stesso motore Strata 0.1.79, il test comunitario riporta 107,4 contro 29,0 tok/s in chat per GGUF UD-Q8_K_XL rispetto a Ultra q4-lite; Ultra fa 2276 contro 1334 tok/s a 4K in prefill. In un secondo A/B, disattivare LaneCell riduce l'attesa del primo token a 132K da 117,8 a 44,3 s.",
+      "why": "Mostra perché occorre separare lettura del prompt, tempo al primo token e generazione nel confronto fra formati.",
+      "limits": "Una R9700; quantizzazioni diverse nel confronto tra formati, una prova per build e due per braccio nel secondo confronto. Nessuna verifica della qualità o misura su NVIDIA.",
+      "test": "Replicare a parità di formato con più ripetizioni, controllando anche l'output.",
+      "sources": [
+        {
+          "title": "Strata #9788, risultati della community",
+          "url": "https://github.com/Niko1221/Strata/pull/9788",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34709-replayssm-window",
+      "title": "llama.cpp: ReplaySSM a finestra riduce la cache speculativa su Nemotron 3.5 Bolt",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR riporta 1317,50 → 212,50 MiB di cache ricorrente CUDA per Nemotron 3.5 Bolt 74B A9B con una sequenza, sette slot di draft e finestra di 16 righe. Nelle misure combinate precedenti, a un utente il decode ordinario resta quasi invariato; con LiLiCorr passa da 95,77 a 103,07 tok/s.",
+      "why": "La memoria risparmiata riguarda gli stati ricorrenti durante la verifica speculativa, non la dimensione dei pesi del modello.",
+      "limits": "PR aperta e dipendente da #34708; risultati dell'autore, velocità misurata prima della separazione delle due PR. Non dimostra lo stesso beneficio su Qwen4 né su GPU da 12 GB.",
+      "test": "Verificare separatamente memoria, parità dei token e latenza a uno stream dopo il merge delle due PR.",
+      "sources": [
+        {
+          "title": "llama.cpp #34709, ReplaySSM a finestra",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34709",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9783-sycl-ssd-resume",
+      "title": "Strata: ripresa da SSD senza arresto del motore Intel SYCL",
+      "event_date": "2026-12-14",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Su Arc Pro B70 32 GB con Qwen4-35B-A3B IQ4_XS, la PR riprende la conversazione da SSD dove la versione base si arrestava. L'autore riporta 72 riprese da SSD su 782 richieste, incluse 15 dallo stato vivo, senza errori di ripristino.",
+      "why": "Riduce un rischio pratico per conversazioni lunghe che escono dalla cache RAM e devono riprendere dopo il riavvio.",
+      "limits": "Una GPU Intel e una build; sei test generali fallivano anche sul controllo. PR aperta, non release né prova su CUDA.",
+      "test": "Verificare ripresa dopo espulsione e riavvio, confrontando i token con un ricalcolo a freddo.",
+      "sources": [
+        {
+          "title": "Strata #9783, ripristino SYCL da SSD",
+          "url": "https://github.com/Niko1221/Strata/pull/9783",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-169915-source-freshness",
+      "title": "Hermes propone di trattenere briefing basati su fonti vecchie o senza data",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Una regola facoltativa valuta la data dichiarata dalla fonte, non l'ora di generazione del briefing. Può mostrare un avviso oppure fermare l'esecuzione prima di chiamare il modello. La PR mostra un test Desktop con fonte di ieri, fonte senza data e fonte di oggi.",
+      "why": "Distingue un'automazione puntuale da un aggiornamento realmente fresco e evita di spendere token su materiale non aggiornato.",
+      "limits": "PR aperta; non verifica autonomamente la correttezza della data dichiarata dal produttore della fonte.",
+      "test": "Provare una fonte fresca, una scaduta, una senza data e un rilancio sulla stessa fonte.",
+      "sources": [
+        {
+          "title": "Hermes #169915, controllo di freschezza",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169915",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
