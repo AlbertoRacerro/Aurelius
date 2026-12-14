@@ -1,15 +1,128 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T17:35:00Z",
-  "last_success_at": "2026-12-14T17:35:00Z",
+  "last_attempt_at": "2026-12-14T19:35:00Z",
+  "last_success_at": "2026-12-14T19:35:00Z",
   "new_ids": [
-    "strata-9244-native-schema-mask",
-    "strata-9798-expert-cache-region-startup",
-    "llamacpp-34718-granite-switch-small-batch",
-    "hermes-169941-worktree-project"
+    "llamacpp-34340-inkling-dspark-argmax",
+    "strata-9236-qwen4-pascal-gtx1070",
+    "hermes-169949-cron-manual-skip"
   ],
   "items": [
+    {
+      "id": "llamacpp-34340-inkling-dspark-argmax",
+      "title": "Inkling 2 Mini: DSpark guadagna il 3,7% in generazione greedy su RTX 5090",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata elimina operazioni ridondanti nel drafter DSpark. Con Inkling 2 Mini UD-Q4_K_XL su Windows e RTX 5090, tre round alternati su 16 prompt di coding danno +3,7% in decode greedy, con lo stesso testo e gli stessi token accettati. Con draft probabilistico il guadagno è +0,4%.",
+      "why": "Ottimizzazione del runtime senza nuovi pesi; l'effetto dipende dalla modalità di sampling.",
+      "limits": "PR aperta; una GPU e sequenze da 512 token. Non misura né qualità dei task né velocità della Q2_K_XL.",
+      "test": "Replicare con la quantizzazione Q2 e con le impostazioni di sampling d'uso comune.",
+      "sources": [
+        {
+          "title": "llama.cpp #34340, misure DSpark e parità",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34340",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T19:35:00Z"
+    },
+    {
+      "id": "strata-9236-qwen4-pascal-gtx1070",
+      "title": "Qwen4-35B-A3B su GTX 1070 da 8 GB: 54 tok/s con prompt da 16K",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Un report Strata aggiornato misura ISTA GSQ-RCO IQ3_XXS con MTP su Windows 11 e 48 GB RAM: mediane di 60,8 / 58,6 / 54,0 tok/s su prompt breve / 4K / 16K in tre avvii. Solo 2835 dei 10240 slot esperti risiedono nella GPU; a 16K il primo token arriva dopo circa 32 s.",
+      "why": "Documenta il compromesso tra RAM offload, tempo al primo token e generazione sostenuta su hardware datato.",
+      "limits": "Una macchina; benchmark di velocità, non prova di ragionamento. I check di formato riescono in 8–9 casi su 12; in altre prove si sono verificati timeout.",
+      "test": "Misurare latenza totale e stabilità sui contesti lunghi con la stessa quantizzazione e versione MTP.",
+      "sources": [
+        {
+          "title": "Strata #9236, report comunitario GTX 1070",
+          "url": "https://github.com/Niko1221/Strata/pull/9236",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-14T19:35:00Z"
+    },
+    {
+      "id": "hermes-169949-cron-manual-skip",
+      "title": "Hermes: un avvio manuale saltato non deve risultare consegnato",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata riporta il motivo per cui lo script preliminare ha deciso di non avviare l'agente e lega l'esito alla singola esecuzione. Un avvio saltato non viene indicato come consegnato e non riutilizza il report precedente. Il seguito aggiunge verifiche sul dispatch in coda, con 61 test passati e uno saltato.",
+      "why": "Evita di scambiare una mancata pubblicazione intenzionale per un report appena generato.",
+      "limits": "PR aperta; la verifica Telegram usa il percorso del gateway senza chiamare il servizio live. L'avvio manuale non scavalca il controllo.",
+      "test": "Confrontare tre casi: nuova consegna, skip deliberato e fallimento dello script preliminare.",
+      "sources": [
+        {
+          "title": "Hermes #169949, esiti cron per singola esecuzione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169949",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T19:35:00Z"
+    },
+    {
+      "id": "strata-9395-vram-arena-page-cache",
+      "title": "Strata: 554 MiB di VRAM recuperati su Qwen4 con DFlash2",
+      "event_date": "2026-12-14",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata riduce la frammentazione GPU e la pressione della cache disco. Su RTX 5060 Ti 16 GiB e 16 GiB RAM, Qwen4-35B-A3B IQ3_XXS recupera 554 MiB di VRAM a cache esperti fissa. Una serie a freddo riporta avvio da 21,1 a circa 13 s e decode da 61,0 a 114,8 tok/s; il controllo di parità ha prodotto 256/256 token identici.",
+      "why": "Distingue memoria dei pesi da allocazioni del runtime: recuperare spazio può lasciare più esperti in VRAM senza cambiare la quantizzazione.",
+      "limits": "PR aperta; i test completi a freddo sono su engine 0.1.77, con conferma parziale su 0.1.78. Il guadagno dipende dallo swap iniziale e non dimostra lo stesso risultato su 12 GB o WSL2.",
+      "test": "Confrontare avvii a freddo e a caldo con cache esperti fissa e automatica, registrando VRAM e swap.",
+      "sources": [
+        {
+          "title": "Strata #9395, allocazioni contigue e cache Linux",
+          "url": "https://github.com/Niko1221/Strata/pull/9395",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T18:35:00Z"
+    },
+    {
+      "id": "hermes-169840-merged-turn-latency",
+      "title": "Hermes: i log separano la latenza del gateway da quella del provider",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "PR integrata: il gateway registra i passaggi tra arrivo del messaggio e primo output. Le chiamate al modello riportano separatamente header, primo chunk e primo output significativo, anche quando il primo elemento è una chiamata a uno strumento.",
+      "why": "Permette di capire se l'attesa dipende da preparazione locale, gateway o modello prima di tentare un'ottimizzazione.",
+      "limits": "Non modifica la velocità del modello; alcuni percorsi sono verificati con un provider simulato. Nessuna nuova vista Desktop.",
+      "test": "Confrontare una risposta testuale e un turno che inizia con un tool per isolare i tempi dei diversi passaggi.",
+      "sources": [
+        {
+          "title": "Hermes #169840, misure della latenza",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169840",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T18:35:00Z"
+    },
+    {
+      "id": "llamacpp-34721-polaris-q8-short-prefill",
+      "title": "llama.cpp: prefill breve più rapido su Radeon RX 580 con Vulkan",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La modifica del kernel Q8_0 migliora alcune moltiplicazioni a più colonne del 37–82% sulla RX 580. Sul modello Gemma-4-E4B Q6_K_XL, il benchmark pp8 sale da 125,7 a 138,3 tok/s, circa il 10%.",
+      "why": "Un esempio concreto di ottimizzazione per GPU datate; il guadagno del singolo kernel non equivale al guadagno dell'intero modello.",
+      "limits": "PR aperta, solo Polaris con RADV e prompt molto brevi. Il caso a un solo token è invariato.",
+      "test": "Misurare prefill e decode su un contesto realistico e su più generazioni GCN prima di estendere il risultato.",
+      "sources": [
+        {
+          "title": "llama.cpp #34721, kernel Q8_0 su GCN",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34721",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T18:35:00Z"
+    },
     {
       "id": "strata-9244-native-schema-mask",
       "title": "Strata: JSON Schema imposto durante la generazione, anche con decoding speculativo",
@@ -381,135 +494,6 @@
         }
       ],
       "observed_at": "2026-12-14T13:35:00Z"
-    },
-    {
-      "id": "hermes-route-billing-preview-169725",
-      "title": "Hermes propone di mostrare chi paga quando il modello cambia percorso",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #169725 aggiunge un'anteprima locale per modello principale, worker e fallback: distingue piano, tariffazione a token, locale e costo sconosciuto. Evidenzia se il primo fallback disponibile passa dal piano al consumo e rileva cambiamenti di account o configurazione dopo il controllo.",
-      "why": "Un fallback tecnicamente disponibile non è sempre gratuito: vedere la tariffazione prima di usarlo evita di confondere capienza del piano e spesa API.",
-      "limits": "PR aperta; dimostrazione con credenziali fittizie, nessun invio al provider. La funzione è informativa: non impone un tetto e non blocca un fallback a pagamento.",
-      "test": "Verificare le classificazioni con configurazioni locali e controllare separatamente limiti e politiche di fallback.",
-      "sources": [
-        {
-          "title": "Hermes #169725: anteprima di tariffazione e prove",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169725",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T13:35:00Z"
-    },
-    {
-      "id": "darwin-35b-ztc-adaptive-gpqa-dec09",
-      "title": "Darwin 35B: GPQA sale da 168 a 176 risposte corrette con i tentativi mirati",
-      "event_date": "2026-12-09",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Il derivato FP8 di Qwen4 35B modifica 130 tensori di attenzione e lascia invariati esperti e router. Gli autori riportano 168/198 su GPQA Diamond al primo tentativo (budget 49.152 token). Dopo una stima di confidenza, ripetono quattro volte 67 domande a budget doppio e votano: 176/198.",
-      "why": "Mostra come allocare più calcolo solo ai quesiti incerti; non dimostra che il checkpoint isolato sia più forte dello stock.",
-      "limits": "Il confronto con il punteggio stock dichiarato dal vendor non è a pari budget o harness. Nessun controllo con retry casuale o uniforme riportato qui. Pesi FP8 pubblici, ma non una misura locale su 12 GB.",
-      "test": "Cercare confronti con stock, retry casuale e voto uniforme a parità di token totali e latenza.",
-      "sources": [
-        {
-          "title": "Model card Darwin e protocollo GPQA",
-          "url": "https://huggingface.co/FINAL-Bench/Darwin-35B-ZTC-ColdWeight",
-          "kind": "primary"
-        },
-        {
-          "title": "VIDRAFT: catalogo e data del rilascio",
-          "url": "https://www.vidraft.net/",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T12:35:00Z"
-    },
-    {
-      "id": "llamacpp-shared-speculative-buffers-34202",
-      "title": "llama.cpp propone di condividere i buffer di calcolo fra modello e drafter",
-      "event_date": "2026-12-09",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #34202 riusa lo stesso buffer quando modello e drafter non calcolano simultaneamente. Nelle misure riportate su RTX PRO 6000, il test greedy Qwen4 35B Q4_K_M con MTP passa da 651+644 MiB di buffer CUDA a 645 MiB, con output identico e velocità di generazione invariata.",
-      "why": "Riduce il margine di VRAM richiesto dal decoding speculativo senza cambiare pesi o quantizzazione.",
-      "limits": "PR aperta. La misura MTP citata è sulla prima versione dell'API; dopo la revisione gli autori riportano di aver ripetuto DFlash, non quel benchmark MTP. Non riduce pesi o cache KV e non dimostra il fit su laptop.",
-      "test": "Cercare un confronto sulla revisione finale con picchi VRAM complessivi, contesti lunghi e più richieste concorrenti.",
-      "sources": [
-        {
-          "title": "llama.cpp #34202 e tabella delle misure",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34202",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T12:35:00Z"
-    },
-    {
-      "id": "hermes-frozen-second-opinion-169731",
-      "title": "Hermes propone un secondo parere su uno snapshot, senza cambiare modello alla sessione",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #169731 congela diff, test, vincoli e risposta iniziale, mostra prima il materiale da inviare e poi fa, previo consenso, una sola chiamata senza strumenti al modello scelto. Il report separa accordi, divergenze e test non eseguiti. Il prototipo rifiuta l'invio con tetto di spesa se il prezzo non è noto.",
-      "why": "Permette il confronto fra due risposte sugli stessi elementi senza dare al secondo modello accesso operativo al repository.",
-      "limits": "PR aperta; test da CLI con provider locali simulati, senza valutazione della qualità del parere. Il diff resta incluso nella richiesta approvata: una revisione in sola lettura non equivale a nessuna divulgazione.",
-      "test": "Verificare il riepilogo prima dell'invio, la corrispondenza delle citazioni e il blocco se il materiale è riservato.",
-      "sources": [
-        {
-          "title": "Hermes #169731: flusso e prove del prototipo",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169731",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T12:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-explicit-mtp-profiles-9754-9755",
-      "title": "Strata corregge due opzioni MTP perse dai profili Qwen4 GGUF",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Le PR #9754 e #9755 fanno arrivare al motore la profondità di drafting scelta e l'opzione di batch MTP. Nei test su WSL2, RTX 4070 Ti SUPER e UD-Q4_K_XL 32K, la prima ripristina la profondità esplicita 4 anziché 3; la seconda attiva due slot che accettano complessivamente 113/140 proposte.",
-      "why": "Prima di confrontare due configurazioni MTP conviene controllare nei log che il motore riceva davvero le impostazioni richieste.",
-      "limits": "Due PR aperte; 157 test mirati passano, ma sono riportati errori nella suite macOS più ampia. Prove di avvio e generazione breve, non misure di accelerazione o di qualità.",
-      "test": "Verificare nei log profondità, slot e risposte incluse prima di confrontare latenza e throughput.",
-      "sources": [
-        {
-          "title": "Strata #9754: profondità esplicita",
-          "url": "https://github.com/Niko1221/Strata/pull/9754",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9755: batch MTP",
-          "url": "https://github.com/Niko1221/Strata/pull/9755",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T12:35:00Z"
-    },
-    {
-      "id": "strata-qwen4-semantic-gravity-fields-9762",
-      "title": "Strata sperimenta una cache KV da 30 MiB per Qwen4 a 128K",
-      "event_date": "2026-12-14",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La PR #9762 applica Semantic Gravity Fields a Qwen4 35B Ultra senza cambiare i pesi: cache GPU fissa da 30,35 MiB e recupero di dettagli da disco. Su V100 32 GB a 128K, gli autori riportano 82,47 contro 70,59 tok/s con cache int8 completa, e 30/30 prove RULER contro 29/30 in int8 e 30/30 in FP16.",
-      "why": "Possibile alternativa tra cache completa e finestra corta: conserva più margine VRAM e cerca di recuperare fatti lontani.",
-      "limits": "PR aperta e opt-in, misure dell'autore. La dimensione riguarda la sola KV GPU, non tutto lo stato né lo storage. Nessuna prova che mantenga la stessa qualità su lunghe analisi, o che risolva il fit del modello su 12 GB.",
-      "test": "Cercare repliche su documenti e conversazioni lunghe con richieste di citazione, poi misurare latenza di recupero e risorse complessive.",
-      "sources": [
-        {
-          "title": "Implementazione e misure Strata #9762",
-          "url": "https://github.com/Niko1221/Strata/pull/9762",
-          "kind": "primary"
-        },
-        {
-          "title": "Preprint Semantic Gravity Fields",
-          "url": "https://arxiv.org/abs/2612.17084",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T11:35:00Z"
     }
   ]
 }
