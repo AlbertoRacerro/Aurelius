@@ -1,13 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T20:35:00Z",
-  "last_success_at": "2026-12-14T20:35:00Z",
+  "last_attempt_at": "2026-12-14T21:35:00Z",
+  "last_success_at": "2026-12-14T21:35:00Z",
   "new_ids": [
-    "strata-9807-9808-rx6700xt-qwen4-elastic-kv",
-    "llamacpp-34730-embedded-mtp-diagnostic"
+    "strata-9813-metal-tool-json-masks",
+    "llamacpp-34734-swift-dflash-12g",
+    "strata-9814-tool-image-cache-retention"
   ],
   "items": [
+    {
+      "id": "strata-9813-metal-tool-json-masks",
+      "title": "Strata: una PR porta su Metal i vincoli sui nomi dei tool e sul JSON",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Nel test Apple Silicon del fork, i nomi di tool non dichiarati scendono da 10/10 a 0/10 nei casi mirati; i test JSON salgono da 3/10 a 9/10. Con tool e JSON insieme, 0/3 → 3/3. Dopo il rebase su Strata 0.2.31 l'autore riporta 78 test mirati superati.",
+      "why": "Impedisce al campionatore di emettere nomi fuori elenco, ma non determina quale tool sia semanticamente corretto.",
+      "limits": "PR aperta; misure hardware raccolte sul fork basato su 0.2.24, non ripetute sul rebase. Campioni mirati piccoli; JSON non infallibile.",
+      "test": "Separare nomi validi, conformità allo schema e scelta del tool; ripetere su 0.2.31 con richieste reali.",
+      "sources": [
+        {
+          "title": "Strata #9813, vincoli e verifiche su Metal",
+          "url": "https://github.com/Niko1221/Strata/pull/9813",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T21:35:00Z"
+    },
+    {
+      "id": "llamacpp-34734-swift-dflash-12g",
+      "title": "Swift Qwen4 IQ3_S con DFlash2 provato in llama.cpp su RTX 4070 SUPER da 12 GB",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR verifica Swift GSQ-RCO IQ3_S con PLE Q8 su CPU e cache esperti GPU da 5000 MiB. Su RTX 4070 SUPER, decode a circa 126 tok/s per codice e 69 tok/s con un prompt da 32K. La modifica al selettore DFlash2 dà testo e accettazione identici, con velocità entro la variabilità.",
+      "why": "La configurazione del report conta più della patch: è un esempio concreto di Swift con offload su una GPU da 12 GB.",
+      "limits": "Una GPU desktop, pochi prompt su una build specifica. Il contesto configurato di 131K non è quello effettivamente misurato; non dimostra la stessa velocità su una GPU Laptop né la qualità del checkpoint.",
+      "test": "Controllare memoria host e latenza end-to-end con prompt lunghi sulla macchina di destinazione.",
+      "sources": [
+        {
+          "title": "llama.cpp #34734, benchmark Swift e configurazione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34734",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T21:35:00Z"
+    },
+    {
+      "id": "strata-9814-tool-image-cache-retention",
+      "title": "Strata: meno doppie codifiche quando i tool restituiscono molte immagini",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR trattiene temporaneamente le immagini codificate durante la preparazione del prompt. Nei test HTTP con 81 immagini di tool le chiamate all'encoder passano da 98 a 17; dopo la preparazione la cache torna al limite di 64.",
+      "why": "Evita lavoro ripetuto quando una sessione conserva molti risultati visivi.",
+      "limits": "PR aperta; encoder e motore simulati. Il conteggio delle chiamate non misura latenza o memoria effettive su GPU.",
+      "test": "Misurare latenza e picco di memoria con un encoder reale verificando che le immagini restino nell'ordine corretto.",
+      "sources": [
+        {
+          "title": "Strata #9814, cache immagini di tool",
+          "url": "https://github.com/Niko1221/Strata/pull/9814",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T21:35:00Z"
+    },
     {
       "id": "strata-9807-9808-rx6700xt-qwen4-elastic-kv",
       "title": "Strata: Qwen4 a quasi 240K token su RX 6700 XT da 12 GiB",
@@ -426,73 +484,6 @@
         }
       ],
       "observed_at": "2026-12-14T14:35:00Z"
-    },
-    {
-      "id": "hermes-connector-unknown-write-state-169862",
-      "title": "Hermes distingue una scrittura mai inviata da una con esito sconosciuto",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #169862 aggiunge un esito esplicito agli errori dei connettori. In una prova con gateway simulato, una chiamata rifiutata risulta non inviata, mentre una risposta persa dopo una modifica già applicata risulta sconosciuta e invita a rileggere il dato prima di riprovare.",
-      "why": "Evita di scambiare l'assenza di una conferma per un'operazione non eseguita, riducendo il rischio di scritture duplicate.",
-      "limits": "PR aperta; backend simulato e Desktop di test, nessun servizio reale. L'indicazione di rileggere non è una garanzia che l'agente lo faccia.",
-      "test": "Con dati di prova, verificare sia il rifiuto prima dell'invio sia una risposta persa dopo una singola scrittura.",
-      "sources": [
-        {
-          "title": "Hermes #169862: classificazione degli errori e test",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169862",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T14:35:00Z"
-    },
-    {
-      "id": "llamacpp-delta-kl-inkling-33794",
-      "title": "Inkling 2 Mini: Delta-KL misura quali tensori tollerano meno bit",
-      "event_date": "2026-12-05",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #33794 propone di abbassare la precisione di un tensore alla volta e misurarne la distorsione dei logits, poi ripartire i bit in base al budget. Nei GGUF dell'autore, la perplexity WikiText-2 è 6,24 in F16, 6,44 nel DKL Q3_K da 10,62 GB, ma sale a 15,41 nel DKL Q2_K da 7,72 GB.",
-      "why": "Dà un controllo empirico per scegliere la precisione, ma mostra anche che una quantizzazione molto aggressiva può perdere qualità pur usando lo stesso metodo.",
-      "limits": "PR aperta e test dell'autore. I nomi Q2_K e Q3_K non implicano gli stessi bit effettivi dei preset standard. Nessuna prova che superi GSQ-RCO Q2_K_XL nelle chiamate a tool o nel ragionamento lungo.",
-      "test": "Confrontare varianti allo stesso peso effettivo, sullo stesso motore e con compiti agentici oltre a perplexity e KL.",
-      "sources": [
-        {
-          "title": "llama.cpp #33794: algoritmo proposto",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33794",
-          "kind": "primary"
-        },
-        {
-          "title": "Inkling 2 Mini DKL: pesi e misure",
-          "url": "https://huggingface.co/eaddario/Inkling-2-Mini-DKL",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T14:35:00Z"
-    },
-    {
-      "id": "ternarynet-t-qwen4-gguf-matched-quality",
-      "title": "Qwen4 ternario: recupera qualità rispetto a IQ1_S, non rispetto al BF16",
-      "event_date": "2026-12-08",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "TernaryNet comprime soprattutto gli esperti di Qwen4 35B. Nei suoi test a 32k di output, GPQA è 74,4 contro 67,4 per Unsloth UD-IQ1_S e 83,5 per BF16. La media su sei prove è 72,5 contro 63,8 e 80,9. Il GGUF distribuito ha file da 10,14 GB per il modello e 21,76 GB per la tabella n-gram.",
-      "why": "È un miglioramento di qualità a parità di peso del nucleo rispetto a una quantizzazione estrema, non un fine-tune più capace della base.",
-      "limits": "Richiede il fork TernaryNet, non llama.cpp standard. Le misure usano la stessa tabella PLE a 4 bit, diversa da quella Q8 distribuita. Gli autori indicano circa 32 GB di RAM host libera nel percorso con offload; non basta avere 32 GB installati.",
-      "test": "Valutare una tabella più leggera e cercare misure indipendenti con identico motore, 12 GB di VRAM e budget di output realistico.",
-      "sources": [
-        {
-          "title": "Model card T-Qwen4, dati delle valutazioni e file",
-          "url": "https://huggingface.co/TernaryNet/T-Qwen4-35B-A3B-GGUF",
-          "kind": "primary"
-        },
-        {
-          "title": "Fork llama.cpp del produttore",
-          "url": "https://github.com/TernaryNet/llama.cpp/tree/qwen4",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T13:35:00Z"
     }
   ]
 }
