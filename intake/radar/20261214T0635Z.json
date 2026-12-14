@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T06:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-dflash-batch-4090d-9748",
+      "title": "Strata raggruppa il lavoro di DFlash2 per tre richieste concorrenti",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In prove precedenti su RTX 4090 D con Qwen4 35B, una configurazione cumulativa passa da 395 a 462 token/s totali su tre richieste. Raggruppare anche le proiezioni del modello di bozza e gli aggiornamenti di stato aggiunge circa 1,6% sulla nuova baseline; la richiesta singola resta invariata.",
+      "why": "Il vantaggio riguarda la concorrenza. I dati separano il guadagno cumulativo dal contributo incrementale.",
+      "limits": "PR aperta; tre coppie A/B e misure sulla build storica. La revisione proposta compila, ma velocità e parità su GPU non sono ancora state misurate sulla nuova base.",
+      "test": "Ripetere le misure sulla revisione proposta con una e tre richieste, controllando output e latenza per richiesta.",
+      "sources": [
+        {
+          "title": "Strata PR #9748: misure DFlash2 a tre richieste",
+          "url": "https://github.com/Niko1221/Strata/pull/9748",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-ssd-restore-unrelated-writes-9744",
+      "title": "Strata: riprendere una chat non deve attendere la scrittura SSD di un'altra",
+      "event_date": "2026-12-14",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR limita l'attesa allo snapshot scelto per il ripristino. In una prova nativa con due snapshot da 4 MiB, lo snapshot richiesto torna disponibile prima che termini la scrittura non pertinente. L'autore riporta 201 test CPU passati e cinque saltati.",
+      "why": "Riduce il rischio che una coda di salvataggi rallenti il recupero di una conversazione.",
+      "limits": "PR aperta; nessuna misura di latenza su inferenza reale. Il ripristino può ancora attendere la scrittura dello snapshot richiesto; non provato su Windows.",
+      "test": "Misurare la ripresa di una chat mentre ne viene salvata un'altra, verificando latenza e contenuto ripristinato.",
+      "sources": [
+        {
+          "title": "Strata PR #9744: concorrenza tra ripristino e scritture",
+          "url": "https://github.com/Niko1221/Strata/pull/9744",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-mixed-3060-5060-long-context-9745",
+      "title": "Qwen4 Q8 su quattro GPU miste: 120K token di prefill in circa 27 secondi",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Un tester usa due RTX 3060 e due RTX 5060, Qwen4 UD-Q8_K_XL, tabella PLE BF16, effort xhigh e DFlash2. Misura 26,66 s di prefill per 120.594 token e 91,4 token/s in decodifica greedy; con campionamento a temperatura 1 il test a caldo scende a 78,1.",
+      "why": "Un esempio di contesto lungo misurato su hardware misto; il limite impostato a 512K è distinto dai 120K effettivamente provati.",
+      "limits": "Una sola prova lunga, configurazione con 40 GB di VRAM complessivi e circa 248 GiB di RAM. Non isola l'effetto del drafter né misura la qualità.",
+      "test": "Ripetere con impostazioni identiche e più richieste, variando soltanto il drafter e misurando anche il tempo totale.",
+      "sources": [
+        {
+          "title": "Strata PR #9745: rapporto su RTX 3060 e RTX 5060",
+          "url": "https://github.com/Niko1221/Strata/pull/9745",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
