@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-qwen4-vision-layer-streaming-9739",
+      "title": "Strata: proiettore visivo Qwen4 da 951 a 195 MiB di VRAM con streaming",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una PR propone di tenere in RAM i pesi del proiettore e spostare sulla GPU uno strato alla volta. Su RTX 3060 Ti il picco scende da 951 a 195 MiB; uno screenshot 1920×1032 richiede 1,31–1,40 s contro 38,5–41,3 s in CPU. I risultati dell'encoder coincidono byte per byte su tre immagini.",
+      "why": "Libera VRAM per contesto ed esperti senza passare alla sola CPU per le immagini.",
+      "limits": "Modalità facoltativa, PR aperta. Su immagini molto piccole può essere più lenta della CPU; nulla indica un risparmio di RAM totale o di memoria del modello testuale.",
+      "test": "Confrontare picco VRAM combinato e latenza con immagini reali a contesto lungo, sia con proiettore residente sia in streaming.",
+      "sources": [
+        {
+          "title": "Strata PR #9739: misure del proiettore in streaming",
+          "url": "https://github.com/Niko1221/Strata/pull/9739",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-qwen4-hadamard-folded-loader-34647",
+      "title": "llama.cpp propone il caricamento di Qwen4 con pesi ruotati Hadamard",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il caricatore oggi rifiuta questi GGUF Qwen4-Exp. L'autore della PR carica in CPU 342 tensori di un V6-Clean H512 da 2,5 bit per peso con tabella PLE Q8_0 separata e ottiene la risposta attesa a una domanda semplice.",
+      "why": "Sblocca una verifica di compatibilità per alcune quantizzazioni sperimentali, senza dover attribuire il risultato a un fine-tune.",
+      "limits": "PR aperta; test minimo in CPU. Non dimostra equivalenza numerica, qualità al compito, velocità né compatibilità CUDA.",
+      "test": "Prima di valutare la qualità, confrontare caricamento e output con una build verificata sullo stesso GGUF e la stessa tabella PLE.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34647: caricamento e test Qwen4-Exp",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34647",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
