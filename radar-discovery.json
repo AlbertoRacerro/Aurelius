@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T21:55:41.393Z",
+  "generated_at": "2026-12-14T10:01:51.549Z",
   "window": {
-    "since": "2026-12-06T21:55:41.393Z",
+    "since": "2026-12-07T10:01:51.549Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 70,
+      "records": 69,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -380,44 +380,308 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 466,
-      "invalid": 26,
+      "records": 468,
+      "invalid": 27,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
     {
-      "key": "hf-updated:nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec:model-card-or-repo-updated:99b85d533207adb2a31359ebc4f82083e9f47ec9",
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-9B-FP8:model-card-or-repo-updated:7927c4437b728c33225b7e2450ab71ead9e41643",
       "kind": "hf-updated",
-      "id": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "id": "tencent/WeMM-Embedding-Omni-9B-FP8",
       "event": "model-card-or-repo-updated",
-      "title": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
-      "url": "https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
-      "date": "2026-12-13T18:04:21.000Z",
-      "revision": "99b85d533207adb2a31359ebc4f82083e9f47ec9",
+      "title": "tencent/WeMM-Embedding-Omni-9B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-FP8",
+      "date": "2026-12-14T08:30:51.000Z",
+      "revision": "7927c4437b728c33225b7e2450ab71ead9e41643",
       "prerelease": null
     },
     {
-      "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec:model-card-or-repo-updated:b46892ae0e98f316ca64ca6adaee3e23d0e14ca2",
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-9B:model-card-or-repo-updated:933e6effc473c65757727bc549102b4d4a275a27",
       "kind": "hf-updated",
-      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "id": "tencent/WeMM-Embedding-Omni-9B",
       "event": "model-card-or-repo-updated",
-      "title": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
-      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
-      "date": "2026-12-13T18:04:02.000Z",
-      "revision": "b46892ae0e98f316ca64ca6adaee3e23d0e14ca2",
+      "title": "tencent/WeMM-Embedding-Omni-9B",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B",
+      "date": "2026-12-14T08:30:50.000Z",
+      "revision": "933e6effc473c65757727bc549102b4d4a275a27",
       "prerelease": null
     },
     {
-      "key": "hf-updated:nvidia/Qwen3.8-27B-SoloSpec:model-card-or-repo-updated:a8af889f85a6b2d2c0fe481c1227a18277075a4a",
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-5B-FP8:model-card-or-repo-updated:e1808544ae0737169f741013943502e5a1a484bb",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-5B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-5B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B-FP8",
+      "date": "2026-12-14T08:30:49.000Z",
+      "revision": "e1808544ae0737169f741013943502e5a1a484bb",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-5B:model-card-or-repo-updated:9d2aa3b5c22d692c72a1dd76132825839cdcaf31",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-5B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-5B",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B",
+      "date": "2026-12-14T08:30:48.000Z",
+      "revision": "9d2aa3b5c22d692c72a1dd76132825839cdcaf31",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-3B-FP8:model-card-or-repo-updated:be09d1197b0aa8da5dc34ed5dac5d7e8196c5711",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-3B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-3B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B-FP8",
+      "date": "2026-12-14T08:30:47.000Z",
+      "revision": "be09d1197b0aa8da5dc34ed5dac5d7e8196c5711",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-3B:model-card-or-repo-updated:11c48a29e8ad836d953e78585f9caa3b63259265",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-3B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-3B",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B",
+      "date": "2026-12-14T08:30:47.000Z",
+      "revision": "11c48a29e8ad836d953e78585f9caa3b63259265",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-0.9B-FP8:model-card-or-repo-updated:90bcca2c2a43df6076a533e72b0b5a33ed2d4a79",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-0.9B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-0.9B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-FP8",
+      "date": "2026-12-14T08:30:44.000Z",
+      "revision": "90bcca2c2a43df6076a533e72b0b5a33ed2d4a79",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-0.9B:model-card-or-repo-updated:027287f57de3d701f73361bfd35a141c997ebd81",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-0.9B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-0.9B",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B",
+      "date": "2026-12-14T08:30:44.000Z",
+      "revision": "027287f57de3d701f73361bfd35a141c997ebd81",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-35B-A3B-FP8:model-card-or-repo-updated:9e2f1684c158bee2240bb7188796412d4c1c173e",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
+      "date": "2026-12-14T08:30:44.000Z",
+      "revision": "9e2f1684c158bee2240bb7188796412d4c1c173e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-35B-A3B:model-card-or-repo-updated:acb01f5be808e924703c025b564910293c3ad233",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-35B-A3B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-35B-A3B",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B",
+      "date": "2026-12-14T08:30:44.000Z",
+      "revision": "acb01f5be808e924703c025b564910293c3ad233",
+      "prerelease": null
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261214T070524Z-v1.0.3",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261214T070524Z-v1.0.3",
+      "title": "Hermes Agent canary canary.20261214T070524Z-v1.0.3",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261214T070524Z-v1.0.3",
+      "date": "2026-12-14T07:49:15.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-35B-A3B-GGUF:model-card-or-repo-updated:948e58f630169ca60de8b986fdd19fe611dde106",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
+      "date": "2026-12-14T07:27:20.000Z",
+      "revision": "948e58f630169ca60de8b986fdd19fe611dde106",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen3.8-27B-SoloSpec:model-card-or-repo-updated:5c95e259eb0d6cb3b897e8d171566656616a7304",
       "kind": "hf-updated",
       "id": "nvidia/Qwen3.8-27B-SoloSpec",
       "event": "model-card-or-repo-updated",
       "title": "nvidia/Qwen3.8-27B-SoloSpec",
       "url": "https://huggingface.co/nvidia/Qwen3.8-27B-SoloSpec",
-      "date": "2026-12-13T16:40:18.000Z",
-      "revision": "a8af889f85a6b2d2c0fe481c1227a18277075a4a",
+      "date": "2026-12-14T06:33:00.000Z",
+      "revision": "5c95e259eb0d6cb3b897e8d171566656616a7304",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec:model-card-or-repo-updated:11f07f1b0baa89981bafb370c7811c50bd6c29ad",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "date": "2026-12-14T04:13:50.000Z",
+      "revision": "11f07f1b0baa89981bafb370c7811c50bd6c29ad",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec:model-card-or-repo-updated:4adb7f811350d5d02045cec93831a0ccb65b3704",
+      "kind": "hf-updated",
+      "id": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "url": "https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "date": "2026-12-14T04:13:49.000Z",
+      "revision": "4adb7f811350d5d02045cec93831a0ccb65b3704",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1:model-card-or-repo-updated:f002ab0d82a99df858a2457c6e6ac9513d03482b",
+      "kind": "hf-updated",
+      "id": "tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1",
+      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1",
+      "date": "2026-12-14T03:32:44.000Z",
+      "revision": "f002ab0d82a99df858a2457c6e6ac9513d03482b",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin:model-card-or-repo-updated:efcbc5d08236b7a7f205a67607323e32384b3490",
+      "kind": "hf-updated",
+      "id": "tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin",
+      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin",
+      "date": "2026-12-14T03:32:34.000Z",
+      "revision": "efcbc5d08236b7a7f205a67607323e32384b3490",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-m-hy05:model-card-or-repo-updated:fcc2cc0beb7593af8100bee8453c8540e92a8fc6",
+      "kind": "hf-updated",
+      "id": "tencent/Hy-Embodied-Apexio-1.0-m-hy05",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Hy-Embodied-Apexio-1.0-m-hy05",
+      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05",
+      "date": "2026-12-14T03:32:24.000Z",
+      "revision": "fcc2cc0beb7593af8100bee8453c8540e92a8fc6",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-s-hy05:model-card-or-repo-updated:a28ec850090daae34ac50d8aa1320b5029530bd9",
+      "kind": "hf-updated",
+      "id": "tencent/Hy-Embodied-Apexio-1.0-s-hy05",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Hy-Embodied-Apexio-1.0-s-hy05",
+      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-s-hy05",
+      "date": "2026-12-14T03:32:00.000Z",
+      "revision": "a28ec850090daae34ac50d8aa1320b5029530bd9",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-s-umt5:model-card-or-repo-updated:9ef0464e51456e4aae4ee6a6104d6e9c1974ed1c",
+      "kind": "hf-updated",
+      "id": "tencent/Hy-Embodied-Apexio-1.0-s-umt5",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Hy-Embodied-Apexio-1.0-s-umt5",
+      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-s-umt5",
+      "date": "2026-12-14T03:31:28.000Z",
+      "revision": "9ef0464e51456e4aae4ee6a6104d6e9c1974ed1c",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-nano-umt5:model-card-or-repo-updated:1ab69bcba7a9a330e848438154add06cdd5c388e",
+      "kind": "hf-updated",
+      "id": "tencent/Hy-Embodied-Apexio-1.0-nano-umt5",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Hy-Embodied-Apexio-1.0-nano-umt5",
+      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-nano-umt5",
+      "date": "2026-12-14T03:30:56.000Z",
+      "revision": "1ab69bcba7a9a330e848438154add06cdd5c388e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-m-umt5:model-card-or-repo-updated:24fbe29e34f36d058fb4548fd9619c8cdb32b644",
+      "kind": "hf-updated",
+      "id": "tencent/Hy-Embodied-Apexio-1.0-m-umt5",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Hy-Embodied-Apexio-1.0-m-umt5",
+      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-umt5",
+      "date": "2026-12-14T03:30:32.000Z",
+      "revision": "24fbe29e34f36d058fb4548fd9619c8cdb32b644",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-9B-GGUF:model-card-or-repo-updated:9f7a57ee8e035657055cd7cb7c5c8f1e29575595",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-9B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-9B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF",
+      "date": "2026-12-14T03:08:39.000Z",
+      "revision": "9f7a57ee8e035657055cd7cb7c5c8f1e29575595",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-5B-GGUF:model-card-or-repo-updated:051c292dc3f1547ab2b109a6f9118ef4fded5856",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-5B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-5B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B-GGUF",
+      "date": "2026-12-14T03:08:36.000Z",
+      "revision": "051c292dc3f1547ab2b109a6f9118ef4fded5856",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-3B-GGUF:model-card-or-repo-updated:13165f26f32a9db85c6feeff20136ac23394c483",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-3B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-3B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B-GGUF",
+      "date": "2026-12-14T03:08:34.000Z",
+      "revision": "13165f26f32a9db85c6feeff20136ac23394c483",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Embedding-Omni-0.9B-GGUF:model-card-or-repo-updated:2dad52f2b1d0f64e177fddc65dd1067a11582fed",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Embedding-Omni-0.9B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Embedding-Omni-0.9B-GGUF",
+      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF",
+      "date": "2026-12-14T03:08:29.000Z",
+      "revision": "2dad52f2b1d0f64e177fddc65dd1067a11582fed",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen3.8-27B-NVFP4-QAD:model-card-or-repo-updated:34ab1b382201436efdc9868de50921981585958b",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen3.8-27B-NVFP4-QAD",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen3.8-27B-NVFP4-QAD",
+      "url": "https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4-QAD",
+      "date": "2026-12-14T02:48:29.000Z",
+      "revision": "34ab1b382201436efdc9868de50921981585958b",
       "prerelease": null
     },
     {
@@ -550,116 +814,6 @@
       "url": "https://huggingface.co/nvidia/NV-KERMT-70M-v2-1",
       "date": "2026-12-11T19:13:44.000Z",
       "revision": "6a53abeb85e6ce8fa549c7bc6d6d4ed42ff0367b",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-9B-FP8:model-card-or-repo-updated:2821e039e8f802bbc2074511e6181f502b90ea3b",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-9B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-9B-FP8",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-FP8",
-      "date": "2026-12-11T15:45:29.000Z",
-      "revision": "2821e039e8f802bbc2074511e6181f502b90ea3b",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-9B:model-card-or-repo-updated:223395cdeca9858535f65248692801396313c131",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-9B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-9B",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B",
-      "date": "2026-12-11T15:45:28.000Z",
-      "revision": "223395cdeca9858535f65248692801396313c131",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-5B-FP8:model-card-or-repo-updated:b0955cc1bd0cad9b04aff803c856469b18541336",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-5B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-5B-FP8",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B-FP8",
-      "date": "2026-12-11T15:45:27.000Z",
-      "revision": "b0955cc1bd0cad9b04aff803c856469b18541336",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-3B-FP8:model-card-or-repo-updated:534c23018556f227ddf0560e04f3ffe8503d95db",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-3B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-3B-FP8",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B-FP8",
-      "date": "2026-12-11T15:45:26.000Z",
-      "revision": "534c23018556f227ddf0560e04f3ffe8503d95db",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-5B:model-card-or-repo-updated:cc910c9ed7b254210c7c9ccf3dd88f29b58cab17",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-5B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-5B",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B",
-      "date": "2026-12-11T15:45:26.000Z",
-      "revision": "cc910c9ed7b254210c7c9ccf3dd88f29b58cab17",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-0.9B-FP8:model-card-or-repo-updated:1d63010145018abd6a7e5a91a20bfb44502fac12",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-0.9B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-0.9B-FP8",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-FP8",
-      "date": "2026-12-11T15:45:24.000Z",
-      "revision": "1d63010145018abd6a7e5a91a20bfb44502fac12",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-35B-A3B-FP8:model-card-or-repo-updated:96e11365ba54ebc3b3375f1909fdfc6d54472e8d",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
-      "date": "2026-12-11T15:45:24.000Z",
-      "revision": "96e11365ba54ebc3b3375f1909fdfc6d54472e8d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-35B-A3B:model-card-or-repo-updated:cb01418f36cfba753248daaf3dbbea5ebb0e5fa9",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-35B-A3B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-35B-A3B",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B",
-      "date": "2026-12-11T15:45:24.000Z",
-      "revision": "cb01418f36cfba753248daaf3dbbea5ebb0e5fa9",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-3B:model-card-or-repo-updated:5d22bf22a487733d94df703154a964ac8c5cb71e",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-3B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-3B",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B",
-      "date": "2026-12-11T15:45:24.000Z",
-      "revision": "5d22bf22a487733d94df703154a964ac8c5cb71e",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-0.9B:model-card-or-repo-updated:00dba0629250efbe7947dab08b010f05c147c0bf",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-0.9B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-0.9B",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B",
-      "date": "2026-12-11T15:45:21.000Z",
-      "revision": "00dba0629250efbe7947dab08b010f05c147c0bf",
       "prerelease": null
     },
     {
@@ -1103,116 +1257,6 @@
       "prerelease": null
     },
     {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-9B-GGUF:model-card-or-repo-updated:f547de9e6f956c815ced105d6e63416f7b3b5087",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-9B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-9B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF",
-      "date": "2026-12-10T04:37:36.000Z",
-      "revision": "f547de9e6f956c815ced105d6e63416f7b3b5087",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-5B-GGUF:model-card-or-repo-updated:927a5e4b8c20fe9ffc4892abbe5228cbdf3d6605",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-5B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-5B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B-GGUF",
-      "date": "2026-12-10T04:37:34.000Z",
-      "revision": "927a5e4b8c20fe9ffc4892abbe5228cbdf3d6605",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-3B-GGUF:model-card-or-repo-updated:7f5cba804d6a7aed6aa182765d0dad407d1d0827",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-3B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-3B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B-GGUF",
-      "date": "2026-12-10T04:37:33.000Z",
-      "revision": "7f5cba804d6a7aed6aa182765d0dad407d1d0827",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-35B-A3B-GGUF:model-card-or-repo-updated:a7daa616338da5fa5f5d55b1e5e798deb6948084",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
-      "date": "2026-12-10T04:37:30.000Z",
-      "revision": "a7daa616338da5fa5f5d55b1e5e798deb6948084",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-Omni-0.9B-GGUF:model-card-or-repo-updated:ebd81b29209c4f40755ba8e252d88ac9ac1585c7",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-Omni-0.9B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-Omni-0.9B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF",
-      "date": "2026-12-10T04:37:27.000Z",
-      "revision": "ebd81b29209c4f40755ba8e252d88ac9ac1585c7",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin:model-card-or-repo-updated:cc0e3c56b5f0cc58ef661d9105d55db8bbc6cb23",
-      "kind": "hf-updated",
-      "id": "tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin",
-      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin",
-      "date": "2026-12-10T04:08:33.000Z",
-      "revision": "cc0e3c56b5f0cc58ef661d9105d55db8bbc6cb23",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-m-hy05:model-card-or-repo-updated:9ea03e91c5c0f4e3ea430c589d43365644b5790d",
-      "kind": "hf-updated",
-      "id": "tencent/Hy-Embodied-Apexio-1.0-m-hy05",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy-Embodied-Apexio-1.0-m-hy05",
-      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05",
-      "date": "2026-12-10T04:08:33.000Z",
-      "revision": "9ea03e91c5c0f4e3ea430c589d43365644b5790d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-s-hy05:model-card-or-repo-updated:3c9e0079f5791ccaa94fb28e2cc00aac800d0b1f",
-      "kind": "hf-updated",
-      "id": "tencent/Hy-Embodied-Apexio-1.0-s-hy05",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy-Embodied-Apexio-1.0-s-hy05",
-      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-s-hy05",
-      "date": "2026-12-10T04:08:33.000Z",
-      "revision": "3c9e0079f5791ccaa94fb28e2cc00aac800d0b1f",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1:model-card-or-repo-updated:308933458930e7b0ad92b623d93258f02f442f32",
-      "kind": "hf-updated",
-      "id": "tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1",
-      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1",
-      "date": "2026-12-10T04:08:33.000Z",
-      "revision": "308933458930e7b0ad92b623d93258f02f442f32",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-m-umt5:model-card-or-repo-updated:06656f4c85577f894440d09eea8374bc7e8ffc1a",
-      "kind": "hf-updated",
-      "id": "tencent/Hy-Embodied-Apexio-1.0-m-umt5",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy-Embodied-Apexio-1.0-m-umt5",
-      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-umt5",
-      "date": "2026-12-10T04:08:30.000Z",
-      "revision": "06656f4c85577f894440d09eea8374bc7e8ffc1a",
-      "prerelease": null
-    },
-    {
       "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-nano-hy05:model-card-or-repo-updated:83689dbb105cdf9317172d097f74db4c93e0291b",
       "kind": "hf-updated",
       "id": "tencent/Hy-Embodied-Apexio-1.0-nano-hy05",
@@ -1221,28 +1265,6 @@
       "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-nano-hy05",
       "date": "2026-12-10T04:08:30.000Z",
       "revision": "83689dbb105cdf9317172d097f74db4c93e0291b",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-nano-umt5:model-card-or-repo-updated:2218770094f26472226536aa7ca36ad29bb14f5e",
-      "kind": "hf-updated",
-      "id": "tencent/Hy-Embodied-Apexio-1.0-nano-umt5",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy-Embodied-Apexio-1.0-nano-umt5",
-      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-nano-umt5",
-      "date": "2026-12-10T04:08:30.000Z",
-      "revision": "2218770094f26472226536aa7ca36ad29bb14f5e",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-s-umt5:model-card-or-repo-updated:3e7e563d42b719cdbee5bbc87d76fe765e246e8f",
-      "kind": "hf-updated",
-      "id": "tencent/Hy-Embodied-Apexio-1.0-s-umt5",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy-Embodied-Apexio-1.0-s-umt5",
-      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-s-umt5",
-      "date": "2026-12-10T04:08:30.000Z",
-      "revision": "3e7e563d42b719cdbee5bbc87d76fe765e246e8f",
       "prerelease": null
     },
     {
@@ -2573,7 +2595,7 @@
       "title": "tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
       "date": "2026-12-07T10:43:59.000Z",
-      "revision": "a7daa616338da5fa5f5d55b1e5e798deb6948084",
+      "revision": "948e58f630169ca60de8b986fdd19fe611dde106",
       "prerelease": null
     },
     {
@@ -2584,7 +2606,7 @@
       "title": "tencent/WeMM-Embedding-Omni-9B-GGUF",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-GGUF",
       "date": "2026-12-07T10:43:46.000Z",
-      "revision": "f547de9e6f956c815ced105d6e63416f7b3b5087",
+      "revision": "9f7a57ee8e035657055cd7cb7c5c8f1e29575595",
       "prerelease": null
     },
     {
@@ -2595,7 +2617,7 @@
       "title": "tencent/WeMM-Embedding-Omni-5B-GGUF",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B-GGUF",
       "date": "2026-12-07T10:43:26.000Z",
-      "revision": "927a5e4b8c20fe9ffc4892abbe5228cbdf3d6605",
+      "revision": "051c292dc3f1547ab2b109a6f9118ef4fded5856",
       "prerelease": null
     },
     {
@@ -2606,7 +2628,7 @@
       "title": "tencent/WeMM-Embedding-Omni-3B-GGUF",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B-GGUF",
       "date": "2026-12-07T10:43:16.000Z",
-      "revision": "7f5cba804d6a7aed6aa182765d0dad407d1d0827",
+      "revision": "13165f26f32a9db85c6feeff20136ac23394c483",
       "prerelease": null
     },
     {
@@ -2617,7 +2639,7 @@
       "title": "tencent/WeMM-Embedding-Omni-0.9B-GGUF",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-GGUF",
       "date": "2026-12-07T10:43:05.000Z",
-      "revision": "ebd81b29209c4f40755ba8e252d88ac9ac1585c7",
+      "revision": "2dad52f2b1d0f64e177fddc65dd1067a11582fed",
       "prerelease": null
     },
     {
@@ -2628,7 +2650,7 @@
       "title": "tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
       "date": "2026-12-07T10:42:52.000Z",
-      "revision": "96e11365ba54ebc3b3375f1909fdfc6d54472e8d",
+      "revision": "9e2f1684c158bee2240bb7188796412d4c1c173e",
       "prerelease": null
     },
     {
@@ -2639,7 +2661,7 @@
       "title": "tencent/WeMM-Embedding-Omni-9B-FP8",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B-FP8",
       "date": "2026-12-07T10:42:40.000Z",
-      "revision": "2821e039e8f802bbc2074511e6181f502b90ea3b",
+      "revision": "7927c4437b728c33225b7e2450ab71ead9e41643",
       "prerelease": null
     },
     {
@@ -2650,7 +2672,7 @@
       "title": "tencent/WeMM-Embedding-Omni-5B-FP8",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B-FP8",
       "date": "2026-12-07T10:42:29.000Z",
-      "revision": "b0955cc1bd0cad9b04aff803c856469b18541336",
+      "revision": "e1808544ae0737169f741013943502e5a1a484bb",
       "prerelease": null
     },
     {
@@ -2661,7 +2683,7 @@
       "title": "tencent/WeMM-Embedding-Omni-3B-FP8",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B-FP8",
       "date": "2026-12-07T10:42:17.000Z",
-      "revision": "534c23018556f227ddf0560e04f3ffe8503d95db",
+      "revision": "be09d1197b0aa8da5dc34ed5dac5d7e8196c5711",
       "prerelease": null
     },
     {
@@ -2672,7 +2694,7 @@
       "title": "tencent/WeMM-Embedding-Omni-0.9B-FP8",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B-FP8",
       "date": "2026-12-07T10:42:04.000Z",
-      "revision": "1d63010145018abd6a7e5a91a20bfb44502fac12",
+      "revision": "90bcca2c2a43df6076a533e72b0b5a33ed2d4a79",
       "prerelease": null
     },
     {
@@ -2683,7 +2705,7 @@
       "title": "tencent/WeMM-Embedding-Omni-35B-A3B",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B",
       "date": "2026-12-07T10:41:50.000Z",
-      "revision": "cb01418f36cfba753248daaf3dbbea5ebb0e5fa9",
+      "revision": "acb01f5be808e924703c025b564910293c3ad233",
       "prerelease": null
     },
     {
@@ -2694,7 +2716,7 @@
       "title": "tencent/WeMM-Embedding-Omni-9B",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-9B",
       "date": "2026-12-07T10:41:38.000Z",
-      "revision": "223395cdeca9858535f65248692801396313c131",
+      "revision": "933e6effc473c65757727bc549102b4d4a275a27",
       "prerelease": null
     },
     {
@@ -2705,7 +2727,7 @@
       "title": "tencent/WeMM-Embedding-Omni-5B",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-5B",
       "date": "2026-12-07T10:41:24.000Z",
-      "revision": "cc910c9ed7b254210c7c9ccf3dd88f29b58cab17",
+      "revision": "9d2aa3b5c22d692c72a1dd76132825839cdcaf31",
       "prerelease": null
     },
     {
@@ -2716,7 +2738,7 @@
       "title": "tencent/WeMM-Embedding-Omni-3B",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B",
       "date": "2026-12-07T10:41:11.000Z",
-      "revision": "5d22bf22a487733d94df703154a964ac8c5cb71e",
+      "revision": "11c48a29e8ad836d953e78585f9caa3b63259265",
       "prerelease": null
     },
     {
@@ -2727,7 +2749,7 @@
       "title": "tencent/WeMM-Embedding-Omni-0.9B",
       "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B",
       "date": "2026-12-07T10:40:55.000Z",
-      "revision": "00dba0629250efbe7947dab08b010f05c147c0bf",
+      "revision": "027287f57de3d701f73361bfd35a141c997ebd81",
       "prerelease": null
     },
     {
@@ -2738,182 +2760,6 @@
       "title": "b13044",
       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13044",
       "date": "2026-12-07T10:40:44.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:microsoft/Sico-GUI-9B:model-card-or-repo-updated:8c59be47808e93a8b3eda960c1691d2eb5b00d84",
-      "kind": "hf-updated",
-      "id": "microsoft/Sico-GUI-9B",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/Sico-GUI-9B",
-      "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
-      "date": "2026-12-07T07:13:18.000Z",
-      "revision": "8c59be47808e93a8b3eda960c1691d2eb5b00d84",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:microsoft/Sico-GUI-4B:model-card-or-repo-updated:957a5a826427f933853282d9ae7a0bfe83120ada",
-      "kind": "hf-updated",
-      "id": "microsoft/Sico-GUI-4B",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/Sico-GUI-4B",
-      "url": "https://huggingface.co/microsoft/Sico-GUI-4B",
-      "date": "2026-12-07T07:13:17.000Z",
-      "revision": "957a5a826427f933853282d9ae7a0bfe83120ada",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:microsoft/Sico-GUI-2B:model-card-or-repo-updated:6eb7330c22c38265627c6021bb6ce4d84358edee",
-      "kind": "hf-updated",
-      "id": "microsoft/Sico-GUI-2B",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/Sico-GUI-2B",
-      "url": "https://huggingface.co/microsoft/Sico-GUI-2B",
-      "date": "2026-12-07T07:13:16.000Z",
-      "revision": "6eb7330c22c38265627c6021bb6ce4d84358edee",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:microsoft/Sico-GUI-0.8B:model-card-or-repo-updated:47fd0a531fb595765c3aac35f39eda6fa68201db",
-      "kind": "hf-updated",
-      "id": "microsoft/Sico-GUI-0.8B",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/Sico-GUI-0.8B",
-      "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
-      "date": "2026-12-07T07:13:15.000Z",
-      "revision": "47fd0a531fb595765c3aac35f39eda6fa68201db",
-      "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13043",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13043",
-      "title": "b13043",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13043",
-      "date": "2026-12-07T04:43:25.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Decision-35B-A3B:model-card-or-repo-updated:0879af1a9aa4531d5c5cf6c54c6d5d0b27c8b783",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Decision-35B-A3B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Decision-35B-A3B",
-      "url": "https://huggingface.co/tencent/WeMM-Decision-35B-A3B",
-      "date": "2026-12-07T04:27:43.000Z",
-      "revision": "0879af1a9aa4531d5c5cf6c54c6d5d0b27c8b783",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Decision-27B:model-card-or-repo-updated:baf4e7cf81e50aca611d984eaf85030821793bc8",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Decision-27B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Decision-27B",
-      "url": "https://huggingface.co/tencent/WeMM-Decision-27B",
-      "date": "2026-12-07T04:27:39.000Z",
-      "revision": "baf4e7cf81e50aca611d984eaf85030821793bc8",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Decision-9B:model-card-or-repo-updated:35baacf631a55c750fd425391c2ccd289643c308",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Decision-9B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Decision-9B",
-      "url": "https://huggingface.co/tencent/WeMM-Decision-9B",
-      "date": "2026-12-07T04:27:36.000Z",
-      "revision": "35baacf631a55c750fd425391c2ccd289643c308",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Decision-4B:model-card-or-repo-updated:284215db44620a79bece52ef96b228d7a4d91497",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Decision-4B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Decision-4B",
-      "url": "https://huggingface.co/tencent/WeMM-Decision-4B",
-      "date": "2026-12-07T04:27:32.000Z",
-      "revision": "284215db44620a79bece52ef96b228d7a4d91497",
-      "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13042",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13042",
-      "title": "b13042",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13042",
-      "date": "2026-12-07T03:12:32.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13041",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13041",
-      "title": "b13041",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13041",
-      "date": "2026-12-07T00:10:50.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13040",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13040",
-      "title": "b13040",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13040",
-      "date": "2026-12-06T23:52:53.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13039",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13039",
-      "title": "b13039",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13039",
-      "date": "2026-12-06T23:32:39.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13037",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13037",
-      "title": "b13037",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13037",
-      "date": "2026-12-06T22:48:30.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13036",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13036",
-      "title": "b13036",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13036",
-      "date": "2026-12-06T22:33:37.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13035",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13035",
-      "title": "b13035",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13035",
-      "date": "2026-12-06T22:16:10.000Z",
       "revision": null,
       "prerelease": true
     }
