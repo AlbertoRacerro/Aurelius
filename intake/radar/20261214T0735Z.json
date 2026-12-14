@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-qwen4-hexagon-ufs-34660",
+      "title": "Qwen4 35B da 34,7 GB gira su un telefono da 12 GB caricando esperti da UFS",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Un plugin llama.cpp per Hexagon mantiene in RAM solo parte del modello Qwen4 IQ4_NL e legge gli esperti dallo storage. L'autore riporta 7,7–8,8 token/s su un telefono commerciale da 12 GB con una build precedente. Sulla revisione attuale, 17,6 token/s su un dispositivo da 16 GB limitato via software.",
+      "why": "Mostra la differenza tra far entrare i pesi in RAM e caricarli a richiesta. È un intervento sul runtime, non sui pesi.",
+      "limits": "PR aperta; non confondere 16 GB limitati con una prova sul telefono da 12 GB. Controlli di recupero su prompt brevi, non benchmark scientifici né di qualità generale.",
+      "test": "Verificare prestazioni sostenute e picco RAM sulla stessa revisione e su un dispositivo reale da 12 GB.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34660: Qwen4 su Hexagon e misure",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34660",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-expert-width-calibration-9753",
+      "title": "Strata sperimenta più o meno esperti MoE a inferenza senza cambiare checkpoint",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR cambia il numero di esperti attivi durante la generazione e ricalibra i loro pesi in base alla massa di probabilità del router. Compilazione CUDA e confronto col riferimento riportati su RTX 3060/3070; sei prompt su Qwen4 UD-Q5_K_XL usati come test minimo.",
+      "why": "Consente di valutare il compromesso tra calcolo e qualità senza riaddestrare. Il prefill mantiene la larghezza di addestramento.",
+      "limits": "PR aperta; non compatibile con MTP o drafter in questa configurazione. Il test minimo non prova un aumento di qualità o dal punto di vista della latenza.",
+      "test": "Confrontare 4, 8 e 16 esperti sullo stesso checkpoint e budget, riportando qualità, velocità e costo separatamente.",
+      "sources": [
+        {
+          "title": "Strata PR #9753: verifica della ricalibrazione del router",
+          "url": "https://github.com/Niko1221/Strata/pull/9753",
+          "kind": "primary"
+        },
+        {
+          "title": "Watch Your Norms: riduzione degli esperti al test",
+          "url": "https://arxiv.org/abs/2612.13386",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-volta-s2k-prefill-dflash2-9752",
+      "title": "Strata Qwen4 Compact su V100: prefill da 6,57 a 1,46 s in una prova",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su una V100 da 32 GB e un prompt da 4.096 token, una PR abilita il percorso Tensor Core per gli esperti Compact S2_K. Gli autori riportano da 623 a oltre 2.010 token/s con il percorso corretto, 2.806 con ulteriori opzioni, e da 95,1 a 100,3 in decodifica singola.",
+      "why": "Indica un collo di bottiglia del runtime su hardware Volta; distingue il guadagno di prefill da quello di generazione.",
+      "limits": "PR aperta, misure su V100 e configurazioni diverse. Il picco con opzioni attive non è una prestazione predefinita né una prova sulla qualità del modello.",
+      "test": "Ripetere su prompt più lunghi, separando la correzione S2_K dalle opzioni facoltative.",
+      "sources": [
+        {
+          "title": "Strata PR #9752: misure Compact e GPU Volta",
+          "url": "https://github.com/Niko1221/Strata/pull/9752",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
