@@ -1,15 +1,81 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-14T14:35:00Z",
-  "last_success_at": "2026-12-14T14:35:00Z",
+  "last_attempt_at": "2026-12-14T15:35:00Z",
+  "last_success_at": "2026-12-14T15:35:00Z",
   "new_ids": [
-    "aleph-alpha-bienenelfe-mini-quant-dec12",
-    "strata-pascal-qwen4-1050ti-v025-dec14",
-    "hermes-connector-unknown-write-state-169862",
-    "llamacpp-delta-kl-inkling-33794"
+    "deepseek-v41-flash-1214-open-dec14",
+    "strata-release-0231-swift-gsq-rco",
+    "hermes-spend-reserve-cron-169744"
   ],
   "items": [
+    {
+      "id": "deepseek-v41-flash-1214-open-dec14",
+      "title": "DeepSeek V4.1 Flash 1214 pubblica i pesi e alza i punteggi agentici dichiarati",
+      "event_date": "2026-12-14",
+      "category": "models",
+      "evidence": "official",
+      "summary": "DeepSeek rilascia 1214 con pesi MIT e aggiorna l'API deepseek-flash. Nella tabella del produttore, contro 1017, Terminal-Bench 4.1 sale da 39,2 a 61,1, Terminal-Bench Science 0.1 da 11,3 a 46,5 e SWE-sweep da 4,9 a 13,1. DeepSeek attribuisce parte della riduzione dei tempi a chiamate parallele, con lunghezza dell'output simile.",
+      "why": "Nuovo riferimento open-weight per flussi lunghi di coding e scienza assistita, non un modello da laptop.",
+      "limits": "Risultati del produttore; il coding su 1214 usa Claude Code. Non confondere Terminal-Bench 4.1 con la 2.1, né leggere i confronti con altri modelli come un A/B controllato. Repository ufficiale da circa 510 GB.",
+      "test": "Cercare repliche pubbliche con lo stesso harness, effort, budget e versione dei test, distinguendo qualità e tempo end-to-end.",
+      "sources": [
+        {
+          "title": "Model card ufficiale e confronto con 1017",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+          "kind": "primary"
+        },
+        {
+          "title": "Pesi pubblicati a revisione 1589eba",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main",
+          "kind": "primary"
+        },
+        {
+          "title": "Changelog ufficiale DeepSeek",
+          "url": "https://api-docs.deepseek.com/updates/",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T15:35:00Z"
+    },
+    {
+      "id": "strata-release-0231-swift-gsq-rco",
+      "title": "Strata 0.2.31 porta Swift Qwen4 GSQ-RCO nel catalogo stabile",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "App 0.2.31 e Control 0.1.80 aggiungono quattro build Swift GSQ-RCO di UkisAI, correggono aggiornamenti Qwen4 da 0.2.29 e preservano il drafter MTP dei GGUF personalizzati. Cambiare contesto o cache KV con file locali non dovrebbe più avviare il download di un altro modello.",
+      "why": "Delta verificabile di installazione rispetto alla precedente PR e ai pesi già disponibili. Riduce il rischio di testare per errore un altro GGUF o perdere MTP.",
+      "limits": "Non modifica i pesi Swift e non trasferisce il punteggio BF16 alla build GGUF. Le note indicano 16–24 GB GPU per quelle voci di catalogo; non provano il fit o la velocità con offload su 12 GB.",
+      "test": "Prima di confrontare prestazioni controllare identificativo UkisAI, quantizzazione, PLE e presenza effettiva di MTP nella configurazione avviata.",
+      "sources": [
+        {
+          "title": "Note di rilascio Strata 0.2.31",
+          "url": "https://github.com/Niko1221/Strata/releases/tag/v0.2.31",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T15:35:00Z"
+    },
+    {
+      "id": "hermes-spend-reserve-cron-169744",
+      "title": "Hermes propone di riservare budget locale alle routine e condividere il limite tra subagenti",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #169744 introduce un plugin disattivato di default. Registra il costo stimato prima delle chiamate, accantona una quota per routine nominate e applica un limite comune alla sessione e ai suoi subagenti. Nella prova degli autori, la quinta chiamata ad hoc viene trattenuta e la routine conserva la sua riserva.",
+      "why": "È un controllo di spesa locale, distinto dall'anteprima che indica quali credenziali pagano.",
+      "limits": "PR aperta e verifiche con provider di prova. Una riserva locale non riserva capacità o crediti dal provider, e i retry interni al trasporto possono restare nella stessa prenotazione.",
+      "test": "Controllare attribuzione, concorrenza, prezzi sconosciuti e risposta al limite del provider con chiamate di prova.",
+      "sources": [
+        {
+          "title": "Hermes #169744: plugin e registri delle prove",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169744",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T15:35:00Z"
+    },
     {
       "id": "aleph-alpha-bienenelfe-mini-quant-dec12",
       "title": "Bienenelfe-Mini: MoE da 0,65B attivi con misure anche sui GGUF",
@@ -453,63 +519,6 @@
         }
       ],
       "observed_at": "2026-12-14T09:35:00Z"
-    },
-    {
-      "id": "llamacpp-realtime-utf8-34676",
-      "title": "llama.cpp propone di non spezzare i caratteri UTF-8 nello streaming realtime",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR aspetta che un carattere sia completo prima di inviarlo. Con LFM3-Audio-2B Q8_0 e una richiesta in giapponese, l'autore osserva quattro frammenti con caratteri di sostituzione su 56 prima, zero dopo, anche con testo e audio attivi insieme.",
-      "why": "Corregge il testo mostrato durante lo streaming senza richiedere un modello diverso.",
-      "limits": "PR aperta; un solo modello e una lingua nel test. Non riguarda qualità della trascrizione o dell'audio.",
-      "test": "Verificare testo e audio con caratteri multibyte, includendo il testo ricevuto a fine risposta.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34676: testo UTF-8 in realtime",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34676",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T09:35:00Z"
-    },
-    {
-      "id": "llamacpp-qwen4-metal-ssd-stream-34663",
-      "title": "llama.cpp propone lo streaming da SSD per Qwen4 35B su Apple Silicon",
-      "event_date": "2026-12-14",
-      "category": "hardware",
-      "evidence": "author-claim",
-      "summary": "Un backend Metal 4 specializzato carica su richiesta gli esperti di Qwen4 IQ4_NL da 34,7 GB. Su M4 Pro, con cache GPU limitata a 8–10 GiB, l'autore riporta 668–670 token/s di prefill a 4K senza MTP e 32–47 token/s in generazione tra le configurazioni.",
-      "why": "Mostra come uno stesso checkpoint possa girare con una parte dei pesi fuori memoria. Non è un nuovo fine-tune.",
-      "limits": "PR aperta; test su M4 Pro da 48 GB con cache limitata, non su Mac reale da 16 GB. Un prompt breve; velocità legata anche all'SSD.",
-      "test": "Verificare su un Mac da 16 GB RAM totale, latenza e throughput dopo più turni, con gli stessi pesi.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34663: backend Metal e misure",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34663",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T08:35:00Z"
-    },
-    {
-      "id": "hermes-report-citation-provenance-169713",
-      "title": "Hermes propone fonti separate per rapporto e una nota su evidenze e limiti",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Una PR separa i registri delle citazioni delle ricerche concorrenti. Distingue risultati di ricerca da letture parziali o complete, conta le ripubblicazioni come una sola origine e conserva le affermazioni controverse con le fonti che le sostengono.",
-      "why": "Aiuta a vedere dove una ricerca si appoggia a un solo autore o a una pagina letta a metà.",
-      "limits": "PR aperta. Registra la provenienza e lo stato delle letture; non accerta che un'affermazione sia vera né sostituisce la verifica delle fonti.",
-      "test": "Controllare un rapporto con una fonte originale, due ripubblicazioni e un dato contestato, senza esporre percorsi locali.",
-      "sources": [
-        {
-          "title": "Hermes PR #169713: provenienza per rapporto",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169713",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T08:35:00Z"
     }
   ]
 }
