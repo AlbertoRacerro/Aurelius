@@ -1,14 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T22:35:00Z",
-  "last_success_at": "2026-12-13T22:35:00Z",
+  "last_attempt_at": "2026-12-13T23:35:00Z",
+  "last_success_at": "2026-12-13T23:35:00Z",
   "new_ids": [
-    "qengine-230-qwen4-adaptive-dflash-dec13",
-    "strata-qwen4-ple-two-by-two-9711",
-    "strata-serve-model-readiness-probe-9714"
+    "qwen4-tablefree-gguf-files-verified-dec13",
+    "strata-dflash2-selected-nvidia-9718",
+    "llamacpp-cuda-graph-reuse-multi-v100-34631"
   ],
   "items": [
+    {
+      "id": "qwen4-tablefree-gguf-files-verified-dec13",
+      "title": "Qwen4 TableFree: verificato il file unico da 15,5 GB su Hugging Face",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Il vecchio indirizzo gr0010 ora porta al repo wolledotai, che elenca il Q3_K_XL da 15,52 GB, oltre a Q4, Q8 e proiettore visivo separato. Nei test degli autori a effort high: 27/30 contro 28/30 su AIME 2025 e 94/100 contro 93/100 su ChartQA rispetto allo stock BF16.",
+      "why": "La novità verificata è la disponibilità del file, non un nuovo guadagno di qualità: fa a meno della tabella PLE da 41 GB in BF16.",
+      "limits": "Gli autori misurano 13,69 GiB di VRAM senza MTP: non entra tutto in 12 GB. Nessun dato su offload nel portatile; TriviaQA in BF16 scende da 80,2% a 57,3%.",
+      "test": "Confrontare con uno stock quantizzato a parità di budget, distinguendo RAM, tempi e accuratezza con strumenti e dati esterni.",
+      "sources": [
+        {
+          "title": "Hugging Face: elenco dei GGUF TableFree",
+          "url": "https://huggingface.co/wolledotai/Qwen4-35B-A3B-TableFree-GGUF/tree/main",
+          "kind": "primary"
+        },
+        {
+          "title": "Wolle AI: misure e limiti del GGUF",
+          "url": "https://huggingface.co/wolledotai/Qwen4-35B-A3B-TableFree-GGUF#benchmarks",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T23:35:00Z"
+    },
+    {
+      "id": "strata-dflash2-selected-nvidia-9718",
+      "title": "Strata: DFlash2 per Qwen4 può usare la GPU selezionata anche se la prima è più vecchia",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In un sistema con Quadro P620 per il display e RTX 8000 per il modello, Strata ripiegava su MTP. Una PR verifica la GPU scelta per l'avvio. Su Linux l'autore ha confermato DFlash2 attivo, con 138,3 token/s su prompt breve e 107,6 a 8K.",
+      "why": "Evita un falso messaggio di incompatibilità nelle configurazioni NVIDIA miste.",
+      "limits": "Bozza; tre passaggi senza confronto di velocità con MTP. I test su Windows 11 riguardano la selezione, non l'inferenza. Nessuna prova per split su più schede.",
+      "test": "Verificare il motore riportato nei log quando il modello usa una GPU diversa da quella del display.",
+      "sources": [
+        {
+          "title": "Strata PR #9718: scelta della GPU per DFlash2",
+          "url": "https://github.com/Niko1221/Strata/pull/9718",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T23:35:00Z"
+    },
+    {
+      "id": "llamacpp-cuda-graph-reuse-multi-v100-34631",
+      "title": "llama.cpp riusa grafi CUDA: Qwen4 con MTP accelera su due e quattro V100, non su una",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR conserva fino a quattro eseguibili CUDA per ridurre le ricostruzioni tra richieste. Con Qwen4 35B e MTP, l'autore misura +2,7% in decodifica su due V100, +2,3% su quattro e nessun guadagno su una, con testo generato identico nei test.",
+      "why": "I risparmi lato CPU aiutano in questa configurazione multi-GPU; non implicano maggiore velocità su una scheda sola.",
+      "limits": "PR aperta; sei completamenti da 512 token e una sola famiglia GPU. Circa 20–40 MiB di VRAM di picco in più nei test.",
+      "test": "Misurare latenza e VRAM a pari prompt e modello su più GPU, poi ripetere su una sola come controllo.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34631: riuso dei grafi e misure",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34631",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-13T23:35:00Z"
+    },
     {
       "id": "qengine-230-qwen4-adaptive-dflash-dec13",
       "title": "QEngine 2.3 misura DFlash2 adattivo per Qwen4 35B",
@@ -417,63 +479,6 @@
         }
       ],
       "observed_at": "2026-12-13T15:35:00Z"
-    },
-    {
-      "id": "strata-park-wait-ssd-writer-9668",
-      "title": "Strata propone di attendere le scritture SSD prima di scartare una sessione per RAM",
-      "event_date": "2026-12-13",
-      "category": "memory",
-      "evidence": "official",
-      "summary": "Nel caso riportato, una chat da 202K token è stata scartata circa 0,4 s prima che la scrittura su SSD liberasse 1.440 MiB. La PR aspetta e rivaluta la RAM soltanto quando il trasferimento in corso può coprire lo spazio mancante; negli altri casi non aggiunge attesa.",
-      "why": "A/B: riduce la possibilità di dover rileggere una chat lunga solo perché il trasferimento è ancora in corso.",
-      "limits": "PR aperta. I test CPU coprono la decisione di attendere o meno; il caso originale non è una misura comparativa di latenza.",
-      "test": "Distinguere RAM insufficiente da RAM temporaneamente occupata dal salvataggio.",
-      "sources": [
-        {
-          "title": "Strata #9668: gestione della RAM durante scritture SSD",
-          "url": "https://github.com/Niko1221/Strata/pull/9668",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T15:35:00Z"
-    },
-    {
-      "id": "strata-intel-b70-qwen4-main-native-9661",
-      "title": "Strata: l'anteprima SYCL accelera Qwen4 Compact v3 su Arc Pro B70",
-      "event_date": "2026-12-13",
-      "category": "hardware",
-      "evidence": "author-claim",
-      "summary": "A parità di engine SYCL principale su Arc Pro B70 32 GB, la PR riduce il tempo al primo token con Compact v3 da 3,437 a 0,962 s a 4K e da 19,775 a 7,566 s a 32K. In questo confronto le 12 risposte Compact coincidono; sulle due taglie Compact e Balanced i logits coincidono su 1.024 prefissi.",
-      "why": "A/B: tenere gli esperti residenti durante il prefill può togliere molta latenza se la VRAM basta.",
-      "limits": "Anteprima, visione e drafting disattivati; non vale per NVIDIA. Il confronto con l'engine standalone usa layout e cache differenti e non ha prodotto risposte identiche.",
-      "test": "Attribuire i guadagni alla patch usando il confronto nello stesso engine, non quello tra due engine diversi.",
-      "sources": [
-        {
-          "title": "Strata #9661: confronti SYCL sulla Arc Pro B70",
-          "url": "https://github.com/Niko1221/Strata/pull/9661",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T14:35:00Z"
-    },
-    {
-      "id": "llamacpp-save-state-pinned-bounded-buffer-34590",
-      "title": "llama.cpp prova a salvare la cache GPU su file con un buffer temporaneo da 64 MiB",
-      "event_date": "2026-12-13",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Su Windows 11 e RTX 4090, Qwen4 35B GSQ-RCO IQ3_S salva 1,25 GiB di stato a circa 69K token in 1,77 s, lo ripristina in 1,55 s e rilegge solo 4 token, contro 12,9 s di prefill da zero. I 24 token della prova greedy coincidono dopo il ripristino.",
-      "why": "A/B: per salvare lo stato non serve più un buffer temporaneo in RAM grande quanto tutto il tensore trasferito.",
-      "limits": "PR aperta e una configurazione misurata. Nessun confronto di velocità con il salvataggio precedente; il crash del driver osservato non prova un bug generalizzato.",
-      "test": "Separare costo del salvataggio, ripristino e prefill evitato per il contesto effettivo.",
-      "sources": [
-        {
-          "title": "llama.cpp #34590: test di salvataggio e ripristino",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34590",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T14:35:00Z"
     }
   ]
 }
