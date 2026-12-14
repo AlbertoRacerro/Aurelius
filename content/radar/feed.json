@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-13T23:35:00Z",
-  "last_success_at": "2026-12-13T23:35:00Z",
+  "last_attempt_at": "2026-12-14T00:35:00Z",
+  "last_success_at": "2026-12-14T00:35:00Z",
   "new_ids": [
-    "qwen4-tablefree-gguf-files-verified-dec13",
-    "strata-dflash2-selected-nvidia-9718",
-    "llamacpp-cuda-graph-reuse-multi-v100-34631"
+    "strata-qwen4-web-prefix-reuse-9728",
+    "strata-adaptive-expert-profile-dump-9722",
+    "hermes-kanban-metered-usage-169548"
   ],
   "items": [
+    {
+      "id": "strata-qwen4-web-prefix-reuse-9728",
+      "title": "Strata web: il secondo turno di Qwen4 riusa la cache e mostra testo in 0,6 s nel test",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In tre prove A/B su RX 7900 XT con Qwen4 Ultra, effort alto e MTP, la PR porta il primo testo visibile da 7,8–7,9 s a 0,57–0,67 s. Il browser conserva la corrispondenza con il prefisso già in memoria: da zero a circa 7.500 token riusati.",
+      "why": "Il guadagno deriva dal non rileggere una conversazione, non da maggiore velocità di generazione o qualità del modello.",
+      "limits": "PR aperta; tre coppie sintetiche, Linux e una GPU. Vale nello stesso browser, senza tool, modifiche, ripristino della chat o cambio di effort.",
+      "test": "Verificare token riusati e latenza al secondo turno della stessa chat, poi provare separatamente tool e cambio di effort.",
+      "sources": [
+        {
+          "title": "Strata PR #9728: riuso del prefisso nel client web",
+          "url": "https://github.com/Niko1221/Strata/pull/9728",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T00:35:00Z"
+    },
+    {
+      "id": "strata-adaptive-expert-profile-dump-9722",
+      "title": "Strata rende osservabile quali esperti MoE usa davvero una sessione",
+      "event_date": "2026-12-13",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una PR permette al server di esportare la classifica degli esperti osservati, separandola dal profilo che decide quali tenere in cache. Il test ROCm ha ricaricato la classifica da 10.240 coppie strato–esperto e ottenuto 99,9% di hit in tre richieste brevi.",
+      "why": "Utile per capire se un carico reale riusa spesso gli stessi esperti e quanto margine resta quando non entrano tutti in VRAM.",
+      "limits": "PR aperta; circa 9.000 slot disponibili nel test e baseline già al 99,0–99,7%. Nessuna prova di accelerazione né misura su CUDA.",
+      "test": "Confrontare profilo generico e profilo osservato con pochi slot, su richieste nuove, misurando hit e tempo totale.",
+      "sources": [
+        {
+          "title": "Strata PR #9722: esportazione del profilo esperti",
+          "url": "https://github.com/Niko1221/Strata/pull/9722",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T00:35:00Z"
+    },
+    {
+      "id": "hermes-kanban-metered-usage-169548",
+      "title": "Hermes propone di registrare token e stima di costo sulle schede Kanban",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Alla chiusura di una scheda, la PR salva chiamate, token e stima di costo trovati nella sessione del worker. Un modello senza prezzo rende la stima parziale; dati mancanti non diventano zero. L'autore riporta sei test mirati passati.",
+      "why": "Rende più facile confrontare il costo operativo dei lavori delegati e vedere quali stime sono incomplete.",
+      "limits": "PR aperta; il totale proviene dalla sessione, quindi non è un costo esatto a scheda se più schede condividono la stessa sessione. Non sono dati di fatturazione.",
+      "test": "Controllare la corrispondenza tra scheda e sessione per lavori separati e per schede con sessione condivisa.",
+      "sources": [
+        {
+          "title": "Hermes PR #169548: uso e costo sulle schede",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/169548",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-14T00:35:00Z"
+    },
     {
       "id": "qwen4-tablefree-gguf-files-verified-dec13",
       "title": "Qwen4 TableFree: verificato il file unico da 15,5 GB su Hugging Face",
@@ -417,68 +474,6 @@
         }
       ],
       "observed_at": "2026-12-13T17:35:00Z"
-    },
-    {
-      "id": "strata-metal-qsa-long-context-9670",
-      "title": "Strata su M5 Ultra: Qwen4 genera più rapidamente a contesto molto lungo",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Con Qwen4 35B UD-Q6_K_XL, la PR Metal porta il decode da 144,2 a 159,3 tok/s a 512K e da 134,8 a 166,3 a 979K. L'attesa del primo token scende del 2,8% e del 4,0%. I due confronti lunghi riproducono gli output nei campioni esaminati.",
-      "why": "A/B: mostra dove la selezione dell'attenzione diventa un collo di bottiglia, distinto dalla lettura dei pesi.",
-      "limits": "Una macchina Apple, PR aperta, 2–3 run per gruppo ai contesti lunghi. A 116K il guadagno è circa 1%; non è una stima per CUDA o per contesti da 30–60K.",
-      "test": "Non confondere il guadagno di decode con quello sul tempo totale di una richiesta lunga.",
-      "sources": [
-        {
-          "title": "Strata #9670: confronto a 116K, 512K e 979K",
-          "url": "https://github.com/Niko1221/Strata/pull/9670",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T16:35:00Z"
-    },
-    {
-      "id": "llamacpp-speculative-postsampling-probs-34596",
-      "title": "llama.cpp propone probabilità effettive anche per i token restituiti dal decoding speculativo",
-      "event_date": "2026-12-13",
-      "category": "inference",
-      "evidence": "official",
-      "summary": "La PR #34596 conserva le probabilità del modello principale durante la verifica di bozze, sostituzioni e token extra. Un test di completamento su CPU passa dal valore segnaposto al dato richiesto; l'autore riporta 75 controlli CTest e 18 del server passati.",
-      "why": "A/B: rende più leggibili i confronti di comportamento tra richieste con e senza un drafter.",
-      "limits": "PR aperta e test su modelli piccoli, CPU. Alcune modalità di sampling sul backend restano escluse. Le probabilità dei token non sono confidenza scientifica calibrata.",
-      "test": "Usare le probabilità come dato diagnostico, non come prova dell'affidabilità di una risposta.",
-      "sources": [
-        {
-          "title": "llama.cpp #34596: probabilità e convalida",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34596",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T16:35:00Z"
-    },
-    {
-      "id": "strata-kvarn-asymmetric-kv-9421",
-      "title": "Strata sperimenta precisioni diverse per chiavi e valori della cache Qwen4",
-      "event_date": "2026-12-13",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La serie KVarN consente di scegliere separatamente i bit di K e V. Nella validazione aggiornata di #9421, a 128K su due RTX 3090 con Qwen4 UD-IQ4_XS il profilo 6/4 fa 182,79 tok/s contro 190,97 del 5/5, con accettazione MTP diversa. Entrambi usano in media 5 bit per componente.",
-      "why": "A/B: separare le due precisioni può cambiare il compromesso tra qualità, memoria e velocità anche a budget simile.",
-      "limits": "Serie sperimentale; cache target tutta in GPU, singola sequenza CUDA. Il test non stabilisce un vantaggio di qualità: mancano misure KLD e needle per i formati misti.",
-      "test": "Non scegliere il formato soltanto dai tok/s; confrontare il recupero su contesti lunghi a parità di memoria.",
-      "sources": [
-        {
-          "title": "Strata #9421: cache asimmetrica e validazione aggiornata",
-          "url": "https://github.com/Niko1221/Strata/pull/9421",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9221: base KVarN e limiti",
-          "url": "https://github.com/Niko1221/Strata/pull/9221",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-13T15:35:00Z"
     }
   ]
 }
