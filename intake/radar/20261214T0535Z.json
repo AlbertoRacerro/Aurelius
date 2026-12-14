@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-tool-parser-unordered-json-34653",
+      "title": "llama.cpp propone di accettare chiamate con chiavi JSON in ordine diverso",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR riconosce le chiamate anche se gli argomenti precedono il nome dello strumento o se segue testo. Le chiavi obbligatorie restano tali. L'autore riporta 46 test del parser e 112 del generatore passati in WSL.",
+      "why": "Distingue un'uscita valida scartata dal parser da un errore effettivo nella scelta dello strumento.",
+      "limits": "PR aperta; test sul parsing, non su scelte end-to-end con Qwen4 o Inkling. Non rende corretti gli argomenti semanticamente sbagliati.",
+      "test": "Rigiocare chiamate valide scartate, poi controllare separatamente intenzione, schema e argomenti.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34653: ordine delle chiavi e parser",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34653",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-qwen35-4b-native-hexagon-plugin-34657",
+      "title": "Qwen3.5 4B su NPU Hexagon: da 34 a 38 token/s nel test di un plugin llama.cpp",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "Il backend specializzato proposto per Qwen3.5 4B Q4_0, con cache Q8, porta la decodifica da 34,17 a 38,11 token/s su una NPU v85. Dopo un contesto di 4K passa da 30,09 a 36,24 token/s. Gli autori misurano entrambi i percorsi nello stesso binario.",
+      "why": "Mostra una via per accelerare piccoli modelli su hardware diverso dalla GPU, senza cambiare i pesi.",
+      "limits": "PR aperta, tre ripetizioni per benchmark. Non è un modello distillato né un risultato per Intel NPU; nessuna prova di qualità al compito.",
+      "test": "Confrontare tempi, RAM ed energia per la stessa richiesta su backend di riferimento e plugin, con identici pesi.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34657: backend Qwen3.5 e benchmark Hexagon",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34657",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-short-waiter-prefill-yield-9743",
+      "title": "Strata propone di far passare prima un prompt breve quando si libera uno slot",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nel caso a due slot, il prefill lungo poteva riprendere mentre una richiesta breve non aveva ancora spazio. La PR attende che un pronto turno breve possa usare lo slot; nella prova HTTP passa prima del secondo segmento lungo. L'autore riporta 105 test mirati passati.",
+      "why": "Può ridurre la coda percepita in chat concorrenti senza rendere più veloce il calcolo del modello.",
+      "limits": "PR aperta; verifica su macOS con scenario controllato, non benchmark di latenza su GPU. Il caso distinto con prompt a circa 350K resta aperto.",
+      "test": "Misurare la latenza del primo token per richieste brevi e lunghe inviate in contemporanea.",
+      "sources": [
+        {
+          "title": "Strata PR #9743: ordine delle richieste concorrenti",
+          "url": "https://github.com/Niko1221/Strata/pull/9743",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
