@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-14T10:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "rapid-mlx-qwen4-adaptive-loop-32k-ca472ca",
+      "title": "Qwen4 con loop adattivo: tre problemi di coding in più su 60, ma vLLM rallenta",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Nel confronto pubblicato a budget 32k sulla stessa base FP8 congelata, Rapid-MLX passa da 44/60 a 47/60 su LiveCodeBench v6 e da 81/90 a 82/90 su AIME 2024. Nel coding il modo adattivo usa il 12,1% di token di ragionamento in meno ma richiede 1,70 volte il tempo in vLLM; GPQA a 8k sale da 159/198 a 161/198.",
+      "why": "Distingue il beneficio della ricorrenza per coding dal guadagno scientifico più piccolo e mostra perché meno token non significa meno latenza.",
+      "limits": "Dati degli autori. Il sidecar e il plugin NVIDIA sono pubblici, ma il test non dimostra l'esecuzione su 12 GB o in Strata. Il loop fisso a tre passaggi scende a 152/198 su GPQA.",
+      "test": "Verificare il vantaggio su set non usati per calibrare il loop e confrontare tempo end-to-end con identico budget.",
+      "sources": [
+        {
+          "title": "Revisione del confronto a 32k",
+          "url": "https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B/commit/ca472ca03b3ce3028adb041d2e768bde036cde47",
+          "kind": "primary"
+        },
+        {
+          "title": "Model card e configurazioni",
+          "url": "https://huggingface.co/rapid-mlx/Adaptive-Looped-Qwen4-35B-A3B",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "swiftfly2-senntech-independent-dec10",
+      "title": "Swiftfly 2.0: un confronto indipendente trova meno token, non più task risolti",
+      "event_date": "2026-12-10",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "Senn-tech ha provato Swiftfly 2.0 afe5072d su Qwen4 35B a 4 bit in Radiance 2.8.0, due Radeon AI PRO R9700. Con Swiftfly risolve 95/127 task e produce 227 mila token; il riferimento, con il solo adattatore linguistico, risolve 101/127 con 318 mila token. Due run con Kvark-Sparkle 2.1 ottengono 101/127 e 96/127.",
+      "why": "Un controllo esterno separa il risparmio di output dalla qualità pratica su compiti misti.",
+      "limits": "Una sola esecuzione Swiftfly. La fusione con un adattatore linguistico e la promozione di alcuni tensori a 8 bit impediscono di isolare l'effetto. Non misura il GGUF LoRA su GPU da 12 GB.",
+      "test": "Cercare un confronto ripetuto a parità di pesi, quantizzazione e budget, con un adattatore alla volta.",
+      "sources": [
+        {
+          "title": "Misure indipendenti di Senn-tech",
+          "url": "https://senn-tech.com/en/blog/qwen4-35b-a3b-self-hosted-numbers",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "strata-qwen4-ista-effort-tesla-p4-9555",
+      "title": "Su Tesla P4, più effort non supera low in 23 quesiti Qwen4",
+      "event_date": "2026-12-12",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Report comunitario su Strata q4-lite 0.1.77, Tesla P4 8 GB e GGUF ISTA GSQ-RCO: 13/23 senza thinking e 18/23 a low, medium e xhigh con temperatura zero e budget 16.384. A effort superiore aumenta il tempo. Nelle prove di formato, esiti 11/12 IQ3_S e 9/12 IQ3_XXS, con errori come JSON dentro un blocco Markdown.",
+      "why": "Un piccolo test riproducibile distingue il ragionamento aggiuntivo dalla correttezza e dal rispetto dei contratti dei tool.",
+      "limits": "PR documentale aperta; non verifica gli hash dei pesi del server. I 23 casi includono solo tre AIME e le celle principali hanno una run. Nessun dato di velocità trasferibile a Blackwell o WSL2.",
+      "test": "Esaminare JSONL e ripetizioni pubbliche; cercare campioni più ampi e più seed prima di scegliere un effort di default.",
+      "sources": [
+        {
+          "title": "Report comunitario Strata #9555 e artefatti",
+          "url": "https://github.com/Niko1221/Strata/pull/9555",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "strata-wsl2-qwen4-4070ti-super-9756",
+      "title": "Qwen4 su WSL2 e RTX 4070 Ti SUPER: circa 141–152 token/s, con errori di formato",
+      "event_date": "2026-12-14",
+      "category": "hardware",
+      "evidence": "independent",
+      "summary": "Un report Strata misura due corse a server caldo su RTX 4070 Ti SUPER 16 GB, Ryzen 5900X e WSL2: Qwen4 35B SC117 UD-Q4_K_XL, MTP nativo, cache int8 32K, Strata 0.2.30. Nella ripetizione le mediane di generazione breve/4K/16K sono 145,2/140,9/152,1 token/s, ma passano solo 10/12 controlli di correttezza.",
+      "why": "Misura WSL2 con configurazione dichiarata e mostra lo scarto fra generazione rapida e rispetto del formato.",
+      "limits": "PR documentale aperta; prima corsa non conforme per un metadato mancante. I test di prestazione si fermano a 512 token mentre il modello ragiona: non misurano il tempo alla prima risposta visibile. Scheda desktop 16 GB, non laptop 12 GB.",
+      "test": "Usare solo come riferimento WSL2; cercare misure con picchi RAM/VRAM e tempo alla risposta utile su 12 GB.",
+      "sources": [
+        {
+          "title": "Report Strata #9756 con le due corse",
+          "url": "https://github.com/Niko1221/Strata/pull/9756",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
