@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T00:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9826-rx9070-qwen4-q6-offload",
+      "title": "Qwen4 Q6 su RX 9070 da 16 GB: esperti in RAM e tabella n-gram su SSD",
+      "event_date": "2026-12-14",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Il report comunitario usa Qwen4-35B-A3B UD-Q6_K_XL su Windows 11 con 32 GB di RAM: 18 GiB di esperti in RAM, il resto nella cache GPU, tabella PLE su SSD. Con contesto configurato a 128K, riporta 105,1 tok/s su prompt breve, 84,9 a 80K e 38/41 in una suite di qualità locale.",
+      "why": "È un esempio concreto di quantizzazione più alta con offload, invece di scegliere il modello solo in base alla VRAM.",
+      "limits": "Una macchina AMD, un singolo run finale e suite custom senza confronto Q6/Q4 a parità di condizioni. Non dimostra lo stesso risultato su 12 GB o su NVIDIA.",
+      "test": "Confrontare i margini di RAM e VRAM e la qualità della stessa quantizzazione a contesto lungo.",
+      "sources": [
+        {
+          "title": "Strata #9826, report comunitario RX 9070",
+          "url": "https://github.com/Niko1221/Strata/pull/9826",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34742-mamba-prefill-rdna",
+      "title": "llama.cpp: prefill Mamba-2 più veloce su Radeon R9700S, decode invariato",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR usa il percorso parallelo state-space duality su HIP per RDNA 3, 3.5 e 4. Su R9700S con Mamba-2 130M Q8_0, il prefill a 512 token sale da 31.046 a 49.202 tok/s; il decode a 64 token resta pressoché invariato. Perplessità WikiText-2: 22,5366 → 22,5386.",
+      "why": "Misura un vantaggio nel caricare il prompt di un modello a spazio di stato, distinto dalla velocità di risposta.",
+      "limits": "PR aperta, una scheda e un modello da 130M. Non prova lo stesso guadagno su un modello ibrido più grande.",
+      "test": "Misurare prefill, decode e parità su modelli ibridi e contesti rappresentativi.",
+      "sources": [
+        {
+          "title": "llama.cpp #34742, Mamba-2 prefill HIP",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34742",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170132-local-cpu-ram-budget",
+      "title": "Hermes: con motore CPU, il budget usa la RAM anziché la VRAM NVIDIA",
+      "event_date": "2026-12-15",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "La PR corregge il pianificatore locale quando l'utente seleziona CPU su una macchina con GPU NVIDIA. Il budget viene preso dalla RAM e i suggerimenti di velocità usano il profilo CPU invece di quello GPU. L'esempio Flash Next passa da 133 a 14 tok/s previsti.",
+      "why": "Evita di raccomandare modelli con un budget o una velocità incompatibili con il motore realmente scelto.",
+      "limits": "PR aperta; non accelera l'inferenza. È una correzione per il motore CPU, non un modello di prestazioni dell'offload misto.",
+      "test": "Controllare le raccomandazioni con motore CPU e CUDA sulla stessa macchina.",
+      "sources": [
+        {
+          "title": "Hermes #170132, budget locale per motore CPU",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170132",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
