@@ -1,14 +1,56 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T08:35:00Z",
-  "last_success_at": "2026-12-15T08:35:00Z",
+  "last_attempt_at": "2026-12-15T09:35:00Z",
+  "last_success_at": "2026-12-15T09:35:00Z",
   "new_ids": [
-    "strata-9677-qwen4-verifier-trace",
-    "hermes-170335-bounded-workflow-approval",
-    "llamacpp-34784-adreno-on-chip-attention"
+    "llamacpp-34401-inkling-sycl-fusions-b60",
+    "hermes-170365-mcp-tool-rejection-scope"
   ],
   "items": [
+    {
+      "id": "llamacpp-34401-inkling-sycl-fusions-b60",
+      "title": "Inkling 2 Mini su Intel Arc: fusioni SYCL misurate da due tester",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "La PR #34401 porta su SYCL cinque fusioni già usate su CUDA. Su Arc Pro B60 con UD-Q4_K_XL, l’autore misura 27,0→43,9 tok/s in decode e 347→714 in prefill a 512 token. Un secondo tester conferma il vantaggio, più contenuto: +19–23% in decode e +32–44% in prefill, a seconda di Flash Attention.",
+      "why": "L’ottimizzazione riguarda il costo dei loop già presenti in Inkling: stessi pesi, meno operazioni separate nel runtime.",
+      "limits": "PR aperta. Non è un confronto sulla qualità né una misura per NVIDIA, per il Q2 o per carichi agentici. Il percorso fuso non è bit-identico all’originale.",
+      "test": "Se il backend SYCL è rilevante, confrontare stessa quantizzazione e versione a contesto lungo e controllare sia latenza sia parità degli output.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34401 e misure dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34401",
+          "kind": "primary"
+        },
+        {
+          "title": "Seconda misura su Arc Pro B60",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34401#pullrequestreview-6347973741",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-15T09:35:00Z"
+    },
+    {
+      "id": "hermes-170365-mcp-tool-rejection-scope",
+      "title": "Hermes: un tool MCP che rifiuta una chiamata non blocca più tutti gli altri",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170365 aggiorna il meccanismo che sospende le chiamate dopo errori ripetuti: se il server risponde ma rifiuta sempre un tool, sospende quel tool e lascia disponibili gli altri. Se nella sequenza c’è un errore di trasporto, mantiene la pausa per tutto il server.",
+      "why": "L’agente può ancora usare letture e strumenti alternativi per correggere un input rifiutato, invece di interrompere il lavoro per una falsa indisponibilità del server.",
+      "limits": "PR aperta. I nuovi scenari sono verificati con un server HTTP MCP simulato; nessun benchmark di successo su workflow reali.",
+      "test": "Verificare che un tool di sola lettura resti disponibile dopo ripetuti rifiuti applicativi, e che il comportamento non cambi quando salta la connessione.",
+      "sources": [
+        {
+          "title": "PR Hermes #170365 e test di regressione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170365",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T09:35:00Z"
+    },
     {
       "id": "strata-9677-qwen4-verifier-trace",
       "title": "Strata: traccia sperimentale degli esperti scelti da Qwen4 durante DFlash2",
@@ -433,49 +475,6 @@
           "title": "Strata #9832, aggiornamenti differenziali e verifica",
           "url": "https://github.com/Niko1221/Strata/pull/9832",
           "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T01:35:00Z"
-    },
-    {
-      "id": "llamacpp-34253-intel-autoround-qwen4-conversion",
-      "title": "llama.cpp: proposta di conversione GGUF per Qwen4 AutoRound di Intel",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR aggiornata converte il checkpoint Intel con esperti MXFP4 e tabella n-gram MXFP8, prima bloccato sulle scale per shard. L'autore riporta conversione a Q8_0 completata, una risposta coerente e 42 test di conversione superati.",
-      "why": "Apre una strada per confrontare un artefatto AutoRound con altre quantizzazioni in llama.cpp.",
-      "limits": "PR aperta; dequantizza e poi riquantizza gli esperti, non conserva il formato MXFP4 originale. Non misura qualità sui task né velocità dell'artefatto convertito.",
-      "test": "Confrontare il GGUF convertito con il checkpoint Intel originale e con Qwen4 stock a pari impostazioni.",
-      "sources": [
-        {
-          "title": "llama.cpp #34253, supporto AutoRound",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34253",
-          "kind": "primary"
-        },
-        {
-          "title": "Intel, checkpoint Qwen4 MXFP4 AutoRound",
-          "url": "https://huggingface.co/intel-ai/Qwen4-35B-A3B-MXFP4-AutoRound",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T01:35:00Z"
-    },
-    {
-      "id": "strata-9833-rx9060xt-flash-next",
-      "title": "Flash-Next su RX 9060 XT: 58,4 tok/s in una sessione agentica di prova",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Report comunitario su RX 9060 XT 16 GB, Ryzen 9 5900XT e 62,7 GiB RAM. Qwen3.8-Flash-Next IQ2_XS con MTP: 52,5 tok/s in chat breve, 58,4 nella sessione agentica, 1671,9 tok/s di prefill a 16K. Sono mediane di tre prove per caso.",
-      "why": "Aggiunge una misurazione su Radeon consumer con contesto lungo e caching, senza confondere i risultati con una valutazione agentica.",
-      "limits": "Una macchina, benchmark solo di velocità. CPU e versione del motore sono cambiate insieme rispetto alle misure precedenti; nessun vantaggio causale dimostrato.",
-      "test": "Tenere fissa la CPU quando si confrontano versioni del motore e misurare anche le risposte corrette.",
-      "sources": [
-        {
-          "title": "Strata #9833, report comunitario RX 9060 XT",
-          "url": "https://github.com/Niko1221/Strata/pull/9833",
-          "kind": "independent"
         }
       ],
       "observed_at": "2026-12-15T01:35:00Z"
