@@ -1,13 +1,81 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T09:35:00Z",
-  "last_success_at": "2026-12-15T09:35:00Z",
+  "last_attempt_at": "2026-12-15T10:35:00Z",
+  "last_success_at": "2026-12-15T10:35:00Z",
   "new_ids": [
-    "llamacpp-34401-inkling-sycl-fusions-b60",
-    "hermes-170365-mcp-tool-rejection-scope"
+    "quasar-qat-swift-q4-gguf-matched-reasoning",
+    "llamacpp-34791-qwen4-dflash-vocab-export",
+    "hermes-88369-guardrail-cron-verdict-dec15"
   ],
   "items": [
+    {
+      "id": "quasar-qat-swift-q4-gguf-matched-reasoning",
+      "title": "Swift Qwen4: QUASAR pubblica misure sul GGUF a pari taglia",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Gli autori misurano il QUASAR Q4_K_M (21,54 GB più 11,52 GB di PLE) contro lo Swift UkisAI IQ4_NL (21,58 GB): GPQA 161/198 vs 157/198; AIME 2025 95/120 vs 92/120 su 30 problemi ripetuti quattro volte. Entrambi con llama-server ed effort high. Con QUASAR IQ3_XXS, GPQA è 159/198 ma AIME scende a 86/120.",
+      "why": "Misure sul file quantizzato effettivo, non trasferite dai risultati BF16: un confronto utile per decidere fra GGUF dello stesso fine-tune.",
+      "limits": "Differenze piccole, nessuna replica indipendente o Terminal-Bench. Non dimostra un salto sul Qwen4 stock. Nessuna misura d’offload a 30–60k su GPU da 12 GB.",
+      "test": "Valutare anche la memoria per PLE e cache; non attribuire al GGUF i punteggi agentici dello Swift BF16.",
+      "sources": [
+        {
+          "title": "Scheda QUASAR-QAT e risultati sui GGUF Swift",
+          "url": "https://huggingface.co/QUASAR-QAT/Swift-Qwen4-35B-A3B-GGUF#downstream-reasoning-benchmarks",
+          "kind": "primary"
+        },
+        {
+          "title": "Albero dei file Swift QUASAR",
+          "url": "https://cdn-avatars.qwak.ai/QUASAR-QAT/Swift-Qwen4-35B-A3B-GGUF/tree/main",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T10:35:00Z"
+    },
+    {
+      "id": "llamacpp-34791-qwen4-dflash-vocab-export",
+      "title": "llama.cpp: correzione per l’export del vocabolario dei draft DFlash Qwen4",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34791 corregge un errore di conversione del tokenizer nei draft DFlash per Qwen4. Mantiene il pre-tokenizer Qwen4 e gestisce i file locali TokenizersBackend con Transformers 4.57.6. I test CPU vocabolario e FP8 riportati dall’autore passano.",
+      "why": "Rimuove un ostacolo all’esportazione di nuovi draft compatibili, a monte dell’inferenza.",
+      "limits": "PR aperta, test con tokenizer sintetico e fixture, senza pesi completi. Non cambia la selezione degli input a runtime e non dimostra guadagni di velocità.",
+      "test": "Verificare conversione e avvio di un draft reale con gli stessi token del modello target, prima di misurare accettazione o velocità.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34791 e test di conversione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34791",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T10:35:00Z"
+    },
+    {
+      "id": "hermes-88369-guardrail-cron-verdict-dec15",
+      "title": "Hermes: uno stop di sicurezza non dovrebbe risultare un report consegnato",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #88369 propone di registrare come fallita una routine fermata da un limite sugli strumenti, anziché inviare al destinatario il messaggio di arresto come fosse il report. Nel riesame del 15 dicembre l’autore conferma un test anche per il limite di ricerca raggiunto senza chiamate fallite.",
+      "why": "Separare un report prodotto da una routine fermata evita che il normale stato OK nasconda una mancata consegna.",
+      "limits": "PR aperta; non è una correzione distribuita. Il riesame segnala che l’errore testuale può ancora entrare nel contesto della routine successiva.",
+      "test": "Controllare insieme registro di esecuzione, consegna effettiva del report e contenuto passato all’esecuzione seguente.",
+      "sources": [
+        {
+          "title": "PR Hermes #88369 e riesame del 15 dicembre",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/88369#issuecomment-7731764060",
+          "kind": "primary"
+        },
+        {
+          "title": "Riproduzione sul limite di ricerca",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/88369#issuecomment-7135295869",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-15T10:35:00Z"
+    },
     {
       "id": "llamacpp-34401-inkling-sycl-fusions-b60",
       "title": "Inkling 2 Mini su Intel Arc: fusioni SYCL misurate da due tester",
@@ -421,63 +489,6 @@
         }
       ],
       "observed_at": "2026-12-15T02:35:00Z"
-    },
-    {
-      "id": "strata-9661-qwen4-intel-compact-v3-retest",
-      "title": "Strata SYCL: nuovo confronto Qwen4 Compact v3 sullo stesso motore Intel",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Arc Pro B70 32 GB, l'aggiornamento della PR confronta lo stesso motore SYCL e gli stessi pesi: primo token 3,433 → 0,963 s a 4K e 19,745 → 7,568 s a 32K. Il tempo per token scende del 24% circa; 12 risposte su 12 e i logit su 512 prefissi coincidono.",
-      "why": "Il confronto sullo stesso motore isola meglio il guadagno rispetto al confronto precedente tra q4-lite e SYCL.",
-      "limits": "PR aperta, una scheda da 32 GB, testo con drafting disattivato. Alcuni percorsi opzionali distinti cambiano i token; nessuna prova di un aumento della qualità.",
-      "test": "Ripetere su contesti e carichi diversi separando le modifiche esatte dalle opzioni che cambiano l'output.",
-      "sources": [
-        {
-          "title": "Strata #9661, confronto Compact v3 aggiornato",
-          "url": "https://github.com/Niko1221/Strata/pull/9661",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T02:35:00Z"
-    },
-    {
-      "id": "hermes-170197-cron-notice-mode",
-      "title": "Hermes propone notifiche brevi o silenziose per i report programmati",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR aggiunge modalità per singola routine: report completo, link, anteprima o silenzio. Il test locale con email passa da tre report completi a una mail completa e una con link; i due report destinati alla Inbox restano completi. Gli avvisi di errore non vengono silenziati.",
-      "why": "Separa la pubblicazione del contenuto dal costo in notifiche, senza perdere il report da leggere quando serve.",
-      "limits": "PR aperta. Email verificata con un server locale; Slack e Telegram non provati dal vivo. I link aprono Hermes Desktop solo dove installato.",
-      "test": "Confermare che report, avvisi di errore e consegna al canale seguano regole distinte.",
-      "sources": [
-        {
-          "title": "Hermes #170197, modalità di consegna cron",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170197",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T02:35:00Z"
-    },
-    {
-      "id": "strata-9832-verified-delta-model-updates",
-      "title": "Strata propone aggiornamenti incrementali per file modello con nuovi hash",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR scarica solo gli intervalli cambiati e verifica l'hash del file finale. Nel caso Gyro-M da circa 92 GB sono cambiati 2759 blocchi da 1 MiB; l'autore ha applicato la patch su una copia reflink btrfs in 1 min 55 s, ottenendo lo SHA-256 atteso.",
-      "why": "Riduce il costo di aggiornare grandi checkpoint quando cambiano pochi pesi o metadati.",
-      "limits": "PR aperta e opt-in; richiede file della stessa dimensione, manifest della coppia esatta e filesystem con reflink. La PR non distribuisce manifest e NTFS resta sul percorso normale.",
-      "test": "Verificare aggiornamento esatto, blocco corrotto e fallback quando manca la base prevista.",
-      "sources": [
-        {
-          "title": "Strata #9832, aggiornamenti differenziali e verifica",
-          "url": "https://github.com/Niko1221/Strata/pull/9832",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T01:35:00Z"
     }
   ]
 }
