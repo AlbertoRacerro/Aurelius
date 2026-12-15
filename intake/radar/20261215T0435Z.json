@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T04:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34758-ptq1-vulkan",
+      "title": "llama.cpp: la quantizzazione ternaria PTQ1_0 passa dalla CPU a Vulkan",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Radeon 8060S, un 35B-A3B sperimentale da 8,08 GiB passa da 12,7 a 89,6 tok/s in decode perché le moltiplicazioni girano sulla GPU. Contro Q2_0 con gli stessi pesi ternari (9,44 GiB), il vantaggio è più piccolo: 89,6 contro circa 86 tok/s.",
+      "why": "Mostra il beneficio del supporto nativo senza confonderlo con una nuova tecnica che renda il modello più capace.",
+      "limits": "PR aperta; una GPU, un modello, contesto breve. La divergenza dai pesi Q8 è misurata, ma non ci sono benchmark di ragionamento né prova sul formato custom di TernaryNet.",
+      "test": "Replicare su più GPU e misurare qualità e memoria con contesti rappresentativi.",
+      "sources": [
+        {
+          "title": "llama.cpp #34758, test Vulkan PTQ1_0",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34758",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170228-tool-batch-valid-reads",
+      "title": "Hermes: una chiamata malformata non annulla le letture valide nello stesso turno",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR assegna l'errore alla singola chiamata con JSON non valido e lascia eseguire le altre se sono sole letture. Se il turno è troncato o include operazioni con possibili effetti, il comportamento resta conservativo. La diagnostica distingue inoltre il motivo per cui alcune chiamate sono serializzate.",
+      "why": "Salva il lavoro valido del modello senza trasformare un output incompleto in un'autorizzazione a scrivere.",
+      "limits": "PR aperta; modifica la gestione degli errori del runtime, non la capacità del modello di scegliere gli strumenti.",
+      "test": "Verificare batch di sole letture, batch misti e stream troncati separatamente.",
+      "sources": [
+        {
+          "title": "Hermes #170228, validazione per chiamata",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170228",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9838-qwen4-rtx3090-report",
+      "title": "Qwen4 GSQ-RCO IQ3_XXS su RTX 3090: un report separa velocità e qualità",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Su RTX 3090 24 GB, Linux e Strata 0.1.79, il report comunitario misura 265,1 tok/s in decode sostenuto su sei prove da 512 token. Il prefill a blocchi da 4096 aumenta del 5–6% rispetto a 2048 senza cambiare il decode. IFBench strict è 41,33% per il checkpoint con steering vector.",
+      "why": "Fornisce dati ripetuti su una scheda consumer e una misura del rispetto delle istruzioni per l'artefatto esatto.",
+      "limits": "Una macchina, variante modificata e nessun confronto IFBench con stock. Il contesto massimo impostato a 262K non implica quella velocità a 262K.",
+      "test": "Misurare un confronto stock a pari impostazioni e riportare separatamente prompt breve e lungo.",
+      "sources": [
+        {
+          "title": "Strata #9838, benchmark RTX 3090 della community",
+          "url": "https://github.com/Niko1221/Strata/pull/9838",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
