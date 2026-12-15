@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T12:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9860-ornith-122b-sycl-long-context",
+      "title": "Strata: Ornith 122B a 262k di contesto su due Intel Arc",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nella PR #9860, Ornith-1.5-122B UD-IQ2_XXS gira su due Arc Pro B60 da 24 GB, con esperti in VRAM e KV Q4. A 32k passa da 27,2 a 40,9 tok/s in generazione e da 330 a 1.073 in prefill; a 262k da 13,1 a 22,6 e da 90 a 284, rispetto alla prima build funzionante del ramo.",
+      "why": "Mostra quanto cache e suddivisione del modello tra due GPU incidano sulla fattibilità dei contesti lunghi per un MoE da oltre 100B.",
+      "limits": "PR in bozza, dipende da #9543. Parità greedy dichiarata a 16–64k, non equivalenza generale in qualità. Non è Qwen4 120B né una prova su un laptop da 12 GB.",
+      "test": "Confrontare tempi end-to-end e memoria con la stessa quantizzazione e un contesto realmente riempito; distinguere decode da costo iniziale del prefill.",
+      "sources": [
+        {
+          "title": "PR Strata #9860 con misure e configurazione",
+          "url": "https://github.com/Niko1221/Strata/pull/9860",
+          "kind": "primary"
+        },
+        {
+          "title": "Scheda di Ornith-1.5-122B",
+          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34804-vulkan-qwen4-topk",
+      "title": "llama.cpp: selezione sparsa Vulkan più veloce nel test sintetico Qwen4",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34804 adatta il kernel Top-K alla forma dei dati e rende prevedibili i pareggi. Su 21 forme modellate sull’indicizzatore di Qwen4, da 4k a 1M, il Top-K su punteggi precalcolati è 4,42× più veloce su RTX 5080, ma i quattro passaggi del grafo di selezione nel complesso sono 1,51× più veloci.",
+      "why": "Il confronto separa l’accelerazione del singolo kernel dal beneficio sulla parte di grafo che lo usa.",
+      "limits": "PR aperta. Misure sintetiche senza pesi: mancano l’attenzione completa, il percorso KV row-list e il resto del modello. Non equivale a +51% tok/s.",
+      "test": "Misurare prefill, decode e parità degli output con Qwen4 effettivamente caricato sul backend Vulkan, a parità di contesto e quantizzazione.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34804 e dati per GPU",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34804",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
