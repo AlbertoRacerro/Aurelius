@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T15:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "apro-moe-ssd-precision-refinements-2612-16084",
+      "title": "APRO-MoE: gli esperti restano in RAM a bassa precisione, l’SSD fornisce i dettagli",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il preprint mantiene in RAM la base Q4 degli esperti; per quelli selezionati carica dall’SSD solo i dati che ricostruiscono Q8. Su Qwen3.5 122B e 397B gli autori riportano prefill 10–20,9× e decode a singola richiesta 2,1–2,6× rispetto alla migliore baseline SSD per ogni misura.",
+      "why": "Evita di rileggere un esperto intero quando serve più precisione. È una strada distinta dall’offload tradizionale e dalla quantizzazione uniforme.",
+      "limits": "Sul 122B il test usa 32 GiB GPU e 70 GiB RAM, SSD PCIe 5 e input fino a 1.024 token. Lo scarto entro 0,3 punti è su MMLU e HellaSwag, non su scienza, tool o contesti lunghi.",
+      "test": "Verificare qualità e letture SSD a contesti più lunghi, con la stessa memoria e la stessa precisione della baseline.",
+      "sources": [
+        {
+          "title": "Preprint APRO-MoE, sezione valutazione",
+          "url": "https://arxiv.org/html/2612.16084v1#S4",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9867-qwen4-radeon-780m-smoke",
+      "title": "Qwen4 su Radeon 780M: prova di avvio, non ancora supporto distribuito",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9867 propone di consentire esplicitamente il setup sperimentale su gfx1103. L’autore riporta otto token generati e una breve risposta HTTP di Qwen4 35B IQ3_S su Radeon 780M Windows; ha usato un motore HIP compilato localmente e una correzione di compilazione separata.",
+      "why": "È un primo riscontro su grafica integrata AMD, ma la modifica al setup da sola non rende compatibile il motore distribuito.",
+      "limits": "Bozza, nessun installer o benchmark. Il contesto era configurato a 262k, non riempito. Dopo l’allocazione della cache il motore non segnalava VRAM residua.",
+      "test": "Verificare un’installazione pulita e una sessione prolungata, riportando contesto effettivo, RAM di picco e velocità.",
+      "sources": [
+        {
+          "title": "PR Strata #9867 e prova hardware",
+          "url": "https://github.com/Niko1221/Strata/pull/9867",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170526-plugin-skill-roots-by-session",
+      "title": "Hermes: i plugin possono esporre skill a una singola sessione",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170526 aggiunge un meccanismo per risolvere percorsi di skill in base alla sessione corrente. La cache del catalogo tiene conto dei percorsi effettivi: due sessioni nello stesso gateway possono vedere skill diverse senza copiarle nella cartella comune.",
+      "why": "Permette di limitare le istruzioni visibili al contesto di lavoro, senza aggiungere gli stessi materiali a tutti gli agenti.",
+      "limits": "PR aperta. I test coprono registrazione, isolamento della scoperta e scaricamento del plugin; non è una barriera di sicurezza per operazioni sul filesystem.",
+      "test": "Verificare con due conversazioni sullo stesso gateway che una skill compaia solo dove registrata e scompaia al termine della sessione.",
+      "sources": [
+        {
+          "title": "PR Hermes #170526 e test di isolamento",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170526",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
