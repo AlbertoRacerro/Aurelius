@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34832-sycl-q8-kv-long-decode",
+      "title": "llama.cpp: su Intel Arc la cache Q8 accelera la generazione a 32k",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR sovrappone il caricamento della cache Q8 al calcolo dell’attenzione. Su Intel Arc Pro B60, Llama 3.1 8B Instruct Q4_K_M passa da 31,7 a 40,3 tok/s a 32k (+27%) e da 53,7 a 62,2 a 8k; con contesto vuoto la differenza è sotto l’1%. Muse-Glimmer 30B MoE passa da 19,91 a 20,54 tok/s a 32k.",
+      "why": "Il vantaggio dipende da quanto l’attenzione pesa sul tempo totale: il risultato del modello denso non si estende automaticamente a un MoE.",
+      "limits": "PR aperta, percorso SYCL per cache Q8_0 e teste di dimensione 128. Nessuna misura su CUDA, altri formati di cache o qualità delle risposte.",
+      "test": "llama-bench su Ubuntu, Arc Pro B60 24 GB, generazione di 128 token, confronti alternati con il ramo base.",
+      "sources": [
+        {
+          "title": "llama.cpp #34832: benchmark e verifiche SYCL",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34832",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170457-plugin-config-concurrent-review",
+      "title": "Hermes: aggiornare un plugin senza perdere una modifica concorrente alla configurazione",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La revisione 54b165ac5 coordina il salvataggio locale e l’aggiornamento dei plugin con lo stesso blocco. Su Linux ARM64, spostare il collegamento di un profilo durante l’attesa faceva perdere un’impostazione nella revisione precedente; la nuova interrompe l’operazione e l’impostazione sopravvive al successivo tentativo.",
+      "why": "Riduce il rischio di tornare al modello o al provider precedente senza accorgersene dopo un aggiornamento.",
+      "limits": "PR aperta. Copre i processi locali che rispettano il blocco, non gli editor esterni. Nessun test Windows o macOS dichiarato.",
+      "test": "L’autore riporta 33 test di pubblicazione superati per 10 esecuzioni senza retry, oltre al confronto mirato fra revisioni.",
+      "sources": [
+        {
+          "title": "Hermes #170457: caso di concorrenza e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170457",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
