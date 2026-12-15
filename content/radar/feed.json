@@ -1,14 +1,128 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T02:35:00Z",
-  "last_success_at": "2026-12-15T02:35:00Z",
+  "last_attempt_at": "2026-12-15T04:35:00Z",
+  "last_success_at": "2026-12-15T04:35:00Z",
   "new_ids": [
-    "llamacpp-34752-qwen4-moe-norm",
-    "strata-9661-qwen4-intel-compact-v3-retest",
-    "hermes-170197-cron-notice-mode"
+    "llamacpp-34758-ptq1-vulkan",
+    "hermes-170228-tool-batch-valid-reads",
+    "strata-9838-qwen4-rtx3090-report"
   ],
   "items": [
+    {
+      "id": "llamacpp-34758-ptq1-vulkan",
+      "title": "llama.cpp: la quantizzazione ternaria PTQ1_0 passa dalla CPU a Vulkan",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Radeon 8060S, un 35B-A3B sperimentale da 8,08 GiB passa da 12,7 a 89,6 tok/s in decode perché le moltiplicazioni girano sulla GPU. Contro Q2_0 con gli stessi pesi ternari (9,44 GiB), il vantaggio è più piccolo: 89,6 contro circa 86 tok/s.",
+      "why": "Mostra il beneficio del supporto nativo senza confonderlo con una nuova tecnica che renda il modello più capace.",
+      "limits": "PR aperta; una GPU, un modello, contesto breve. La divergenza dai pesi Q8 è misurata, ma non ci sono benchmark di ragionamento né prova sul formato custom di TernaryNet.",
+      "test": "Replicare su più GPU e misurare qualità e memoria con contesti rappresentativi.",
+      "sources": [
+        {
+          "title": "llama.cpp #34758, test Vulkan PTQ1_0",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34758",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T04:35:00Z"
+    },
+    {
+      "id": "hermes-170228-tool-batch-valid-reads",
+      "title": "Hermes: una chiamata malformata non annulla le letture valide nello stesso turno",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR assegna l'errore alla singola chiamata con JSON non valido e lascia eseguire le altre se sono sole letture. Se il turno è troncato o include operazioni con possibili effetti, il comportamento resta conservativo. La diagnostica distingue inoltre il motivo per cui alcune chiamate sono serializzate.",
+      "why": "Salva il lavoro valido del modello senza trasformare un output incompleto in un'autorizzazione a scrivere.",
+      "limits": "PR aperta; modifica la gestione degli errori del runtime, non la capacità del modello di scegliere gli strumenti.",
+      "test": "Verificare batch di sole letture, batch misti e stream troncati separatamente.",
+      "sources": [
+        {
+          "title": "Hermes #170228, validazione per chiamata",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170228",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T04:35:00Z"
+    },
+    {
+      "id": "strata-9838-qwen4-rtx3090-report",
+      "title": "Qwen4 GSQ-RCO IQ3_XXS su RTX 3090: un report separa velocità e qualità",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Su RTX 3090 24 GB, Linux e Strata 0.1.79, il report comunitario misura 265,1 tok/s in decode sostenuto su sei prove da 512 token. Il prefill a blocchi da 4096 aumenta del 5–6% rispetto a 2048 senza cambiare il decode. IFBench strict è 41,33% per il checkpoint con steering vector.",
+      "why": "Fornisce dati ripetuti su una scheda consumer e una misura del rispetto delle istruzioni per l'artefatto esatto.",
+      "limits": "Una macchina, variante modificata e nessun confronto IFBench con stock. Il contesto massimo impostato a 262K non implica quella velocità a 262K.",
+      "test": "Misurare un confronto stock a pari impostazioni e riportare separatamente prompt breve e lungo.",
+      "sources": [
+        {
+          "title": "Strata #9838, benchmark RTX 3090 della community",
+          "url": "https://github.com/Niko1221/Strata/pull/9838",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-15T04:35:00Z"
+    },
+    {
+      "id": "strata-8512-nvme-prefix-restart",
+      "title": "Strata prova il ripristino da NVMe di prefissi persistenti dopo un riavvio",
+      "event_date": "2026-12-15",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata conserva prefissi verificati su SSD e ripristina lo stato per blocchi. Nel test a circa un milione di token, il primo token arriva in 7,95 s con ripristino asincrono, contro 13,65 s con ripristino sincrono e 321,92 s con prefill a freddo. Il picco RAM del processo cala da 79,95 a 70,09 GiB rispetto al ripristino sincrono.",
+      "why": "Il vantaggio riguarda la ripresa di un prefisso già salvato, non l'elaborazione di un prompt nuovo.",
+      "limits": "PR aperta, un campione per modalità a 1M e build di prova precedente al rebase. I due ripristini coincidono, ma differiscono dal prefill a freddo dal token 19. Non è una prova su 32 GB RAM.",
+      "test": "Replicare a contesti pratici e distinguere parità fra ripristini e parità rispetto al prefill a freddo.",
+      "sources": [
+        {
+          "title": "Strata #8512, cache persistente e benchmark di riavvio",
+          "url": "https://github.com/Niko1221/Strata/pull/8512",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T03:35:00Z"
+    },
+    {
+      "id": "hermes-170220-prompt-cache-diagnostics",
+      "title": "Hermes propone di spiegare perché una risposta non riusa la cache del prompt",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR distingue ricostruzioni previste dopo una compressione da mancate letture inattese. Segnala possibili cause come effort, configurazione dei tool e provider; se il provider non dà contatori, non inventa un mancato riuso. Verificata con un agente reale collegato a provider locali simulati.",
+      "why": "Aiuta a capire se rallentamenti e token non riusati derivino da un cambio di configurazione o da una causa ancora ignota.",
+      "limits": "PR aperta; le cause hanno livelli di confidenza. La scadenza è verificata solo in test unitari e lo storico non sopravvive al riavvio del gateway.",
+      "test": "Provare un cambio di effort e una compressione isolati, con e senza contatori del provider.",
+      "sources": [
+        {
+          "title": "Hermes #170220, diagnostica prompt cache",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170220",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T03:35:00Z"
+    },
+    {
+      "id": "hermes-170223-review-verdict",
+      "title": "Hermes separa il verdetto di revisione dal completamento del subagente",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Con uno schema di revisione, una richiesta di modifiche o un JSON incompleto non appare più come approvazione. Solo un verdetto valido da una revisione conclusa passa il controllo. L'autore riporta 757 test superati e cinque saltati nella suite mirata.",
+      "why": "Evita che «completato» venga letto come «approvato» in un flusso con revisori automatici.",
+      "limits": "PR aperta; il blocco è un'indicazione al modello, non impedisce tecnicamente una chiamata successiva. Le esecuzioni cron restano fuori ambito.",
+      "test": "Confrontare approvazione valida, richiesta di modifiche e output troncato.",
+      "sources": [
+        {
+          "title": "Hermes #170223, verdetti nelle revisioni delegate",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170223",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T03:35:00Z"
+    },
     {
       "id": "llamacpp-34752-qwen4-moe-norm",
       "title": "llama.cpp: calibrazione MoE per variare gli esperti attivi senza cambiare i pesi",
@@ -365,125 +479,6 @@
         }
       ],
       "observed_at": "2026-12-14T21:35:00Z"
-    },
-    {
-      "id": "strata-9814-tool-image-cache-retention",
-      "title": "Strata: meno doppie codifiche quando i tool restituiscono molte immagini",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR trattiene temporaneamente le immagini codificate durante la preparazione del prompt. Nei test HTTP con 81 immagini di tool le chiamate all'encoder passano da 98 a 17; dopo la preparazione la cache torna al limite di 64.",
-      "why": "Evita lavoro ripetuto quando una sessione conserva molti risultati visivi.",
-      "limits": "PR aperta; encoder e motore simulati. Il conteggio delle chiamate non misura latenza o memoria effettive su GPU.",
-      "test": "Misurare latenza e picco di memoria con un encoder reale verificando che le immagini restino nell'ordine corretto.",
-      "sources": [
-        {
-          "title": "Strata #9814, cache immagini di tool",
-          "url": "https://github.com/Niko1221/Strata/pull/9814",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T21:35:00Z"
-    },
-    {
-      "id": "strata-9807-9808-rx6700xt-qwen4-elastic-kv",
-      "title": "Strata: Qwen4 a quasi 240K token su RX 6700 XT da 12 GiB",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Due PR riportano Qwen4-35B-A3B GSQ-RCO IQ3_XXS su RX 6700 XT, Linux e 31,3 GiB RAM. La correzione della cache elastica evita l'arresto e recupera un dato sentinella a 239.991 token; il profilo rocBLAS riporta 1217 tok/s in prefill a 16K e 104–128 tok/s di decode su un prompt di codice a 16K.",
-      "why": "Una prova concreta di uso con 12 GiB GPU e RAM di supporto, con cache KV che cresce mentre si riduce quella degli esperti.",
-      "limits": "Due PR aperte, una macchina, profilo legato alla versione rocBLAS; nessun confronto end-to-end con e senza tuning, nessuna verifica di ragionamento lungo o su NVIDIA.",
-      "test": "Replicare velocità e stabilità sui contesti lunghi con più richieste, non solo il recupero del dato sentinella.",
-      "sources": [
-        {
-          "title": "Strata #9807, verifica cache elastica su RX 6700 XT",
-          "url": "https://github.com/Niko1221/Strata/pull/9807",
-          "kind": "primary"
-        },
-        {
-          "title": "Strata #9808, tuning e misure rocBLAS",
-          "url": "https://github.com/Niko1221/Strata/pull/9808",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T20:35:00Z"
-    },
-    {
-      "id": "llamacpp-34730-embedded-mtp-diagnostic",
-      "title": "llama.cpp distingue MTP non richiesto da MTP non supportato",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR propone un messaggio unico quando un GGUF contiene teste MTP che non vengono caricate. Distingue l'opzione non attivata da un'architettura priva del percorso MTP. L'autore verifica la diagnostica caricando Qwen4-35B-A3B Q6_K in due parti su CPU.",
-      "why": "Evita di attribuire al checkpoint la lentezza di un avvio in cui il drafter integrato non è stato caricato.",
-      "limits": "PR aperta; non aggiunge supporto MTP né ne misura il guadagno. Non rileva i file MTP separati.",
-      "test": "Verificare log e effettiva attivazione del drafter per GGUF con MTP integrato, separato e non supportato.",
-      "sources": [
-        {
-          "title": "llama.cpp #34730, diagnostica delle teste MTP",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34730",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T20:35:00Z"
-    },
-    {
-      "id": "llamacpp-34340-inkling-dspark-argmax",
-      "title": "Inkling 2 Mini: DSpark guadagna il 3,7% in generazione greedy su RTX 5090",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR aggiornata elimina operazioni ridondanti nel drafter DSpark. Con Inkling 2 Mini UD-Q4_K_XL su Windows e RTX 5090, tre round alternati su 16 prompt di coding danno +3,7% in decode greedy, con lo stesso testo e gli stessi token accettati. Con draft probabilistico il guadagno è +0,4%.",
-      "why": "Ottimizzazione del runtime senza nuovi pesi; l'effetto dipende dalla modalità di sampling.",
-      "limits": "PR aperta; una GPU e sequenze da 512 token. Non misura né qualità dei task né velocità della Q2_K_XL.",
-      "test": "Replicare con la quantizzazione Q2 e con le impostazioni di sampling d'uso comune.",
-      "sources": [
-        {
-          "title": "llama.cpp #34340, misure DSpark e parità",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34340",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T19:35:00Z"
-    },
-    {
-      "id": "strata-9236-qwen4-pascal-gtx1070",
-      "title": "Qwen4-35B-A3B su GTX 1070 da 8 GB: 54 tok/s con prompt da 16K",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Un report Strata aggiornato misura ISTA GSQ-RCO IQ3_XXS con MTP su Windows 11 e 48 GB RAM: mediane di 60,8 / 58,6 / 54,0 tok/s su prompt breve / 4K / 16K in tre avvii. Solo 2835 dei 10240 slot esperti risiedono nella GPU; a 16K il primo token arriva dopo circa 32 s.",
-      "why": "Documenta il compromesso tra RAM offload, tempo al primo token e generazione sostenuta su hardware datato.",
-      "limits": "Una macchina; benchmark di velocità, non prova di ragionamento. I check di formato riescono in 8–9 casi su 12; in altre prove si sono verificati timeout.",
-      "test": "Misurare latenza totale e stabilità sui contesti lunghi con la stessa quantizzazione e versione MTP.",
-      "sources": [
-        {
-          "title": "Strata #9236, report comunitario GTX 1070",
-          "url": "https://github.com/Niko1221/Strata/pull/9236",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-14T19:35:00Z"
-    },
-    {
-      "id": "hermes-169949-cron-manual-skip",
-      "title": "Hermes: un avvio manuale saltato non deve risultare consegnato",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR aggiornata riporta il motivo per cui lo script preliminare ha deciso di non avviare l'agente e lega l'esito alla singola esecuzione. Un avvio saltato non viene indicato come consegnato e non riutilizza il report precedente. Il seguito aggiunge verifiche sul dispatch in coda, con 61 test passati e uno saltato.",
-      "why": "Evita di scambiare una mancata pubblicazione intenzionale per un report appena generato.",
-      "limits": "PR aperta; la verifica Telegram usa il percorso del gateway senza chiamare il servizio live. L'avvio manuale non scavalca il controllo.",
-      "test": "Confrontare tre casi: nuova consegna, skip deliberato e fallimento dello script preliminare.",
-      "sources": [
-        {
-          "title": "Hermes #169949, esiti cron per singola esecuzione",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169949",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T19:35:00Z"
     }
   ]
 }
