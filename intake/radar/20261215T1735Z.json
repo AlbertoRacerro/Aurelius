@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T17:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9420-ep2xpp2-mixed-gpu-qwen4",
+      "title": "Qwen4 su quattro GPU miste: decode più veloce, prefill quasi dimezzato",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Nel riesame di #9420, un secondo contributore misura Qwen4 UD-Q8_K_XL con PLE BF16 su due RTX 3060 e due RTX 5060. Con un prompt da 120,6k e DFlash2, il ramo sperimentale passa da 79,1/72,9 a 119,7/127,8 tok/s in generazione campionata; il prefill scende da 4.420 a 2.223 tok/s.",
+      "why": "La distribuzione del lavoro fra GPU diverse migliora la generazione ma può peggiorare molto il tempo di lettura iniziale.",
+      "limits": "Rami sperimentali sovrapposti, prove non isolate e lunghezze di risposta diverse. Quattro GPU desktop; non è una dimostrazione per laptop o un guadagno di qualità.",
+      "test": "Confrontare il tempo totale con prompt e lunghezza di risposta uguali, includendo comunicazione tra GPU e memoria di picco.",
+      "sources": [
+        {
+          "title": "Misure del secondo contributore",
+          "url": "https://github.com/Niko1221/Strata/pull/9420#issuecomment-7703281442",
+          "kind": "independent"
+        },
+        {
+          "title": "Riesame dell’autore della PR, 15 dicembre",
+          "url": "https://github.com/Niko1221/Strata/pull/9420#issuecomment-7743786606",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9875-qwen4-cuda-iq3-sign-kernel",
+      "title": "Strata: +1,5–1,6% di decode per Qwen4 IQ3_XXS su RTX 3090",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9875 semplifica un passaggio dei kernel CUDA per IQ3_XXS e IQ3_S. Con Qwen4 UD-IQ3_XXS, DFlash2 e altre ottimizzazioni già attive, l’autore riporta 339,0→344,3 tok/s in Turbo e 207,3→210,5 in Max su RTX 3090 Windows.",
+      "why": "Isola un guadagno incrementale nel runtime a pesi invariati, senza attribuirgli tutta la velocità della configurazione ottimizzata.",
+      "limits": "PR aperta; non sono indicati dispersione, prova indipendente o misure sul percorso HIP. Non confronta CPU offload o laptop.",
+      "test": "Ripetere a cache e opzioni fisse, includendo più ripetizioni per capire se il guadagno supera il rumore.",
+      "sources": [
+        {
+          "title": "PR Strata #9875 e confronto prima/dopo",
+          "url": "https://github.com/Niko1221/Strata/pull/9875",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170502-queued-correction-receipt",
+      "title": "Hermes Desktop distingue una correzione consegnata da una non confermata",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170502 fa controllare la ricevuta originale se si perde la conferma di una correzione in coda, senza rinviarla. Nel test Electron con gateway reale e modello simulato, entrambe le versioni hanno consegnato la correzione una sola volta; quella nuova mostra correttamente la consegna e rimanda alla risposta.",
+      "why": "Evita che un falso avviso di mancata consegna induca l’utente a ripetere una correzione già arrivata.",
+      "limits": "PR aperta. Confermare che il modello ha ricevuto il messaggio non conferma che abbia eseguito l’azione richiesta.",
+      "test": "Verificare separatamente consegna, cancellazione e ricevuta non confermabile; non scambiare l’assenza di prove per una mancata consegna.",
+      "sources": [
+        {
+          "title": "PR Hermes #170502 e prova su Desktop Linux",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170502",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
