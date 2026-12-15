@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T07:35:00Z",
-  "last_success_at": "2026-12-15T07:35:00Z",
+  "last_attempt_at": "2026-12-15T08:35:00Z",
+  "last_success_at": "2026-12-15T08:35:00Z",
   "new_ids": [
-    "strata-9232-qwen4-gguf-expert-preflight",
-    "hermes-170275-context-loaded-rules",
-    "llamacpp-34777-windows-hybrid-prefill"
+    "strata-9677-qwen4-verifier-trace",
+    "hermes-170335-bounded-workflow-approval",
+    "llamacpp-34784-adreno-on-chip-attention"
   ],
   "items": [
+    {
+      "id": "strata-9677-qwen4-verifier-trace",
+      "title": "Strata: traccia sperimentale degli esperti scelti da Qwen4 durante DFlash2",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata registra gli esperti selezionati dal verificatore per i soli token accettati. Una prova CUDA su Qwen4 GSQ-RCO IQ3_XXS con DFlash2 ha prodotto 1280 record senza ID esperti invalidi o valori non finiti, in 16 round speculativi.",
+      "why": "Offre dati per studiare quando il drafter e il verificatore divergono, senza cambiare i pesi o la scelta degli esperti.",
+      "limits": "PR aperta, diagnostica facoltativa per un solo stadio. Non copre batch, split o multi-GPU; nessuna prova di un miglioramento su task reali.",
+      "test": "Confrontare le tracce su richieste e configurazioni diverse, separando accettazione, latenza e qualità.",
+      "sources": [
+        {
+          "title": "Strata #9677, traccia del verificatore Qwen4Exp",
+          "url": "https://github.com/Niko1221/Strata/pull/9677",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T08:35:00Z"
+    },
+    {
+      "id": "hermes-170335-bounded-workflow-approval",
+      "title": "Hermes propone l'approvazione di un piano preciso prima di avviare i subagenti",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Il plugin opzionale mostra fasi, strumenti, modelli e budget prima di partire. L'approvazione vale per una sola esecuzione del piano; se cambiano gli strumenti, la richiede di nuovo. Il test CLI con modello simulato mostra che il rifiuto avvia zero subagenti e che il revisore resta in sola lettura.",
+      "why": "Rende visibile la differenza tra approvare un piano circoscritto e concedere facoltà generali di delega.",
+      "limits": "PR aperta. Il costo viene controllato fra le fasi: nel test la prima supera 0,10 USD e la seconda non parte. Non è un tetto rigido durante la fase.",
+      "test": "Verificare rifiuto, modifica del piano e superamento del budget con modelli e strumenti autorizzati.",
+      "sources": [
+        {
+          "title": "Hermes #170335, approvazione dei workflow",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170335",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T08:35:00Z"
+    },
+    {
+      "id": "llamacpp-34784-adreno-on-chip-attention",
+      "title": "llama.cpp: su Adreno la memoria on-chip accelera alcuni carichi di FlashAttention",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Sul sistema X2-90, la PR OpenCL porta il decode con contesto da 4096 token di Qwen3 0,6B da 25,4 a 101,0 tok/s. Su Qwen3 8B nello stesso test il vantaggio è più piccolo, 17,98 → 19,39 tok/s, e il prefill a 512 token rallenta.",
+      "why": "Mostra che spostare dati vicino al calcolo può aiutare con contesti lunghi, ma il guadagno non scala uniformemente con il modello.",
+      "limits": "PR aperta; non sono misure di qualità. I risultati dipendono da dispositivo, taglia e fase di inferenza.",
+      "test": "Misurare prefill e decode a più lunghezze sul dispositivo e sul modello effettivamente usati.",
+      "sources": [
+        {
+          "title": "llama.cpp #34784, misure OpenCL Adreno",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34784",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T08:35:00Z"
+    },
     {
       "id": "strata-9232-qwen4-gguf-expert-preflight",
       "title": "Strata: controllo dei GGUF Qwen4 prima di generare grandi file intermedi",
@@ -422,63 +479,6 @@
         }
       ],
       "observed_at": "2026-12-15T01:35:00Z"
-    },
-    {
-      "id": "strata-9826-rx9070-qwen4-q6-offload",
-      "title": "Qwen4 Q6 su RX 9070 da 16 GB: esperti in RAM e tabella n-gram su SSD",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Il report comunitario usa Qwen4-35B-A3B UD-Q6_K_XL su Windows 11 con 32 GB di RAM: 18 GiB di esperti in RAM, il resto nella cache GPU, tabella PLE su SSD. Con contesto configurato a 128K, riporta 105,1 tok/s su prompt breve, 84,9 a 80K e 38/41 in una suite di qualità locale.",
-      "why": "È un esempio concreto di quantizzazione più alta con offload, invece di scegliere il modello solo in base alla VRAM.",
-      "limits": "Una macchina AMD, un singolo run finale e suite custom senza confronto Q6/Q4 a parità di condizioni. Non dimostra lo stesso risultato su 12 GB o su NVIDIA.",
-      "test": "Confrontare i margini di RAM e VRAM e la qualità della stessa quantizzazione a contesto lungo.",
-      "sources": [
-        {
-          "title": "Strata #9826, report comunitario RX 9070",
-          "url": "https://github.com/Niko1221/Strata/pull/9826",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-15T00:35:00Z"
-    },
-    {
-      "id": "llamacpp-34742-mamba-prefill-rdna",
-      "title": "llama.cpp: prefill Mamba-2 più veloce su Radeon R9700S, decode invariato",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR usa il percorso parallelo state-space duality su HIP per RDNA 3, 3.5 e 4. Su R9700S con Mamba-2 130M Q8_0, il prefill a 512 token sale da 31.046 a 49.202 tok/s; il decode a 64 token resta pressoché invariato. Perplessità WikiText-2: 22,5366 → 22,5386.",
-      "why": "Misura un vantaggio nel caricare il prompt di un modello a spazio di stato, distinto dalla velocità di risposta.",
-      "limits": "PR aperta, una scheda e un modello da 130M. Non prova lo stesso guadagno su un modello ibrido più grande.",
-      "test": "Misurare prefill, decode e parità su modelli ibridi e contesti rappresentativi.",
-      "sources": [
-        {
-          "title": "llama.cpp #34742, Mamba-2 prefill HIP",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34742",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T00:35:00Z"
-    },
-    {
-      "id": "hermes-170132-local-cpu-ram-budget",
-      "title": "Hermes: con motore CPU, il budget usa la RAM anziché la VRAM NVIDIA",
-      "event_date": "2026-12-15",
-      "category": "hardware",
-      "evidence": "author-claim",
-      "summary": "La PR corregge il pianificatore locale quando l'utente seleziona CPU su una macchina con GPU NVIDIA. Il budget viene preso dalla RAM e i suggerimenti di velocità usano il profilo CPU invece di quello GPU. L'esempio Flash Next passa da 133 a 14 tok/s previsti.",
-      "why": "Evita di raccomandare modelli con un budget o una velocità incompatibili con il motore realmente scelto.",
-      "limits": "PR aperta; non accelera l'inferenza. È una correzione per il motore CPU, non un modello di prestazioni dell'offload misto.",
-      "test": "Controllare le raccomandazioni con motore CPU e CUDA sulla stessa macchina.",
-      "sources": [
-        {
-          "title": "Hermes #170132, budget locale per motore CPU",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170132",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T00:35:00Z"
     }
   ]
 }
