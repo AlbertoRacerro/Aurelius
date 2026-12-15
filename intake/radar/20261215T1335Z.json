@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T13:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9686-hip-wave32-windows-compile",
+      "title": "Strata: decode Qwen4 più rapido su Radeon Linux, compilazione Windows non riuscita",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "La PR #9686 propone kernel opzionali per GPU AMD Wave32. Su RX 6700 XT 12 GB Linux, Qwen4 GSQ-RCO IQ3_S con DFlash2 guadagna il 2,1–5,9% in generazione nei tre casi riportati, senza variazioni nei token greedy. Il 15 dicembre un secondo tester ha segnalato che il ramo non compila su Windows 11 con ROCm 10.2 e gfx1100.",
+      "why": "Il vantaggio su Linux è misurato a parità di modello. Il nuovo riscontro impedisce di dare per scontata la compatibilità Windows anche a opzione spenta.",
+      "limits": "PR aperta; singola GPU per le misure e singolo ambiente per il mancato build. Prefill 4–16k sostanzialmente invariato; nessun dato su CUDA.",
+      "test": "Aspettare una revisione che compili su Windows e confrontare poi stabilità e velocità a parità di modello e contesto.",
+      "sources": [
+        {
+          "title": "PR Strata #9686 con benchmark su RX 6700 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/9686",
+          "kind": "primary"
+        },
+        {
+          "title": "Riscontro separato di compilazione su Windows",
+          "url": "https://github.com/Niko1221/Strata/pull/9686#issuecomment-7736669731",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170454-cli-timeout-no-extra-turn",
+      "title": "Hermes CLI: un timeout non avvia più in automatico un altro turno",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170454 separa la notifica di timeout dall’input utente nella CLI classica. In un test con gateway locale e modello simulato, le richieste scendono da 4 a 3 e le notifiche salvate come messaggi utente da 1 a 0. Le due operazioni sugli strumenti già effettuate restano invariate.",
+      "why": "Un’interruzione dovrebbe lasciare il controllo all’utente, non causare una richiesta e un eventuale consumo aggiuntivo.",
+      "limits": "PR aperta; riguarda l’adattatore della CLI classica e non cambia i criteri del watchdog. Test con endpoint locale pilotato, non prova su provider remoti.",
+      "test": "Verificare che un timeout lasci la CLI in attesa, ma che una correzione effettivamente digitata continui a essere gestita.",
+      "sources": [
+        {
+          "title": "PR Hermes #170454 con prova controllata",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170454",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
