@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T07:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9232-qwen4-gguf-expert-preflight",
+      "title": "Strata: controllo dei GGUF Qwen4 prima di generare grandi file intermedi",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata controlla la compatibilità della disposizione degli esperti senza scrivere il pacchetto. Sulle intestazioni pubbliche, Quasar IQ3_XXS e Gryphe StyleTune Q6_K risultano incompatibili con il packer; StyleTune Q6_K_S supera il controllo su tutti i 40 layer.",
+      "why": "Distingue compatibilità reale e semplice estensione GGUF, soprattutto quando si valutano quantizzazioni più alte.",
+      "limits": "PR aperta; verificati i metadati dei file, non il caricamento o la qualità. Non aggiunge supporto agli esperti con tipi gate/up diversi.",
+      "test": "Controllare l'artefatto preciso prima di convertire, poi verificare separatamente caricamento e qualità.",
+      "sources": [
+        {
+          "title": "Strata #9232, controllo disposizione esperti",
+          "url": "https://github.com/Niko1221/Strata/pull/9232",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170275-context-loaded-rules",
+      "title": "Hermes propone di mostrare le regole del repository caricate davvero",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Il comando /context mostra quali file di regole, anche annidati, sono stati caricati e quale revisione. Nel test CLI un file modificato dopo il caricamento è segnalato come cambiato, non come regola appena recepita. Per sessioni riprese senza registrazione indica che la revisione è ignota.",
+      "why": "Aiuta a diagnosticare perché un agente non abbia seguito una direttiva senza aggiungere token al prompt.",
+      "limits": "PR aperta; prova CLI e test mirati. Non forza il rispetto delle regole né ricostruisce quelle caricate prima della registrazione.",
+      "test": "Caricare una regola annidata, modificarla e riprendere la stessa sessione verificando le tre distinzioni.",
+      "sources": [
+        {
+          "title": "Hermes #170275, diagnostica delle regole di contesto",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170275",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34777-windows-hybrid-prefill",
+      "title": "llama.cpp propone più thread di prefill sui processori ibridi Windows",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR differenzia il numero predefinito di thread per prefill e decode su Windows con core P ed E. Su i5-14400F e Qwen2 0,5B Q8_0, la prova CPU da 2048 token misura circa 316 tok/s con 8 thread contro 490 con 16. Il test greedy di parità produce gli stessi 48 token.",
+      "why": "Mostra perché il numero di thread migliore per generare non è necessariamente quello migliore per leggere il prompt.",
+      "limits": "PR aperta; un PC condiviso durante il test, un modello molto piccolo. Nessuna prova su WSL2 o offload GPU, e il decode non è modificato.",
+      "test": "Misurare prefill e decode separatamente con configurazione predefinita ed esplicita sul carico reale.",
+      "sources": [
+        {
+          "title": "llama.cpp #34777, misure su CPU ibrida",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34777",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
