@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T19:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-7086-inkling-hip-batched-greedy-parity",
+      "title": "Inkling su Radeon: due richieste in parallelo conservano i token delle prove separate",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In un nuovo test di #7086 su Radeon AI PRO R9700 Linux, con Inkling 2 Mini SQ-20, la generazione greedy con due slot simultanei torna a coincidere in 8/8 confronti con le richieste separate. Nei due casi la velocità per slot sale da 49,9 a 53,5 e da 40,7 a 43,1 tok/s.",
+      "why": "La simultaneità non dovrebbe cambiare le risposte quando modello, prompt e campionamento greedy restano uguali.",
+      "limits": "PR aperta; non copre il prefill concorrente, la verifica speculativa o il percorso fast kernels. Una sola GPU, non la versione Q2 su CUDA.",
+      "test": "Ripetere variando la lunghezza del prompt e il numero di richieste; verificare la parità dei token prima dei tok/s.",
+      "sources": [
+        {
+          "title": "PR Strata #7086 e test del 15 dicembre",
+          "url": "https://github.com/Niko1221/Strata/pull/7086",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9834-local-gguf-context-no-redownload",
+      "title": "Strata: cambiare il contesto non dovrebbe riscaricare il modello",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9834 conserva l’identità del GGUF personalizzato quando si cambia il contesto dalla GUI. Passando da 128k a 64k o 512k, il planner reale passa da 27,2 GB da scaricare a zero, mantenendo selezionato il file locale. Lo spazio per la preparazione resta separato.",
+      "why": "Evita di sostituire una quantizzazione scelta dall’utente con quella del catalogo solo per aver cambiato il limite di contesto.",
+      "limits": "PR aperta. Su Linux è stato verificato il planner con un file di prova e un’intestazione GGUF minima, non il caricamento reale o il packaging Windows.",
+      "test": "Verificare il piano prima della conferma su un GGUF locale, distinguendo download, spazio di preparazione e memoria durante l’inferenza.",
+      "sources": [
+        {
+          "title": "PR Strata #9834 con verifiche sul planner",
+          "url": "https://github.com/Niko1221/Strata/pull/9834",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170618-goal-judge-session-provider",
+      "title": "Hermes: la verifica di un obiettivo segue il modello della chat",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170618 usa il provider della chat per il controllo automatico dell’obiettivo quando non è configurato un provider esplicito. Nei test CLI e Desktop con endpoint locali simulati, le richieste al provider predefinito limitato scendono da cinque a zero e la scelta esplicita continua a prevalere.",
+      "why": "Un limite sul provider predefinito non dovrebbe fermare la verifica di una chat che usa un servizio diverso.",
+      "limits": "PR aperta. Il test dimostra l’instradamento, non la qualità del giudizio o il completamento: lo stub non restituisce un verdetto JSON valido.",
+      "test": "Verificare instradamento e verdetto separatamente, anche quando il provider della chat cambia o quello di controllo è fissato.",
+      "sources": [
+        {
+          "title": "PR Hermes #170618 e test di instradamento",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170618",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
