@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T10:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "quasar-qat-swift-q4-gguf-matched-reasoning",
+      "title": "Swift Qwen4: QUASAR pubblica misure sul GGUF a pari taglia",
+      "event_date": "2026-12-13",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Gli autori misurano il QUASAR Q4_K_M (21,54 GB più 11,52 GB di PLE) contro lo Swift UkisAI IQ4_NL (21,58 GB): GPQA 161/198 vs 157/198; AIME 2025 95/120 vs 92/120 su 30 problemi ripetuti quattro volte. Entrambi con llama-server ed effort high. Con QUASAR IQ3_XXS, GPQA è 159/198 ma AIME scende a 86/120.",
+      "why": "Misure sul file quantizzato effettivo, non trasferite dai risultati BF16: un confronto utile per decidere fra GGUF dello stesso fine-tune.",
+      "limits": "Differenze piccole, nessuna replica indipendente o Terminal-Bench. Non dimostra un salto sul Qwen4 stock. Nessuna misura d’offload a 30–60k su GPU da 12 GB.",
+      "test": "Valutare anche la memoria per PLE e cache; non attribuire al GGUF i punteggi agentici dello Swift BF16.",
+      "sources": [
+        {
+          "title": "Scheda QUASAR-QAT e risultati sui GGUF Swift",
+          "url": "https://huggingface.co/QUASAR-QAT/Swift-Qwen4-35B-A3B-GGUF#downstream-reasoning-benchmarks",
+          "kind": "primary"
+        },
+        {
+          "title": "Albero dei file Swift QUASAR",
+          "url": "https://cdn-avatars.qwak.ai/QUASAR-QAT/Swift-Qwen4-35B-A3B-GGUF/tree/main",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34791-qwen4-dflash-vocab-export",
+      "title": "llama.cpp: correzione per l’export del vocabolario dei draft DFlash Qwen4",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34791 corregge un errore di conversione del tokenizer nei draft DFlash per Qwen4. Mantiene il pre-tokenizer Qwen4 e gestisce i file locali TokenizersBackend con Transformers 4.57.6. I test CPU vocabolario e FP8 riportati dall’autore passano.",
+      "why": "Rimuove un ostacolo all’esportazione di nuovi draft compatibili, a monte dell’inferenza.",
+      "limits": "PR aperta, test con tokenizer sintetico e fixture, senza pesi completi. Non cambia la selezione degli input a runtime e non dimostra guadagni di velocità.",
+      "test": "Verificare conversione e avvio di un draft reale con gli stessi token del modello target, prima di misurare accettazione o velocità.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34791 e test di conversione",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34791",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-88369-guardrail-cron-verdict-dec15",
+      "title": "Hermes: uno stop di sicurezza non dovrebbe risultare un report consegnato",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #88369 propone di registrare come fallita una routine fermata da un limite sugli strumenti, anziché inviare al destinatario il messaggio di arresto come fosse il report. Nel riesame del 15 dicembre l’autore conferma un test anche per il limite di ricerca raggiunto senza chiamate fallite.",
+      "why": "Separare un report prodotto da una routine fermata evita che il normale stato OK nasconda una mancata consegna.",
+      "limits": "PR aperta; non è una correzione distribuita. Il riesame segnala che l’errore testuale può ancora entrare nel contesto della routine successiva.",
+      "test": "Controllare insieme registro di esecuzione, consegna effettiva del report e contenuto passato all’esecuzione seguente.",
+      "sources": [
+        {
+          "title": "PR Hermes #88369 e riesame del 15 dicembre",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/88369#issuecomment-7731764060",
+          "kind": "primary"
+        },
+        {
+          "title": "Riproduzione sul limite di ricerca",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/88369#issuecomment-7135295869",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
