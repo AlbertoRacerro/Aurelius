@@ -1,14 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T10:35:00Z",
-  "last_success_at": "2026-12-15T10:35:00Z",
+  "last_attempt_at": "2026-12-15T11:35:00Z",
+  "last_success_at": "2026-12-15T11:35:00Z",
   "new_ids": [
-    "quasar-qat-swift-q4-gguf-matched-reasoning",
-    "llamacpp-34791-qwen4-dflash-vocab-export",
-    "hermes-88369-guardrail-cron-verdict-dec15"
+    "strata-9857-qwen4-tool-history-prefix-cache",
+    "llamacpp-33130-inkling-loop-expert-cache-offload",
+    "hermes-170408-network-wait-resume"
   ],
   "items": [
+    {
+      "id": "strata-9857-qwen4-tool-history-prefix-cache",
+      "title": "Strata: Qwen4 riusa la cache dopo una chiamata a uno strumento",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9857 conserva nel prompt la grafia originale degli argomenti (es. True invece di true) quando il client restituisce la stessa chiamata. Su DGX Spark, Qwen4 Balanced e KV int8, una chiamata breve passa da 0 a 246–251 token riusati; con un argomento lungo si arriva a 2.166/2.179 token riusati.",
+      "why": "Evita di rileggere tutta la cronologia quando cambia solo come è scritto un valore, non il suo significato. Il client continua a ricevere valori normalizzati.",
+      "limits": "PR aperta; tre ripetizioni per caso, singolo runtime e hardware. Non è una misura del tempo end-to-end o della correttezza degli strumenti.",
+      "test": "Misurare cache e tempo al primo token su più turni con tool, inclusi casi in cui il client corregge gli argomenti.",
+      "sources": [
+        {
+          "title": "PR Strata #9857 con confronto prima/dopo",
+          "url": "https://github.com/Niko1221/Strata/pull/9857",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T11:35:00Z"
+    },
+    {
+      "id": "llamacpp-33130-inkling-loop-expert-cache-offload",
+      "title": "Inkling 2 Mini: una sola cache per pesi degli esperti riusati nei loop",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "La PR #33130, aggiornata sul ramo principale, fa condividere la cache ai layer virtuali che usano gli stessi pesi fisici. Un secondo tester riporta 10,06→11,38 tok/s su GTX 1660 Ti da 6 GiB con Inkling 2 Mini IQ3_S, offload CPU e cache esperti da 350 MiB.",
+      "why": "Un passaggio aggiuntivo nei loop riusa i pesi: non dovrebbe occupare una copia separata della cache.",
+      "limits": "PR aperta. Misura del 13 dicembre su revisione precedente al rebase, una GPU e una quantizzazione. Non cambia routing o qualità dei pesi.",
+      "test": "Ricontrollare il guadagno sull’ultima revisione con lo stesso budget di cache e contesto, separando prefill e generazione.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #33130",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33130",
+          "kind": "primary"
+        },
+        {
+          "title": "Test del secondo contributore su GTX 1660 Ti",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33130#issuecomment-7677543904",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-15T11:35:00Z"
+    },
+    {
+      "id": "hermes-170408-network-wait-resume",
+      "title": "Hermes: ripresa della richiesta quando torna la connessione",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170408 introduce una pausa dopo l’esaurimento dei normali tentativi, se il primo nodo della connessione è irraggiungibile. In una prova con provider reale e proxy riattivato dopo 100 secondi, il ramo di base fallisce dopo 28 s con budget ridotto; quello modificato risponde dopo 105 s.",
+      "why": "Una breve interruzione locale non deve necessariamente far perdere il turno o il lavoro pianificato.",
+      "limits": "PR aperta. Prova di un singolo turno con proxy controllato, non verifica ogni tipo di routine. Non copre errori HTTP del provider o risposte già in streaming.",
+      "test": "Verificare su routine di sola lettura che l’interruzione e la ripresa non producano consegne duplicate o blocchi oltre la finestra utile.",
+      "sources": [
+        {
+          "title": "PR Hermes #170408 e prova di riconnessione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170408",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T11:35:00Z"
+    },
     {
       "id": "quasar-qat-swift-q4-gguf-matched-reasoning",
       "title": "Swift Qwen4: QUASAR pubblica misure sul GGUF a pari taglia",
@@ -427,68 +489,6 @@
         }
       ],
       "observed_at": "2026-12-15T03:35:00Z"
-    },
-    {
-      "id": "hermes-170220-prompt-cache-diagnostics",
-      "title": "Hermes propone di spiegare perché una risposta non riusa la cache del prompt",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR distingue ricostruzioni previste dopo una compressione da mancate letture inattese. Segnala possibili cause come effort, configurazione dei tool e provider; se il provider non dà contatori, non inventa un mancato riuso. Verificata con un agente reale collegato a provider locali simulati.",
-      "why": "Aiuta a capire se rallentamenti e token non riusati derivino da un cambio di configurazione o da una causa ancora ignota.",
-      "limits": "PR aperta; le cause hanno livelli di confidenza. La scadenza è verificata solo in test unitari e lo storico non sopravvive al riavvio del gateway.",
-      "test": "Provare un cambio di effort e una compressione isolati, con e senza contatori del provider.",
-      "sources": [
-        {
-          "title": "Hermes #170220, diagnostica prompt cache",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170220",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T03:35:00Z"
-    },
-    {
-      "id": "hermes-170223-review-verdict",
-      "title": "Hermes separa il verdetto di revisione dal completamento del subagente",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Con uno schema di revisione, una richiesta di modifiche o un JSON incompleto non appare più come approvazione. Solo un verdetto valido da una revisione conclusa passa il controllo. L'autore riporta 757 test superati e cinque saltati nella suite mirata.",
-      "why": "Evita che «completato» venga letto come «approvato» in un flusso con revisori automatici.",
-      "limits": "PR aperta; il blocco è un'indicazione al modello, non impedisce tecnicamente una chiamata successiva. Le esecuzioni cron restano fuori ambito.",
-      "test": "Confrontare approvazione valida, richiesta di modifiche e output troncato.",
-      "sources": [
-        {
-          "title": "Hermes #170223, verdetti nelle revisioni delegate",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170223",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T03:35:00Z"
-    },
-    {
-      "id": "llamacpp-34752-qwen4-moe-norm",
-      "title": "llama.cpp: calibrazione MoE per variare gli esperti attivi senza cambiare i pesi",
-      "event_date": "2026-12-15",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "La bozza implementa la calibrazione di Watch Your Norms quando varia il numero di esperti attivi. In un prototipo CUDA separato, Qwen4-35B-A3B IQ3_XXS con 16 esperti attivi anziché 8 passa da 20/34 a 21/34 su un sottoinsieme SWE-bench Verified al primo tentativo; con strategia adattiva entrambi fanno 21/34.",
-      "why": "Misura un'ipotesi di qualità senza fine-tuning, ma finora i risultati non giustificano raddoppiare gli esperti attivi.",
-      "limits": "Un solo task netto in più; sottoinsieme piccolo. La PR testa l'equazione su CPU sintetica; i risultati CUDA sono di un prototipo non incluso.",
-      "test": "Confrontare 8 e 16 esperti con e senza calibrazione, a budget comparabile e su un campione più grande.",
-      "sources": [
-        {
-          "title": "llama.cpp #34752, bozza e osservazioni del prototipo",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34752",
-          "kind": "primary"
-        },
-        {
-          "title": "Watch Your Norms, Ebing e Glavaš",
-          "url": "https://arxiv.org/abs/2612.13386",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T02:35:00Z"
     }
   ]
 }
