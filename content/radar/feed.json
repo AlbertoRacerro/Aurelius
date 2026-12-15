@@ -1,14 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T01:35:00Z",
-  "last_success_at": "2026-12-15T01:35:00Z",
+  "last_attempt_at": "2026-12-15T02:35:00Z",
+  "last_success_at": "2026-12-15T02:35:00Z",
   "new_ids": [
-    "strata-9832-verified-delta-model-updates",
-    "llamacpp-34253-intel-autoround-qwen4-conversion",
-    "strata-9833-rx9060xt-flash-next"
+    "llamacpp-34752-qwen4-moe-norm",
+    "strata-9661-qwen4-intel-compact-v3-retest",
+    "hermes-170197-cron-notice-mode"
   ],
   "items": [
+    {
+      "id": "llamacpp-34752-qwen4-moe-norm",
+      "title": "llama.cpp: calibrazione MoE per variare gli esperti attivi senza cambiare i pesi",
+      "event_date": "2026-12-15",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "La bozza implementa la calibrazione di Watch Your Norms quando varia il numero di esperti attivi. In un prototipo CUDA separato, Qwen4-35B-A3B IQ3_XXS con 16 esperti attivi anziché 8 passa da 20/34 a 21/34 su un sottoinsieme SWE-bench Verified al primo tentativo; con strategia adattiva entrambi fanno 21/34.",
+      "why": "Misura un'ipotesi di qualità senza fine-tuning, ma finora i risultati non giustificano raddoppiare gli esperti attivi.",
+      "limits": "Un solo task netto in più; sottoinsieme piccolo. La PR testa l'equazione su CPU sintetica; i risultati CUDA sono di un prototipo non incluso.",
+      "test": "Confrontare 8 e 16 esperti con e senza calibrazione, a budget comparabile e su un campione più grande.",
+      "sources": [
+        {
+          "title": "llama.cpp #34752, bozza e osservazioni del prototipo",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34752",
+          "kind": "primary"
+        },
+        {
+          "title": "Watch Your Norms, Ebing e Glavaš",
+          "url": "https://arxiv.org/abs/2612.13386",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T02:35:00Z"
+    },
+    {
+      "id": "strata-9661-qwen4-intel-compact-v3-retest",
+      "title": "Strata SYCL: nuovo confronto Qwen4 Compact v3 sullo stesso motore Intel",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Arc Pro B70 32 GB, l'aggiornamento della PR confronta lo stesso motore SYCL e gli stessi pesi: primo token 3,433 → 0,963 s a 4K e 19,745 → 7,568 s a 32K. Il tempo per token scende del 24% circa; 12 risposte su 12 e i logit su 512 prefissi coincidono.",
+      "why": "Il confronto sullo stesso motore isola meglio il guadagno rispetto al confronto precedente tra q4-lite e SYCL.",
+      "limits": "PR aperta, una scheda da 32 GB, testo con drafting disattivato. Alcuni percorsi opzionali distinti cambiano i token; nessuna prova di un aumento della qualità.",
+      "test": "Ripetere su contesti e carichi diversi separando le modifiche esatte dalle opzioni che cambiano l'output.",
+      "sources": [
+        {
+          "title": "Strata #9661, confronto Compact v3 aggiornato",
+          "url": "https://github.com/Niko1221/Strata/pull/9661",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T02:35:00Z"
+    },
+    {
+      "id": "hermes-170197-cron-notice-mode",
+      "title": "Hermes propone notifiche brevi o silenziose per i report programmati",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR aggiunge modalità per singola routine: report completo, link, anteprima o silenzio. Il test locale con email passa da tre report completi a una mail completa e una con link; i due report destinati alla Inbox restano completi. Gli avvisi di errore non vengono silenziati.",
+      "why": "Separa la pubblicazione del contenuto dal costo in notifiche, senza perdere il report da leggere quando serve.",
+      "limits": "PR aperta. Email verificata con un server locale; Slack e Telegram non provati dal vivo. I link aprono Hermes Desktop solo dove installato.",
+      "test": "Confermare che report, avvisi di errore e consegna al canale seguano regole distinte.",
+      "sources": [
+        {
+          "title": "Hermes #170197, modalità di consegna cron",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170197",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T02:35:00Z"
+    },
     {
       "id": "strata-9832-verified-delta-model-updates",
       "title": "Strata propone aggiornamenti incrementali per file modello con nuovi hash",
@@ -422,63 +484,6 @@
         }
       ],
       "observed_at": "2026-12-14T19:35:00Z"
-    },
-    {
-      "id": "strata-9395-vram-arena-page-cache",
-      "title": "Strata: 554 MiB di VRAM recuperati su Qwen4 con DFlash2",
-      "event_date": "2026-12-14",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La PR aggiornata riduce la frammentazione GPU e la pressione della cache disco. Su RTX 5060 Ti 16 GiB e 16 GiB RAM, Qwen4-35B-A3B IQ3_XXS recupera 554 MiB di VRAM a cache esperti fissa. Una serie a freddo riporta avvio da 21,1 a circa 13 s e decode da 61,0 a 114,8 tok/s; il controllo di parità ha prodotto 256/256 token identici.",
-      "why": "Distingue memoria dei pesi da allocazioni del runtime: recuperare spazio può lasciare più esperti in VRAM senza cambiare la quantizzazione.",
-      "limits": "PR aperta; i test completi a freddo sono su engine 0.1.77, con conferma parziale su 0.1.78. Il guadagno dipende dallo swap iniziale e non dimostra lo stesso risultato su 12 GB o WSL2.",
-      "test": "Confrontare avvii a freddo e a caldo con cache esperti fissa e automatica, registrando VRAM e swap.",
-      "sources": [
-        {
-          "title": "Strata #9395, allocazioni contigue e cache Linux",
-          "url": "https://github.com/Niko1221/Strata/pull/9395",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T18:35:00Z"
-    },
-    {
-      "id": "hermes-169840-merged-turn-latency",
-      "title": "Hermes: i log separano la latenza del gateway da quella del provider",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "PR integrata: il gateway registra i passaggi tra arrivo del messaggio e primo output. Le chiamate al modello riportano separatamente header, primo chunk e primo output significativo, anche quando il primo elemento è una chiamata a uno strumento.",
-      "why": "Permette di capire se l'attesa dipende da preparazione locale, gateway o modello prima di tentare un'ottimizzazione.",
-      "limits": "Non modifica la velocità del modello; alcuni percorsi sono verificati con un provider simulato. Nessuna nuova vista Desktop.",
-      "test": "Confrontare una risposta testuale e un turno che inizia con un tool per isolare i tempi dei diversi passaggi.",
-      "sources": [
-        {
-          "title": "Hermes #169840, misure della latenza",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/169840",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T18:35:00Z"
-    },
-    {
-      "id": "llamacpp-34721-polaris-q8-short-prefill",
-      "title": "llama.cpp: prefill breve più rapido su Radeon RX 580 con Vulkan",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La modifica del kernel Q8_0 migliora alcune moltiplicazioni a più colonne del 37–82% sulla RX 580. Sul modello Gemma-4-E4B Q6_K_XL, il benchmark pp8 sale da 125,7 a 138,3 tok/s, circa il 10%.",
-      "why": "Un esempio concreto di ottimizzazione per GPU datate; il guadagno del singolo kernel non equivale al guadagno dell'intero modello.",
-      "limits": "PR aperta, solo Polaris con RADV e prompt molto brevi. Il caso a un solo token è invariato.",
-      "test": "Misurare prefill e decode su un contesto realistico e su più generazioni GCN prima di estendere il risultato.",
-      "sources": [
-        {
-          "title": "llama.cpp #34721, kernel Q8_0 su GCN",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34721",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T18:35:00Z"
     }
   ]
 }
