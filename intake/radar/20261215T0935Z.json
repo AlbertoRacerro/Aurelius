@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T09:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34401-inkling-sycl-fusions-b60",
+      "title": "Inkling 2 Mini su Intel Arc: fusioni SYCL misurate da due tester",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "La PR #34401 porta su SYCL cinque fusioni già usate su CUDA. Su Arc Pro B60 con UD-Q4_K_XL, l’autore misura 27,0→43,9 tok/s in decode e 347→714 in prefill a 512 token. Un secondo tester conferma il vantaggio, più contenuto: +19–23% in decode e +32–44% in prefill, a seconda di Flash Attention.",
+      "why": "L’ottimizzazione riguarda il costo dei loop già presenti in Inkling: stessi pesi, meno operazioni separate nel runtime.",
+      "limits": "PR aperta. Non è un confronto sulla qualità né una misura per NVIDIA, per il Q2 o per carichi agentici. Il percorso fuso non è bit-identico all’originale.",
+      "test": "Se il backend SYCL è rilevante, confrontare stessa quantizzazione e versione a contesto lungo e controllare sia latenza sia parità degli output.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34401 e misure dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34401",
+          "kind": "primary"
+        },
+        {
+          "title": "Seconda misura su Arc Pro B60",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34401#pullrequestreview-6347973741",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170365-mcp-tool-rejection-scope",
+      "title": "Hermes: un tool MCP che rifiuta una chiamata non blocca più tutti gli altri",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170365 aggiorna il meccanismo che sospende le chiamate dopo errori ripetuti: se il server risponde ma rifiuta sempre un tool, sospende quel tool e lascia disponibili gli altri. Se nella sequenza c’è un errore di trasporto, mantiene la pausa per tutto il server.",
+      "why": "L’agente può ancora usare letture e strumenti alternativi per correggere un input rifiutato, invece di interrompere il lavoro per una falsa indisponibilità del server.",
+      "limits": "PR aperta. I nuovi scenari sono verificati con un server HTTP MCP simulato; nessun benchmark di successo su workflow reali.",
+      "test": "Verificare che un tool di sola lettura resti disponibile dopo ripetuti rifiuti applicativi, e che il comportamento non cambi quando salta la connessione.",
+      "sources": [
+        {
+          "title": "PR Hermes #170365 e test di regressione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170365",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
