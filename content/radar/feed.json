@@ -1,14 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T17:35:00Z",
-  "last_success_at": "2026-12-15T17:35:00Z",
+  "last_attempt_at": "2026-12-15T18:35:00Z",
+  "last_success_at": "2026-12-15T18:35:00Z",
   "new_ids": [
-    "strata-9420-ep2xpp2-mixed-gpu-qwen4",
-    "strata-9875-qwen4-cuda-iq3-sign-kernel",
-    "hermes-170502-queued-correction-receipt"
+    "llamacpp-33879-qwen4-dflash-source-closed",
+    "llamacpp-34824-cached-followup-sampler-replay",
+    "strata-8877-rx6700-navi22-retest"
   ],
   "items": [
+    {
+      "id": "llamacpp-33879-qwen4-dflash-source-closed",
+      "title": "llama.cpp chiude la proposta di selezione automatica dell’input DFlash per Qwen4",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La PR #33879 è stata chiusa senza merge. Proponeva di scegliere l’input del draft tramite metadati o prova all’avvio. L’autore riportava 114→132 tok/s su codice con RTX 4070 Ti SUPER; un secondo contributore aveva verificato la lettura e scrittura dei metadati, non la velocità.",
+      "why": "Il vantaggio misurato su un ramo sperimentale non è una funzione disponibile in quella forma su llama.cpp upstream.",
+      "limits": "La chiusura riguarda questa proposta, non tutti i percorsi DFlash2. Il benchmark era su quattro prompt e una singola scheda.",
+      "test": "Seguire separatamente la proposta di compatibilità runtime #33695 e verificare quali tipi di draft sono effettivamente supportati.",
+      "sources": [
+        {
+          "title": "PR #33879 e decisione del maintainer",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33879#issuecomment-7745640868",
+          "kind": "primary"
+        },
+        {
+          "title": "Verifica dei metadati su Linux",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33879#issuecomment-7725068300",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-15T18:35:00Z"
+    },
+    {
+      "id": "llamacpp-34824-cached-followup-sampler-replay",
+      "title": "llama.cpp: meno lavoro del campionatore nei turni già in cache",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34824 limita quanti token del prompt il campionatore deve ripassare, senza cambiare la cache KV. A circa 131k token con Gemma 4 E2B Q4_0, aggiungendo un solo token per turno, il tempo al primo token sulla RTX 5090 scende da 44,50 a 31,79 ms con misurazione interna attiva; i token verificati coincidono.",
+      "why": "Fa risparmiare lavoro anche quando il prompt è già in cache; non accelera il prefill a freddo.",
+      "limits": "PR aperta. Vale nel test per testo e campionatore CPU predefinito; input multimodali e alcune modalità continuano a ripassare tutto.",
+      "test": "Misurare la latenza ai turni successivi con più token nuovi e una cronologia a strumenti, mantenendo le stesse impostazioni.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34824 con misure H100 e RTX 5090",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34824",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T18:35:00Z"
+    },
+    {
+      "id": "strata-8877-rx6700-navi22-retest",
+      "title": "Strata: nuovo test Qwen4 a 128k sulla RX 6700 da 10 GB",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #8877 aggiorna le impostazioni sperimentali per RX 6700 e RX 6750 XT. Nel nuovo test su RX 6700, il prefill a 128k escluso il costo della PLE passa da 189,0 a 163,1 secondi in modalità FAST; a 16k i tempi oscillano in entrambe le direzioni.",
+      "why": "Una GPU con meno di 12 GB può elaborare un contesto effettivamente lungo, ma il tempo resta significativo e dipende dalle impostazioni.",
+      "limits": "Una prova per modalità; il ramo non mostra la stessa misura sulla 6750 XT. I passi speculativi possono accettare quantità diverse di token, quindi i ms per passo non sono direttamente tok/s.",
+      "test": "Ripetere il confronto includendo il costo della PLE e misurare token effettivi al secondo oltre alla latenza per passo.",
+      "sources": [
+        {
+          "title": "PR Strata #8877, nuovo confronto del 15 dicembre",
+          "url": "https://github.com/Niko1221/Strata/pull/8877",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T18:35:00Z"
+    },
     {
       "id": "strata-9420-ep2xpp2-mixed-gpu-qwen4",
       "title": "Qwen4 su quattro GPU miste: decode più veloce, prefill quasi dimezzato",
@@ -447,68 +509,6 @@
         }
       ],
       "observed_at": "2026-12-15T10:35:00Z"
-    },
-    {
-      "id": "llamacpp-34401-inkling-sycl-fusions-b60",
-      "title": "Inkling 2 Mini su Intel Arc: fusioni SYCL misurate da due tester",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "La PR #34401 porta su SYCL cinque fusioni già usate su CUDA. Su Arc Pro B60 con UD-Q4_K_XL, l’autore misura 27,0→43,9 tok/s in decode e 347→714 in prefill a 512 token. Un secondo tester conferma il vantaggio, più contenuto: +19–23% in decode e +32–44% in prefill, a seconda di Flash Attention.",
-      "why": "L’ottimizzazione riguarda il costo dei loop già presenti in Inkling: stessi pesi, meno operazioni separate nel runtime.",
-      "limits": "PR aperta. Non è un confronto sulla qualità né una misura per NVIDIA, per il Q2 o per carichi agentici. Il percorso fuso non è bit-identico all’originale.",
-      "test": "Se il backend SYCL è rilevante, confrontare stessa quantizzazione e versione a contesto lungo e controllare sia latenza sia parità degli output.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #34401 e misure dell’autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34401",
-          "kind": "primary"
-        },
-        {
-          "title": "Seconda misura su Arc Pro B60",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34401#pullrequestreview-6347973741",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-15T09:35:00Z"
-    },
-    {
-      "id": "hermes-170365-mcp-tool-rejection-scope",
-      "title": "Hermes: un tool MCP che rifiuta una chiamata non blocca più tutti gli altri",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #170365 aggiorna il meccanismo che sospende le chiamate dopo errori ripetuti: se il server risponde ma rifiuta sempre un tool, sospende quel tool e lascia disponibili gli altri. Se nella sequenza c’è un errore di trasporto, mantiene la pausa per tutto il server.",
-      "why": "L’agente può ancora usare letture e strumenti alternativi per correggere un input rifiutato, invece di interrompere il lavoro per una falsa indisponibilità del server.",
-      "limits": "PR aperta. I nuovi scenari sono verificati con un server HTTP MCP simulato; nessun benchmark di successo su workflow reali.",
-      "test": "Verificare che un tool di sola lettura resti disponibile dopo ripetuti rifiuti applicativi, e che il comportamento non cambi quando salta la connessione.",
-      "sources": [
-        {
-          "title": "PR Hermes #170365 e test di regressione",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170365",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T09:35:00Z"
-    },
-    {
-      "id": "strata-9677-qwen4-verifier-trace",
-      "title": "Strata: traccia sperimentale degli esperti scelti da Qwen4 durante DFlash2",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR aggiornata registra gli esperti selezionati dal verificatore per i soli token accettati. Una prova CUDA su Qwen4 GSQ-RCO IQ3_XXS con DFlash2 ha prodotto 1280 record senza ID esperti invalidi o valori non finiti, in 16 round speculativi.",
-      "why": "Offre dati per studiare quando il drafter e il verificatore divergono, senza cambiare i pesi o la scelta degli esperti.",
-      "limits": "PR aperta, diagnostica facoltativa per un solo stadio. Non copre batch, split o multi-GPU; nessuna prova di un miglioramento su task reali.",
-      "test": "Confrontare le tracce su richieste e configurazioni diverse, separando accettazione, latenza e qualità.",
-      "sources": [
-        {
-          "title": "Strata #9677, traccia del verificatore Qwen4Exp",
-          "url": "https://github.com/Niko1221/Strata/pull/9677",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T08:35:00Z"
     }
   ]
 }
