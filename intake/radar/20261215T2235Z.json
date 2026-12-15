@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9900-qwen4-dual-3090-wddm",
+      "title": "Qwen4 su due RTX 3090 Windows: meno VRAM, ma prefill a freddo più lento",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In una bozza Strata per Qwen4-35B-A3B UD-Q5_K_S, il parallelismo tensoriale e degli esperti su due RTX 3090 migliora la generazione in 8/9 configurazioni campionate (+1,1–15,5%) rispetto alla divisione per layer. Riduce il picco di 24–2.530 MiB per scheda, ma il prefill a freddo da 32k con KV in streaming resta 2,13–2,22 volte più lento.",
+      "why": "Il vantaggio di VRAM e generazione non implica un miglior tempo di risposta a freddo. Il confronto isola due strategie di ripartizione sulla stessa macchina.",
+      "limits": "Bozza divergente dal ramo principale. Windows 11 WDDM, due schede da 24 GiB e nessun collegamento CUDA P2P. Non è una misura per GPU singola, WSL2 o qualità dei compiti.",
+      "test": "Mediane su tre ripetizioni dichiarate; nell’unico caso campionato più lento, otto slot da 256k senza drafter danno 356,7 contro 389,1 tok/s.",
+      "sources": [
+        {
+          "title": "Strata #9900: confronto con la divisione per layer",
+          "url": "https://github.com/Niko1221/Strata/pull/9900",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9829-qwen4-paired-decode-l4-replication",
+      "title": "Qwen4: replica su L4 di un errore di arrotondamento nel decode a due",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Un tester distinto dall’autore ha replicato su L4 una differenza causata da un singolo passo condiviso: con Qwen4-35B-A3B GSQ-RCO IQ2_S, il quarto token cambia sulla base e la patch ripristina tutti gli otto token della sequenza greedy in solitaria.",
+      "why": "Stesso checkpoint e stesso seed non bastano se il runtime cambia il calcolo quando accorpa richieste. Qui il confronto identifica una causa numerica, non un guadagno di intelligenza.",
+      "limits": "PR aperta; un caso reale su L4. Il test di kernel su RTX 4070 Ti WSL2 elimina 8 discrepanze mirate ma ne lascia 12 con batch più ampi. Nessun risultato Blackwell o su compiti completi.",
+      "test": "Sei avvii distinti sullo stesso L4 fra base e patch, più replica del test di kernel.",
+      "sources": [
+        {
+          "title": "Strata #9829: sezione del test indipendente su L4",
+          "url": "https://github.com/Niko1221/Strata/pull/9829",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170705-background-registration-refusal",
+      "title": "Hermes: niente esecuzione non tracciata se fallisce la registrazione di un incarico",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Nel test con un inserimento SQLite rifiutato, la base non registrava alcun incarico ma eseguiva un figlio in linea. La patch avvia zero figli e libera la capacità. In una delega a tre con rifiuto del secondo inserimento, rimane eseguito solo il primo figlio già accettato.",
+      "why": "Distingue un guasto di registrazione da un pool pieno, evitando che un ripiego aggiri il registro degli incarichi.",
+      "limits": "PR aperta e dipendente da una patch precedente. Prove isolate con processo figlio simulato. Una scrittura remota dal risultato incerto può lasciare uno stato non determinato.",
+      "test": "Confronto con errore SQLite forzato; controlli sul ripristino successivo e sulla sopravvivenza delle registrazioni già accettate.",
+      "sources": [
+        {
+          "title": "Hermes #170705: verifiche sul rifiuto della registrazione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170705",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
