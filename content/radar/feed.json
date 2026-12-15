@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T18:35:00Z",
-  "last_success_at": "2026-12-15T18:35:00Z",
+  "last_attempt_at": "2026-12-15T19:35:00Z",
+  "last_success_at": "2026-12-15T19:35:00Z",
   "new_ids": [
-    "llamacpp-33879-qwen4-dflash-source-closed",
-    "llamacpp-34824-cached-followup-sampler-replay",
-    "strata-8877-rx6700-navi22-retest"
+    "strata-7086-inkling-hip-batched-greedy-parity",
+    "strata-9834-local-gguf-context-no-redownload",
+    "hermes-170618-goal-judge-session-provider"
   ],
   "items": [
+    {
+      "id": "strata-7086-inkling-hip-batched-greedy-parity",
+      "title": "Inkling su Radeon: due richieste in parallelo conservano i token delle prove separate",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In un nuovo test di #7086 su Radeon AI PRO R9700 Linux, con Inkling 2 Mini SQ-20, la generazione greedy con due slot simultanei torna a coincidere in 8/8 confronti con le richieste separate. Nei due casi la velocità per slot sale da 49,9 a 53,5 e da 40,7 a 43,1 tok/s.",
+      "why": "La simultaneità non dovrebbe cambiare le risposte quando modello, prompt e campionamento greedy restano uguali.",
+      "limits": "PR aperta; non copre il prefill concorrente, la verifica speculativa o il percorso fast kernels. Una sola GPU, non la versione Q2 su CUDA.",
+      "test": "Ripetere variando la lunghezza del prompt e il numero di richieste; verificare la parità dei token prima dei tok/s.",
+      "sources": [
+        {
+          "title": "PR Strata #7086 e test del 15 dicembre",
+          "url": "https://github.com/Niko1221/Strata/pull/7086",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T19:35:00Z"
+    },
+    {
+      "id": "strata-9834-local-gguf-context-no-redownload",
+      "title": "Strata: cambiare il contesto non dovrebbe riscaricare il modello",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9834 conserva l’identità del GGUF personalizzato quando si cambia il contesto dalla GUI. Passando da 128k a 64k o 512k, il planner reale passa da 27,2 GB da scaricare a zero, mantenendo selezionato il file locale. Lo spazio per la preparazione resta separato.",
+      "why": "Evita di sostituire una quantizzazione scelta dall’utente con quella del catalogo solo per aver cambiato il limite di contesto.",
+      "limits": "PR aperta. Su Linux è stato verificato il planner con un file di prova e un’intestazione GGUF minima, non il caricamento reale o il packaging Windows.",
+      "test": "Verificare il piano prima della conferma su un GGUF locale, distinguendo download, spazio di preparazione e memoria durante l’inferenza.",
+      "sources": [
+        {
+          "title": "PR Strata #9834 con verifiche sul planner",
+          "url": "https://github.com/Niko1221/Strata/pull/9834",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T19:35:00Z"
+    },
+    {
+      "id": "hermes-170618-goal-judge-session-provider",
+      "title": "Hermes: la verifica di un obiettivo segue il modello della chat",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170618 usa il provider della chat per il controllo automatico dell’obiettivo quando non è configurato un provider esplicito. Nei test CLI e Desktop con endpoint locali simulati, le richieste al provider predefinito limitato scendono da cinque a zero e la scelta esplicita continua a prevalere.",
+      "why": "Un limite sul provider predefinito non dovrebbe fermare la verifica di una chat che usa un servizio diverso.",
+      "limits": "PR aperta. Il test dimostra l’instradamento, non la qualità del giudizio o il completamento: lo stub non restituisce un verdetto JSON valido.",
+      "test": "Verificare instradamento e verdetto separatamente, anche quando il provider della chat cambia o quello di controllo è fissato.",
+      "sources": [
+        {
+          "title": "PR Hermes #170618 e test di instradamento",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170618",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T19:35:00Z"
+    },
     {
       "id": "llamacpp-33879-qwen4-dflash-source-closed",
       "title": "llama.cpp chiude la proposta di selezione automatica dell’input DFlash per Qwen4",
@@ -442,73 +499,6 @@
         }
       ],
       "observed_at": "2026-12-15T11:35:00Z"
-    },
-    {
-      "id": "quasar-qat-swift-q4-gguf-matched-reasoning",
-      "title": "Swift Qwen4: QUASAR pubblica misure sul GGUF a pari taglia",
-      "event_date": "2026-12-13",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "Gli autori misurano il QUASAR Q4_K_M (21,54 GB più 11,52 GB di PLE) contro lo Swift UkisAI IQ4_NL (21,58 GB): GPQA 161/198 vs 157/198; AIME 2025 95/120 vs 92/120 su 30 problemi ripetuti quattro volte. Entrambi con llama-server ed effort high. Con QUASAR IQ3_XXS, GPQA è 159/198 ma AIME scende a 86/120.",
-      "why": "Misure sul file quantizzato effettivo, non trasferite dai risultati BF16: un confronto utile per decidere fra GGUF dello stesso fine-tune.",
-      "limits": "Differenze piccole, nessuna replica indipendente o Terminal-Bench. Non dimostra un salto sul Qwen4 stock. Nessuna misura d’offload a 30–60k su GPU da 12 GB.",
-      "test": "Valutare anche la memoria per PLE e cache; non attribuire al GGUF i punteggi agentici dello Swift BF16.",
-      "sources": [
-        {
-          "title": "Scheda QUASAR-QAT e risultati sui GGUF Swift",
-          "url": "https://huggingface.co/QUASAR-QAT/Swift-Qwen4-35B-A3B-GGUF#downstream-reasoning-benchmarks",
-          "kind": "primary"
-        },
-        {
-          "title": "Albero dei file Swift QUASAR",
-          "url": "https://cdn-avatars.qwak.ai/QUASAR-QAT/Swift-Qwen4-35B-A3B-GGUF/tree/main",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T10:35:00Z"
-    },
-    {
-      "id": "llamacpp-34791-qwen4-dflash-vocab-export",
-      "title": "llama.cpp: correzione per l’export del vocabolario dei draft DFlash Qwen4",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #34791 corregge un errore di conversione del tokenizer nei draft DFlash per Qwen4. Mantiene il pre-tokenizer Qwen4 e gestisce i file locali TokenizersBackend con Transformers 4.57.6. I test CPU vocabolario e FP8 riportati dall’autore passano.",
-      "why": "Rimuove un ostacolo all’esportazione di nuovi draft compatibili, a monte dell’inferenza.",
-      "limits": "PR aperta, test con tokenizer sintetico e fixture, senza pesi completi. Non cambia la selezione degli input a runtime e non dimostra guadagni di velocità.",
-      "test": "Verificare conversione e avvio di un draft reale con gli stessi token del modello target, prima di misurare accettazione o velocità.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #34791 e test di conversione",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34791",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T10:35:00Z"
-    },
-    {
-      "id": "hermes-88369-guardrail-cron-verdict-dec15",
-      "title": "Hermes: uno stop di sicurezza non dovrebbe risultare un report consegnato",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #88369 propone di registrare come fallita una routine fermata da un limite sugli strumenti, anziché inviare al destinatario il messaggio di arresto come fosse il report. Nel riesame del 15 dicembre l’autore conferma un test anche per il limite di ricerca raggiunto senza chiamate fallite.",
-      "why": "Separare un report prodotto da una routine fermata evita che il normale stato OK nasconda una mancata consegna.",
-      "limits": "PR aperta; non è una correzione distribuita. Il riesame segnala che l’errore testuale può ancora entrare nel contesto della routine successiva.",
-      "test": "Controllare insieme registro di esecuzione, consegna effettiva del report e contenuto passato all’esecuzione seguente.",
-      "sources": [
-        {
-          "title": "PR Hermes #88369 e riesame del 15 dicembre",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/88369#issuecomment-7731764060",
-          "kind": "primary"
-        },
-        {
-          "title": "Riproduzione sul limite di ricerca",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/88369#issuecomment-7135295869",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-15T10:35:00Z"
     }
   ]
 }
