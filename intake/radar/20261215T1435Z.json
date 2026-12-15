@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T14:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "toolderive-effort-typed-prerequisite-2612-22756",
+      "title": "ToolDerive: cercare lo strumento che produce il dato mancante",
+      "event_date": "2026-12-14",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Il preprint separa due decisioni: quale capacità cercare e come formulare la query. Quando l’esecuzione si blocca, ToolDerive risale dal risultato richiesto a un input mancante e cerca chi può produrlo. In un confronto controllato su 60 task PlanBench-XL risolve 34 casi contro 5, lasciando invariati esecuzione, formulazione e conteggio delle ricerche.",
+      "why": "Un tool può essere pertinente ma inutilizzabile senza un dato preliminare. Esplicitare la dipendenza può aiutare più che ampliare il catalogo o aumentare il reasoning effort.",
+      "limits": "Preprint degli autori. PlanBench-XL riguarda il retail, non solver o simulazioni. Su MCP-Atlas il 79,7% indicato è copertura delle affermazioni, non percentuale di task risolti.",
+      "test": "Confrontare ricerca semantica e ricerca per dato mancante su flussi con input e output tipizzati, contando risoluzioni corrette e chiamate inutili.",
+      "sources": [
+        {
+          "title": "Preprint ToolDerive, risultati e confronto controllato",
+          "url": "https://arxiv.org/html/2612.22756v1",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170442-gateway-crash-chat-resume",
+      "title": "Hermes: ripresa dei turni di chat interrotti dal riavvio del gateway",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170442 propone di rimettere in coda i turni interrotti da un arresto, prima dei messaggi che aspettavano dietro. In una prova con gateway reale e endpoint locale simulato, il turno interrotto riparte e il messaggio successivo viene elaborato una volta. Un turno fermato dall’utente non riparte.",
+      "why": "Distingue un guasto da uno stop volontario, senza richiedere un nuovo messaggio per sbloccare la chat.",
+      "limits": "PR aperta, dipende da #170413. Cron e Kanban esclusi. La ripresa non deduplica gli effetti di operazioni esterne già svolte prima dell’arresto.",
+      "test": "Controllare la ripresa con un’operazione simulata già registrata e verificare che una consegna confermata non venga generata di nuovo.",
+      "sources": [
+        {
+          "title": "PR Hermes #170442 con prove di riavvio",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170442",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
