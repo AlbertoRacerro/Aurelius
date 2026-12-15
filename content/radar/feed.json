@@ -1,14 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T16:35:00Z",
-  "last_success_at": "2026-12-15T16:35:00Z",
+  "last_attempt_at": "2026-12-15T17:35:00Z",
+  "last_success_at": "2026-12-15T17:35:00Z",
   "new_ids": [
-    "strata-9869-arc-b580-qwen4-prefill",
-    "strata-8630-inkling-vulkan-m5-dec15-retest",
-    "hermes-168211-cron-empty-parent-review"
+    "strata-9420-ep2xpp2-mixed-gpu-qwen4",
+    "strata-9875-qwen4-cuda-iq3-sign-kernel",
+    "hermes-170502-queued-correction-receipt"
   ],
   "items": [
+    {
+      "id": "strata-9420-ep2xpp2-mixed-gpu-qwen4",
+      "title": "Qwen4 su quattro GPU miste: decode più veloce, prefill quasi dimezzato",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Nel riesame di #9420, un secondo contributore misura Qwen4 UD-Q8_K_XL con PLE BF16 su due RTX 3060 e due RTX 5060. Con un prompt da 120,6k e DFlash2, il ramo sperimentale passa da 79,1/72,9 a 119,7/127,8 tok/s in generazione campionata; il prefill scende da 4.420 a 2.223 tok/s.",
+      "why": "La distribuzione del lavoro fra GPU diverse migliora la generazione ma può peggiorare molto il tempo di lettura iniziale.",
+      "limits": "Rami sperimentali sovrapposti, prove non isolate e lunghezze di risposta diverse. Quattro GPU desktop; non è una dimostrazione per laptop o un guadagno di qualità.",
+      "test": "Confrontare il tempo totale con prompt e lunghezza di risposta uguali, includendo comunicazione tra GPU e memoria di picco.",
+      "sources": [
+        {
+          "title": "Misure del secondo contributore",
+          "url": "https://github.com/Niko1221/Strata/pull/9420#issuecomment-7703281442",
+          "kind": "independent"
+        },
+        {
+          "title": "Riesame dell’autore della PR, 15 dicembre",
+          "url": "https://github.com/Niko1221/Strata/pull/9420#issuecomment-7743786606",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T17:35:00Z"
+    },
+    {
+      "id": "strata-9875-qwen4-cuda-iq3-sign-kernel",
+      "title": "Strata: +1,5–1,6% di decode per Qwen4 IQ3_XXS su RTX 3090",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9875 semplifica un passaggio dei kernel CUDA per IQ3_XXS e IQ3_S. Con Qwen4 UD-IQ3_XXS, DFlash2 e altre ottimizzazioni già attive, l’autore riporta 339,0→344,3 tok/s in Turbo e 207,3→210,5 in Max su RTX 3090 Windows.",
+      "why": "Isola un guadagno incrementale nel runtime a pesi invariati, senza attribuirgli tutta la velocità della configurazione ottimizzata.",
+      "limits": "PR aperta; non sono indicati dispersione, prova indipendente o misure sul percorso HIP. Non confronta CPU offload o laptop.",
+      "test": "Ripetere a cache e opzioni fisse, includendo più ripetizioni per capire se il guadagno supera il rumore.",
+      "sources": [
+        {
+          "title": "PR Strata #9875 e confronto prima/dopo",
+          "url": "https://github.com/Niko1221/Strata/pull/9875",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T17:35:00Z"
+    },
+    {
+      "id": "hermes-170502-queued-correction-receipt",
+      "title": "Hermes Desktop distingue una correzione consegnata da una non confermata",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170502 fa controllare la ricevuta originale se si perde la conferma di una correzione in coda, senza rinviarla. Nel test Electron con gateway reale e modello simulato, entrambe le versioni hanno consegnato la correzione una sola volta; quella nuova mostra correttamente la consegna e rimanda alla risposta.",
+      "why": "Evita che un falso avviso di mancata consegna induca l’utente a ripetere una correzione già arrivata.",
+      "limits": "PR aperta. Confermare che il modello ha ricevuto il messaggio non conferma che abbia eseguito l’azione richiesta.",
+      "test": "Verificare separatamente consegna, cancellazione e ricevuta non confermabile; non scambiare l’assenza di prove per una mancata consegna.",
+      "sources": [
+        {
+          "title": "PR Hermes #170502 e prova su Desktop Linux",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170502",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T17:35:00Z"
+    },
     {
       "id": "strata-9869-arc-b580-qwen4-prefill",
       "title": "Strata: Qwen4 legge un prompt da 24k più in fretta su Arc B580",
@@ -447,63 +509,6 @@
         }
       ],
       "observed_at": "2026-12-15T08:35:00Z"
-    },
-    {
-      "id": "hermes-170335-bounded-workflow-approval",
-      "title": "Hermes propone l'approvazione di un piano preciso prima di avviare i subagenti",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Il plugin opzionale mostra fasi, strumenti, modelli e budget prima di partire. L'approvazione vale per una sola esecuzione del piano; se cambiano gli strumenti, la richiede di nuovo. Il test CLI con modello simulato mostra che il rifiuto avvia zero subagenti e che il revisore resta in sola lettura.",
-      "why": "Rende visibile la differenza tra approvare un piano circoscritto e concedere facoltà generali di delega.",
-      "limits": "PR aperta. Il costo viene controllato fra le fasi: nel test la prima supera 0,10 USD e la seconda non parte. Non è un tetto rigido durante la fase.",
-      "test": "Verificare rifiuto, modifica del piano e superamento del budget con modelli e strumenti autorizzati.",
-      "sources": [
-        {
-          "title": "Hermes #170335, approvazione dei workflow",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170335",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T08:35:00Z"
-    },
-    {
-      "id": "llamacpp-34784-adreno-on-chip-attention",
-      "title": "llama.cpp: su Adreno la memoria on-chip accelera alcuni carichi di FlashAttention",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Sul sistema X2-90, la PR OpenCL porta il decode con contesto da 4096 token di Qwen3 0,6B da 25,4 a 101,0 tok/s. Su Qwen3 8B nello stesso test il vantaggio è più piccolo, 17,98 → 19,39 tok/s, e il prefill a 512 token rallenta.",
-      "why": "Mostra che spostare dati vicino al calcolo può aiutare con contesti lunghi, ma il guadagno non scala uniformemente con il modello.",
-      "limits": "PR aperta; non sono misure di qualità. I risultati dipendono da dispositivo, taglia e fase di inferenza.",
-      "test": "Misurare prefill e decode a più lunghezze sul dispositivo e sul modello effettivamente usati.",
-      "sources": [
-        {
-          "title": "llama.cpp #34784, misure OpenCL Adreno",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34784",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T08:35:00Z"
-    },
-    {
-      "id": "strata-9232-qwen4-gguf-expert-preflight",
-      "title": "Strata: controllo dei GGUF Qwen4 prima di generare grandi file intermedi",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR aggiornata controlla la compatibilità della disposizione degli esperti senza scrivere il pacchetto. Sulle intestazioni pubbliche, Quasar IQ3_XXS e Gryphe StyleTune Q6_K risultano incompatibili con il packer; StyleTune Q6_K_S supera il controllo su tutti i 40 layer.",
-      "why": "Distingue compatibilità reale e semplice estensione GGUF, soprattutto quando si valutano quantizzazioni più alte.",
-      "limits": "PR aperta; verificati i metadati dei file, non il caricamento o la qualità. Non aggiunge supporto agli esperti con tipi gate/up diversi.",
-      "test": "Controllare l'artefatto preciso prima di convertire, poi verificare separatamente caricamento e qualità.",
-      "sources": [
-        {
-          "title": "Strata #9232, controllo disposizione esperti",
-          "url": "https://github.com/Niko1221/Strata/pull/9232",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T07:35:00Z"
     }
   ]
 }
