@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T02:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34752-qwen4-moe-norm",
+      "title": "llama.cpp: calibrazione MoE per variare gli esperti attivi senza cambiare i pesi",
+      "event_date": "2026-12-15",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "La bozza implementa la calibrazione di Watch Your Norms quando varia il numero di esperti attivi. In un prototipo CUDA separato, Qwen4-35B-A3B IQ3_XXS con 16 esperti attivi anziché 8 passa da 20/34 a 21/34 su un sottoinsieme SWE-bench Verified al primo tentativo; con strategia adattiva entrambi fanno 21/34.",
+      "why": "Misura un'ipotesi di qualità senza fine-tuning, ma finora i risultati non giustificano raddoppiare gli esperti attivi.",
+      "limits": "Un solo task netto in più; sottoinsieme piccolo. La PR testa l'equazione su CPU sintetica; i risultati CUDA sono di un prototipo non incluso.",
+      "test": "Confrontare 8 e 16 esperti con e senza calibrazione, a budget comparabile e su un campione più grande.",
+      "sources": [
+        {
+          "title": "llama.cpp #34752, bozza e osservazioni del prototipo",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34752",
+          "kind": "primary"
+        },
+        {
+          "title": "Watch Your Norms, Ebing e Glavaš",
+          "url": "https://arxiv.org/abs/2612.13386",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9661-qwen4-intel-compact-v3-retest",
+      "title": "Strata SYCL: nuovo confronto Qwen4 Compact v3 sullo stesso motore Intel",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Arc Pro B70 32 GB, l'aggiornamento della PR confronta lo stesso motore SYCL e gli stessi pesi: primo token 3,433 → 0,963 s a 4K e 19,745 → 7,568 s a 32K. Il tempo per token scende del 24% circa; 12 risposte su 12 e i logit su 512 prefissi coincidono.",
+      "why": "Il confronto sullo stesso motore isola meglio il guadagno rispetto al confronto precedente tra q4-lite e SYCL.",
+      "limits": "PR aperta, una scheda da 32 GB, testo con drafting disattivato. Alcuni percorsi opzionali distinti cambiano i token; nessuna prova di un aumento della qualità.",
+      "test": "Ripetere su contesti e carichi diversi separando le modifiche esatte dalle opzioni che cambiano l'output.",
+      "sources": [
+        {
+          "title": "Strata #9661, confronto Compact v3 aggiornato",
+          "url": "https://github.com/Niko1221/Strata/pull/9661",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170197-cron-notice-mode",
+      "title": "Hermes propone notifiche brevi o silenziose per i report programmati",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR aggiunge modalità per singola routine: report completo, link, anteprima o silenzio. Il test locale con email passa da tre report completi a una mail completa e una con link; i due report destinati alla Inbox restano completi. Gli avvisi di errore non vengono silenziati.",
+      "why": "Separa la pubblicazione del contenuto dal costo in notifiche, senza perdere il report da leggere quando serve.",
+      "limits": "PR aperta. Email verificata con un server locale; Slack e Telegram non provati dal vivo. I link aprono Hermes Desktop solo dove installato.",
+      "test": "Confermare che report, avvisi di errore e consegna al canale seguano regole distinte.",
+      "sources": [
+        {
+          "title": "Hermes #170197, modalità di consegna cron",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170197",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
