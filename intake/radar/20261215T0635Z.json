@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T06:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34774-mtp-host-bandwidth",
+      "title": "Qwen4 con RAM offload: un drafter MTP su CPU può rallentare la risposta",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiunge un avviso quando drafter ed esperti MoE condividono la RAM. Nel test citato su due RTX 3060 e host DDR3, Qwen4 scende da 9,90 a 4,98 tok/s con MTP su CPU; spostando il drafter in VRAM e variando gli strati offloadati si arriva a 14,06 tok/s.",
+      "why": "Con offload, la posizione del drafter può contare più della sua presenza: il collo di bottiglia può essere la banda della RAM.",
+      "limits": "PR aperta; non sposta automaticamente il drafter. Macchina datata con poca banda; il risultato non è una stima per DDR5 o RTX 5070 Ti Laptop.",
+      "test": "A parità di contesto, confrontare MTP spento, drafter CPU e drafter GPU registrando RAM, VRAM e tok/s.",
+      "sources": [
+        {
+          "title": "llama.cpp #34774, avviso e misure citate",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34774",
+          "kind": "primary"
+        },
+        {
+          "title": "llama.cpp #34485, confronto di offload",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/34485",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34769-blackwell-qwen4-prefill",
+      "title": "llama.cpp: Qwen4 su Blackwell fino all'8% più veloce in prefill",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX PRO 6000 Blackwell con Qwen4-35B-A3B Q4_K_M, la PR allarga i blocchi di calcolo MoE. Il prefill a 512 token e microbatch 256 passa da 7985 a 8650 tok/s; il decode passa da 206 a 207 tok/s, sostanzialmente invariato.",
+      "why": "Guadagno mirato alla lettura del prompt, non al ragionamento né alla generazione a regime.",
+      "limits": "PR aperta; una scheda e una quantizzazione. I microbatch piccoli non migliorano e non ci sono dati con offload su una GPU Laptop.",
+      "test": "Misurare prefill e tempo al primo token con microbatch e contesti rappresentativi sulla macchina di destinazione.",
+      "sources": [
+        {
+          "title": "llama.cpp #34769, confronto intercalato su Blackwell",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34769",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170270-shared-search-allowance",
+      "title": "Hermes propone un limite condiviso alle ricerche web a pagamento",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "L'agente e i subagenti condividono un contatore per la ricerca a pagamento. Le richieste identiche servite dalla cache non lo scalano, e a budget finito il tool restituisce un rifiuto esplicito, non un elenco vuoto. L'autore ha provato la ricerca parallela e gli script.",
+      "why": "Distingue un limite di spesa da un'assenza di fonti quando più agenti cercano in parallelo.",
+      "limits": "PR aperta e in revisione: riprese in background e ricerca nativa del provider hanno test unitari ma non prove dal vivo. Non è ancora un tetto affidabile.",
+      "test": "Verificare il limite con subagenti concorrenti, ripresa dopo interruzione e provider con ricerca propria.",
+      "sources": [
+        {
+          "title": "Hermes #170270, budget ricerca condiviso",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170270",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
