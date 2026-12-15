@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T08:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9677-qwen4-verifier-trace",
+      "title": "Strata: traccia sperimentale degli esperti scelti da Qwen4 durante DFlash2",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata registra gli esperti selezionati dal verificatore per i soli token accettati. Una prova CUDA su Qwen4 GSQ-RCO IQ3_XXS con DFlash2 ha prodotto 1280 record senza ID esperti invalidi o valori non finiti, in 16 round speculativi.",
+      "why": "Offre dati per studiare quando il drafter e il verificatore divergono, senza cambiare i pesi o la scelta degli esperti.",
+      "limits": "PR aperta, diagnostica facoltativa per un solo stadio. Non copre batch, split o multi-GPU; nessuna prova di un miglioramento su task reali.",
+      "test": "Confrontare le tracce su richieste e configurazioni diverse, separando accettazione, latenza e qualità.",
+      "sources": [
+        {
+          "title": "Strata #9677, traccia del verificatore Qwen4Exp",
+          "url": "https://github.com/Niko1221/Strata/pull/9677",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170335-bounded-workflow-approval",
+      "title": "Hermes propone l'approvazione di un piano preciso prima di avviare i subagenti",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Il plugin opzionale mostra fasi, strumenti, modelli e budget prima di partire. L'approvazione vale per una sola esecuzione del piano; se cambiano gli strumenti, la richiede di nuovo. Il test CLI con modello simulato mostra che il rifiuto avvia zero subagenti e che il revisore resta in sola lettura.",
+      "why": "Rende visibile la differenza tra approvare un piano circoscritto e concedere facoltà generali di delega.",
+      "limits": "PR aperta. Il costo viene controllato fra le fasi: nel test la prima supera 0,10 USD e la seconda non parte. Non è un tetto rigido durante la fase.",
+      "test": "Verificare rifiuto, modifica del piano e superamento del budget con modelli e strumenti autorizzati.",
+      "sources": [
+        {
+          "title": "Hermes #170335, approvazione dei workflow",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170335",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34784-adreno-on-chip-attention",
+      "title": "llama.cpp: su Adreno la memoria on-chip accelera alcuni carichi di FlashAttention",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Sul sistema X2-90, la PR OpenCL porta il decode con contesto da 4096 token di Qwen3 0,6B da 25,4 a 101,0 tok/s. Su Qwen3 8B nello stesso test il vantaggio è più piccolo, 17,98 → 19,39 tok/s, e il prefill a 512 token rallenta.",
+      "why": "Mostra che spostare dati vicino al calcolo può aiutare con contesti lunghi, ma il guadagno non scala uniformemente con il modello.",
+      "limits": "PR aperta; non sono misure di qualità. I risultati dipendono da dispositivo, taglia e fase di inferenza.",
+      "test": "Misurare prefill e decode a più lunghezze sul dispositivo e sul modello effettivamente usati.",
+      "sources": [
+        {
+          "title": "llama.cpp #34784, misure OpenCL Adreno",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34784",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
