@@ -1,13 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T21:35:00Z",
-  "last_success_at": "2026-12-15T21:35:00Z",
+  "last_attempt_at": "2026-12-15T22:35:00Z",
+  "last_success_at": "2026-12-15T22:35:00Z",
   "new_ids": [
-    "llamacpp-34832-sycl-q8-kv-long-decode",
-    "hermes-170457-plugin-config-concurrent-review"
+    "strata-9900-qwen4-dual-3090-wddm",
+    "strata-9829-qwen4-paired-decode-l4-replication",
+    "hermes-170705-background-registration-refusal"
   ],
   "items": [
+    {
+      "id": "strata-9900-qwen4-dual-3090-wddm",
+      "title": "Qwen4 su due RTX 3090 Windows: meno VRAM, ma prefill a freddo più lento",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "In una bozza Strata per Qwen4-35B-A3B UD-Q5_K_S, il parallelismo tensoriale e degli esperti su due RTX 3090 migliora la generazione in 8/9 configurazioni campionate (+1,1–15,5%) rispetto alla divisione per layer. Riduce il picco di 24–2.530 MiB per scheda, ma il prefill a freddo da 32k con KV in streaming resta 2,13–2,22 volte più lento.",
+      "why": "Il vantaggio di VRAM e generazione non implica un miglior tempo di risposta a freddo. Il confronto isola due strategie di ripartizione sulla stessa macchina.",
+      "limits": "Bozza divergente dal ramo principale. Windows 11 WDDM, due schede da 24 GiB e nessun collegamento CUDA P2P. Non è una misura per GPU singola, WSL2 o qualità dei compiti.",
+      "test": "Mediane su tre ripetizioni dichiarate; nell’unico caso campionato più lento, otto slot da 256k senza drafter danno 356,7 contro 389,1 tok/s.",
+      "sources": [
+        {
+          "title": "Strata #9900: confronto con la divisione per layer",
+          "url": "https://github.com/Niko1221/Strata/pull/9900",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T22:35:00Z"
+    },
+    {
+      "id": "strata-9829-qwen4-paired-decode-l4-replication",
+      "title": "Qwen4: replica su L4 di un errore di arrotondamento nel decode a due",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Un tester distinto dall’autore ha replicato su L4 una differenza causata da un singolo passo condiviso: con Qwen4-35B-A3B GSQ-RCO IQ2_S, il quarto token cambia sulla base e la patch ripristina tutti gli otto token della sequenza greedy in solitaria.",
+      "why": "Stesso checkpoint e stesso seed non bastano se il runtime cambia il calcolo quando accorpa richieste. Qui il confronto identifica una causa numerica, non un guadagno di intelligenza.",
+      "limits": "PR aperta; un caso reale su L4. Il test di kernel su RTX 4070 Ti WSL2 elimina 8 discrepanze mirate ma ne lascia 12 con batch più ampi. Nessun risultato Blackwell o su compiti completi.",
+      "test": "Sei avvii distinti sullo stesso L4 fra base e patch, più replica del test di kernel.",
+      "sources": [
+        {
+          "title": "Strata #9829: sezione del test indipendente su L4",
+          "url": "https://github.com/Niko1221/Strata/pull/9829",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-15T22:35:00Z"
+    },
+    {
+      "id": "hermes-170705-background-registration-refusal",
+      "title": "Hermes: niente esecuzione non tracciata se fallisce la registrazione di un incarico",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Nel test con un inserimento SQLite rifiutato, la base non registrava alcun incarico ma eseguiva un figlio in linea. La patch avvia zero figli e libera la capacità. In una delega a tre con rifiuto del secondo inserimento, rimane eseguito solo il primo figlio già accettato.",
+      "why": "Distingue un guasto di registrazione da un pool pieno, evitando che un ripiego aggiri il registro degli incarichi.",
+      "limits": "PR aperta e dipendente da una patch precedente. Prove isolate con processo figlio simulato. Una scrittura remota dal risultato incerto può lasciare uno stato non determinato.",
+      "test": "Confronto con errore SQLite forzato; controlli sul ripristino successivo e sulla sopravvivenza delle registrazioni già accettate.",
+      "sources": [
+        {
+          "title": "Hermes #170705: verifiche sul rifiuto della registrazione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170705",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T22:35:00Z"
+    },
     {
       "id": "llamacpp-34832-sycl-q8-kv-long-decode",
       "title": "llama.cpp: su Intel Arc la cache Q8 accelera la generazione a 32k",
@@ -426,73 +484,6 @@
         }
       ],
       "observed_at": "2026-12-15T14:35:00Z"
-    },
-    {
-      "id": "strata-9686-hip-wave32-windows-compile",
-      "title": "Strata: decode Qwen4 più rapido su Radeon Linux, compilazione Windows non riuscita",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "La PR #9686 propone kernel opzionali per GPU AMD Wave32. Su RX 6700 XT 12 GB Linux, Qwen4 GSQ-RCO IQ3_S con DFlash2 guadagna il 2,1–5,9% in generazione nei tre casi riportati, senza variazioni nei token greedy. Il 15 dicembre un secondo tester ha segnalato che il ramo non compila su Windows 11 con ROCm 10.2 e gfx1100.",
-      "why": "Il vantaggio su Linux è misurato a parità di modello. Il nuovo riscontro impedisce di dare per scontata la compatibilità Windows anche a opzione spenta.",
-      "limits": "PR aperta; singola GPU per le misure e singolo ambiente per il mancato build. Prefill 4–16k sostanzialmente invariato; nessun dato su CUDA.",
-      "test": "Aspettare una revisione che compili su Windows e confrontare poi stabilità e velocità a parità di modello e contesto.",
-      "sources": [
-        {
-          "title": "PR Strata #9686 con benchmark su RX 6700 XT",
-          "url": "https://github.com/Niko1221/Strata/pull/9686",
-          "kind": "primary"
-        },
-        {
-          "title": "Riscontro separato di compilazione su Windows",
-          "url": "https://github.com/Niko1221/Strata/pull/9686#issuecomment-7736669731",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-15T13:35:00Z"
-    },
-    {
-      "id": "hermes-170454-cli-timeout-no-extra-turn",
-      "title": "Hermes CLI: un timeout non avvia più in automatico un altro turno",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #170454 separa la notifica di timeout dall’input utente nella CLI classica. In un test con gateway locale e modello simulato, le richieste scendono da 4 a 3 e le notifiche salvate come messaggi utente da 1 a 0. Le due operazioni sugli strumenti già effettuate restano invariate.",
-      "why": "Un’interruzione dovrebbe lasciare il controllo all’utente, non causare una richiesta e un eventuale consumo aggiuntivo.",
-      "limits": "PR aperta; riguarda l’adattatore della CLI classica e non cambia i criteri del watchdog. Test con endpoint locale pilotato, non prova su provider remoti.",
-      "test": "Verificare che un timeout lasci la CLI in attesa, ma che una correzione effettivamente digitata continui a essere gestita.",
-      "sources": [
-        {
-          "title": "PR Hermes #170454 con prova controllata",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170454",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T13:35:00Z"
-    },
-    {
-      "id": "strata-9860-ornith-122b-sycl-long-context",
-      "title": "Strata: Ornith 122B a 262k di contesto su due Intel Arc",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Nella PR #9860, Ornith-1.5-122B UD-IQ2_XXS gira su due Arc Pro B60 da 24 GB, con esperti in VRAM e KV Q4. A 32k passa da 27,2 a 40,9 tok/s in generazione e da 330 a 1.073 in prefill; a 262k da 13,1 a 22,6 e da 90 a 284, rispetto alla prima build funzionante del ramo.",
-      "why": "Mostra quanto cache e suddivisione del modello tra due GPU incidano sulla fattibilità dei contesti lunghi per un MoE da oltre 100B.",
-      "limits": "PR in bozza, dipende da #9543. Parità greedy dichiarata a 16–64k, non equivalenza generale in qualità. Non è Qwen4 120B né una prova su un laptop da 12 GB.",
-      "test": "Confrontare tempi end-to-end e memoria con la stessa quantizzazione e un contesto realmente riempito; distinguere decode da costo iniziale del prefill.",
-      "sources": [
-        {
-          "title": "PR Strata #9860 con misure e configurazione",
-          "url": "https://github.com/Niko1221/Strata/pull/9860",
-          "kind": "primary"
-        },
-        {
-          "title": "Scheda di Ornith-1.5-122B",
-          "url": "https://huggingface.co/ornith-ai/Ornith-1.5-122B",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T12:35:00Z"
     }
   ]
 }
