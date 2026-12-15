@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T05:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-170258-routine-paused-copy",
+      "title": "Hermes propone di condividere una singola routine senza attivarla all'importazione",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR esporta prompt, calendario e requisiti in un file esaminabile. Tralascia destinatari, percorsi di lavoro, script e cronologia. Il destinatario può vedere l'anteprima e importare una copia indipendente che nasce in pausa.",
+      "why": "Permette di riusare una procedura senza ereditare consegne o avviare subito il lavoro.",
+      "limits": "PR aperta; non esporta routine composte solo da script. La mascheratura del testo sensibile non sostituisce la revisione del prompt prima di condividerlo.",
+      "test": "Verificare che anteprima e importazione non avviino il job e non ereditino destinatari.",
+      "sources": [
+        {
+          "title": "Hermes #170258, esportazione e importazione di routine",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170258",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170248-loop-deadline",
+      "title": "Hermes: una scadenza per i controlli ripetuti, anche a chat chiusa",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR salva una scadenza assoluta per i nuovi risvegli. In un test CLI, un controllo previsto allo scadere di un minuto produce zero esecuzioni dopo la riconnessione, invece di una. Pausa e disconnessione non prorogano la scadenza.",
+      "why": "Evita controlli tardivi e spesa inutile dopo che una finestra di monitoraggio è finita.",
+      "limits": "PR aperta; la scadenza non interrompe un'esecuzione già in corso. Il test dimostra il comportamento al limite, non la precisione temporale sotto carico.",
+      "test": "Verificare scadenza prima e dopo la prima esecuzione e ripresa dopo una disconnessione.",
+      "sources": [
+        {
+          "title": "Hermes #170248, scadenze dei loop",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170248",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34768-mxfp4-few-row-cuda",
+      "title": "llama.cpp: kernel CUDA MXFP4 più rapido su piccoli gruppi di token",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX PRO 5000 Blackwell, una forma di moltiplicazione MXFP4 a otto colonne passa da 42,35 a 20,16 µs senza abbassare la precisione delle attivazioni. Una e due colonne restano sostanzialmente invariate; superati 99 test densi e 130 con selezione degli esperti.",
+      "why": "Il vantaggio può riguardare piccoli batch o la verifica di più token, non necessariamente la generazione a un token alla volta.",
+      "limits": "PR aperta; misure di singolo kernel su una GPU, non tok/s end-to-end. Nessuna prova hardware su Ampere, Ada o DGX Spark.",
+      "test": "Misurare un modello MXFP4 completo con e senza decoding speculativo, riportando tempi per richiesta.",
+      "sources": [
+        {
+          "title": "llama.cpp #34768, misure del kernel MXFP4",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34768",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
