@@ -1,13 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T14:35:00Z",
-  "last_success_at": "2026-12-15T14:35:00Z",
+  "last_attempt_at": "2026-12-15T15:35:00Z",
+  "last_success_at": "2026-12-15T15:35:00Z",
   "new_ids": [
-    "toolderive-effort-typed-prerequisite-2612-22756",
-    "hermes-170442-gateway-crash-chat-resume"
+    "apro-moe-ssd-precision-refinements-2612-16084",
+    "strata-9867-qwen4-radeon-780m-smoke",
+    "hermes-170526-plugin-skill-roots-by-session"
   ],
   "items": [
+    {
+      "id": "apro-moe-ssd-precision-refinements-2612-16084",
+      "title": "APRO-MoE: gli esperti restano in RAM a bassa precisione, l’SSD fornisce i dettagli",
+      "event_date": "2026-12-10",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Il preprint mantiene in RAM la base Q4 degli esperti; per quelli selezionati carica dall’SSD solo i dati che ricostruiscono Q8. Su Qwen3.5 122B e 397B gli autori riportano prefill 10–20,9× e decode a singola richiesta 2,1–2,6× rispetto alla migliore baseline SSD per ogni misura.",
+      "why": "Evita di rileggere un esperto intero quando serve più precisione. È una strada distinta dall’offload tradizionale e dalla quantizzazione uniforme.",
+      "limits": "Sul 122B il test usa 32 GiB GPU e 70 GiB RAM, SSD PCIe 5 e input fino a 1.024 token. Lo scarto entro 0,3 punti è su MMLU e HellaSwag, non su scienza, tool o contesti lunghi.",
+      "test": "Verificare qualità e letture SSD a contesti più lunghi, con la stessa memoria e la stessa precisione della baseline.",
+      "sources": [
+        {
+          "title": "Preprint APRO-MoE, sezione valutazione",
+          "url": "https://arxiv.org/html/2612.16084v1#S4",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T15:35:00Z"
+    },
+    {
+      "id": "strata-9867-qwen4-radeon-780m-smoke",
+      "title": "Qwen4 su Radeon 780M: prova di avvio, non ancora supporto distribuito",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9867 propone di consentire esplicitamente il setup sperimentale su gfx1103. L’autore riporta otto token generati e una breve risposta HTTP di Qwen4 35B IQ3_S su Radeon 780M Windows; ha usato un motore HIP compilato localmente e una correzione di compilazione separata.",
+      "why": "È un primo riscontro su grafica integrata AMD, ma la modifica al setup da sola non rende compatibile il motore distribuito.",
+      "limits": "Bozza, nessun installer o benchmark. Il contesto era configurato a 262k, non riempito. Dopo l’allocazione della cache il motore non segnalava VRAM residua.",
+      "test": "Verificare un’installazione pulita e una sessione prolungata, riportando contesto effettivo, RAM di picco e velocità.",
+      "sources": [
+        {
+          "title": "PR Strata #9867 e prova hardware",
+          "url": "https://github.com/Niko1221/Strata/pull/9867",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T15:35:00Z"
+    },
+    {
+      "id": "hermes-170526-plugin-skill-roots-by-session",
+      "title": "Hermes: i plugin possono esporre skill a una singola sessione",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170526 aggiunge un meccanismo per risolvere percorsi di skill in base alla sessione corrente. La cache del catalogo tiene conto dei percorsi effettivi: due sessioni nello stesso gateway possono vedere skill diverse senza copiarle nella cartella comune.",
+      "why": "Permette di limitare le istruzioni visibili al contesto di lavoro, senza aggiungere gli stessi materiali a tutti gli agenti.",
+      "limits": "PR aperta. I test coprono registrazione, isolamento della scoperta e scaricamento del plugin; non è una barriera di sicurezza per operazioni sul filesystem.",
+      "test": "Verificare con due conversazioni sullo stesso gateway che una skill compaia solo dove registrata e scompaia al termine della sessione.",
+      "sources": [
+        {
+          "title": "PR Hermes #170526 e test di isolamento",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170526",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T15:35:00Z"
+    },
     {
       "id": "toolderive-effort-typed-prerequisite-2612-22756",
       "title": "ToolDerive: cercare lo strumento che produce il dato mancante",
@@ -441,63 +499,6 @@
         }
       ],
       "observed_at": "2026-12-15T06:35:00Z"
-    },
-    {
-      "id": "llamacpp-34769-blackwell-qwen4-prefill",
-      "title": "llama.cpp: Qwen4 su Blackwell fino all'8% più veloce in prefill",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX PRO 6000 Blackwell con Qwen4-35B-A3B Q4_K_M, la PR allarga i blocchi di calcolo MoE. Il prefill a 512 token e microbatch 256 passa da 7985 a 8650 tok/s; il decode passa da 206 a 207 tok/s, sostanzialmente invariato.",
-      "why": "Guadagno mirato alla lettura del prompt, non al ragionamento né alla generazione a regime.",
-      "limits": "PR aperta; una scheda e una quantizzazione. I microbatch piccoli non migliorano e non ci sono dati con offload su una GPU Laptop.",
-      "test": "Misurare prefill e tempo al primo token con microbatch e contesti rappresentativi sulla macchina di destinazione.",
-      "sources": [
-        {
-          "title": "llama.cpp #34769, confronto intercalato su Blackwell",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34769",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T06:35:00Z"
-    },
-    {
-      "id": "hermes-170270-shared-search-allowance",
-      "title": "Hermes propone un limite condiviso alle ricerche web a pagamento",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "L'agente e i subagenti condividono un contatore per la ricerca a pagamento. Le richieste identiche servite dalla cache non lo scalano, e a budget finito il tool restituisce un rifiuto esplicito, non un elenco vuoto. L'autore ha provato la ricerca parallela e gli script.",
-      "why": "Distingue un limite di spesa da un'assenza di fonti quando più agenti cercano in parallelo.",
-      "limits": "PR aperta e in revisione: riprese in background e ricerca nativa del provider hanno test unitari ma non prove dal vivo. Non è ancora un tetto affidabile.",
-      "test": "Verificare il limite con subagenti concorrenti, ripresa dopo interruzione e provider con ricerca propria.",
-      "sources": [
-        {
-          "title": "Hermes #170270, budget ricerca condiviso",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170270",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T06:35:00Z"
-    },
-    {
-      "id": "hermes-170258-routine-paused-copy",
-      "title": "Hermes propone di condividere una singola routine senza attivarla all'importazione",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR esporta prompt, calendario e requisiti in un file esaminabile. Tralascia destinatari, percorsi di lavoro, script e cronologia. Il destinatario può vedere l'anteprima e importare una copia indipendente che nasce in pausa.",
-      "why": "Permette di riusare una procedura senza ereditare consegne o avviare subito il lavoro.",
-      "limits": "PR aperta; non esporta routine composte solo da script. La mascheratura del testo sensibile non sostituisce la revisione del prompt prima di condividerlo.",
-      "test": "Verificare che anteprima e importazione non avviino il job e non ereditino destinatari.",
-      "sources": [
-        {
-          "title": "Hermes #170258, esportazione e importazione di routine",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170258",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T05:35:00Z"
     }
   ]
 }
