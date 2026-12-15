@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T20:35:00Z",
-  "last_success_at": "2026-12-15T20:35:00Z",
+  "last_attempt_at": "2026-12-15T21:35:00Z",
+  "last_success_at": "2026-12-15T21:35:00Z",
   "new_ids": [
-    "strata-7291-inkling-int8-rdna4-prefill-rebase",
-    "strata-7021-inkling-mixed-prefill-decode-rebase"
+    "llamacpp-34832-sycl-q8-kv-long-decode",
+    "hermes-170457-plugin-config-concurrent-review"
   ],
   "items": [
+    {
+      "id": "llamacpp-34832-sycl-q8-kv-long-decode",
+      "title": "llama.cpp: su Intel Arc la cache Q8 accelera la generazione a 32k",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR sovrappone il caricamento della cache Q8 al calcolo dell’attenzione. Su Intel Arc Pro B60, Llama 3.1 8B Instruct Q4_K_M passa da 31,7 a 40,3 tok/s a 32k (+27%) e da 53,7 a 62,2 a 8k; con contesto vuoto la differenza è sotto l’1%. Muse-Glimmer 30B MoE passa da 19,91 a 20,54 tok/s a 32k.",
+      "why": "Il vantaggio dipende da quanto l’attenzione pesa sul tempo totale: il risultato del modello denso non si estende automaticamente a un MoE.",
+      "limits": "PR aperta, percorso SYCL per cache Q8_0 e teste di dimensione 128. Nessuna misura su CUDA, altri formati di cache o qualità delle risposte.",
+      "test": "llama-bench su Ubuntu, Arc Pro B60 24 GB, generazione di 128 token, confronti alternati con il ramo base.",
+      "sources": [
+        {
+          "title": "llama.cpp #34832: benchmark e verifiche SYCL",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34832",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T21:35:00Z"
+    },
+    {
+      "id": "hermes-170457-plugin-config-concurrent-review",
+      "title": "Hermes: aggiornare un plugin senza perdere una modifica concorrente alla configurazione",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La revisione 54b165ac5 coordina il salvataggio locale e l’aggiornamento dei plugin con lo stesso blocco. Su Linux ARM64, spostare il collegamento di un profilo durante l’attesa faceva perdere un’impostazione nella revisione precedente; la nuova interrompe l’operazione e l’impostazione sopravvive al successivo tentativo.",
+      "why": "Riduce il rischio di tornare al modello o al provider precedente senza accorgersene dopo un aggiornamento.",
+      "limits": "PR aperta. Copre i processi locali che rispettano il blocco, non gli editor esterni. Nessun test Windows o macOS dichiarato.",
+      "test": "L’autore riporta 33 test di pubblicazione superati per 10 esecuzioni senza retry, oltre al confronto mirato fra revisioni.",
+      "sources": [
+        {
+          "title": "Hermes #170457: caso di concorrenza e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170457",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T21:35:00Z"
+    },
     {
       "id": "strata-7291-inkling-int8-rdna4-prefill-rebase",
       "title": "Inkling 2 Mini: prefill RDNA4 più veloce senza cambiare i logit osservati",
@@ -455,44 +493,6 @@
         }
       ],
       "observed_at": "2026-12-15T12:35:00Z"
-    },
-    {
-      "id": "llamacpp-34804-vulkan-qwen4-topk",
-      "title": "llama.cpp: selezione sparsa Vulkan più veloce nel test sintetico Qwen4",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #34804 adatta il kernel Top-K alla forma dei dati e rende prevedibili i pareggi. Su 21 forme modellate sull’indicizzatore di Qwen4, da 4k a 1M, il Top-K su punteggi precalcolati è 4,42× più veloce su RTX 5080, ma i quattro passaggi del grafo di selezione nel complesso sono 1,51× più veloci.",
-      "why": "Il confronto separa l’accelerazione del singolo kernel dal beneficio sulla parte di grafo che lo usa.",
-      "limits": "PR aperta. Misure sintetiche senza pesi: mancano l’attenzione completa, il percorso KV row-list e il resto del modello. Non equivale a +51% tok/s.",
-      "test": "Misurare prefill, decode e parità degli output con Qwen4 effettivamente caricato sul backend Vulkan, a parità di contesto e quantizzazione.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #34804 e dati per GPU",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34804",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T12:35:00Z"
-    },
-    {
-      "id": "strata-9857-qwen4-tool-history-prefix-cache",
-      "title": "Strata: Qwen4 riusa la cache dopo una chiamata a uno strumento",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9857 conserva nel prompt la grafia originale degli argomenti (es. True invece di true) quando il client restituisce la stessa chiamata. Su DGX Spark, Qwen4 Balanced e KV int8, una chiamata breve passa da 0 a 246–251 token riusati; con un argomento lungo si arriva a 2.166/2.179 token riusati.",
-      "why": "Evita di rileggere tutta la cronologia quando cambia solo come è scritto un valore, non il suo significato. Il client continua a ricevere valori normalizzati.",
-      "limits": "PR aperta; tre ripetizioni per caso, singolo runtime e hardware. Non è una misura del tempo end-to-end o della correttezza degli strumenti.",
-      "test": "Misurare cache e tempo al primo token su più turni con tool, inclusi casi in cui il client corregge gli argomenti.",
-      "sources": [
-        {
-          "title": "PR Strata #9857 con confronto prima/dopo",
-          "url": "https://github.com/Niko1221/Strata/pull/9857",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T11:35:00Z"
     }
   ]
 }
