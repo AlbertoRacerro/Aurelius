@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T16:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9869-arc-b580-qwen4-prefill",
+      "title": "Strata: Qwen4 legge un prompt da 24k più in fretta su Arc B580",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9869 riporta un prefill da 19,30 a 14,00 secondi con i nuovi kernel e a 11,63 secondi col percorso oneMKL. Configurazione: Qwen4 35B UD-IQ4_XS, Arc B580 12 GB, RAM 32 GB, Windows 11 e cache KV int8.",
+      "why": "Misura il tempo di lettura di un prompt effettivamente lungo su una GPU da 12 GB, invece di usare come proxy solo il limite di contesto dichiarato.",
+      "limits": "PR aperta, misure dell’autore su una macchina Intel. Il risultato include più ottimizzazioni; non dimostra lo stesso guadagno su NVIDIA né un miglioramento della qualità.",
+      "test": "Replicare prefill e generazione separatamente a parità di contesto, cache e percorso oneMKL.",
+      "sources": [
+        {
+          "title": "PR Strata #9869 e misure sulla Arc B580",
+          "url": "https://github.com/Niko1221/Strata/pull/9869",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-8630-inkling-vulkan-m5-dec15-retest",
+      "title": "Inkling 2 via Vulkan su M5 Pro: prova indipendente con due timeout GPU",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Un secondo tester ha ricompilato da zero il ramo Vulkan di Strata e ottenuto una risposta del server e circa 33,8 tok/s in generazione su M5 Pro con Linux/Asahi. Tutte le 100 pipeline shader sono passate; due delle 21 prove di velocità si sono fermate per timeout GPU.",
+      "why": "Aggiunge una verifica su Apple Silicon senza Metal e distingue il semplice avvio dalla stabilità in esecuzione.",
+      "limits": "PR aperta. Per completare le prove serve ancora una modifica locale fuori dal ramo. Un solo dispositivo; i risultati non si trasferiscono al backend Metal o al Q2 su CUDA.",
+      "test": "Ripetere senza modifica locale dopo l’integrazione, includendo sessioni più lunghe e il tasso di timeout.",
+      "sources": [
+        {
+          "title": "Port Vulkan Inkling 2 per Strata",
+          "url": "https://github.com/Niko1221/Strata/pull/8630",
+          "kind": "primary"
+        },
+        {
+          "title": "Verifica indipendente su M5 Pro, 15 dicembre",
+          "url": "https://github.com/Niko1221/Strata/pull/8630#issuecomment-7740566623",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "hermes-168211-cron-empty-parent-review",
+      "title": "Hermes: recuperare il risultato del sottoagente se il report principale è vuoto",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "independent",
+      "summary": "La PR #168211 usa il riepilogo di un sottoagente completato solo quando il report programmato ha una risposta finale vuota. Non sostituisce un silenzio intenzionale né risultati incompleti. Il 15 dicembre un revisore riporta 11 test verdi sul ramo, incluso un test di consegna che fallisce sulla base.",
+      "why": "Distingue lavoro completato ma non inoltrato da un report volutamente silenzioso o da un lavoro non concluso.",
+      "limits": "PR aperta. La prova passa dal percorso di composizione e consegna con input/output simulati, non verifica notifiche reali.",
+      "test": "Controllare insieme il contenuto consegnato, lo stato della routine e l’assenza di notifiche quando il silenzio è voluto.",
+      "sources": [
+        {
+          "title": "PR Hermes #168211",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168211",
+          "kind": "primary"
+        },
+        {
+          "title": "Verifica separata dei casi limite",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/168211#issuecomment-7742033478",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
