@@ -1,14 +1,76 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T00:35:00Z",
-  "last_success_at": "2026-12-15T00:35:00Z",
+  "last_attempt_at": "2026-12-15T01:35:00Z",
+  "last_success_at": "2026-12-15T01:35:00Z",
   "new_ids": [
-    "strata-9826-rx9070-qwen4-q6-offload",
-    "llamacpp-34742-mamba-prefill-rdna",
-    "hermes-170132-local-cpu-ram-budget"
+    "strata-9832-verified-delta-model-updates",
+    "llamacpp-34253-intel-autoround-qwen4-conversion",
+    "strata-9833-rx9060xt-flash-next"
   ],
   "items": [
+    {
+      "id": "strata-9832-verified-delta-model-updates",
+      "title": "Strata propone aggiornamenti incrementali per file modello con nuovi hash",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR scarica solo gli intervalli cambiati e verifica l'hash del file finale. Nel caso Gyro-M da circa 92 GB sono cambiati 2759 blocchi da 1 MiB; l'autore ha applicato la patch su una copia reflink btrfs in 1 min 55 s, ottenendo lo SHA-256 atteso.",
+      "why": "Riduce il costo di aggiornare grandi checkpoint quando cambiano pochi pesi o metadati.",
+      "limits": "PR aperta e opt-in; richiede file della stessa dimensione, manifest della coppia esatta e filesystem con reflink. La PR non distribuisce manifest e NTFS resta sul percorso normale.",
+      "test": "Verificare aggiornamento esatto, blocco corrotto e fallback quando manca la base prevista.",
+      "sources": [
+        {
+          "title": "Strata #9832, aggiornamenti differenziali e verifica",
+          "url": "https://github.com/Niko1221/Strata/pull/9832",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T01:35:00Z"
+    },
+    {
+      "id": "llamacpp-34253-intel-autoround-qwen4-conversion",
+      "title": "llama.cpp: proposta di conversione GGUF per Qwen4 AutoRound di Intel",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata converte il checkpoint Intel con esperti MXFP4 e tabella n-gram MXFP8, prima bloccato sulle scale per shard. L'autore riporta conversione a Q8_0 completata, una risposta coerente e 42 test di conversione superati.",
+      "why": "Apre una strada per confrontare un artefatto AutoRound con altre quantizzazioni in llama.cpp.",
+      "limits": "PR aperta; dequantizza e poi riquantizza gli esperti, non conserva il formato MXFP4 originale. Non misura qualità sui task né velocità dell'artefatto convertito.",
+      "test": "Confrontare il GGUF convertito con il checkpoint Intel originale e con Qwen4 stock a pari impostazioni.",
+      "sources": [
+        {
+          "title": "llama.cpp #34253, supporto AutoRound",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34253",
+          "kind": "primary"
+        },
+        {
+          "title": "Intel, checkpoint Qwen4 MXFP4 AutoRound",
+          "url": "https://huggingface.co/intel-ai/Qwen4-35B-A3B-MXFP4-AutoRound",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T01:35:00Z"
+    },
+    {
+      "id": "strata-9833-rx9060xt-flash-next",
+      "title": "Flash-Next su RX 9060 XT: 58,4 tok/s in una sessione agentica di prova",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Report comunitario su RX 9060 XT 16 GB, Ryzen 9 5900XT e 62,7 GiB RAM. Qwen3.8-Flash-Next IQ2_XS con MTP: 52,5 tok/s in chat breve, 58,4 nella sessione agentica, 1671,9 tok/s di prefill a 16K. Sono mediane di tre prove per caso.",
+      "why": "Aggiunge una misurazione su Radeon consumer con contesto lungo e caching, senza confondere i risultati con una valutazione agentica.",
+      "limits": "Una macchina, benchmark solo di velocità. CPU e versione del motore sono cambiate insieme rispetto alle misure precedenti; nessun vantaggio causale dimostrato.",
+      "test": "Tenere fissa la CPU quando si confrontano versioni del motore e misurare anche le risposte corrette.",
+      "sources": [
+        {
+          "title": "Strata #9833, report comunitario RX 9060 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/9833",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-15T01:35:00Z"
+    },
     {
       "id": "strata-9826-rx9070-qwen4-q6-offload",
       "title": "Qwen4 Q6 su RX 9070 da 16 GB: esperti in RAM e tabella n-gram su SSD",
@@ -417,63 +479,6 @@
         }
       ],
       "observed_at": "2026-12-14T18:35:00Z"
-    },
-    {
-      "id": "strata-9244-native-schema-mask",
-      "title": "Strata: JSON Schema imposto durante la generazione, anche con decoding speculativo",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR aggiornata integra llguidance nel campionatore nativo. Su RTX 4090 D 24 GB, Qwen4-35B-A3B ha rispettato lo schema al primo tentativo in 4356/4356 richieste vision, contro 43 errori senza maschera; tempo totale +8,78%.",
-      "why": "Può ridurre i retry per output malformati senza rinunciare al decoding speculativo; non dice se il modello abbia scelto il tool giusto.",
-      "limits": "PR aperta; test hardware su una revisione precedente al rebase, schema booleano e una GPU. Le richieste vincolate sono serializzate; niente percorso nativo su Metal o SYCL.",
-      "test": "Separare validità dello schema, scelta semantica del tool e latenza con richieste concorrenti.",
-      "sources": [
-        {
-          "title": "Strata #9244, vincoli nativi e test",
-          "url": "https://github.com/Niko1221/Strata/pull/9244",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T17:35:00Z"
-    },
-    {
-      "id": "strata-9798-expert-cache-region-startup",
-      "title": "Strata: avvio Qwen4 da circa 50 a 29 secondi con letture SSD più grandi",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Con Qwen4-35B-A3B UD-IQ3_S, Windows 10, RX 7800 XT, NVMe e 32 GiB RAM, l'autore riduce il tempo di avvio da circa 50 a 29 s raggruppando le letture degli esperti per layer ed evitando un'attesa RAM nei processi isolati. La copia complementare da 6,79 GiB passa da 10 a 5–6 s.",
-      "why": "Aiuta quando il modello non entra nell'area RAM prevista e si appoggia al file mappato.",
-      "limits": "PR aperta, una macchina HIP, un solo prompt di verifica dopo l'avvio; parte del guadagno deriva dall'attesa evitata. Nessun aumento della qualità o della velocità a regime dimostrato.",
-      "test": "Misurare avvio a freddo e a caldo separando attesa RAM, trasferimenti e primo prompt.",
-      "sources": [
-        {
-          "title": "Strata #9798, riempimento cache per regioni",
-          "url": "https://github.com/Niko1221/Strata/pull/9798",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T17:35:00Z"
-    },
-    {
-      "id": "llamacpp-34718-granite-switch-small-batch",
-      "title": "llama.cpp: Granite-Switch da 68 a 99 tok/s con un nuovo percorso CUDA",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 5070 Ti, l'autore misura Granite-Switch 4.1 8B Q4_K_S a 68,19 → 98,98 tok/s in generazione tg128 in sei confronti alternati. Il prefill pp512 resta entro la variabilità; la modifica accelera fra l'altro gli adapter BF16 selezionati dal modello.",
-      "why": "È un esempio misurato di specializzazione tramite adapter per cui il costo di inferenza dipende anche dal kernel che li esegue.",
-      "limits": "PR aperta; una RTX 5070 Ti, senza prova sulla versione Laptop. Granite-3.1-3B-A800M BF16 non accelera in decode; dato non trasferibile a Qwen4 o agli esperti quantizzati.",
-      "test": "Verificare il guadagno su contesti e numeri di stream differenti prima di generalizzarlo.",
-      "sources": [
-        {
-          "title": "llama.cpp #34718, esperti float su CUDA",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34718",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T17:35:00Z"
     }
   ]
 }
