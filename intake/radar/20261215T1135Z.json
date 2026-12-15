@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T11:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9857-qwen4-tool-history-prefix-cache",
+      "title": "Strata: Qwen4 riusa la cache dopo una chiamata a uno strumento",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9857 conserva nel prompt la grafia originale degli argomenti (es. True invece di true) quando il client restituisce la stessa chiamata. Su DGX Spark, Qwen4 Balanced e KV int8, una chiamata breve passa da 0 a 246–251 token riusati; con un argomento lungo si arriva a 2.166/2.179 token riusati.",
+      "why": "Evita di rileggere tutta la cronologia quando cambia solo come è scritto un valore, non il suo significato. Il client continua a ricevere valori normalizzati.",
+      "limits": "PR aperta; tre ripetizioni per caso, singolo runtime e hardware. Non è una misura del tempo end-to-end o della correttezza degli strumenti.",
+      "test": "Misurare cache e tempo al primo token su più turni con tool, inclusi casi in cui il client corregge gli argomenti.",
+      "sources": [
+        {
+          "title": "PR Strata #9857 con confronto prima/dopo",
+          "url": "https://github.com/Niko1221/Strata/pull/9857",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-33130-inkling-loop-expert-cache-offload",
+      "title": "Inkling 2 Mini: una sola cache per pesi degli esperti riusati nei loop",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "La PR #33130, aggiornata sul ramo principale, fa condividere la cache ai layer virtuali che usano gli stessi pesi fisici. Un secondo tester riporta 10,06→11,38 tok/s su GTX 1660 Ti da 6 GiB con Inkling 2 Mini IQ3_S, offload CPU e cache esperti da 350 MiB.",
+      "why": "Un passaggio aggiuntivo nei loop riusa i pesi: non dovrebbe occupare una copia separata della cache.",
+      "limits": "PR aperta. Misura del 13 dicembre su revisione precedente al rebase, una GPU e una quantizzazione. Non cambia routing o qualità dei pesi.",
+      "test": "Ricontrollare il guadagno sull’ultima revisione con lo stesso budget di cache e contesto, separando prefill e generazione.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #33130",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33130",
+          "kind": "primary"
+        },
+        {
+          "title": "Test del secondo contributore su GTX 1660 Ti",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33130#issuecomment-7677543904",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170408-network-wait-resume",
+      "title": "Hermes: ripresa della richiesta quando torna la connessione",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170408 introduce una pausa dopo l’esaurimento dei normali tentativi, se il primo nodo della connessione è irraggiungibile. In una prova con provider reale e proxy riattivato dopo 100 secondi, il ramo di base fallisce dopo 28 s con budget ridotto; quello modificato risponde dopo 105 s.",
+      "why": "Una breve interruzione locale non deve necessariamente far perdere il turno o il lavoro pianificato.",
+      "limits": "PR aperta. Prova di un singolo turno con proxy controllato, non verifica ogni tipo di routine. Non copre errori HTTP del provider o risposte già in streaming.",
+      "test": "Verificare su routine di sola lettura che l’interruzione e la ripresa non producano consegne duplicate o blocchi oltre la finestra utile.",
+      "sources": [
+        {
+          "title": "PR Hermes #170408 e prova di riconnessione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170408",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
