@@ -1,14 +1,133 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T04:35:00Z",
-  "last_success_at": "2026-12-15T04:35:00Z",
+  "last_attempt_at": "2026-12-15T06:35:00Z",
+  "last_success_at": "2026-12-15T06:35:00Z",
   "new_ids": [
-    "llamacpp-34758-ptq1-vulkan",
-    "hermes-170228-tool-batch-valid-reads",
-    "strata-9838-qwen4-rtx3090-report"
+    "llamacpp-34774-mtp-host-bandwidth",
+    "llamacpp-34769-blackwell-qwen4-prefill",
+    "hermes-170270-shared-search-allowance"
   ],
   "items": [
+    {
+      "id": "llamacpp-34774-mtp-host-bandwidth",
+      "title": "Qwen4 con RAM offload: un drafter MTP su CPU può rallentare la risposta",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiunge un avviso quando drafter ed esperti MoE condividono la RAM. Nel test citato su due RTX 3060 e host DDR3, Qwen4 scende da 9,90 a 4,98 tok/s con MTP su CPU; spostando il drafter in VRAM e variando gli strati offloadati si arriva a 14,06 tok/s.",
+      "why": "Con offload, la posizione del drafter può contare più della sua presenza: il collo di bottiglia può essere la banda della RAM.",
+      "limits": "PR aperta; non sposta automaticamente il drafter. Macchina datata con poca banda; il risultato non è una stima per DDR5 o RTX 5070 Ti Laptop.",
+      "test": "A parità di contesto, confrontare MTP spento, drafter CPU e drafter GPU registrando RAM, VRAM e tok/s.",
+      "sources": [
+        {
+          "title": "llama.cpp #34774, avviso e misure citate",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34774",
+          "kind": "primary"
+        },
+        {
+          "title": "llama.cpp #34485, confronto di offload",
+          "url": "https://github.com/ggml-org/llama.cpp/issues/34485",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T06:35:00Z"
+    },
+    {
+      "id": "llamacpp-34769-blackwell-qwen4-prefill",
+      "title": "llama.cpp: Qwen4 su Blackwell fino all'8% più veloce in prefill",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX PRO 6000 Blackwell con Qwen4-35B-A3B Q4_K_M, la PR allarga i blocchi di calcolo MoE. Il prefill a 512 token e microbatch 256 passa da 7985 a 8650 tok/s; il decode passa da 206 a 207 tok/s, sostanzialmente invariato.",
+      "why": "Guadagno mirato alla lettura del prompt, non al ragionamento né alla generazione a regime.",
+      "limits": "PR aperta; una scheda e una quantizzazione. I microbatch piccoli non migliorano e non ci sono dati con offload su una GPU Laptop.",
+      "test": "Misurare prefill e tempo al primo token con microbatch e contesti rappresentativi sulla macchina di destinazione.",
+      "sources": [
+        {
+          "title": "llama.cpp #34769, confronto intercalato su Blackwell",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34769",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T06:35:00Z"
+    },
+    {
+      "id": "hermes-170270-shared-search-allowance",
+      "title": "Hermes propone un limite condiviso alle ricerche web a pagamento",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "L'agente e i subagenti condividono un contatore per la ricerca a pagamento. Le richieste identiche servite dalla cache non lo scalano, e a budget finito il tool restituisce un rifiuto esplicito, non un elenco vuoto. L'autore ha provato la ricerca parallela e gli script.",
+      "why": "Distingue un limite di spesa da un'assenza di fonti quando più agenti cercano in parallelo.",
+      "limits": "PR aperta e in revisione: riprese in background e ricerca nativa del provider hanno test unitari ma non prove dal vivo. Non è ancora un tetto affidabile.",
+      "test": "Verificare il limite con subagenti concorrenti, ripresa dopo interruzione e provider con ricerca propria.",
+      "sources": [
+        {
+          "title": "Hermes #170270, budget ricerca condiviso",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170270",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T06:35:00Z"
+    },
+    {
+      "id": "hermes-170258-routine-paused-copy",
+      "title": "Hermes propone di condividere una singola routine senza attivarla all'importazione",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR esporta prompt, calendario e requisiti in un file esaminabile. Tralascia destinatari, percorsi di lavoro, script e cronologia. Il destinatario può vedere l'anteprima e importare una copia indipendente che nasce in pausa.",
+      "why": "Permette di riusare una procedura senza ereditare consegne o avviare subito il lavoro.",
+      "limits": "PR aperta; non esporta routine composte solo da script. La mascheratura del testo sensibile non sostituisce la revisione del prompt prima di condividerlo.",
+      "test": "Verificare che anteprima e importazione non avviino il job e non ereditino destinatari.",
+      "sources": [
+        {
+          "title": "Hermes #170258, esportazione e importazione di routine",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170258",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T05:35:00Z"
+    },
+    {
+      "id": "hermes-170248-loop-deadline",
+      "title": "Hermes: una scadenza per i controlli ripetuti, anche a chat chiusa",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR salva una scadenza assoluta per i nuovi risvegli. In un test CLI, un controllo previsto allo scadere di un minuto produce zero esecuzioni dopo la riconnessione, invece di una. Pausa e disconnessione non prorogano la scadenza.",
+      "why": "Evita controlli tardivi e spesa inutile dopo che una finestra di monitoraggio è finita.",
+      "limits": "PR aperta; la scadenza non interrompe un'esecuzione già in corso. Il test dimostra il comportamento al limite, non la precisione temporale sotto carico.",
+      "test": "Verificare scadenza prima e dopo la prima esecuzione e ripresa dopo una disconnessione.",
+      "sources": [
+        {
+          "title": "Hermes #170248, scadenze dei loop",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170248",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T05:35:00Z"
+    },
+    {
+      "id": "llamacpp-34768-mxfp4-few-row-cuda",
+      "title": "llama.cpp: kernel CUDA MXFP4 più rapido su piccoli gruppi di token",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX PRO 5000 Blackwell, una forma di moltiplicazione MXFP4 a otto colonne passa da 42,35 a 20,16 µs senza abbassare la precisione delle attivazioni. Una e due colonne restano sostanzialmente invariate; superati 99 test densi e 130 con selezione degli esperti.",
+      "why": "Il vantaggio può riguardare piccoli batch o la verifica di più token, non necessariamente la generazione a un token alla volta.",
+      "limits": "PR aperta; misure di singolo kernel su una GPU, non tok/s end-to-end. Nessuna prova hardware su Ampere, Ada o DGX Spark.",
+      "test": "Misurare un modello MXFP4 completo con e senza decoding speculativo, riportando tempi per richiesta.",
+      "sources": [
+        {
+          "title": "llama.cpp #34768, misure del kernel MXFP4",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34768",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T05:35:00Z"
+    },
     {
       "id": "llamacpp-34758-ptq1-vulkan",
       "title": "llama.cpp: la quantizzazione ternaria PTQ1_0 passa dalla CPU a Vulkan",
@@ -365,120 +484,6 @@
         }
       ],
       "observed_at": "2026-12-14T23:35:00Z"
-    },
-    {
-      "id": "strata-9819-qwen4-explicit-mtp-setup",
-      "title": "Strata: l'MTP richiesto esplicitamente non viene più ignorato su Qwen4 Compact",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR fa ripartire Setup se un tier Compact già installato non ha un drafter pronto. Il sidecar ufficiale, verificato con SHA-256, viene convertito nel formato atteso dal motore anziché passargli il file grezzo. L'autore riporta 402 test mirati superati e prova il passaggio del drafter convertito a Serve.",
-      "why": "Distingue la presenza del file MTP dal suo effettivo utilizzo: senza la conversione corretta la generazione può procedere senza drafter.",
-      "limits": "PR aperta; non misura il guadagno in decode. I test più ampi hanno errori riproducibili anche sulla base.",
-      "test": "Verificare il primo avvio, il riuso del drafter e le modalità Auto e Off.",
-      "sources": [
-        {
-          "title": "Strata #9819, preparazione MTP per i tier convertiti",
-          "url": "https://github.com/Niko1221/Strata/pull/9819",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T22:35:00Z"
-    },
-    {
-      "id": "hermes-170069-reviewable-research-brief",
-      "title": "Hermes propone un brief da approvare prima di avviare una ricerca web",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR introduce un brief modificabile con domanda, confini, condizione di arresto e domini. Finché resta in bozza gli strumenti non cercano; dopo l'approvazione applicano le restrizioni. Il test CLI mostra zero chiamate al provider simulato prima dell'approvazione e rifiuto se il backend non può applicare il filtro obbligatorio.",
-      "why": "Rende i limiti della ricerca verificabili negli strumenti e non solo nel prompt.",
-      "limits": "PR aperta; prova con modello e provider web simulati, non una validazione generale di tutti i backend.",
-      "test": "Controllare sottodomini, modifiche del brief a ricerca in corso e backend privi di filtri.",
-      "sources": [
-        {
-          "title": "Hermes #170069, brief e filtri web",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170069",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T22:35:00Z"
-    },
-    {
-      "id": "llamacpp-34224-moe-cache-runtime-release",
-      "title": "llama.cpp: una PR libera la cache esperti senza scartare il contesto",
-      "event_date": "2026-12-14",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La revisione propone di liberare e ricaricare a runtime la cache MoE, conservando il contesto. Rifiuta il rilascio se gli esperti non sono accessibili dalla RAM. Nei test dell'autore 64 MiB vengono liberati durante quattro stream; i quattro terminano senza errori e il test di parità dei logit passa.",
-      "why": "Potrebbe consentire a un secondo modello di usare parte della VRAM senza dover ricostruire il contesto del primo.",
-      "limits": "PR aperta, API disattivata per impostazione predefinita. Il test è su pesi sintetici; non prova il passaggio fra due modelli completi.",
-      "test": "Misurare VRAM liberata, latenza di ripristino e parità degli output con due modelli e contesti reali.",
-      "sources": [
-        {
-          "title": "llama.cpp #34224, rilascio e ripristino della cache MoE",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34224",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T22:35:00Z"
-    },
-    {
-      "id": "hermes-170066-monitor-snapshot-rollback",
-      "title": "Hermes: il monitor conserva il confronto se il salvataggio fallisce",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Se il salvataggio dello stato falliva dopo aver scritto il nuovo snapshot, il ciclo successivo poteva confrontare il nuovo output con se stesso. La PR ripristina lo snapshot precedente in caso di errore; l'autore riporta 19 test mirati superati.",
-      "why": "Riduce il rischio di perdere un cambiamento tra due controlli programmati.",
-      "limits": "PR aperta; è una correzione di rollback su errore, non una garanzia contro ogni interruzione del processo.",
-      "test": "Forzare un errore di salvataggio e verificare che al ciclo successivo riappaia la differenza corretta.",
-      "sources": [
-        {
-          "title": "Hermes #170066, rollback dello snapshot",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170066",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T22:35:00Z"
-    },
-    {
-      "id": "strata-9813-metal-tool-json-masks",
-      "title": "Strata: una PR porta su Metal i vincoli sui nomi dei tool e sul JSON",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Nel test Apple Silicon del fork, i nomi di tool non dichiarati scendono da 10/10 a 0/10 nei casi mirati; i test JSON salgono da 3/10 a 9/10. Con tool e JSON insieme, 0/3 → 3/3. Dopo il rebase su Strata 0.2.31 l'autore riporta 78 test mirati superati.",
-      "why": "Impedisce al campionatore di emettere nomi fuori elenco, ma non determina quale tool sia semanticamente corretto.",
-      "limits": "PR aperta; misure hardware raccolte sul fork basato su 0.2.24, non ripetute sul rebase. Campioni mirati piccoli; JSON non infallibile.",
-      "test": "Separare nomi validi, conformità allo schema e scelta del tool; ripetere su 0.2.31 con richieste reali.",
-      "sources": [
-        {
-          "title": "Strata #9813, vincoli e verifiche su Metal",
-          "url": "https://github.com/Niko1221/Strata/pull/9813",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T21:35:00Z"
-    },
-    {
-      "id": "llamacpp-34734-swift-dflash-12g",
-      "title": "Swift Qwen4 IQ3_S con DFlash2 provato in llama.cpp su RTX 4070 SUPER da 12 GB",
-      "event_date": "2026-12-14",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR verifica Swift GSQ-RCO IQ3_S con PLE Q8 su CPU e cache esperti GPU da 5000 MiB. Su RTX 4070 SUPER, decode a circa 126 tok/s per codice e 69 tok/s con un prompt da 32K. La modifica al selettore DFlash2 dà testo e accettazione identici, con velocità entro la variabilità.",
-      "why": "La configurazione del report conta più della patch: è un esempio concreto di Swift con offload su una GPU da 12 GB.",
-      "limits": "Una GPU desktop, pochi prompt su una build specifica. Il contesto configurato di 131K non è quello effettivamente misurato; non dimostra la stessa velocità su una GPU Laptop né la qualità del checkpoint.",
-      "test": "Controllare memoria host e latenza end-to-end con prompt lunghi sulla macchina di destinazione.",
-      "sources": [
-        {
-          "title": "llama.cpp #34734, benchmark Swift e configurazione",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34734",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-14T21:35:00Z"
     }
   ]
 }
