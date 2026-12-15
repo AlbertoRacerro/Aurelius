@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T03:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-8512-nvme-prefix-restart",
+      "title": "Strata prova il ripristino da NVMe di prefissi persistenti dopo un riavvio",
+      "event_date": "2026-12-15",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata conserva prefissi verificati su SSD e ripristina lo stato per blocchi. Nel test a circa un milione di token, il primo token arriva in 7,95 s con ripristino asincrono, contro 13,65 s con ripristino sincrono e 321,92 s con prefill a freddo. Il picco RAM del processo cala da 79,95 a 70,09 GiB rispetto al ripristino sincrono.",
+      "why": "Il vantaggio riguarda la ripresa di un prefisso già salvato, non l'elaborazione di un prompt nuovo.",
+      "limits": "PR aperta, un campione per modalità a 1M e build di prova precedente al rebase. I due ripristini coincidono, ma differiscono dal prefill a freddo dal token 19. Non è una prova su 32 GB RAM.",
+      "test": "Replicare a contesti pratici e distinguere parità fra ripristini e parità rispetto al prefill a freddo.",
+      "sources": [
+        {
+          "title": "Strata #8512, cache persistente e benchmark di riavvio",
+          "url": "https://github.com/Niko1221/Strata/pull/8512",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170220-prompt-cache-diagnostics",
+      "title": "Hermes propone di spiegare perché una risposta non riusa la cache del prompt",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR distingue ricostruzioni previste dopo una compressione da mancate letture inattese. Segnala possibili cause come effort, configurazione dei tool e provider; se il provider non dà contatori, non inventa un mancato riuso. Verificata con un agente reale collegato a provider locali simulati.",
+      "why": "Aiuta a capire se rallentamenti e token non riusati derivino da un cambio di configurazione o da una causa ancora ignota.",
+      "limits": "PR aperta; le cause hanno livelli di confidenza. La scadenza è verificata solo in test unitari e lo storico non sopravvive al riavvio del gateway.",
+      "test": "Provare un cambio di effort e una compressione isolati, con e senza contatori del provider.",
+      "sources": [
+        {
+          "title": "Hermes #170220, diagnostica prompt cache",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170220",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170223-review-verdict",
+      "title": "Hermes separa il verdetto di revisione dal completamento del subagente",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Con uno schema di revisione, una richiesta di modifiche o un JSON incompleto non appare più come approvazione. Solo un verdetto valido da una revisione conclusa passa il controllo. L'autore riporta 757 test superati e cinque saltati nella suite mirata.",
+      "why": "Evita che «completato» venga letto come «approvato» in un flusso con revisori automatici.",
+      "limits": "PR aperta; il blocco è un'indicazione al modello, non impedisce tecnicamente una chiamata successiva. Le esecuzioni cron restano fuori ambito.",
+      "test": "Confrontare approvazione valida, richiesta di modifiche e output troncato.",
+      "sources": [
+        {
+          "title": "Hermes #170223, verdetti nelle revisioni delegate",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170223",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
