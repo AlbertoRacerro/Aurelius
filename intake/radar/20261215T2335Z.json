@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34841-q4-0-small-cuda-batches",
+      "title": "llama.cpp: prefill Q4_0 più rapido per piccoli gruppi di token su H100",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen2.5 7B Q4_0 su H100 PCIe, un kernel CUDA per 5–24 token migliora il prefill del 21–56% nel benchmark dell’autore. A 16 token passa da 1.866 a 2.918 tok/s. La generazione di 128 token rimane pressoché invariata: 255,5 contro 256,1 tok/s.",
+      "why": "Il vantaggio riguarda i piccoli gruppi di token del prefill, non la generazione di una chat né la qualità del modello.",
+      "limits": "PR aperta; non copre il formato Q4_K o GGUF diversi da Q4_0. Nessuna misura su RTX consumer, prompt lunghi o tempo totale di un agente.",
+      "test": "CUDA 12.4, tre prove A/B alternate sullo stesso hardware e sullo stesso checkpoint.",
+      "sources": [
+        {
+          "title": "llama.cpp #34841: risultati per dimensione del batch",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34841",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170731-identify-unanswered-tools-on-resume",
+      "title": "Hermes: alla riapertura elenca le chiamate ai tool rimaste senza esito",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Dopo un riavvio del gateway, la riparazione della cronologia poteva cancellare i riferimenti alle chiamate senza risposta prima che Hermes li inserisse nell’avviso. La patch recupera i riferimenti dalla cronologia non ancora riparata. In due riaperture separate di sessioni Telegram di prova, mostra solo gli ID mancanti e conserva le risposte realmente salvate.",
+      "why": "Indica quale operazione verificare prima di riprendere il lavoro. Un risultato mancante non dimostra che l’azione sia stata eseguita e non autorizza a ripeterla.",
+      "limits": "PR aperta. Prove sul recupero di trascrizioni preparate, senza esecuzione reale dei tool o garanzia di evitare duplicati.",
+      "test": "Confronta cronologie con risposte complete, parziali o assenti e turni nuovi, inclusi messaggi passivi in gruppo.",
+      "sources": [
+        {
+          "title": "Hermes #170731: test di riapertura della sessione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170731",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9905-external-api-context-announcement",
+      "title": "Strata: l’indicatore della chat legge il contesto dichiarato dal server esterno",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con un server esterno come Basalt, Strata non riconosceva il campo meta.n_ctx e mostrava 128k anche se il server dichiarava una finestra di 1.048.576 token. La proposta legge il campo alla scoperta del modello o su /models per connessioni già salvate, senza imporre 128k quando il dato è assente.",
+      "why": "Separa la capacità dichiarata dal server da quella che l’interfaccia mostrava per ripiego. Non estende la finestra effettiva del modello.",
+      "limits": "PR aperta: controlli mirati del parser, ma nessun build Tauri o verifica completa. Impostazioni native e protocollo Anthropic invariati.",
+      "test": "Casi mirati di riconoscimento del contesto, incluso meta.n_ctx. Non è un benchmark a un milione di token.",
+      "sources": [
+        {
+          "title": "Strata #9905: riproduzione e controlli mirati",
+          "url": "https://github.com/Niko1221/Strata/pull/9905",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
