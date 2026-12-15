@@ -1,14 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T19:35:00Z",
-  "last_success_at": "2026-12-15T19:35:00Z",
+  "last_attempt_at": "2026-12-15T20:35:00Z",
+  "last_success_at": "2026-12-15T20:35:00Z",
   "new_ids": [
-    "strata-7086-inkling-hip-batched-greedy-parity",
-    "strata-9834-local-gguf-context-no-redownload",
-    "hermes-170618-goal-judge-session-provider"
+    "strata-7291-inkling-int8-rdna4-prefill-rebase",
+    "strata-7021-inkling-mixed-prefill-decode-rebase"
   ],
   "items": [
+    {
+      "id": "strata-7291-inkling-int8-rdna4-prefill-rebase",
+      "title": "Inkling 2 Mini: prefill RDNA4 più veloce senza cambiare i logit osservati",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Nel rebase 649f6138d su Radeon AI PRO R9700 Linux, Strata con Inkling 2 Mini SQ-20 passa da 1.011 a 1.923 tok/s nel prefill interamente int8 a 29,5k token. In modalità predefinita, che usa FP8 nella maggior parte dei layer, passa da 2.964 a 3.257 tok/s (+9,9%); a 108k da 1.748 a 1.848 (+5,8%). Logit identici nei controlli 18/18.",
+      "why": "Distingue il guadagno del percorso int8 dal beneficio realmente osservato con le impostazioni predefinite. È un intervento sul runtime, non sui pesi.",
+      "limits": "PR aperta; due repliche per configurazione. Nessuna verifica su RX 9070/9060, NVIDIA, altre quantizzazioni o qualità dei compiti.",
+      "test": "Nel confronto pubblicato cambiano i kernel, non il checkpoint. Le misure riguardano il prefill, non la generazione o il tempo totale.",
+      "sources": [
+        {
+          "title": "Strata #7291: misure e test di parità",
+          "url": "https://github.com/Niko1221/Strata/pull/7291",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T20:35:00Z"
+    },
+    {
+      "id": "strata-7021-inkling-mixed-prefill-decode-rebase",
+      "title": "Inkling 2 Mini: meno attesa per una chat mentre un’altra carica un prompt lungo",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Radeon AI PRO R9700 Linux con Inkling SQ-20 e due slot, il rebase 8e25f9b32 alterna passi di generazione e prefill. Durante un prefill da 29.468 token, la prima chat passa da 0,78 a 5,15 tok/s (due prove) e il prefill da 21,8 a 11,8–11,9 s. In questa configurazione i token greedy tornano a coincidere con le esecuzioni isolate.",
+      "why": "Riguarda il caso misto, diverso dal batching tra due chat già in generazione. Riduce l’attesa percepita senza modificare il checkpoint.",
+      "limits": "Patch aperta e disattivata di default; nessuna verifica CUDA o con speculative decoding. Quando entrambi gli slot generano, la parità richiede un intervento distinto.",
+      "test": "Un prompt di codice in generazione mentre il secondo legge 29,5k token, confrontati con le esecuzioni isolate.",
+      "sources": [
+        {
+          "title": "Strata #7021: test con due richieste concorrenti",
+          "url": "https://github.com/Niko1221/Strata/pull/7021",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T20:35:00Z"
+    },
     {
       "id": "strata-7086-inkling-hip-batched-greedy-parity",
       "title": "Inkling su Radeon: due richieste in parallelo conservano i token delle prove separate",
@@ -452,49 +489,6 @@
         {
           "title": "PR Strata #9857 con confronto prima/dopo",
           "url": "https://github.com/Niko1221/Strata/pull/9857",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T11:35:00Z"
-    },
-    {
-      "id": "llamacpp-33130-inkling-loop-expert-cache-offload",
-      "title": "Inkling 2 Mini: una sola cache per pesi degli esperti riusati nei loop",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "La PR #33130, aggiornata sul ramo principale, fa condividere la cache ai layer virtuali che usano gli stessi pesi fisici. Un secondo tester riporta 10,06→11,38 tok/s su GTX 1660 Ti da 6 GiB con Inkling 2 Mini IQ3_S, offload CPU e cache esperti da 350 MiB.",
-      "why": "Un passaggio aggiuntivo nei loop riusa i pesi: non dovrebbe occupare una copia separata della cache.",
-      "limits": "PR aperta. Misura del 13 dicembre su revisione precedente al rebase, una GPU e una quantizzazione. Non cambia routing o qualità dei pesi.",
-      "test": "Ricontrollare il guadagno sull’ultima revisione con lo stesso budget di cache e contesto, separando prefill e generazione.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #33130",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33130",
-          "kind": "primary"
-        },
-        {
-          "title": "Test del secondo contributore su GTX 1660 Ti",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33130#issuecomment-7677543904",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-15T11:35:00Z"
-    },
-    {
-      "id": "hermes-170408-network-wait-resume",
-      "title": "Hermes: ripresa della richiesta quando torna la connessione",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #170408 introduce una pausa dopo l’esaurimento dei normali tentativi, se il primo nodo della connessione è irraggiungibile. In una prova con provider reale e proxy riattivato dopo 100 secondi, il ramo di base fallisce dopo 28 s con budget ridotto; quello modificato risponde dopo 105 s.",
-      "why": "Una breve interruzione locale non deve necessariamente far perdere il turno o il lavoro pianificato.",
-      "limits": "PR aperta. Prova di un singolo turno con proxy controllato, non verifica ogni tipo di routine. Non copre errori HTTP del provider o risposte già in streaming.",
-      "test": "Verificare su routine di sola lettura che l’interruzione e la ripresa non producano consegne duplicate o blocchi oltre la finestra utile.",
-      "sources": [
-        {
-          "title": "PR Hermes #170408 e prova di riconnessione",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170408",
           "kind": "primary"
         }
       ],
