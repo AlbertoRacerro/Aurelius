@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-15T01:35:00Z",
+  "coverage": "complete",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9832-verified-delta-model-updates",
+      "title": "Strata propone aggiornamenti incrementali per file modello con nuovi hash",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR scarica solo gli intervalli cambiati e verifica l'hash del file finale. Nel caso Gyro-M da circa 92 GB sono cambiati 2759 blocchi da 1 MiB; l'autore ha applicato la patch su una copia reflink btrfs in 1 min 55 s, ottenendo lo SHA-256 atteso.",
+      "why": "Riduce il costo di aggiornare grandi checkpoint quando cambiano pochi pesi o metadati.",
+      "limits": "PR aperta e opt-in; richiede file della stessa dimensione, manifest della coppia esatta e filesystem con reflink. La PR non distribuisce manifest e NTFS resta sul percorso normale.",
+      "test": "Verificare aggiornamento esatto, blocco corrotto e fallback quando manca la base prevista.",
+      "sources": [
+        {
+          "title": "Strata #9832, aggiornamenti differenziali e verifica",
+          "url": "https://github.com/Niko1221/Strata/pull/9832",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34253-intel-autoround-qwen4-conversion",
+      "title": "llama.cpp: proposta di conversione GGUF per Qwen4 AutoRound di Intel",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata converte il checkpoint Intel con esperti MXFP4 e tabella n-gram MXFP8, prima bloccato sulle scale per shard. L'autore riporta conversione a Q8_0 completata, una risposta coerente e 42 test di conversione superati.",
+      "why": "Apre una strada per confrontare un artefatto AutoRound con altre quantizzazioni in llama.cpp.",
+      "limits": "PR aperta; dequantizza e poi riquantizza gli esperti, non conserva il formato MXFP4 originale. Non misura qualità sui task né velocità dell'artefatto convertito.",
+      "test": "Confrontare il GGUF convertito con il checkpoint Intel originale e con Qwen4 stock a pari impostazioni.",
+      "sources": [
+        {
+          "title": "llama.cpp #34253, supporto AutoRound",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34253",
+          "kind": "primary"
+        },
+        {
+          "title": "Intel, checkpoint Qwen4 MXFP4 AutoRound",
+          "url": "https://huggingface.co/intel-ai/Qwen4-35B-A3B-MXFP4-AutoRound",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9833-rx9060xt-flash-next",
+      "title": "Flash-Next su RX 9060 XT: 58,4 tok/s in una sessione agentica di prova",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Report comunitario su RX 9060 XT 16 GB, Ryzen 9 5900XT e 62,7 GiB RAM. Qwen3.8-Flash-Next IQ2_XS con MTP: 52,5 tok/s in chat breve, 58,4 nella sessione agentica, 1671,9 tok/s di prefill a 16K. Sono mediane di tre prove per caso.",
+      "why": "Aggiunge una misurazione su Radeon consumer con contesto lungo e caching, senza confondere i risultati con una valutazione agentica.",
+      "limits": "Una macchina, benchmark solo di velocità. CPU e versione del motore sono cambiate insieme rispetto alle misure precedenti; nessun vantaggio causale dimostrato.",
+      "test": "Tenere fissa la CPU quando si confrontano versioni del motore e misurare anche le risposte corrette.",
+      "sources": [
+        {
+          "title": "Strata #9833, report comunitario RX 9060 XT",
+          "url": "https://github.com/Niko1221/Strata/pull/9833",
+          "kind": "independent"
+        }
+      ]
+    }
+  ]
+}
