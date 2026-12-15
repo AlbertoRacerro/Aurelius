@@ -1,0 +1,41 @@
+{
+  "slot": "philosophy",
+  "id": "philosophy-20261215-bacon-consiglio",
+  "kind": "synthesis",
+  "title": "Prima di chiedere un parere",
+  "basis": "Francis Bacon, Essays (1625), Of Counsel e Of Studies, testo inglese in pubblico dominio. Riflessione autonoma in italiano; le situazioni contemporanee sono esempi editoriali.",
+  "sections": [
+    {
+      "heading": "La risposta che desideriamo",
+      "paragraphs": [
+        "Quando chiediamo consiglio a qualcuno, spesso abbiamo già una preferenza. Abbiamo immaginato come potrebbe andare una certa impresa, quali soddisfazioni potrebbe procurarci e come cambierebbe la nostra vita. È difficile, a quel punto, ascoltare con la stessa attenzione chi ci mostra un ostacolo e chi ci conferma che abbiamo avuto una buona idea.",
+        "Supponiamo di voler aprire un laboratorio insieme ad altre persone. Prima di incontrare un esperto abbiamo preparato un progetto, fatto alcuni conti e individuato un locale. Durante la conversazione possiamo raccontargli tutto ciò che ci entusiasma, oppure cominciare dai problemi che non sappiamo risolvere. Nel primo caso gli sarà facile comprendere il nostro entusiasmo; nel secondo avrà maggiori possibilità di aiutarci.",
+        "Bacon distingue la conoscenza degli affari dalla conoscenza del carattere di chi governa. Un consigliere abile nel comprendere i desideri del suo interlocutore potrebbe diventare molto bravo a compiacerlo senza essere altrettanto capace di valutare le sue decisioni. Per questo la familiarità con una persona, pur preziosa, non sostituisce la competenza necessaria per giudicare il problema che le sta davanti."
+      ]
+    },
+    {
+      "heading": "Prima da soli, poi insieme",
+      "paragraphs": [
+        "Immaginiamo cinque persone sedute attorno a un tavolo. La prima presenta una soluzione con sicurezza. La seconda aggiunge una precisazione, la terza esprime il proprio accordo. La quarta aveva pensato a un'alternativa, ma ora le sembra poco opportuno interrompere una discussione che sta già prendendo una direzione. La quinta si limita ad ascoltare. Alla fine della riunione possiamo avere l'impressione che cinque persone siano giunte indipendentemente alla stessa conclusione, quando in realtà abbiamo ascoltato soprattutto la prima.",
+        "Chiedere un parere separatamente, prima della discussione comune, permette di raccogliere osservazioni che altrimenti potrebbero non emergere. Riunire poi le persone consente loro di confrontare le rispettive ragioni, scoprire informazioni mancanti e correggere giudizi troppo affrettati. I due momenti hanno funzioni diverse: nel primo si protegge la libertà di formulare un pensiero, nel secondo si cerca di migliorarlo attraverso il confronto.",
+        "Non occorre trasformare ogni scelta quotidiana in una deliberazione formale. Quando però la decisione comporta conseguenze importanti, anche una breve attesa può essere utile. Lasciare che ciascuno rifletta sulla questione prima di discuterla significa concedere tempo al problema stesso, invece di premiare soltanto chi riesce a parlare per primo."
+      ]
+    },
+    {
+      "heading": "Leggere per giudicare",
+      "paragraphs": [
+        "Anche un libro può essere un consigliere. Non conosce le nostre ambizioni e non ha alcun interesse a conservare la nostra simpatia. Possiamo interromperne la lettura, tornare indietro, verificare un ragionamento e riprenderlo il giorno seguente. Questa libertà diventa preziosa quando siamo circondati da persone che, per affetto o convenienza, esitano a contraddirci.",
+        "Ma sarebbe un errore sostituire la dipendenza dal giudizio altrui con una fiducia indiscriminata nei libri. Bacon vede nello studio e nell'esperienza due attività che si perfezionano reciprocamente. Una conoscenza generale può suggerire una strada; il contatto con un caso concreto può mostrarci dove quella strada termina. La lettura ci offre distinzioni che forse non avremmo formulato da soli, mentre l'esperienza ci obbliga a capire quando siano pertinenti.",
+        "Quando chiediamo un parere, dunque, non abbiamo bisogno di trovare qualcuno che decida al posto nostro. Abbiamo bisogno di vedere meglio ciò su cui dobbiamo decidere. Una buona conversazione può terminare senza accordo e avere comunque un grande valore: magari ci ha mostrato una conseguenza che non avevamo previsto. Accogliere quella scoperta non significa rinunciare al proprio giudizio. Significa renderlo più informato prima di assumersi la responsabilità della scelta."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Francis Bacon · Essays",
+      "url": "https://www.gutenberg.org/cache/epub/575/pg575-images.html",
+      "edition": "Of Counsel; Of Studies, edizione inglese Project Gutenberg 575.",
+      "accessed": "2026-12-15"
+    }
+  ]
+}
