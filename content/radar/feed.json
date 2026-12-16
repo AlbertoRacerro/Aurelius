@@ -1,15 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T07:35:00Z",
-  "last_success_at": "2026-12-16T07:35:00Z",
+  "last_attempt_at": "2026-12-16T08:35:00Z",
+  "last_success_at": "2026-12-16T08:35:00Z",
   "new_ids": [
-    "strata-9927-qwen4-w8a8-prefill",
-    "strata-9937-qwen4-turing-prefill",
-    "llamacpp-34861-q4k-avx512-small-batches",
-    "llamacpp-34865-batch-stream-null-events"
+    "llamacpp-34318-moe-cache-fit-ubatch",
+    "hermes-agent-170877-skill-notes-transcript-replay",
+    "strata-9943-cgroup-memory-limit-startup"
   ],
   "items": [
+    {
+      "id": "llamacpp-34318-moe-cache-fit-ubatch",
+      "title": "llama.cpp: la calibrazione della cache MoE considera batch più grandi",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La nuova revisione di moE-cache-fit può scegliere gruppi di prefill più grandi dove la cache recupera i buffer in generazione. Su RTX PRO 6000 con Qwen3.5 35B Q8_0 e budget comune di 12.584 MiB, l’autore misura 1,98→0,39 ms/token di prefill passando da 512 a 4.096 token per gruppo; il decode passa da 7,24 a 7,09 ms/token.",
+      "why": "Mostra perché configurare insieme cache degli esperti e buffer del prompt può essere più efficace che massimizzare la sola cache.",
+      "limits": "PR aperta. Il confronto isola la dimensione del gruppo senza quota di calcolo CPU; la nuova scelta automatica non è stata rivalidata con tale quota. Niente Windows, 12 GB reali, MTP o chat a più turni.",
+      "test": "Mediane di tre prove intercalate, prompt da 13.533 token e generazione di 512 sulla stessa scheda.",
+      "sources": [
+        {
+          "title": "llama.cpp #34318: nuova regola e confronti a budget costante",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34318",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T08:35:00Z"
+    },
+    {
+      "id": "hermes-agent-170877-skill-notes-transcript-replay",
+      "title": "Hermes: gli aggiornamenti delle skill restano distinti dai messaggi utente",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Alla ricostruzione della cronologia Hermes poteva confondere testo utente e avvisi interni sulle skill. La correzione legge l’avviso da una sola rappresentazione alla volta. Tre regressioni falliscono sulla base e passano con la patch, incluse una mancata aggiunta e una mancata rimozione.",
+      "why": "Mantiene il catalogo noto al modello coerente dopo un riavvio senza modificare le autorizzazioni delle skill.",
+      "limits": "PR aperta; prove di riproduzione locali, senza verifica con un provider reale.",
+      "test": "Riproduzione su cronologia in memoria e database, con un agente ricaricato a ogni turno e un server locale di test.",
+      "sources": [
+        {
+          "title": "hermes-agent #170877: risultati e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170877",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T08:35:00Z"
+    },
+    {
+      "id": "strata-9943-cgroup-memory-limit-startup",
+      "title": "Strata: il log distingue quale limite Linux sta vincolando la memoria",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Un limite Linux di 200 MiB produceva la stessa riga generica per memory.high e memory.max. La bozza mostra il nome del limite effettivamente scelto. L’autore lo verifica con due servizi systemd isolati, lasciando intatte soglie e precedenze.",
+      "why": "Aiuta a distinguere una restrizione del processo dalla RAM fisica disponibile, utile quando si indaga un problema di offload.",
+      "limits": "PR aperta. Verificati il campionatore e il log, non l’avvio di un modello; build CUDA e HIP ancora da verificare.",
+      "test": "Due servizi con lo stesso valore ma limiti diversi; 204 controlli del rilevatore dichiarati.",
+      "sources": [
+        {
+          "title": "Strata #9943: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9943",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T08:35:00Z"
+    },
     {
       "id": "strata-9927-qwen4-w8a8-prefill",
       "title": "Strata: prefill Qwen4 più breve con W8A8 su RTX 3060 Ti 8 GB",
@@ -413,63 +469,6 @@
         }
       ],
       "observed_at": "2026-12-15T22:35:00Z"
-    },
-    {
-      "id": "strata-9829-qwen4-paired-decode-l4-replication",
-      "title": "Qwen4: replica su L4 di un errore di arrotondamento nel decode a due",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Un tester distinto dall’autore ha replicato su L4 una differenza causata da un singolo passo condiviso: con Qwen4-35B-A3B GSQ-RCO IQ2_S, il quarto token cambia sulla base e la patch ripristina tutti gli otto token della sequenza greedy in solitaria.",
-      "why": "Stesso checkpoint e stesso seed non bastano se il runtime cambia il calcolo quando accorpa richieste. Qui il confronto identifica una causa numerica, non un guadagno di intelligenza.",
-      "limits": "PR aperta; un caso reale su L4. Il test di kernel su RTX 4070 Ti WSL2 elimina 8 discrepanze mirate ma ne lascia 12 con batch più ampi. Nessun risultato Blackwell o su compiti completi.",
-      "test": "Sei avvii distinti sullo stesso L4 fra base e patch, più replica del test di kernel.",
-      "sources": [
-        {
-          "title": "Strata #9829: sezione del test indipendente su L4",
-          "url": "https://github.com/Niko1221/Strata/pull/9829",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-15T22:35:00Z"
-    },
-    {
-      "id": "hermes-170705-background-registration-refusal",
-      "title": "Hermes: niente esecuzione non tracciata se fallisce la registrazione di un incarico",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Nel test con un inserimento SQLite rifiutato, la base non registrava alcun incarico ma eseguiva un figlio in linea. La patch avvia zero figli e libera la capacità. In una delega a tre con rifiuto del secondo inserimento, rimane eseguito solo il primo figlio già accettato.",
-      "why": "Distingue un guasto di registrazione da un pool pieno, evitando che un ripiego aggiri il registro degli incarichi.",
-      "limits": "PR aperta e dipendente da una patch precedente. Prove isolate con processo figlio simulato. Una scrittura remota dal risultato incerto può lasciare uno stato non determinato.",
-      "test": "Confronto con errore SQLite forzato; controlli sul ripristino successivo e sulla sopravvivenza delle registrazioni già accettate.",
-      "sources": [
-        {
-          "title": "Hermes #170705: verifiche sul rifiuto della registrazione",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170705",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T22:35:00Z"
-    },
-    {
-      "id": "llamacpp-34832-sycl-q8-kv-long-decode",
-      "title": "llama.cpp: su Intel Arc la cache Q8 accelera la generazione a 32k",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR sovrappone il caricamento della cache Q8 al calcolo dell’attenzione. Su Intel Arc Pro B60, Llama 3.1 8B Instruct Q4_K_M passa da 31,7 a 40,3 tok/s a 32k (+27%) e da 53,7 a 62,2 a 8k; con contesto vuoto la differenza è sotto l’1%. Muse-Glimmer 30B MoE passa da 19,91 a 20,54 tok/s a 32k.",
-      "why": "Il vantaggio dipende da quanto l’attenzione pesa sul tempo totale: il risultato del modello denso non si estende automaticamente a un MoE.",
-      "limits": "PR aperta, percorso SYCL per cache Q8_0 e teste di dimensione 128. Nessuna misura su CUDA, altri formati di cache o qualità delle risposte.",
-      "test": "llama-bench su Ubuntu, Arc Pro B60 24 GB, generazione di 128 token, confronti alternati con il ramo base.",
-      "sources": [
-        {
-          "title": "llama.cpp #34832: benchmark e verifiche SYCL",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34832",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T21:35:00Z"
     }
   ]
 }
