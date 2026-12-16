@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T17:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34752-qwen4-more-active-experts",
+      "title": "Qwen4 con 16 esperti attivi: vantaggio piccolo nel primo confronto di coding",
+      "event_date": "2026-12-15",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "La PR #34752 propone di calibrare il contributo degli esperti quando se ne attivano più o meno di quanti previsti in addestramento. In un prototipo CUDA separato, Qwen4 GSQ-RCO IQ3_XXS passa da 8 a 16 esperti attivi e da 20 a 21/34 problemi SWE-bench Verified con un solo passaggio; a due passaggi adattivi, 21/34 in entrambi i casi.",
+      "why": "Filoni A/B: possibile modo di cambiare il calcolo per token senza riaddestrare né cambiare checkpoint; nessuna prova di un salto di qualità.",
+      "limits": "Prototipo su RTX 4090, PLE BF16, KV Q8, MTP e budget 2.048. Nessun confronto di velocità a 8 vs 16 e nessun dato su 12 GB. Il kernel CUDA del prototipo non è incluso nella PR.",
+      "test": "Separare effetto della calibrazione da numero di esperti e budget, misurando anche latenza, memoria e ragionamento scientifico.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34752 e confronto del prototipo",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34752",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9992-restart-conversation-restore",
+      "title": "Strata: una chat da 232k token riparte da SSD anche al primo avvio",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9992 prepara la copia GPU all’avvio e salva su SSD le chat parcheggiate in RAM durante la chiusura ordinata. Su RTX 3070 e Qwen4 con esperti nativi, l’autore riporta 232.034 token ripresi da SSD in circa 2 s, contro circa 85 s di rilettura completa prima della patch.",
+      "why": "Filoni A/B: conservare il contesto dopo il riavvio può ridurre molto l’attesa senza accelerare la generazione.",
+      "limits": "PR aperta: un sistema Windows/CUDA e chiusura ordinata. Nessuna garanzia dopo arresto forzato o su altri backend; i 2 s sono il tempo di lettura SSD, non l’intera ripartenza.",
+      "test": "Misurare la prima risposta dopo riavvio e distinguere chiusura ordinata, arresto improvviso e primo avvio senza cache.",
+      "sources": [
+        {
+          "title": "PR Strata #9992 e prova su RTX 3070",
+          "url": "https://github.com/Niko1221/Strata/pull/9992",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171077-idempotent-result-persistence",
+      "title": "Hermes evita di scrivere due volte un risultato se manca la conferma del salvataggio",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #171077 assegna identificativi prima della scrittura locale, così il retry distingue un salvataggio già riuscito da uno mai effettuato. In prove con SQLite e provider simulato, dopo due riavvii resta una sola riga per un risultato già salvato anche se la conferma era andata persa.",
+      "why": "Filoni A/B: conserva una cronologia coerente dopo errori di archiviazione senza richiamare lo strumento.",
+      "limits": "PR aperta; non copre le richieste con ID non riconosciuti e non ha verifiche con provider reali. Corregge la registrazione, non l’esecuzione dello strumento.",
+      "test": "Provare crash prima e dopo il commit, verificando assenza di doppioni e conservazione di risultati distinti ma identici nel testo.",
+      "sources": [
+        {
+          "title": "PR Hermes #171077 e prove SQLite",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171077",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
