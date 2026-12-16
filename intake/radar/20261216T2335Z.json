@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T23:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34953-metal-tq1",
+      "title": "llama.cpp prova il calcolo Metal nativo per i pesi ternari TQ1_0",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Apple M5, l’autore riporta 59 test mirati superati sia su CPU sia su Metal. Sul prototipo originale con Loyal-6GB ha osservato 0,18 token/s su CPU e 4,22–5,87 su Metal, senza un benchmark a parità di condizioni.",
+      "why": "A/B: sposta in GPU una parte del calcolo per un formato ternario già esistente; non allarga automaticamente la compatibilità a tutti i ternari.",
+      "limits": "PR aperta. Loyal-6GB richiede ancora una patch separata; nessun test completo su altri modelli, Qwen4 T3/P5 o CUDA.",
+      "test": "Confrontare tempi e qualità sulla stessa revisione con lo stesso modello, prompt e budget.",
+      "sources": [
+        {
+          "title": "PR #34953: proposta e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34953",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34951-hf-lfs-integrity",
+      "title": "llama.cpp propone di verificare i checkpoint Hugging Face prima di metterli in cache",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR verifica SHA-256 per i download LFS via -hf, anche quando ripartono da un parziale. Nella prova dell’autore su Windows CPU con un GGUF da 398 MB servito in locale, una copia danneggiata prima veniva memorizzata; con la patch non entra in cache.",
+      "why": "A/B: utile per sapere se il file usato in un confronto corrisponde davvero al checkpoint atteso.",
+      "limits": "PR aperta; non verifica file già in cache, download via URL o errori di scrittura avvenuti dopo il calcolo dell’hash. Prova locale, non una misura dei tempi di rete.",
+      "test": "Verificare il comportamento con download nuovi e ripresi, distinguendo gli artefatti già in cache.",
+      "sources": [
+        {
+          "title": "PR #34951: proposta e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34951",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171317-memory-source-view",
+      "title": "Hermes mostra da quale chat proviene una memoria",
+      "event_date": "2026-12-16",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR collega una memoria al turno originale e ai percorsi dei file letti, senza copiarne il contenuto. La demo dell’autore su Electron usa dati sintetici e mostra anche il caso di chat eliminata, file illeggibile e memoria precedente priva di fonte.",
+      "why": "A/B: rende più facile verificare se una memoria viene da un dato osservato o da una conversazione, prima di riutilizzarla.",
+      "limits": "PR aperta; la vista mostra fino ai 200 messaggi più recenti di quella chat, senza continuazioni. Un file elencato non è prova che contenga il dato ricordato.",
+      "test": "Controllare che la provenienza resti separata tra revisioni e che una fonte mancante non venga dedotta.",
+      "sources": [
+        {
+          "title": "PR #171317: proposta e verifiche dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171317",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
