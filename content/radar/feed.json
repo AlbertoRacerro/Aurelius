@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T17:35:00Z",
-  "last_success_at": "2026-12-16T17:35:00Z",
+  "last_attempt_at": "2026-12-16T18:35:00Z",
+  "last_success_at": "2026-12-16T18:35:00Z",
   "new_ids": [
-    "llamacpp-34752-qwen4-more-active-experts",
-    "strata-9992-restart-conversation-restore",
-    "hermes-171077-idempotent-result-persistence"
+    "strata-7904-qwen4-mtp-5070ti-desktop",
+    "strata-9996-mtp-terminal-kv-refresh",
+    "strata-9999-mtp-repair-retain-context"
   ],
   "items": [
+    {
+      "id": "strata-7904-qwen4-mtp-5070ti-desktop",
+      "title": "Qwen4: MTP quantizzato più rapido della ricerca nel prompt su RTX 5070 Ti desktop",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Misure comunitarie su RTX 5070 Ti desktop 16 GB, Linux, Strata 0.1.73 e Qwen4 Q4_K_M: passando dal drafting per ricerca nel prompt al modulo MTP IQ4_NL, il decode passa da 143,9 a 172,9 tok/s in chat e da 152,2 a 190,2 in una sessione agentica. Il picco netto riportato sale di 34 MiB, perché l’allocazione automatica riduce la cache degli esperti.",
+      "why": "Filoni A/B: confronto sulla stessa macchina tra due metodi di drafting, utile per l’offload. Non confronta MTP con il decode semplice.",
+      "limits": "Test del contributore, tre run per configurazione e pochi controlli di correttezza. Non è la 5070 Ti Laptop 12 GB e non prova WSL2, contesti oltre 32k o prestazioni scientifiche.",
+      "test": "Separare velocità di generazione e lettura, misurando la capacità persa nella cache degli esperti e il tempo al risultato.",
+      "sources": [
+        {
+          "title": "Benchmark comunitario Strata #7904",
+          "url": "https://github.com/Niko1221/Strata/pull/7904",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-16T18:35:00Z"
+    },
+    {
+      "id": "strata-9996-mtp-terminal-kv-refresh",
+      "title": "Strata: i turni MTP chiusi non dovrebbero lasciare al successivo una cache obsoleta",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9996 propone di aggiornare la cache del modello di bozza anche quando il turno finisce al token di stop o al limite di lunghezza. In una prova storica su Strata-V100 il difetto cambiava le confidenze del drafter al turno successivo, non l’output finale. La revisione upstream supera cinque test mirati CPU per ciascuna delle due build.",
+      "why": "Filoni A/B: riduce la possibilità che il rendimento del drafting dipenda da come si è concluso il turno precedente.",
+      "limits": "PR aperta; non misurata sull’engine upstream con carichi GPU reali. Alcune cache MTP esistenti diventano incompatibili e vanno rilette.",
+      "test": "Verificare risposta finale, accettazione delle bozze e tempi dopo stop naturale, limite di output e ripristino.",
+      "sources": [
+        {
+          "title": "PR Strata #9996 e prove",
+          "url": "https://github.com/Niko1221/Strata/pull/9996",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T18:35:00Z"
+    },
+    {
+      "id": "strata-9999-mtp-repair-retain-context",
+      "title": "Strata conserva il contesto scelto quando ripara il modulo MTP di Qwen4",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9999 evita che la riparazione automatica del modulo MTP sovrascriva una finestra impostata a 32k con il valore di famiglia 128k. L’autore riporta 8 test mirati su Windows 11; i piani dell’installer rispettano 32k e 64k su Windows e Linux.",
+      "why": "Filoni A/B: conserva una scelta che incide sulla memoria e rende confrontabili le prove prima e dopo la riparazione.",
+      "limits": "PR aperta. Test del piano d’installazione e fixture, non riparazione completa del pacchetto Compact né inferenza GPU.",
+      "test": "Controllare la finestra effettiva dopo una riparazione completa e verificare che la cache continui a rientrare nel budget.",
+      "sources": [
+        {
+          "title": "PR Strata #9999 e verifica del contesto",
+          "url": "https://github.com/Niko1221/Strata/pull/9999",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T18:35:00Z"
+    },
     {
       "id": "llamacpp-34752-qwen4-more-active-experts",
       "title": "Qwen4 con 16 esperti attivi: vantaggio piccolo nel primo confronto di coding",
@@ -407,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T11:35:00Z"
-    },
-    {
-      "id": "qwen4-pi-agent-v5-rank8",
-      "title": "Qwen4 Pi-Agent v5: LoRA da 26 MiB migliora il tool calling nei test dell’autore",
-      "event_date": "2026-12-15",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "BFCL v3 1.377→1.617/1.820 rispetto allo stock, stessa UD-IQ4_XS, llama.cpp b13043 e RTX 5090. Pi+MCP a ragionamento spento: 183→206/240. Il LoRA F16 separato pesa 25,87 MiB.",
-      "why": "Filone A: migliora il test di chiamata agli strumenti senza duplicare il modello. Filone B: su 20 problemi SWE-bench Verified scende da 15 a 14.",
-      "limits": "Risultati dell’autore, non prova di scelta del solver o di qualità scientifica. Mancano replica e misure Strata o 12 GB/WSL2 a 30–60k.",
-      "test": "Confrontare con lo stock nello stesso runtime mantenendo quantizzazione, effort e budget uguali.",
-      "sources": [
-        {
-          "title": "Scheda Pi-Agent v5 e tabella appaiata",
-          "url": "https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA?hardware=radeon-610m-96gb",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T10:35:00Z"
-    },
-    {
-      "id": "qwen4-fable5-airbench-independent-ab",
-      "title": "Qwen4 distillato da Fable 5: un confronto pubblico favorisce lo stock",
-      "event_date": "2026-12-15",
-      "category": "models",
-      "evidence": "independent",
-      "summary": "Su Airbench Hard Coding v2, il miglior run del derivato Fable 5 Q4_K_M ottiene 44%, contro 89% dello stock UD-Q4_K_XL. RTX 5090, Pi 1.7, llama.cpp, finestra 262k e budget di ragionamento 24.576 token.",
-      "why": "Filone B: il nome del modello insegnante non garantisce benefici sul coding agentico.",
-      "limits": "Non isola il LoRA: quantizzazioni e varianti delle prove diverse, pochi run. Nessuna conclusione per altri distillati o assistenza scientifica.",
-      "test": "Per attribuire il divario, servono stessi quesiti, stessa quantizzazione e più semi, con e senza adapter.",
-      "sources": [
-        {
-          "title": "Confronto indipendente e tracce Airbench",
-          "url": "https://airbench.ai/compare/98517371-4889-4760-ad48-775cf2dbcfef/1f36376f-88c6-46ea-9415-0e62bda8524a",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-16T10:35:00Z"
-    },
-    {
-      "id": "strata-9962-spill-no-ram-room",
-      "title": "Strata: salvataggio su SSD anche quando la cache delle chat non entra in RAM",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9962 scrive lo snapshot su SSD se non può parcheggiarlo in RAM. Su RTX 4090, Linux e 62 GiB RAM, l’autore riporta 158 s di ricalcolo per 689k token contro 23–25 s per il ripristino completo. La patch mette in quarantena le vecchie cache invece di cancellarle subito.",
-      "why": "Filoni A/B: recuperare una sessione già elaborata senza rifare il prefill. Non cambia la velocità della prima lettura.",
-      "limits": "PR in prova, tre documenti a 632–762k token e otto token di output per richiesta. Nessuna prova su 32 GB RAM, WSL2 o a 30–60k; resta un costo SSD.",
-      "test": "Misurare ripresa di sessioni e picco RAM/VRAM durante salvataggio e ripristino.",
-      "sources": [
-        {
-          "title": "PR Strata #9962 e misure",
-          "url": "https://github.com/Niko1221/Strata/pull/9962",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T10:35:00Z"
     }
   ]
 }
