@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T21:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "inkling-laquant-v200-12gb-comparison",
+      "title": "Inkling 2 Mini a 2,4 bit: meno memoria, ma nessun vantaggio netto sulla qualità",
+      "event_date": "2026-12-16",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "LA-Quant v2.0.0, 7,74 GB, confrontato dall’autore con Unsloth UD-IQ2_XXS, 8,49 GB, su RTX 3060 12 GB e llama.cpp b12818: HumanEval 85,4% vs 88,4% (164), MBPP 82% pari (100), GSM8K 93,3% pari (60), tool 100/100 per entrambi. Con DSpark: 61,8 vs 50,4 token/s; VRAM 11.172 vs 11.983 MiB.",
+      "why": "A/B: alternativa quando conta il margine di memoria. Nello stesso report il pruning a 64 esperti, a 7,74 GB, scende al 46% su MBPP contro 82% del 2,4 bit.",
+      "limits": "Benchmark dell’autore, coding con effort 0; nessun confronto su solver o sul checkpoint Q2 specifico di altri utenti. La prova 64K senza DSpark è distinta dal dato 61,8 token/s.",
+      "test": "Verificare il tempo al risultato corretto a parità di budget, contesto e drafter.",
+      "sources": [
+        {
+          "title": "Scheda LA-Quant v2.0.0 e tabelle di confronto",
+          "url": "https://huggingface.co/saimcodes/Inkling-2-Mini-LA-Quant-GGUF",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10013-recover-think-eos",
+      "title": "Strata prova a recuperare le risposte interrotte durante il ragionamento",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 3080 Ti 12 GB, Qwen3.8 Flash-Next IQ3_S, loop T=2 e MTP, un prompt mirato causa 6 risposte vuote su 6 con i recuperi disattivati e 0 su 6 con le nuove impostazioni attive. L’autore riporta anche una revisione di codice a 65.833 token completata dopo il recupero.",
+      "why": "A/B: risolve un modo preciso in cui un turno può terminare senza restituire una risposta.",
+      "limits": "PR aperta e opzionale. Test piccolo, mirato e non eseguito su Windows. Questi risultati non dimostrano un miglioramento del ragionamento; Inkling non è coperto.",
+      "test": "Distinguere risposte recuperate, output alterati e consumo extra di token.",
+      "sources": [
+        {
+          "title": "Strata PR #10013",
+          "url": "https://github.com/Niko1221/Strata/pull/10013",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171053-restart-recovery",
+      "title": "Hermes propone di riprendere chat e job interrotti dal riavvio",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR riprende il turno anche se il salvataggio contiene una risposta parziale e propone retry programmatici limitati per i job interrotti dall’arresto del gateway. Il test di regressione riproduce un turno di delega interrotto da SIGTERM e riavviato una volta.",
+      "why": "A/B: rende più affidabile la continuità del lavoro lungo e distingue un’interruzione da una risposta effettiva.",
+      "limits": "PR aperta e dipendente da altre PR. I job terminati con arresto forzato non vengono ritentati: non si sa se abbiano già prodotto effetti. Nessuna prova generale di assenza di duplicati esterni.",
+      "test": "Verificare riavvio, annullamento e caso di esito esterno ambiguo con un’operazione simulata.",
+      "sources": [
+        {
+          "title": "Hermes PR #171053",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171053",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
