@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9937-qwen4-turing-prefill",
+      "title": "Qwen4 35B: proposta per accelerare il prefill sulle GPU NVIDIA Turing",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B UD-Q4_K_XL su Quadro RTX 6000, l’autore riporta circa 2.000→2.600 tok/s di prefill a 80k e 100→115–125 tok/s di decode. La bozza porta nel ramo principale due modifiche per i kernel degli esperti e il percorso ricorrente GDN.",
+      "why": "Aggiunge una strada per sfruttare hardware più vecchio senza cambiare checkpoint o quantizzazione.",
+      "limits": "I numeri provengono dal fork; la combinazione proposta non è ancora stata compilata sul ramo corrente. Non ci sono dati Blackwell o prove di qualità.",
+      "test": "Confronto dichiarato su Qwen4 UD-Q4_K_XL con la versione del fork già in uso su Turing.",
+      "sources": [
+        {
+          "title": "Strata #9937: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9937",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llama.cpp-34861-q4k-avx512-small-batches",
+      "title": "llama.cpp: AVX-512 accelera piccoli gruppi di token su CPU compatibili",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Qwen3.8 27B in Q4_K puro, il nuovo percorso AVX-512 porta un batch da sei token da 16,87 a 19,52 tok/s su Sapphire Rapids e da 9,84 a 10,71 su Zen 4. In generazione multithread il guadagno scende rispettivamente al 4,3% e allo 0,6%.",
+      "why": "Il limite passa dal calcolo alla banda di memoria. Il beneficio dei piccoli batch non va letto come guadagno generale di decode.",
+      "limits": "PR aperta; non copre il prefill in grandi batch né i pesi ripacchettati. Nessun test su offload misto o sul laptop.",
+      "test": "llama-bench CPU su Q4_K puro; cinque repliche per i piccoli batch e dieci per il decode multithread.",
+      "sources": [
+        {
+          "title": "llama.cpp #34861: risultati e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34861",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-agent-170877-skill-notes-transcript-replay",
+      "title": "Hermes: gli aggiornamenti delle skill restano distinti dai messaggi utente",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Alla ricostruzione della cronologia Hermes poteva confondere testo utente e avvisi interni sulle skill. La correzione legge l’avviso da una sola rappresentazione alla volta. Tre regressioni falliscono sulla base e passano con la patch, incluse una mancata aggiunta e una mancata rimozione.",
+      "why": "Mantiene il catalogo noto al modello coerente dopo un riavvio senza modificare le autorizzazioni delle skill.",
+      "limits": "PR aperta; prove di riproduzione locali, senza verifica con un provider reale.",
+      "test": "Riproduzione su cronologia in memoria e database, con un agente ricaricato a ogni turno e un server locale di test.",
+      "sources": [
+        {
+          "title": "hermes-agent #170877: risultati e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170877",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
