@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T16:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-v120-decision-and-moe",
+      "title": "llama.cpp 1.2.0 aggiunge Clef 2, Nemotron Decision 8B e nuove opzioni di cache MoE",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La release 1.2.0 include Clef 2 e Nemotron 3.5 Decision 8B BF16; per quest’ultimo il server espone scelte, booleani e risposte ordinali. La cache MoE gestisce i piccoli batch nel grafo, riusa la memoria temporanea del prefill in generazione e amplia la lettura diretta dei pesi.",
+      "why": "Filone A: rende più facile provare modelli decisionali nello stesso server e separare routing da generazione. Filoni A/B: meno allocazioni sovrapposte possono aiutare l’offload.",
+      "limits": "La release non misura routing dei solver, risparmio netto su 12 GB o prestazioni a 30–60k. Le funzioni annunciate non garantiscono l’avvio di qualsiasi quantizzazione.",
+      "test": "Verificare formato, picchi RAM/VRAM e confronto con regole semplici prima di scegliere un decision model.",
+      "sources": [
+        {
+          "title": "Note ufficiali llama.cpp 1.2.0",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9183-qwen4-battlemage-resident-dec16",
+      "title": "Strata: più velocità su Arc Pro B70 mantenendo gli esperti Qwen4 in VRAM",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La revisione del 16 dicembre della PR #9183 usa buffer separati per non espellere gli esperti durante la lettura del prompt. Su Arc Pro B70, Qwen4 UD-Q4_K_XL via HTTP con Control Auto: primo token −37,6–49,4%, tempo per token −26,2–30,1% a 1k, 4k e 32k rispetto a 51c71e19b.",
+      "why": "Filoni A/B: distingue i vantaggi del modello interamente residente da una configurazione con esperti in RAM.",
+      "limits": "PR sperimentale, serve spazio per tutti gli esperti oltre ai buffer. Solo gli output a 1k coincidono con la baseline; qualità non misurata. Non trasferire il risultato a CUDA 12 GB/WSL2.",
+      "test": "Controllare qualità e memoria con la stessa quantizzazione e misurare separatamente primo token e tempo di generazione.",
+      "sources": [
+        {
+          "title": "PR Strata #9183 e misure HTTP",
+          "url": "https://github.com/Niko1221/Strata/pull/9183",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34927-tool-arguments-template",
+      "title": "llama.cpp: il parser rispetta i template che aspettano argomenti come stringhe JSON",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #34927 corregge l’analisi pre-avvio dei template quando gli argomenti dei tool vanno passati come stringhe. L’autore riporta avvio e risposta su CPU con Apertus-8B-Instruct Q4_K_M; il rilevamento delle capacità è invariato su altri 86 template del repository.",
+      "why": "Filoni A/B: distingue un problema di compatibilità del template dalla capacità del modello di capire e usare lo strumento.",
+      "limits": "PR aperta; non estende la compatibilità delle definizioni dei tool e non misura la correttezza semantica delle chiamate.",
+      "test": "Provare template che accettano stringhe e oggetti, includendo cronologia, chiamate e risultati reali.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34927 e controlli",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34927",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
