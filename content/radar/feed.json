@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T15:35:00Z",
-  "last_success_at": "2026-12-16T15:35:00Z",
+  "last_attempt_at": "2026-12-16T16:35:00Z",
+  "last_success_at": "2026-12-16T16:35:00Z",
   "new_ids": [
-    "llamacpp-34174-qwen4-mapped-qsa-cache",
-    "hermes-v105-release-machines",
-    "hermes-170538-dispatch-recall-subject"
+    "llamacpp-v120-decision-and-moe",
+    "strata-9183-qwen4-battlemage-resident-dec16",
+    "llamacpp-34927-tool-arguments-template"
   ],
   "items": [
+    {
+      "id": "llamacpp-v120-decision-and-moe",
+      "title": "llama.cpp 1.2.0 aggiunge Clef 2, Nemotron Decision 8B e nuove opzioni di cache MoE",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "La release 1.2.0 include Clef 2 e Nemotron 3.5 Decision 8B BF16; per quest’ultimo il server espone scelte, booleani e risposte ordinali. La cache MoE gestisce i piccoli batch nel grafo, riusa la memoria temporanea del prefill in generazione e amplia la lettura diretta dei pesi.",
+      "why": "Filone A: rende più facile provare modelli decisionali nello stesso server e separare routing da generazione. Filoni A/B: meno allocazioni sovrapposte possono aiutare l’offload.",
+      "limits": "La release non misura routing dei solver, risparmio netto su 12 GB o prestazioni a 30–60k. Le funzioni annunciate non garantiscono l’avvio di qualsiasi quantizzazione.",
+      "test": "Verificare formato, picchi RAM/VRAM e confronto con regole semplici prima di scegliere un decision model.",
+      "sources": [
+        {
+          "title": "Note ufficiali llama.cpp 1.2.0",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T16:35:00Z"
+    },
+    {
+      "id": "strata-9183-qwen4-battlemage-resident-dec16",
+      "title": "Strata: più velocità su Arc Pro B70 mantenendo gli esperti Qwen4 in VRAM",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La revisione del 16 dicembre della PR #9183 usa buffer separati per non espellere gli esperti durante la lettura del prompt. Su Arc Pro B70, Qwen4 UD-Q4_K_XL via HTTP con Control Auto: primo token −37,6–49,4%, tempo per token −26,2–30,1% a 1k, 4k e 32k rispetto a 51c71e19b.",
+      "why": "Filoni A/B: distingue i vantaggi del modello interamente residente da una configurazione con esperti in RAM.",
+      "limits": "PR sperimentale, serve spazio per tutti gli esperti oltre ai buffer. Solo gli output a 1k coincidono con la baseline; qualità non misurata. Non trasferire il risultato a CUDA 12 GB/WSL2.",
+      "test": "Controllare qualità e memoria con la stessa quantizzazione e misurare separatamente primo token e tempo di generazione.",
+      "sources": [
+        {
+          "title": "PR Strata #9183 e misure HTTP",
+          "url": "https://github.com/Niko1221/Strata/pull/9183",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T16:35:00Z"
+    },
+    {
+      "id": "llamacpp-34927-tool-arguments-template",
+      "title": "llama.cpp: il parser rispetta i template che aspettano argomenti come stringhe JSON",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #34927 corregge l’analisi pre-avvio dei template quando gli argomenti dei tool vanno passati come stringhe. L’autore riporta avvio e risposta su CPU con Apertus-8B-Instruct Q4_K_M; il rilevamento delle capacità è invariato su altri 86 template del repository.",
+      "why": "Filoni A/B: distingue un problema di compatibilità del template dalla capacità del modello di capire e usare lo strumento.",
+      "limits": "PR aperta; non estende la compatibilità delle definizioni dei tool e non misura la correttezza semantica delle chiamate.",
+      "test": "Provare template che accettano stringhe e oggetti, includendo cronologia, chiamate e risultati reali.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34927 e controlli",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34927",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T16:35:00Z"
+    },
     {
       "id": "llamacpp-34174-qwen4-mapped-qsa-cache",
       "title": "llama.cpp: Qwen4 può spostare parte della cache dal dispositivo a RAM e disco",
@@ -407,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T09:35:00Z"
-    },
-    {
-      "id": "hermes-170638-queue-followup-claim-race",
-      "title": "Hermes: un messaggio arrivato durante l’avvio del turno resta in coda",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Una bozza corregge due sovrapposizioni all’avvio del turno: messaggi consecutivi nel gateway classico e un risveglio interno in gara con un turno già in coda. Nei due test, il turno che perde la precedenza attende invece di essere scartato o segnato come concluso.",
-      "why": "Protegge i messaggi di seguito quando un altro turno sta prendendo possesso della sessione.",
-      "limits": "PR aperta; non copre tutte le cause di perdita dei messaggi né modifica la coda già usata per i normali messaggi simultanei.",
-      "test": "L’autore dichiara 112 test di gateway superati in cinque esecuzioni, più una prova d’uso su Windows 11.",
-      "sources": [
-        {
-          "title": "PR upstream: prove e limiti",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170638",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T09:35:00Z"
-    },
-    {
-      "id": "llamacpp-34318-moe-cache-fit-ubatch",
-      "title": "llama.cpp: la calibrazione della cache MoE considera batch più grandi",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La nuova revisione di moE-cache-fit può scegliere gruppi di prefill più grandi dove la cache recupera i buffer in generazione. Su RTX PRO 6000 con Qwen3.5 35B Q8_0 e budget comune di 12.584 MiB, l’autore misura 1,98→0,39 ms/token di prefill passando da 512 a 4.096 token per gruppo; il decode passa da 7,24 a 7,09 ms/token.",
-      "why": "Mostra perché configurare insieme cache degli esperti e buffer del prompt può essere più efficace che massimizzare la sola cache.",
-      "limits": "PR aperta. Il confronto isola la dimensione del gruppo senza quota di calcolo CPU; la nuova scelta automatica non è stata rivalidata con tale quota. Niente Windows, 12 GB reali, MTP o chat a più turni.",
-      "test": "Mediane di tre prove intercalate, prompt da 13.533 token e generazione di 512 sulla stessa scheda.",
-      "sources": [
-        {
-          "title": "llama.cpp #34318: nuova regola e confronti a budget costante",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34318",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T08:35:00Z"
-    },
-    {
-      "id": "hermes-agent-170877-skill-notes-transcript-replay",
-      "title": "Hermes: gli aggiornamenti delle skill restano distinti dai messaggi utente",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Alla ricostruzione della cronologia Hermes poteva confondere testo utente e avvisi interni sulle skill. La correzione legge l’avviso da una sola rappresentazione alla volta. Tre regressioni falliscono sulla base e passano con la patch, incluse una mancata aggiunta e una mancata rimozione.",
-      "why": "Mantiene il catalogo noto al modello coerente dopo un riavvio senza modificare le autorizzazioni delle skill.",
-      "limits": "PR aperta; prove di riproduzione locali, senza verifica con un provider reale.",
-      "test": "Riproduzione su cronologia in memoria e database, con un agente ricaricato a ogni turno e un server locale di test.",
-      "sources": [
-        {
-          "title": "hermes-agent #170877: risultati e verifiche",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170877",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T08:35:00Z"
     }
   ]
 }
