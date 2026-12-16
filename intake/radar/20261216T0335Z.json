@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9926-swift-arc-b70",
+      "title": "Swift Qwen4 Q4_K_XL su Intel Arc B70: 98 tok/s a 16k, con due errori di formato",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Un rapporto della community su Windows, Arc Pro B70 32 GB e Strata SYCL 0.1.81 misura 98 tok/s di decode a 16k e 7,92 s al primo token con Swift Q4_K_XL e MTP. Supera 10/12 controlli: i due errori sono JSON corretto racchiuso in Markdown; 4/4 chiamate ai tool.",
+      "why": "Un dato sul GGUF effettivamente eseguito, non una proiezione dal checkpoint BF16.",
+      "limits": "Una sola esecuzione e nessun confronto stock. Tutti i nove test prestazionali hanno raggiunto il limite mentre il modello ragionava. Non trasferibile a CUDA 12 GB.",
+      "test": "Revisione GGUF 660ec6cb, PLE separata, MTP spec 4, contesto configurato 262k; misurazione di decode a 16k.",
+      "sources": [
+        {
+          "title": "Strata #9926: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9926",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9927-qwen4-w8a8-prefill",
+      "title": "Strata: prefill Qwen4 più breve con W8A8 su RTX 3060 Ti 8 GB",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Qwen4 35B GSQ-RCO IQ3_XXS, i test dell’autore vedono il prefill a freddo scendere da 7,87 a 7,42 s a 32k e da 67,88 a 64,13 s a 256k. Risultati di recupero e hash delle risposte greedy uguali nei casi provati.",
+      "why": "Intervento sulle moltiplicazioni dense durante il prefill: è distinto dalle patch INT8 degli esperti e non modifica il GGUF.",
+      "limits": "PR aperta, opzione spenta di default. L’aritmetica non è identica a FP16; non c’è evidenza di parità generale o prova su Blackwell.",
+      "test": "Confronto sulla stessa RTX 3060 Ti con due misure per configurazione nella conferma.",
+      "sources": [
+        {
+          "title": "Strata #9927: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9927",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llama.cpp-34854-qwen4-cpu-projector-mmap",
+      "title": "llama.cpp: caricamento su richiesta del proiettore visivo in RAM",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Apple M4 Pro in CPU, aprire il proiettore BF16 di Qwen4 35B aumenta la memoria del processo di 862 MiB con lettura ordinaria e 0,56 MiB con mappatura del file, prima di elaborare immagini. L’autore riporta 94 test sintetici superati.",
+      "why": "Permette di tenere pronta la visione senza caricare subito in RAM pesi inutilizzati durante richieste solo testuali.",
+      "limits": "PR aperta e opt-in. Non misura memoria o latenza dopo il primo input visivo, né prova il percorso GPU.",
+      "test": "Due caricamenti in processi nuovi, con e senza mappatura.",
+      "sources": [
+        {
+          "title": "llama.cpp #34854: risultati e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34854",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llama.cpp-34855-inkling-missing-header-parser",
+      "title": "llama.cpp: Inkling 2 non perde la risposta se manca l’intestazione iniziale",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Una proposta per il parser mantiene il ragionamento, il testo o la chiamata al tool quando Inkling 2 omette il marcatore iniziale. Il test senza intestazione restituiva contenuto vuoto sul ramo base e passa con la correzione.",
+      "why": "Corregge la consegna di una risposta già generata; non cambia la scelta dei tool o i pesi.",
+      "limits": "PR aperta. Solo test del parser; frequenza reale e compatibilità in sessioni lunghe non misurate.",
+      "test": "Tre casi: intestazione assente, testo iniziale senza tag e chiamata senza intestazione.",
+      "sources": [
+        {
+          "title": "llama.cpp #34855: risultati e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34855",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
