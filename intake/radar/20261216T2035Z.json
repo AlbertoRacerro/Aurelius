@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T20:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34873-preserve-incoming-prompt-cache",
+      "title": "llama.cpp preserva il prompt da ripristinare quando la cache è piena",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR protegge lo stato che la prossima richiesta sta per ripristinare. Se lo stato uscente non entra accanto a quello protetto, ne salta il salvataggio senza superare il limite di RAM. In una sequenza A/B/A su Windows CPU, la terza richiesta passa da 0 a 1.000 token riusati.",
+      "why": "A/B: evita di rielaborare il contesto dell’attività a cui si torna quando c’è spazio per un solo stato.",
+      "limits": "PR aperta; test a uno slot e 1 MiB. Nessuna misura di latenza su contesti lunghi o GPU; due test non correlati falliscono in entrambe le versioni.",
+      "test": "Con più sessioni a RAM fissa, misurare token riusati e tempo al primo token separatamente per il prompt in ingresso e quello uscente.",
+      "sources": [
+        {
+          "title": "PR #34873: proposta e misure dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34873",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171211-preserve-delegated-goal",
+      "title": "Hermes preserva il mandato delegato durante la compattazione",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR mantiene il mandato iniziale nelle compattazioni locali. Quando ricostruisce una conversazione per il provider, conserva prima le correzioni recenti e usa il budget residuo per recuperare dalla fine del mandato obiettivo e requisiti dell’output. L’autore riporta 130 test mirati superati.",
+      "why": "A/B: riduce il rischio che un compito lungo perda la consegna originale dopo una correzione intermedia.",
+      "limits": "PR aperta. I test verificano il contenuto trasmesso, non la qualità del lavoro; se manca spazio anche per le istruzioni, il limite prevale.",
+      "test": "Controllare se il mandato e i vincoli restano presenti dopo due compattazioni con messaggi intermedi molto lunghi.",
+      "sources": [
+        {
+          "title": "PR #171211: proposta e misure dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171211",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10009-deepseek41-asymmetric-peer",
+      "title": "Strata prova il riparto degli esperti DeepSeek V4.1 su due GPU diverse",
+      "event_date": "2026-12-16",
+      "category": "hardware",
+      "evidence": "author-claim",
+      "summary": "La proposta tiene strati non sparsi, cache KV e DSpark sulla GPU principale e affida parte degli esperti caldi a una seconda GPU. L’autore riporta 13,60 token/s su RTX 5080 + RTX 4060 Ti, Linux/CUDA 13.5, con 45 bozze accettate su 53 e cache SSD attiva.",
+      "why": "A/B: dimostra che la configurazione sperimentale può distribuire gli esperti su GPU eterogenee.",
+      "limits": "PR aperta, una singola prova. Mancano confronto a parità di configurazione con la modalità split, lunghezza del prompt e misure di qualità; non prova la fattibilità su una sola GPU.",
+      "test": "Confrontare peer, split e una sola GPU mantenendo modello, cache, prompt e budget identici.",
+      "sources": [
+        {
+          "title": "PR #10009: proposta e misure dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10009",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
