@@ -1,14 +1,31 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T21:35:00Z",
-  "last_success_at": "2026-12-16T21:35:00Z",
+  "last_attempt_at": "2026-12-16T22:35:00Z",
+  "last_success_at": "2026-12-16T22:35:00Z",
   "new_ids": [
-    "inkling-laquant-v200-12gb-comparison",
-    "strata-10013-recover-think-eos",
-    "hermes-171053-restart-recovery"
+    "hermes-171213-preserve-newer-memory-edits"
   ],
   "items": [
+    {
+      "id": "hermes-171213-preserve-newer-memory-edits",
+      "title": "Hermes protegge correzioni recenti dalle revisioni in background",
+      "event_date": "2026-12-16",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR verifica che una revisione automatica di skill o memoria parta ancora dalla versione corrente. Se il file cambia dopo che la proposta è stata preparata, l’approvazione non sovrascrive la modifica. Una prova dell’autore da CLI interattiva prepara quattro proposte, cambia tre file campione e rilegge ciò che è rimasto su disco.",
+      "why": "A/B: una correzione manuale resta valida anche quando una revisione automatica era già in corso.",
+      "limits": "PR aperta; dimostrazione con file sintetici su revisioni antecedenti ad alcuni controlli aggiuntivi, non prova su grandi archivi o su più macchine.",
+      "test": "Verificare che un’approvazione obsoleta preservi il file e che una proposta non in conflitto si applichi normalmente.",
+      "sources": [
+        {
+          "title": "Hermes PR #171213 e confronto prima/dopo",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171213",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T22:35:00Z"
+    },
     {
       "id": "inkling-laquant-v200-12gb-comparison",
       "title": "Inkling 2 Mini a 2,4 bit: meno memoria, ma nessun vantaggio netto sulla qualità",
@@ -441,25 +458,6 @@
         {
           "title": "PR llama.cpp #34911 e controlli",
           "url": "https://github.com/ggml-org/llama.cpp/pull/34911",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T14:35:00Z"
-    },
-    {
-      "id": "hermes-171063-partial-tool-batch-unknown",
-      "title": "Hermes distingue azioni senza esito registrato da azioni mai eseguite",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #171063 conserva un avviso di esito ignoto per un’azione senza risposta in un gruppo di chiamate salvato solo in parte. Mantiene i risultati effettivi e non ritenta in automatico. Gli autori riportano verifiche con SQLite e arresto improvviso in ambiente isolato.",
-      "why": "Filoni A/B: un’azione con esito ignoto va verificata prima di ripeterla, soprattutto se può scrivere dati.",
-      "limits": "PR aperta. Test offline; non copre turni interamente senza risposta, identificativi ambigui o riavvii con un provider reale.",
-      "test": "Confrontare azioni interrotte prima e dopo l’effetto, verificando che la ripresa non induca scritture duplicate.",
-      "sources": [
-        {
-          "title": "PR Hermes #171063 e test di ripresa",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171063",
           "kind": "primary"
         }
       ],
