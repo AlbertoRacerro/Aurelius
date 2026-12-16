@@ -1,13 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T13:35:00Z",
-  "last_success_at": "2026-12-16T13:35:00Z",
+  "last_attempt_at": "2026-12-16T14:35:00Z",
+  "last_success_at": "2026-12-16T14:35:00Z",
   "new_ids": [
-    "llamacpp-33987-liquid-d1-typed-decisions",
-    "hermes-170172-retain-python-child-state"
+    "localai-qwen4-16714e5e-serving",
+    "llamacpp-34911-inkling-multidevice-expert-cache",
+    "hermes-171063-partial-tool-batch-unknown"
   ],
   "items": [
+    {
+      "id": "localai-qwen4-16714e5e-serving",
+      "title": "LocalAI: Qwen4 genera più in fretta in una chat, ma non in otto",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 5090, Qwen4 APEX e drafting automatico, la build 16714e5e di LocalAI passa da 184,43 a 225,68 tok/s in generazione a caldo rispetto a v5.2.0. A otto richieste il flusso totale scende da 326,66 a 291,42. Il primo testo a freddo arriva in 27,04 s contro 24,63.",
+      "why": "Filoni A/B: scegliere il runtime sul carico reale, separando avvio, generazione e concorrenza.",
+      "limits": "Misure del progetto, 512 token in ingresso e 128 in uscita per richiesta. Nessuno dei sei output a caldo era identico: non misura qualità. Niente 12 GB, WSL2 o offload comparabile.",
+      "test": "Ripetere con modelli e impostazioni uguali, su contesti realistici, misurando anche correttezza e tempo al risultato.",
+      "sources": [
+        {
+          "title": "Rapporto e dati dei benchmark LocalAI",
+          "url": "https://github.com/mudler/qwen4-benchmarks#localai-since-v520",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T14:35:00Z"
+    },
+    {
+      "id": "llamacpp-34911-inkling-multidevice-expert-cache",
+      "title": "llama.cpp: la cache Inkling distingue le copie degli esperti su più dispositivi",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34911 associa la cache degli esperti al dispositivo, non solo al tensore. Per Inkling ricorsivo, due passaggi su dispositivi diversi non si sovrascrivono più. L’autore riporta 614 controlli superati sia su RPC CPU sia su RTX PRO 6000 con RPC CUDA.",
+      "why": "Filoni A/B: mira a mantenere corretta l’inferenza quando lo stesso banco di esperti è usato da layer distribuiti.",
+      "limits": "PR aperta; non misurata su Metal, né su un modello completo per memoria o velocità. Il bug non si manifestava sul percorso a dispositivo singolo.",
+      "test": "Verificare parità tra dispositivo singolo e layer divisi, poi misurare memoria e latenza.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34911 e controlli",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34911",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T14:35:00Z"
+    },
+    {
+      "id": "hermes-171063-partial-tool-batch-unknown",
+      "title": "Hermes distingue azioni senza esito registrato da azioni mai eseguite",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #171063 conserva un avviso di esito ignoto per un’azione senza risposta in un gruppo di chiamate salvato solo in parte. Mantiene i risultati effettivi e non ritenta in automatico. Gli autori riportano verifiche con SQLite e arresto improvviso in ambiente isolato.",
+      "why": "Filoni A/B: un’azione con esito ignoto va verificata prima di ripeterla, soprattutto se può scrivere dati.",
+      "limits": "PR aperta. Test offline; non copre turni interamente senza risposta, identificativi ambigui o riavvii con un provider reale.",
+      "test": "Confrontare azioni interrotte prima e dopo l’effetto, verificando che la ripresa non induca scritture duplicate.",
+      "sources": [
+        {
+          "title": "PR Hermes #171063 e test di ripresa",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171063",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T14:35:00Z"
+    },
     {
       "id": "llamacpp-33987-liquid-d1-typed-decisions",
       "title": "llama.cpp supporta nuove risposte strutturate dei decision model Liquid d1-2B",
@@ -406,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T07:35:00Z"
-    },
-    {
-      "id": "llamacpp-34861-q4k-avx512-small-batches",
-      "title": "llama.cpp: AVX-512 accelera piccoli gruppi di token su CPU compatibili",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Qwen3.8 27B in Q4_K puro, il nuovo percorso AVX-512 porta un batch da sei token da 16,87 a 19,52 tok/s su Sapphire Rapids e da 9,84 a 10,71 su Zen 4. In generazione multithread il guadagno scende rispettivamente al 4,3% e allo 0,6%.",
-      "why": "Il limite passa dal calcolo alla banda di memoria. Il beneficio dei piccoli batch non va letto come guadagno generale di decode.",
-      "limits": "PR aperta; non copre il prefill in grandi batch né i pesi ripacchettati. Nessun test su offload misto o sul laptop.",
-      "test": "llama-bench CPU su Q4_K puro; cinque repliche per i piccoli batch e dieci per il decode multithread.",
-      "sources": [
-        {
-          "title": "llama.cpp #34861: risultati e verifiche",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34861",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T07:35:00Z"
-    },
-    {
-      "id": "llamacpp-34865-batch-stream-null-events",
-      "title": "llama.cpp: le risposte in streaming non includono più gli eventi di avvio degli slot",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Con più prompt nella stessa richiesta, il server poteva inviare un evento nullo in più per ogni slot successivo. Nella verifica CPU con SmolLM2 135M, la patch conserva tutte le risposte e invia un solo segnale di fine. L’autore riporta 10 casi superati.",
-      "why": "Riduce il rischio che un client scambi un evento interno per una risposta.",
-      "limits": "PR aperta; prove di protocollo in CPU, non un benchmark di velocità o accuratezza.",
-      "test": "Batch da uno a tre prompt con e senza conteggio dell’uso, oltre a controlli con più risposte per un prompt.",
-      "sources": [
-        {
-          "title": "llama.cpp #34865: risultati e verifiche",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34865",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T07:35:00Z"
-    },
-    {
-      "id": "strata-9926-swift-arc-b70",
-      "title": "Swift Qwen4 Q4_K_XL su Intel Arc B70: 98 tok/s a 16k, con due errori di formato",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Un rapporto della community su Windows, Arc Pro B70 32 GB e Strata SYCL 0.1.81 misura 98 tok/s di decode a 16k e 7,92 s al primo token con Swift Q4_K_XL e MTP. Supera 10/12 controlli: i due errori sono JSON corretto racchiuso in Markdown; 4/4 chiamate ai tool.",
-      "why": "Un dato sul GGUF effettivamente eseguito, non una proiezione dal checkpoint BF16.",
-      "limits": "Una sola esecuzione e nessun confronto stock. Tutti i nove test prestazionali hanno raggiunto il limite mentre il modello ragionava. Non trasferibile a CUDA 12 GB.",
-      "test": "Revisione GGUF 660ec6cb, PLE separata, MTP spec 4, contesto configurato 262k; misurazione di decode a 16k.",
-      "sources": [
-        {
-          "title": "Strata #9926: risultati e verifiche",
-          "url": "https://github.com/Niko1221/Strata/pull/9926",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T06:35:00Z"
     }
   ]
 }
