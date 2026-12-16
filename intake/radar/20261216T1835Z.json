@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T18:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-7904-qwen4-mtp-5070ti-desktop",
+      "title": "Qwen4: MTP quantizzato più rapido della ricerca nel prompt su RTX 5070 Ti desktop",
+      "event_date": "2026-12-08",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "Misure comunitarie su RTX 5070 Ti desktop 16 GB, Linux, Strata 0.1.73 e Qwen4 Q4_K_M: passando dal drafting per ricerca nel prompt al modulo MTP IQ4_NL, il decode passa da 143,9 a 172,9 tok/s in chat e da 152,2 a 190,2 in una sessione agentica. Il picco netto riportato sale di 34 MiB, perché l’allocazione automatica riduce la cache degli esperti.",
+      "why": "Filoni A/B: confronto sulla stessa macchina tra due metodi di drafting, utile per l’offload. Non confronta MTP con il decode semplice.",
+      "limits": "Test del contributore, tre run per configurazione e pochi controlli di correttezza. Non è la 5070 Ti Laptop 12 GB e non prova WSL2, contesti oltre 32k o prestazioni scientifiche.",
+      "test": "Separare velocità di generazione e lettura, misurando la capacità persa nella cache degli esperti e il tempo al risultato.",
+      "sources": [
+        {
+          "title": "Benchmark comunitario Strata #7904",
+          "url": "https://github.com/Niko1221/Strata/pull/7904",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "strata-9996-mtp-terminal-kv-refresh",
+      "title": "Strata: i turni MTP chiusi non dovrebbero lasciare al successivo una cache obsoleta",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9996 propone di aggiornare la cache del modello di bozza anche quando il turno finisce al token di stop o al limite di lunghezza. In una prova storica su Strata-V100 il difetto cambiava le confidenze del drafter al turno successivo, non l’output finale. La revisione upstream supera cinque test mirati CPU per ciascuna delle due build.",
+      "why": "Filoni A/B: riduce la possibilità che il rendimento del drafting dipenda da come si è concluso il turno precedente.",
+      "limits": "PR aperta; non misurata sull’engine upstream con carichi GPU reali. Alcune cache MTP esistenti diventano incompatibili e vanno rilette.",
+      "test": "Verificare risposta finale, accettazione delle bozze e tempi dopo stop naturale, limite di output e ripristino.",
+      "sources": [
+        {
+          "title": "PR Strata #9996 e prove",
+          "url": "https://github.com/Niko1221/Strata/pull/9996",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9999-mtp-repair-retain-context",
+      "title": "Strata conserva il contesto scelto quando ripara il modulo MTP di Qwen4",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9999 evita che la riparazione automatica del modulo MTP sovrascriva una finestra impostata a 32k con il valore di famiglia 128k. L’autore riporta 8 test mirati su Windows 11; i piani dell’installer rispettano 32k e 64k su Windows e Linux.",
+      "why": "Filoni A/B: conserva una scelta che incide sulla memoria e rende confrontabili le prove prima e dopo la riparazione.",
+      "limits": "PR aperta. Test del piano d’installazione e fixture, non riparazione completa del pacchetto Compact né inferenza GPU.",
+      "test": "Controllare la finestra effettiva dopo una riparazione completa e verificare che la cache continui a rientrare nel budget.",
+      "sources": [
+        {
+          "title": "PR Strata #9999 e verifica del contesto",
+          "url": "https://github.com/Niko1221/Strata/pull/9999",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
