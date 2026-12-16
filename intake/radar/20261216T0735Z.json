@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9927-qwen4-w8a8-prefill",
+      "title": "Strata: prefill Qwen4 più breve con W8A8 su RTX 3060 Ti 8 GB",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Qwen4 35B GSQ-RCO IQ3_XXS, i test dell’autore vedono il prefill a freddo scendere da 7,87 a 7,42 s a 32k e da 67,88 a 64,13 s a 256k. Risultati di recupero e hash delle risposte greedy uguali nei casi provati.",
+      "why": "Intervento sulle moltiplicazioni dense durante il prefill: è distinto dalle patch INT8 degli esperti e non modifica il GGUF.",
+      "limits": "PR aperta, opzione spenta di default. L’aritmetica non è identica a FP16; non c’è evidenza di parità generale o prova su Blackwell.",
+      "test": "Confronto sulla stessa RTX 3060 Ti con due misure per configurazione nella conferma.",
+      "sources": [
+        {
+          "title": "Strata #9927: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9927",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9937-qwen4-turing-prefill",
+      "title": "Qwen4 35B: proposta per accelerare il prefill sulle GPU NVIDIA Turing",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B UD-Q4_K_XL su Quadro RTX 6000, l’autore riporta circa 2.000→2.600 tok/s di prefill a 80k e 100→115–125 tok/s di decode. La bozza porta nel ramo principale due modifiche per i kernel degli esperti e il percorso ricorrente GDN.",
+      "why": "Aggiunge una strada per sfruttare hardware più vecchio senza cambiare checkpoint o quantizzazione.",
+      "limits": "I numeri provengono dal fork; la combinazione proposta non è ancora stata compilata sul ramo corrente. Non ci sono dati Blackwell o prove di qualità.",
+      "test": "Confronto dichiarato su Qwen4 UD-Q4_K_XL con la versione del fork già in uso su Turing.",
+      "sources": [
+        {
+          "title": "Strata #9937: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9937",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34861-q4k-avx512-small-batches",
+      "title": "llama.cpp: AVX-512 accelera piccoli gruppi di token su CPU compatibili",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Qwen3.8 27B in Q4_K puro, il nuovo percorso AVX-512 porta un batch da sei token da 16,87 a 19,52 tok/s su Sapphire Rapids e da 9,84 a 10,71 su Zen 4. In generazione multithread il guadagno scende rispettivamente al 4,3% e allo 0,6%.",
+      "why": "Il limite passa dal calcolo alla banda di memoria. Il beneficio dei piccoli batch non va letto come guadagno generale di decode.",
+      "limits": "PR aperta; non copre il prefill in grandi batch né i pesi ripacchettati. Nessun test su offload misto o sul laptop.",
+      "test": "llama-bench CPU su Q4_K puro; cinque repliche per i piccoli batch e dieci per il decode multithread.",
+      "sources": [
+        {
+          "title": "llama.cpp #34861: risultati e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34861",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34865-batch-stream-null-events",
+      "title": "llama.cpp: le risposte in streaming non includono più gli eventi di avvio degli slot",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con più prompt nella stessa richiesta, il server poteva inviare un evento nullo in più per ogni slot successivo. Nella verifica CPU con SmolLM2 135M, la patch conserva tutte le risposte e invia un solo segnale di fine. L’autore riporta 10 casi superati.",
+      "why": "Riduce il rischio che un client scambi un evento interno per una risposta.",
+      "limits": "PR aperta; prove di protocollo in CPU, non un benchmark di velocità o accuratezza.",
+      "test": "Batch da uno a tre prompt con e senza conteggio dell’uso, oltre a controlli con più risposte per un prompt.",
+      "sources": [
+        {
+          "title": "llama.cpp #34865: risultati e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34865",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
