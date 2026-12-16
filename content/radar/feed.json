@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-15T22:35:00Z",
-  "last_success_at": "2026-12-15T22:35:00Z",
+  "last_attempt_at": "2026-12-15T23:35:00Z",
+  "last_success_at": "2026-12-15T23:35:00Z",
   "new_ids": [
-    "strata-9900-qwen4-dual-3090-wddm",
-    "strata-9829-qwen4-paired-decode-l4-replication",
-    "hermes-170705-background-registration-refusal"
+    "llamacpp-34841-q4-0-small-cuda-batches",
+    "hermes-170731-identify-unanswered-tools-on-resume",
+    "strata-9905-external-api-context-announcement"
   ],
   "items": [
+    {
+      "id": "llamacpp-34841-q4-0-small-cuda-batches",
+      "title": "llama.cpp: prefill Q4_0 più rapido per piccoli gruppi di token su H100",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen2.5 7B Q4_0 su H100 PCIe, un kernel CUDA per 5–24 token migliora il prefill del 21–56% nel benchmark dell’autore. A 16 token passa da 1.866 a 2.918 tok/s. La generazione di 128 token rimane pressoché invariata: 255,5 contro 256,1 tok/s.",
+      "why": "Il vantaggio riguarda i piccoli gruppi di token del prefill, non la generazione di una chat né la qualità del modello.",
+      "limits": "PR aperta; non copre il formato Q4_K o GGUF diversi da Q4_0. Nessuna misura su RTX consumer, prompt lunghi o tempo totale di un agente.",
+      "test": "CUDA 12.4, tre prove A/B alternate sullo stesso hardware e sullo stesso checkpoint.",
+      "sources": [
+        {
+          "title": "llama.cpp #34841: risultati per dimensione del batch",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34841",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T23:35:00Z"
+    },
+    {
+      "id": "hermes-170731-identify-unanswered-tools-on-resume",
+      "title": "Hermes: alla riapertura elenca le chiamate ai tool rimaste senza esito",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Dopo un riavvio del gateway, la riparazione della cronologia poteva cancellare i riferimenti alle chiamate senza risposta prima che Hermes li inserisse nell’avviso. La patch recupera i riferimenti dalla cronologia non ancora riparata. In due riaperture separate di sessioni Telegram di prova, mostra solo gli ID mancanti e conserva le risposte realmente salvate.",
+      "why": "Indica quale operazione verificare prima di riprendere il lavoro. Un risultato mancante non dimostra che l’azione sia stata eseguita e non autorizza a ripeterla.",
+      "limits": "PR aperta. Prove sul recupero di trascrizioni preparate, senza esecuzione reale dei tool o garanzia di evitare duplicati.",
+      "test": "Confronta cronologie con risposte complete, parziali o assenti e turni nuovi, inclusi messaggi passivi in gruppo.",
+      "sources": [
+        {
+          "title": "Hermes #170731: test di riapertura della sessione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170731",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T23:35:00Z"
+    },
+    {
+      "id": "strata-9905-external-api-context-announcement",
+      "title": "Strata: l’indicatore della chat legge il contesto dichiarato dal server esterno",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con un server esterno come Basalt, Strata non riconosceva il campo meta.n_ctx e mostrava 128k anche se il server dichiarava una finestra di 1.048.576 token. La proposta legge il campo alla scoperta del modello o su /models per connessioni già salvate, senza imporre 128k quando il dato è assente.",
+      "why": "Separa la capacità dichiarata dal server da quella che l’interfaccia mostrava per ripiego. Non estende la finestra effettiva del modello.",
+      "limits": "PR aperta: controlli mirati del parser, ma nessun build Tauri o verifica completa. Impostazioni native e protocollo Anthropic invariati.",
+      "test": "Casi mirati di riconoscimento del contesto, incluso meta.n_ctx. Non è un benchmark a un milione di token.",
+      "sources": [
+        {
+          "title": "Strata #9905: riproduzione e controlli mirati",
+          "url": "https://github.com/Niko1221/Strata/pull/9905",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-15T23:35:00Z"
+    },
     {
       "id": "strata-9900-qwen4-dual-3090-wddm",
       "title": "Qwen4 su due RTX 3090 Windows: meno VRAM, ma prefill a freddo più lento",
@@ -427,63 +484,6 @@
         }
       ],
       "observed_at": "2026-12-15T15:35:00Z"
-    },
-    {
-      "id": "hermes-170526-plugin-skill-roots-by-session",
-      "title": "Hermes: i plugin possono esporre skill a una singola sessione",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #170526 aggiunge un meccanismo per risolvere percorsi di skill in base alla sessione corrente. La cache del catalogo tiene conto dei percorsi effettivi: due sessioni nello stesso gateway possono vedere skill diverse senza copiarle nella cartella comune.",
-      "why": "Permette di limitare le istruzioni visibili al contesto di lavoro, senza aggiungere gli stessi materiali a tutti gli agenti.",
-      "limits": "PR aperta. I test coprono registrazione, isolamento della scoperta e scaricamento del plugin; non è una barriera di sicurezza per operazioni sul filesystem.",
-      "test": "Verificare con due conversazioni sullo stesso gateway che una skill compaia solo dove registrata e scompaia al termine della sessione.",
-      "sources": [
-        {
-          "title": "PR Hermes #170526 e test di isolamento",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170526",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T15:35:00Z"
-    },
-    {
-      "id": "toolderive-effort-typed-prerequisite-2612-22756",
-      "title": "ToolDerive: cercare lo strumento che produce il dato mancante",
-      "event_date": "2026-12-14",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Il preprint separa due decisioni: quale capacità cercare e come formulare la query. Quando l’esecuzione si blocca, ToolDerive risale dal risultato richiesto a un input mancante e cerca chi può produrlo. In un confronto controllato su 60 task PlanBench-XL risolve 34 casi contro 5, lasciando invariati esecuzione, formulazione e conteggio delle ricerche.",
-      "why": "Un tool può essere pertinente ma inutilizzabile senza un dato preliminare. Esplicitare la dipendenza può aiutare più che ampliare il catalogo o aumentare il reasoning effort.",
-      "limits": "Preprint degli autori. PlanBench-XL riguarda il retail, non solver o simulazioni. Su MCP-Atlas il 79,7% indicato è copertura delle affermazioni, non percentuale di task risolti.",
-      "test": "Confrontare ricerca semantica e ricerca per dato mancante su flussi con input e output tipizzati, contando risoluzioni corrette e chiamate inutili.",
-      "sources": [
-        {
-          "title": "Preprint ToolDerive, risultati e confronto controllato",
-          "url": "https://arxiv.org/html/2612.22756v1",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T14:35:00Z"
-    },
-    {
-      "id": "hermes-170442-gateway-crash-chat-resume",
-      "title": "Hermes: ripresa dei turni di chat interrotti dal riavvio del gateway",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #170442 propone di rimettere in coda i turni interrotti da un arresto, prima dei messaggi che aspettavano dietro. In una prova con gateway reale e endpoint locale simulato, il turno interrotto riparte e il messaggio successivo viene elaborato una volta. Un turno fermato dall’utente non riparte.",
-      "why": "Distingue un guasto da uno stop volontario, senza richiedere un nuovo messaggio per sbloccare la chat.",
-      "limits": "PR aperta, dipende da #170413. Cron e Kanban esclusi. La ripresa non deduplica gli effetti di operazioni esterne già svolte prima dell’arresto.",
-      "test": "Controllare la ripresa con un’operazione simulata già registrata e verificare che una consegna confermata non venga generata di nuovo.",
-      "sources": [
-        {
-          "title": "PR Hermes #170442 con prove di riavvio",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170442",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T14:35:00Z"
     }
   ]
 }
