@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T16:35:00Z",
-  "last_success_at": "2026-12-16T16:35:00Z",
+  "last_attempt_at": "2026-12-16T17:35:00Z",
+  "last_success_at": "2026-12-16T17:35:00Z",
   "new_ids": [
-    "llamacpp-v120-decision-and-moe",
-    "strata-9183-qwen4-battlemage-resident-dec16",
-    "llamacpp-34927-tool-arguments-template"
+    "llamacpp-34752-qwen4-more-active-experts",
+    "strata-9992-restart-conversation-restore",
+    "hermes-171077-idempotent-result-persistence"
   ],
   "items": [
+    {
+      "id": "llamacpp-34752-qwen4-more-active-experts",
+      "title": "Qwen4 con 16 esperti attivi: vantaggio piccolo nel primo confronto di coding",
+      "event_date": "2026-12-15",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "La PR #34752 propone di calibrare il contributo degli esperti quando se ne attivano più o meno di quanti previsti in addestramento. In un prototipo CUDA separato, Qwen4 GSQ-RCO IQ3_XXS passa da 8 a 16 esperti attivi e da 20 a 21/34 problemi SWE-bench Verified con un solo passaggio; a due passaggi adattivi, 21/34 in entrambi i casi.",
+      "why": "Filoni A/B: possibile modo di cambiare il calcolo per token senza riaddestrare né cambiare checkpoint; nessuna prova di un salto di qualità.",
+      "limits": "Prototipo su RTX 4090, PLE BF16, KV Q8, MTP e budget 2.048. Nessun confronto di velocità a 8 vs 16 e nessun dato su 12 GB. Il kernel CUDA del prototipo non è incluso nella PR.",
+      "test": "Separare effetto della calibrazione da numero di esperti e budget, misurando anche latenza, memoria e ragionamento scientifico.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34752 e confronto del prototipo",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34752",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T17:35:00Z"
+    },
+    {
+      "id": "strata-9992-restart-conversation-restore",
+      "title": "Strata: una chat da 232k token riparte da SSD anche al primo avvio",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9992 prepara la copia GPU all’avvio e salva su SSD le chat parcheggiate in RAM durante la chiusura ordinata. Su RTX 3070 e Qwen4 con esperti nativi, l’autore riporta 232.034 token ripresi da SSD in circa 2 s, contro circa 85 s di rilettura completa prima della patch.",
+      "why": "Filoni A/B: conservare il contesto dopo il riavvio può ridurre molto l’attesa senza accelerare la generazione.",
+      "limits": "PR aperta: un sistema Windows/CUDA e chiusura ordinata. Nessuna garanzia dopo arresto forzato o su altri backend; i 2 s sono il tempo di lettura SSD, non l’intera ripartenza.",
+      "test": "Misurare la prima risposta dopo riavvio e distinguere chiusura ordinata, arresto improvviso e primo avvio senza cache.",
+      "sources": [
+        {
+          "title": "PR Strata #9992 e prova su RTX 3070",
+          "url": "https://github.com/Niko1221/Strata/pull/9992",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T17:35:00Z"
+    },
+    {
+      "id": "hermes-171077-idempotent-result-persistence",
+      "title": "Hermes evita di scrivere due volte un risultato se manca la conferma del salvataggio",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #171077 assegna identificativi prima della scrittura locale, così il retry distingue un salvataggio già riuscito da uno mai effettuato. In prove con SQLite e provider simulato, dopo due riavvii resta una sola riga per un risultato già salvato anche se la conferma era andata persa.",
+      "why": "Filoni A/B: conserva una cronologia coerente dopo errori di archiviazione senza richiamare lo strumento.",
+      "limits": "PR aperta; non copre le richieste con ID non riconosciuti e non ha verifiche con provider reali. Corregge la registrazione, non l’esecuzione dello strumento.",
+      "test": "Provare crash prima e dopo il commit, verificando assenza di doppioni e conservazione di risultati distinti ma identici nel testo.",
+      "sources": [
+        {
+          "title": "PR Hermes #171077 e prove SQLite",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171077",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T17:35:00Z"
+    },
     {
       "id": "llamacpp-v120-decision-and-moe",
       "title": "llama.cpp 1.2.0 aggiunge Clef 2, Nemotron Decision 8B e nuove opzioni di cache MoE",
@@ -407,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T10:35:00Z"
-    },
-    {
-      "id": "hermes-170988-tool-discovery-partial-ranking",
-      "title": "Hermes distingue strumenti parzialmente pertinenti da account disconnessi",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #170988 preserva l’ordine dei risultati semantici del connettore, espone corrispondenze parziali e distingue strumenti già caricati, fonti incomplete e disconnessioni esplicite. L’autore riporta 16 controlli su incidenti e 1.817 invarianti generati su un catalogo congelato.",
-      "why": "Filone A: evita che una parola sconosciuta nasconda strumenti pertinenti. Utile per la discovery, non è un nuovo router di solver.",
-      "limits": "Test sintetici e replay di connettori, nessun account reale o chiamata a modelli. Non misura precisione della scelta né completamento di attività reali.",
-      "test": "Valutare descrizioni sovrapposte, sinonimi e richieste multidisciplinari; misurare la pertinenza degli strumenti trovati.",
-      "sources": [
-        {
-          "title": "PR Hermes #170988 e verifiche",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170988",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T10:35:00Z"
-    },
-    {
-      "id": "llamacpp-34886-pinned-prompt-cache",
-      "title": "llama.cpp: riaprire una chat da 29k più rapidamente con buffer RAM riutilizzabili",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 5090 Windows con Qwen3.8 27B Q4_K_M, riaprire una conversazione in cache porta il primo token da 714 a 274 ms. Il salvataggio passa da 332 a 184 ms e il ripristino da 267 a 90 ms. Primo accesso e decode restano sostanzialmente invariati.",
-      "why": "Riduce l’attesa quando si alternano chat, non durante la prima lettura del prompt.",
-      "limits": "Bozza opt-in: il pool può aggiungere fino a 12 GiB di RAM non paginabile nella configurazione misurata. Nessun vantaggio di throughput oltre il rumore né prova su laptop con 32 GB.",
-      "test": "Due prove con sei ripristini ciascuna; 72 output identici fra i tre riferimenti dichiarati.",
-      "sources": [
-        {
-          "title": "PR upstream: prove e limiti",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34886",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T09:35:00Z"
-    },
-    {
-      "id": "strata-9961-qwen4-l3-expert-prefetch",
-      "title": "Strata: una proposta per anticipare in cache CPU gli esperti usati da Qwen4",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La bozza usa i thread CPU inattivi per prevedere quali esperti residenti in RAM serviranno al layer successivo e leggerli in anticipo nella cache L3. Compilazione CPU e collegamento CUDA completati; i benchmark end-to-end con Qwen4 non sono ancora pubblicati.",
-      "why": "Prova a ridurre l’attesa per la lettura degli esperti offloadati senza cambiare la selezione effettiva del modello.",
-      "limits": "Disattivato di default. Richiede una copia in RAM, formato nativo e GPU singola; una previsione errata può sprecare banda. Nessun guadagno di velocità o parità end-to-end verificati.",
-      "test": "Test aritmetici CPU e compilazione; confronto di decode su Ryzen 5950X e Tesla P100 ancora atteso.",
-      "sources": [
-        {
-          "title": "PR upstream: prove e limiti",
-          "url": "https://github.com/Niko1221/Strata/pull/9961",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T09:35:00Z"
     }
   ]
 }
