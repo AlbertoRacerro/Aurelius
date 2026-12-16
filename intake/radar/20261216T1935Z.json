@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T19:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-10005-rtx2070-qwen4-prefill",
+      "title": "Qwen4 su RTX 2070 8 GB: prefill più rapido con proiezioni BF16, decode non migliore",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "independent",
+      "summary": "In un confronto comunitario con Strata 0.1.77 e Qwen4 GSQ-RCO IQ3_XXS, l’opzione BF16 per Tensor Core porta il primo token a 32k da 23,90 a 18,52 s. Il decode mediano in chat passa da 65,9 a 60,3 tok/s, con intervalli sovrapposti. Il richiamo della parola nascosta resta 3/3 a circa 28,7k.",
+      "why": "Filoni A/B: su hardware meno potente, separare velocità di lettura e generazione cambia il verdetto sull’opzione.",
+      "limits": "Un avvio per configurazione, nove richieste brevi per riga e nessun confronto di qualità scientifica. Non estrapolare a CUDA Blackwell, WSL2 o a contesti più lunghi.",
+      "test": "Verificare il tempo al risultato su prompt freddo e su sessioni multi-turno, non il prefill isolato.",
+      "sources": [
+        {
+          "title": "Benchmark comunitario Strata #10005",
+          "url": "https://github.com/Niko1221/Strata/pull/10005",
+          "kind": "independent"
+        }
+      ]
+    },
+    {
+      "id": "strata-10008-inkling-metal-drafting-parity",
+      "title": "Inkling su Metal: confronto più fedele tra drafting attivo e disattivo",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #10008 ripropone a monte i kernel con lo stesso ordine di somma del decode a un token. Nei test precedenti con il medesimo codice su M5 Pro, Inkling 2 Mini con DFlash2 e temperatura zero ha prodotto risposte identiche in 255 di 257 quesiti MBPP, con gli stessi casi passati.",
+      "why": "Filoni A/B: riduce una differenza numerica dovuta al runtime, non al checkpoint. Due risposte diverse restano un limite utile.",
+      "limits": "PR aperta e opt-in; misure sul ramo precedente, non nuova replica dopo il merge del ramo di prova. Niente DSpark end-to-end, altre GPU o più sessioni.",
+      "test": "Misurare anche le differenze di output restanti, il tempo totale e i casi di tool calling.",
+      "sources": [
+        {
+          "title": "PR Strata #10008 e test MBPP",
+          "url": "https://github.com/Niko1221/Strata/pull/10008",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171189-delegated-ssh-cwd",
+      "title": "Hermes isola la directory di lavoro dei subagenti sulla stessa macchina SSH",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #171189 evita che il cambio di directory di un subagente sposti anche la sessione shell del genitore. I test verificano deleghe annidate, fratelli e percorsi relativi; l’autore riporta 141 test superati su 11 file.",
+      "why": "Filoni A/B: riduce il rischio di leggere o scrivere nel progetto sbagliato quando più incarichi condividono una macchina remota.",
+      "limits": "Prova con backend simulato, non su un host SSH reale. L’isolamento della directory non equivale a isolamento di file o permessi.",
+      "test": "Verificare due deleghe simultanee su un host di prova, con percorsi relativi e cambio macchina.",
+      "sources": [
+        {
+          "title": "PR Hermes #171189 e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171189",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
