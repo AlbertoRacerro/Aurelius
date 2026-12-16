@@ -1,14 +1,91 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T09:35:00Z",
-  "last_success_at": "2026-12-16T09:35:00Z",
+  "last_attempt_at": "2026-12-16T10:35:00Z",
+  "last_success_at": "2026-12-16T10:35:00Z",
   "new_ids": [
-    "llamacpp-34886-pinned-prompt-cache",
-    "strata-9961-qwen4-l3-expert-prefetch",
-    "hermes-170638-queue-followup-claim-race"
+    "qwen4-pi-agent-v5-rank8",
+    "qwen4-fable5-airbench-independent-ab",
+    "strata-9962-spill-no-ram-room",
+    "hermes-170988-tool-discovery-partial-ranking"
   ],
   "items": [
+    {
+      "id": "qwen4-pi-agent-v5-rank8",
+      "title": "Qwen4 Pi-Agent v5: LoRA da 26 MiB migliora il tool calling nei test dell’autore",
+      "event_date": "2026-12-15",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "BFCL v3 1.377→1.617/1.820 rispetto allo stock, stessa UD-IQ4_XS, llama.cpp b13043 e RTX 5090. Pi+MCP a ragionamento spento: 183→206/240. Il LoRA F16 separato pesa 25,87 MiB.",
+      "why": "Filone A: migliora il test di chiamata agli strumenti senza duplicare il modello. Filone B: su 20 problemi SWE-bench Verified scende da 15 a 14.",
+      "limits": "Risultati dell’autore, non prova di scelta del solver o di qualità scientifica. Mancano replica e misure Strata o 12 GB/WSL2 a 30–60k.",
+      "test": "Confrontare con lo stock nello stesso runtime mantenendo quantizzazione, effort e budget uguali.",
+      "sources": [
+        {
+          "title": "Scheda Pi-Agent v5 e tabella appaiata",
+          "url": "https://huggingface.co/jamesarslan/Qwen4-35B-A3B-Pi-Agent-LoRA?hardware=radeon-610m-96gb",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T10:35:00Z"
+    },
+    {
+      "id": "qwen4-fable5-airbench-independent-ab",
+      "title": "Qwen4 distillato da Fable 5: un confronto pubblico favorisce lo stock",
+      "event_date": "2026-12-15",
+      "category": "models",
+      "evidence": "independent",
+      "summary": "Su Airbench Hard Coding v2, il miglior run del derivato Fable 5 Q4_K_M ottiene 44%, contro 89% dello stock UD-Q4_K_XL. RTX 5090, Pi 1.7, llama.cpp, finestra 262k e budget di ragionamento 24.576 token.",
+      "why": "Filone B: il nome del modello insegnante non garantisce benefici sul coding agentico.",
+      "limits": "Non isola il LoRA: quantizzazioni e varianti delle prove diverse, pochi run. Nessuna conclusione per altri distillati o assistenza scientifica.",
+      "test": "Per attribuire il divario, servono stessi quesiti, stessa quantizzazione e più semi, con e senza adapter.",
+      "sources": [
+        {
+          "title": "Confronto indipendente e tracce Airbench",
+          "url": "https://airbench.ai/compare/98517371-4889-4760-ad48-775cf2dbcfef/1f36376f-88c6-46ea-9415-0e62bda8524a",
+          "kind": "independent"
+        }
+      ],
+      "observed_at": "2026-12-16T10:35:00Z"
+    },
+    {
+      "id": "strata-9962-spill-no-ram-room",
+      "title": "Strata: salvataggio su SSD anche quando la cache delle chat non entra in RAM",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9962 scrive lo snapshot su SSD se non può parcheggiarlo in RAM. Su RTX 4090, Linux e 62 GiB RAM, l’autore riporta 158 s di ricalcolo per 689k token contro 23–25 s per il ripristino completo. La patch mette in quarantena le vecchie cache invece di cancellarle subito.",
+      "why": "Filoni A/B: recuperare una sessione già elaborata senza rifare il prefill. Non cambia la velocità della prima lettura.",
+      "limits": "PR in prova, tre documenti a 632–762k token e otto token di output per richiesta. Nessuna prova su 32 GB RAM, WSL2 o a 30–60k; resta un costo SSD.",
+      "test": "Misurare ripresa di sessioni e picco RAM/VRAM durante salvataggio e ripristino.",
+      "sources": [
+        {
+          "title": "PR Strata #9962 e misure",
+          "url": "https://github.com/Niko1221/Strata/pull/9962",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T10:35:00Z"
+    },
+    {
+      "id": "hermes-170988-tool-discovery-partial-ranking",
+      "title": "Hermes distingue strumenti parzialmente pertinenti da account disconnessi",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170988 preserva l’ordine dei risultati semantici del connettore, espone corrispondenze parziali e distingue strumenti già caricati, fonti incomplete e disconnessioni esplicite. L’autore riporta 16 controlli su incidenti e 1.817 invarianti generati su un catalogo congelato.",
+      "why": "Filone A: evita che una parola sconosciuta nasconda strumenti pertinenti. Utile per la discovery, non è un nuovo router di solver.",
+      "limits": "Test sintetici e replay di connettori, nessun account reale o chiamata a modelli. Non misura precisione della scelta né completamento di attività reali.",
+      "test": "Valutare descrizioni sovrapposte, sinonimi e richieste multidisciplinari; misurare la pertinenza degli strumenti trovati.",
+      "sources": [
+        {
+          "title": "PR Hermes #170988 e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170988",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T10:35:00Z"
+    },
     {
       "id": "llamacpp-34886-pinned-prompt-cache",
       "title": "llama.cpp: riaprire una chat da 29k più rapidamente con buffer RAM riutilizzabili",
@@ -388,87 +465,6 @@
         }
       ],
       "observed_at": "2026-12-16T01:35:00Z"
-    },
-    {
-      "id": "litert-qwen4-q3-q2-release-dec15",
-      "title": "LiteRT-LM: Qwen4 35B Q3 e Q2 in file unici, con benchmark di qualità e memoria",
-      "event_date": "2026-12-15",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "File Q3 e Q2 verificati su Hugging Face (24,9 e 20,5 GiB). Su M5 Max, HumanEval su 164 problemi a reasoning spento: Q4 88,4%, Q3 92,1%, Q2 87,8%; su 24 compiti agentici Q4 e Q3 23/24, Q2 22/24. Su RTX 5080 Laptop 16 GB, Q2 a 256k usa 14,2 GiB e genera 125 tok/s senza decoding speculativo.",
-      "why": "Il Q3 migliora un test di coding rispetto al Q4 LiteRT, non al BF16 o a quantizzazioni GGUF. LiteRT legge da disco le righe della tabella PLE, senza un file PLE separato.",
-      "limits": "Dati degli autori. Nessuna prova RTX 12 GB, offload degli esperti o vantaggio scientifico; a 256k il Q2 supera 12 GiB. Il formato richiede LiteRT-LM e non è GGUF.",
-      "test": "Stesse impostazioni per la qualità su Apple. Su RTX, prefill del contesto, poi 256 token generati. Qualità e velocità misurate su hardware diverso.",
-      "sources": [
-        {
-          "title": "LiteRT-LM: rapporto tecnico e benchmark",
-          "url": "https://huggingface.co/blog/litert-community/qwen4-16gb-24gb-litertlm",
-          "kind": "primary"
-        },
-        {
-          "title": "Hugging Face: file Q3 e Q2 verificabili",
-          "url": "https://huggingface.co/litert-community/Qwen4-35B-A3B/tree/main",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T00:35:00Z"
-    },
-    {
-      "id": "strata-9914-qwen4-q3k-int8-prefill",
-      "title": "Strata: prefill Qwen4 Q3_K più rapido su due TITAN Xp",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su due TITAN Xp, una bozza Strata sposta 19 layer su 40 dal percorso FP16 a INT8 durante la lettura del prompt con Qwen4-35B-A3B ISTA GSQ-RCO Q3_K. L’autore misura +9,2–27,5% di prefill da 256 a 24.576 token, decode invariato a circa 55,2 tok/s, 24/24 nel recupero di un dato nascosto e 27/27 risposte greedy coincidenti.",
-      "why": "Accelera la lettura dei prompt senza cambiare file o quantizzazione dei pesi.",
-      "limits": "Disattivato di default; l’aritmetica può comunque cambiare risposte. Nessuna misura HIP, Blackwell, GPU singola o qualità scientifica.",
-      "test": "Comparazione con base 16d6fc8db, Ubuntu 24.04 e CUDA 12.9.86; percorso INT8 attivo contro il percorso precedente.",
-      "sources": [
-        {
-          "title": "Strata #9914: prove con Q3_K",
-          "url": "https://github.com/Niko1221/Strata/pull/9914",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T00:35:00Z"
-    },
-    {
-      "id": "hermes-170753-durable-dispatch-id-duplicate",
-      "title": "Hermes: due invii con lo stesso ID non possono sostituirsi nel registro",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "Una nuova PR rifiuta una seconda delega se SQLite conserva già lo stesso ID. Nella prova dell’autore, cinque processi condividono un profilo isolato: la base lasciava partire il tentativo ripetuto e due richieste in gara; la patch rifiuta il ripetuto, avvia una sola delle due in gara e conserva il primo esito.",
-      "why": "Aiuta a riprendere una delega dopo il riavvio senza perdere il risultato originale quando l’ID è riutilizzato.",
-      "limits": "PR aperta e dipendente da #170705. Vale finché la riga originale esiste; non riconosce doppioni con ID diversi e non copre versioni precedenti del writer.",
-      "test": "Esecuzioni in background reali, profilo SQLite isolato, revisione d5a7eadfa5.",
-      "sources": [
-        {
-          "title": "Hermes #170753: confronto con invii concorrenti",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170753",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T00:35:00Z"
-    },
-    {
-      "id": "llamacpp-34841-q4-0-small-cuda-batches",
-      "title": "llama.cpp: prefill Q4_0 più rapido per piccoli gruppi di token su H100",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Con Qwen2.5 7B Q4_0 su H100 PCIe, un kernel CUDA per 5–24 token migliora il prefill del 21–56% nel benchmark dell’autore. A 16 token passa da 1.866 a 2.918 tok/s. La generazione di 128 token rimane pressoché invariata: 255,5 contro 256,1 tok/s.",
-      "why": "Il vantaggio riguarda i piccoli gruppi di token del prefill, non la generazione di una chat né la qualità del modello.",
-      "limits": "PR aperta; non copre il formato Q4_K o GGUF diversi da Q4_0. Nessuna misura su RTX consumer, prompt lunghi o tempo totale di un agente.",
-      "test": "CUDA 12.4, tre prove A/B alternate sullo stesso hardware e sullo stesso checkpoint.",
-      "sources": [
-        {
-          "title": "llama.cpp #34841: risultati per dimensione del batch",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34841",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T23:35:00Z"
     }
   ]
 }
