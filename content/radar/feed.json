@@ -1,15 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T12:35:00Z",
-  "last_success_at": "2026-12-16T12:35:00Z",
+  "last_attempt_at": "2026-12-16T13:35:00Z",
+  "last_success_at": "2026-12-16T13:35:00Z",
   "new_ids": [
-    "strata-9974-gtx1660-qwen4-dense-prefill",
-    "strata-9973-hipblaslt72-qwen4-prefill",
-    "llamacpp-34902-hexagon-gdn-precision",
-    "hermes-171031-stale-confirmation-summary"
+    "llamacpp-33987-liquid-d1-typed-decisions",
+    "hermes-170172-retain-python-child-state"
   ],
   "items": [
+    {
+      "id": "llamacpp-33987-liquid-d1-typed-decisions",
+      "title": "llama.cpp supporta nuove risposte strutturate dei decision model Liquid d1-2B",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Integrata la PR #33987: d1-2B e d1-Omni-2B supportano scelta multipla, stime su intervalli, riquadri e opzioni di astensione nel server. La PR aggiunge lettura della calibrazione e richiede di rigenerare il GGUF.",
+      "why": "Filone A: candidato compatto per scegliere una o più famiglie di strumenti o astenersi; non è il modello che esegue il solver.",
+      "limits": "Verifica dichiarata contro l’implementazione Hugging Face, senza nuove misure di latenza, calibrazione sul dominio o accuratezza di routing. Alcuni tipi di estrazione restano fuori dalla PR.",
+      "test": "Confrontare con routing semantico semplice e modello grande su cataloghi reali; verificare falsi positivi, astensioni e latenza CPU.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #33987, integrata a monte",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33987",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T13:35:00Z"
+    },
+    {
+      "id": "hermes-170172-retain-python-child-state",
+      "title": "Hermes mantiene lo stato Python di un subagente durante la compressione",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Integrata la PR #170172. La compressione può cambiare l’ID di sessione senza cambiare il kernel Python del subagente. In una prova controllata, sei subagenti lasciavano sei kernel aperti prima della correzione e zero subito dopo; i kernel di subagenti fratelli restano distinti.",
+      "why": "Filoni A/B: preserva lo stato di calcolo durante sessioni delegate lunghe e libera la memoria a fine lavoro.",
+      "limits": "Prova con kernel reali e rotazione controllata dell’ID, non con una compressione decisa da un modello in una sessione operativa. Kernel remoti non verificati a parte.",
+      "test": "Verificare prosecuzione del calcolo, isolamento dei fratelli e rilascio risorse con carichi lunghi.",
+      "sources": [
+        {
+          "title": "PR Hermes #170172, test e merge",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170172",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T13:35:00Z"
+    },
     {
       "id": "strata-9974-gtx1660-qwen4-dense-prefill",
       "title": "Strata: Qwen4 legge il prompt oltre due volte più in fretta su GTX 1660 SUPER",
@@ -423,44 +459,6 @@
         {
           "title": "Strata #9926: risultati e verifiche",
           "url": "https://github.com/Niko1221/Strata/pull/9926",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T06:35:00Z"
-    },
-    {
-      "id": "llamacpp-34854-qwen4-cpu-projector-mmap",
-      "title": "llama.cpp: caricamento su richiesta del proiettore visivo in RAM",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Apple M4 Pro in CPU, aprire il proiettore BF16 di Qwen4 35B aumenta la memoria del processo di 862 MiB con lettura ordinaria e 0,56 MiB con mappatura del file, prima di elaborare immagini. L’autore riporta 94 test sintetici superati.",
-      "why": "Permette di tenere pronta la visione senza caricare subito in RAM pesi inutilizzati durante richieste solo testuali.",
-      "limits": "PR aperta e opt-in. Non misura memoria o latenza dopo il primo input visivo, né prova il percorso GPU.",
-      "test": "Due caricamenti in processi nuovi, con e senza mappatura.",
-      "sources": [
-        {
-          "title": "llama.cpp #34854: risultati e verifiche",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34854",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T06:35:00Z"
-    },
-    {
-      "id": "llamacpp-34855-inkling-missing-header-parser",
-      "title": "llama.cpp: Inkling 2 non perde la risposta se manca l’intestazione iniziale",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Una proposta per il parser mantiene il ragionamento, il testo o la chiamata al tool quando Inkling 2 omette il marcatore iniziale. Il test senza intestazione restituiva contenuto vuoto sul ramo base e passa con la correzione.",
-      "why": "Corregge la consegna di una risposta già generata; non cambia la scelta dei tool o i pesi.",
-      "limits": "PR aperta. Solo test del parser; frequenza reale e compatibilità in sessioni lunghe non misurate.",
-      "test": "Tre casi: intestazione assente, testo iniziale senza tag e chiamata senza intestazione.",
-      "sources": [
-        {
-          "title": "llama.cpp #34855: risultati e verifiche",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34855",
           "kind": "primary"
         }
       ],
