@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T14:35:00Z",
-  "last_success_at": "2026-12-16T14:35:00Z",
+  "last_attempt_at": "2026-12-16T15:35:00Z",
+  "last_success_at": "2026-12-16T15:35:00Z",
   "new_ids": [
-    "localai-qwen4-16714e5e-serving",
-    "llamacpp-34911-inkling-multidevice-expert-cache",
-    "hermes-171063-partial-tool-batch-unknown"
+    "llamacpp-34174-qwen4-mapped-qsa-cache",
+    "hermes-v105-release-machines",
+    "hermes-170538-dispatch-recall-subject"
   ],
   "items": [
+    {
+      "id": "llamacpp-34174-qwen4-mapped-qsa-cache",
+      "title": "llama.cpp: Qwen4 può spostare parte della cache dal dispositivo a RAM e disco",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La revisione #34174 mappa la cache K/V QSA su file, lasciando indice e stato GDN sul dispositivo. Con Qwen4 Q4_K_M e cache Q8 su RTX PRO 6000, a 32k e con cache in RAM, la lettura passa da 10.535 a 7.822 tok/s e il decode da 5,69 a 6,96 ms/token rispetto alla cache in VRAM.",
+      "why": "Filoni A/B: circa 10,9 dei 13,6 KB/token della cache QSA e indice si spostano fuori dalla GPU; compromesso memoria-latenza.",
+      "limits": "PR aperta, un giro per confronto. Quando la cache non entra in RAM il disco penalizza il prefill. Windows non supportato e nessuna prova con WSL2 su 12 GB; il risparmio non riguarda pesi o PLE.",
+      "test": "Misurare latenza e picchi a 30–60k con cache GPU o mappata, mantenendo quant e output confrontabili.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34174 e benchmark",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34174",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T15:35:00Z"
+    },
+    {
+      "id": "hermes-v105-release-machines",
+      "title": "Hermes Agent 1.0.5 aggiunge macchine SSH nominate tra i dispositivi",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Rilasciata la versione 1.0.5 per CLI, desktop e Docker. Le note includono macchine SSH nominate selezionabili come dispositivi, il comando di elenco delle macchine e il mantenimento in vista dell’ultima risposta durante il ridimensionamento della chat.",
+      "why": "Filoni A/B: distinguere la macchina della chat da quella che esegue il lavoro aiuta a scegliere dove restano file e calcoli.",
+      "limits": "Note sintetiche: nessun benchmark di affidabilità o latenza e nessuna dimostrazione di isolamento del calcolo o dei dati.",
+      "test": "Verificare scelta esplicita della macchina, provenienza dei file e comportamento se quella macchina non è disponibile.",
+      "sources": [
+        {
+          "title": "Release ufficiale Hermes Agent v1.0.5",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T15:35:00Z"
+    },
+    {
+      "id": "hermes-170538-dispatch-recall-subject",
+      "title": "Hermes propone di cercare in memoria il tema dell’incarico, non l’intera cronologia",
+      "event_date": "2026-12-16",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR #170538 usa il tema dell’incarico nelle ricerche in memoria dei turni avviati da cron o da un orchestratore, fino a 500 caratteri. Non modifica cosa viene salvato. Una revisione distingue la sezione dell’incarico da sezioni non affidabili; la PR riporta nove test mirati.",
+      "why": "Filoni A/B: una ricerca più breve può evitare rifiuti per lunghezza o risultati dominati dal testo di servizio.",
+      "limits": "PR aperta, prove su estrazione e collegamento della query, non su qualità del recupero con memoria e carichi reali. I messaggi ordinari passano invariati.",
+      "test": "Confrontare il recupero su incarichi simili ma con oggetti diversi, includendo quelli per cui il solo oggetto è troppo vago.",
+      "sources": [
+        {
+          "title": "PR Hermes #170538",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170538",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T15:35:00Z"
+    },
     {
       "id": "localai-qwen4-16714e5e-serving",
       "title": "LocalAI: Qwen4 genera più in fretta in una chat, ma non in otto",
@@ -407,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T08:35:00Z"
-    },
-    {
-      "id": "strata-9943-cgroup-memory-limit-startup",
-      "title": "Strata: il log distingue quale limite Linux sta vincolando la memoria",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Un limite Linux di 200 MiB produceva la stessa riga generica per memory.high e memory.max. La bozza mostra il nome del limite effettivamente scelto. L’autore lo verifica con due servizi systemd isolati, lasciando intatte soglie e precedenze.",
-      "why": "Aiuta a distinguere una restrizione del processo dalla RAM fisica disponibile, utile quando si indaga un problema di offload.",
-      "limits": "PR aperta. Verificati il campionatore e il log, non l’avvio di un modello; build CUDA e HIP ancora da verificare.",
-      "test": "Due servizi con lo stesso valore ma limiti diversi; 204 controlli del rilevatore dichiarati.",
-      "sources": [
-        {
-          "title": "Strata #9943: risultati e verifiche",
-          "url": "https://github.com/Niko1221/Strata/pull/9943",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T08:35:00Z"
-    },
-    {
-      "id": "strata-9927-qwen4-w8a8-prefill",
-      "title": "Strata: prefill Qwen4 più breve con W8A8 su RTX 3060 Ti 8 GB",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Qwen4 35B GSQ-RCO IQ3_XXS, i test dell’autore vedono il prefill a freddo scendere da 7,87 a 7,42 s a 32k e da 67,88 a 64,13 s a 256k. Risultati di recupero e hash delle risposte greedy uguali nei casi provati.",
-      "why": "Intervento sulle moltiplicazioni dense durante il prefill: è distinto dalle patch INT8 degli esperti e non modifica il GGUF.",
-      "limits": "PR aperta, opzione spenta di default. L’aritmetica non è identica a FP16; non c’è evidenza di parità generale o prova su Blackwell.",
-      "test": "Confronto sulla stessa RTX 3060 Ti con due misure per configurazione nella conferma.",
-      "sources": [
-        {
-          "title": "Strata #9927: risultati e verifiche",
-          "url": "https://github.com/Niko1221/Strata/pull/9927",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T07:35:00Z"
-    },
-    {
-      "id": "strata-9937-qwen4-turing-prefill",
-      "title": "Qwen4 35B: proposta per accelerare il prefill sulle GPU NVIDIA Turing",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Con Qwen4 35B UD-Q4_K_XL su Quadro RTX 6000, l’autore riporta circa 2.000→2.600 tok/s di prefill a 80k e 100→115–125 tok/s di decode. La bozza porta nel ramo principale due modifiche per i kernel degli esperti e il percorso ricorrente GDN.",
-      "why": "Aggiunge una strada per sfruttare hardware più vecchio senza cambiare checkpoint o quantizzazione.",
-      "limits": "I numeri provengono dal fork; la combinazione proposta non è ancora stata compilata sul ramo corrente. Non ci sono dati Blackwell o prove di qualità.",
-      "test": "Confronto dichiarato su Qwen4 UD-Q4_K_XL con la versione del fork già in uso su Turing.",
-      "sources": [
-        {
-          "title": "Strata #9937: risultati e verifiche",
-          "url": "https://github.com/Niko1221/Strata/pull/9937",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T07:35:00Z"
     }
   ]
 }
