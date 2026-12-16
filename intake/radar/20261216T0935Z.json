@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34886-pinned-prompt-cache",
+      "title": "llama.cpp: riaprire una chat da 29k più rapidamente con buffer RAM riutilizzabili",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 5090 Windows con Qwen3.8 27B Q4_K_M, riaprire una conversazione in cache porta il primo token da 714 a 274 ms. Il salvataggio passa da 332 a 184 ms e il ripristino da 267 a 90 ms. Primo accesso e decode restano sostanzialmente invariati.",
+      "why": "Riduce l’attesa quando si alternano chat, non durante la prima lettura del prompt.",
+      "limits": "Bozza opt-in: il pool può aggiungere fino a 12 GiB di RAM non paginabile nella configurazione misurata. Nessun vantaggio di throughput oltre il rumore né prova su laptop con 32 GB.",
+      "test": "Due prove con sei ripristini ciascuna; 72 output identici fra i tre riferimenti dichiarati.",
+      "sources": [
+        {
+          "title": "PR upstream: prove e limiti",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34886",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9961-qwen4-l3-expert-prefetch",
+      "title": "Strata: una proposta per anticipare in cache CPU gli esperti usati da Qwen4",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La bozza usa i thread CPU inattivi per prevedere quali esperti residenti in RAM serviranno al layer successivo e leggerli in anticipo nella cache L3. Compilazione CPU e collegamento CUDA completati; i benchmark end-to-end con Qwen4 non sono ancora pubblicati.",
+      "why": "Prova a ridurre l’attesa per la lettura degli esperti offloadati senza cambiare la selezione effettiva del modello.",
+      "limits": "Disattivato di default. Richiede una copia in RAM, formato nativo e GPU singola; una previsione errata può sprecare banda. Nessun guadagno di velocità o parità end-to-end verificati.",
+      "test": "Test aritmetici CPU e compilazione; confronto di decode su Ryzen 5950X e Tesla P100 ancora atteso.",
+      "sources": [
+        {
+          "title": "PR upstream: prove e limiti",
+          "url": "https://github.com/Niko1221/Strata/pull/9961",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170638-queue-followup-claim-race",
+      "title": "Hermes: un messaggio arrivato durante l’avvio del turno resta in coda",
+      "event_date": "2026-12-15",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Una bozza corregge due sovrapposizioni all’avvio del turno: messaggi consecutivi nel gateway classico e un risveglio interno in gara con un turno già in coda. Nei due test, il turno che perde la precedenza attende invece di essere scartato o segnato come concluso.",
+      "why": "Protegge i messaggi di seguito quando un altro turno sta prendendo possesso della sessione.",
+      "limits": "PR aperta; non copre tutte le cause di perdita dei messaggi né modifica la coda già usata per i normali messaggi simultanei.",
+      "test": "L’autore dichiara 112 test di gateway superati in cinque esecuzioni, più una prova d’uso su Windows 11.",
+      "sources": [
+        {
+          "title": "PR upstream: prove e limiti",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170638",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
