@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34174-qwen4-mapped-qsa-cache",
+      "title": "llama.cpp: Qwen4 può spostare parte della cache dal dispositivo a RAM e disco",
+      "event_date": "2026-12-15",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La revisione #34174 mappa la cache K/V QSA su file, lasciando indice e stato GDN sul dispositivo. Con Qwen4 Q4_K_M e cache Q8 su RTX PRO 6000, a 32k e con cache in RAM, la lettura passa da 10.535 a 7.822 tok/s e il decode da 5,69 a 6,96 ms/token rispetto alla cache in VRAM.",
+      "why": "Filoni A/B: circa 10,9 dei 13,6 KB/token della cache QSA e indice si spostano fuori dalla GPU; compromesso memoria-latenza.",
+      "limits": "PR aperta, un giro per confronto. Quando la cache non entra in RAM il disco penalizza il prefill. Windows non supportato e nessuna prova con WSL2 su 12 GB; il risparmio non riguarda pesi o PLE.",
+      "test": "Misurare latenza e picchi a 30–60k con cache GPU o mappata, mantenendo quant e output confrontabili.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34174 e benchmark",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34174",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-v105-release-machines",
+      "title": "Hermes Agent 1.0.5 aggiunge macchine SSH nominate tra i dispositivi",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Rilasciata la versione 1.0.5 per CLI, desktop e Docker. Le note includono macchine SSH nominate selezionabili come dispositivi, il comando di elenco delle macchine e il mantenimento in vista dell’ultima risposta durante il ridimensionamento della chat.",
+      "why": "Filoni A/B: distinguere la macchina della chat da quella che esegue il lavoro aiuta a scegliere dove restano file e calcoli.",
+      "limits": "Note sintetiche: nessun benchmark di affidabilità o latenza e nessuna dimostrazione di isolamento del calcolo o dei dati.",
+      "test": "Verificare scelta esplicita della macchina, provenienza dei file e comportamento se quella macchina non è disponibile.",
+      "sources": [
+        {
+          "title": "Release ufficiale Hermes Agent v1.0.5",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170538-dispatch-recall-subject",
+      "title": "Hermes propone di cercare in memoria il tema dell’incarico, non l’intera cronologia",
+      "event_date": "2026-12-16",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR #170538 usa il tema dell’incarico nelle ricerche in memoria dei turni avviati da cron o da un orchestratore, fino a 500 caratteri. Non modifica cosa viene salvato. Una revisione distingue la sezione dell’incarico da sezioni non affidabili; la PR riporta nove test mirati.",
+      "why": "Filoni A/B: una ricerca più breve può evitare rifiuti per lunghezza o risultati dominati dal testo di servizio.",
+      "limits": "PR aperta, prove su estrazione e collegamento della query, non su qualità del recupero con memoria e carichi reali. I messaggi ordinari passano invariati.",
+      "test": "Confrontare il recupero su incarichi simili ma con oggetti diversi, includendo quelli per cui il solo oggetto è troppo vago.",
+      "sources": [
+        {
+          "title": "PR Hermes #170538",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170538",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
