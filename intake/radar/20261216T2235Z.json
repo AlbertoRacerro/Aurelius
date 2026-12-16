@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T22:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-171213-preserve-newer-memory-edits",
+      "title": "Hermes protegge correzioni recenti dalle revisioni in background",
+      "event_date": "2026-12-16",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR verifica che una revisione automatica di skill o memoria parta ancora dalla versione corrente. Se il file cambia dopo che la proposta è stata preparata, l’approvazione non sovrascrive la modifica. Una prova dell’autore da CLI interattiva prepara quattro proposte, cambia tre file campione e rilegge ciò che è rimasto su disco.",
+      "why": "A/B: una correzione manuale resta valida anche quando una revisione automatica era già in corso.",
+      "limits": "PR aperta; dimostrazione con file sintetici su revisioni antecedenti ad alcuni controlli aggiuntivi, non prova su grandi archivi o su più macchine.",
+      "test": "Verificare che un’approvazione obsoleta preservi il file e che una proposta non in conflitto si applichi normalmente.",
+      "sources": [
+        {
+          "title": "Hermes PR #171213 e confronto prima/dopo",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171213",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
