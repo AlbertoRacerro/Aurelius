@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T11:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34267-moe-cpu-share-graph",
+      "title": "llama.cpp: CPU e GPU dividono gli esperti senza interrompere il grafo CUDA",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La revisione #34267 include i miss della cache MoE nel grafo CUDA. Su RTX PRO 6000, Qwen3.5 35B Q8_0, cache 3.300 MiB e quota CPU 0,5, l’autore misura 13,68→12,42 ms/token su 256 token. Su DGX Spark con Qwen3.6 e cache 1.900 MiB, 76,26→108,40 ms/token.",
+      "why": "Filoni A/B: l’offload può migliorare la risposta, ma la cache piccola e il costo delle chiamate alla CPU possono invertire il risultato.",
+      "limits": "PR aperta; non è una misura Qwen4, Blackwell Laptop 12 GB, WSL2 o MTP. Il percorso nuovo è limitato a microbatch fino a 8 e richiede margine sulla CPU.",
+      "test": "Verificare tempo totale alle impostazioni di cache e contesto effettive, anche con CPU impegnata, a parità di output.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34267 e benchmark",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34267",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34709-replayssm-windowed",
+      "title": "ReplaySSM: meno memoria per Nemotron in parallelo, non più velocità per una sola chat",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34709 ricostruisce lo stato Mamba-2 da input recenti invece di salvare lo stato a ogni token. Su laptop RTX Spark con Nemotron Bolt 74B e LiLiCorr, a 32 utenti la cache ricorrente passa da 41,17 a 6,64 GiB; il flusso totale da 62,71 a 66,94 tok/s.",
+      "why": "Filoni A/B: un risparmio di memoria notevole può servire con più sessioni; il confronto separa cache ricorrente, memoria totale e generazione.",
+      "limits": "PR aperta con rollback #34708; 80 dialoghi coding, output 128 token a turno. A un utente LiLiCorr accelera la generazione ma il flusso totale scende 49,11→48,78. Non è un test su Qwen4 o GPU 12 GB.",
+      "test": "Confrontare picchi di memoria e tempo totale con una singola chat e con sessioni concorrenti, non solo il decode.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34709, misure e controlli",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34709",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170984-terminal-refusal-summary",
+      "title": "Hermes: la sintesi non confonde un comando rifiutato con uno eseguito",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #170984 conserva un indicatore esplicito quando il terminale rifiuta una directory di lavoro inesistente. In una shell Docker isolata, nessun file viene scritto e la sintesi ora indica che il comando non è partito. Un comando davvero eseguito con codice 126 resta distinto.",
+      "why": "Filoni A/B: dopo la compressione del contesto, l’agente ha meno motivi per presumere effetti che non si sono verificati.",
+      "limits": "Test e shell dell’autore; copre il rifiuto per directory locale mancante, non tutti i blocchi e non le approvazioni pendenti.",
+      "test": "Controllare separatamente richiesta rifiutata, azione in attesa ed esecuzione fallita dopo la compressione.",
+      "sources": [
+        {
+          "title": "PR Hermes #170984 e test",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170984",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
