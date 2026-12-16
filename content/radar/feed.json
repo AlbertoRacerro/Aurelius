@@ -1,12 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T22:35:00Z",
-  "last_success_at": "2026-12-16T22:35:00Z",
+  "last_attempt_at": "2026-12-16T23:35:00Z",
+  "last_success_at": "2026-12-16T23:35:00Z",
   "new_ids": [
-    "hermes-171213-preserve-newer-memory-edits"
+    "llamacpp-34953-metal-tq1",
+    "llamacpp-34951-hf-lfs-integrity",
+    "hermes-171317-memory-source-view"
   ],
   "items": [
+    {
+      "id": "llamacpp-34953-metal-tq1",
+      "title": "llama.cpp prova il calcolo Metal nativo per i pesi ternari TQ1_0",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Apple M5, l’autore riporta 59 test mirati superati sia su CPU sia su Metal. Sul prototipo originale con Loyal-6GB ha osservato 0,18 token/s su CPU e 4,22–5,87 su Metal, senza un benchmark a parità di condizioni.",
+      "why": "A/B: sposta in GPU una parte del calcolo per un formato ternario già esistente; non allarga automaticamente la compatibilità a tutti i ternari.",
+      "limits": "PR aperta. Loyal-6GB richiede ancora una patch separata; nessun test completo su altri modelli, Qwen4 T3/P5 o CUDA.",
+      "test": "Confrontare tempi e qualità sulla stessa revisione con lo stesso modello, prompt e budget.",
+      "sources": [
+        {
+          "title": "PR #34953: proposta e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34953",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T23:35:00Z"
+    },
+    {
+      "id": "llamacpp-34951-hf-lfs-integrity",
+      "title": "llama.cpp propone di verificare i checkpoint Hugging Face prima di metterli in cache",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR verifica SHA-256 per i download LFS via -hf, anche quando ripartono da un parziale. Nella prova dell’autore su Windows CPU con un GGUF da 398 MB servito in locale, una copia danneggiata prima veniva memorizzata; con la patch non entra in cache.",
+      "why": "A/B: utile per sapere se il file usato in un confronto corrisponde davvero al checkpoint atteso.",
+      "limits": "PR aperta; non verifica file già in cache, download via URL o errori di scrittura avvenuti dopo il calcolo dell’hash. Prova locale, non una misura dei tempi di rete.",
+      "test": "Verificare il comportamento con download nuovi e ripresi, distinguendo gli artefatti già in cache.",
+      "sources": [
+        {
+          "title": "PR #34951: proposta e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34951",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T23:35:00Z"
+    },
+    {
+      "id": "hermes-171317-memory-source-view",
+      "title": "Hermes mostra da quale chat proviene una memoria",
+      "event_date": "2026-12-16",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR collega una memoria al turno originale e ai percorsi dei file letti, senza copiarne il contenuto. La demo dell’autore su Electron usa dati sintetici e mostra anche il caso di chat eliminata, file illeggibile e memoria precedente priva di fonte.",
+      "why": "A/B: rende più facile verificare se una memoria viene da un dato osservato o da una conversazione, prima di riutilizzarla.",
+      "limits": "PR aperta; la vista mostra fino ai 200 messaggi più recenti di quella chat, senza continuazioni. Un file elencato non è prova che contenga il dato ricordato.",
+      "test": "Controllare che la provenienza resti separata tra revisioni e che una fonte mancante non venga dedotta.",
+      "sources": [
+        {
+          "title": "PR #171317: proposta e verifiche dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171317",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T23:35:00Z"
+    },
     {
       "id": "hermes-171213-preserve-newer-memory-edits",
       "title": "Hermes protegge correzioni recenti dalle revisioni in background",
@@ -405,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T15:35:00Z"
-    },
-    {
-      "id": "hermes-170538-dispatch-recall-subject",
-      "title": "Hermes propone di cercare in memoria il tema dell’incarico, non l’intera cronologia",
-      "event_date": "2026-12-16",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La PR #170538 usa il tema dell’incarico nelle ricerche in memoria dei turni avviati da cron o da un orchestratore, fino a 500 caratteri. Non modifica cosa viene salvato. Una revisione distingue la sezione dell’incarico da sezioni non affidabili; la PR riporta nove test mirati.",
-      "why": "Filoni A/B: una ricerca più breve può evitare rifiuti per lunghezza o risultati dominati dal testo di servizio.",
-      "limits": "PR aperta, prove su estrazione e collegamento della query, non su qualità del recupero con memoria e carichi reali. I messaggi ordinari passano invariati.",
-      "test": "Confrontare il recupero su incarichi simili ma con oggetti diversi, includendo quelli per cui il solo oggetto è troppo vago.",
-      "sources": [
-        {
-          "title": "PR Hermes #170538",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170538",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T15:35:00Z"
-    },
-    {
-      "id": "localai-qwen4-16714e5e-serving",
-      "title": "LocalAI: Qwen4 genera più in fretta in una chat, ma non in otto",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 5090, Qwen4 APEX e drafting automatico, la build 16714e5e di LocalAI passa da 184,43 a 225,68 tok/s in generazione a caldo rispetto a v5.2.0. A otto richieste il flusso totale scende da 326,66 a 291,42. Il primo testo a freddo arriva in 27,04 s contro 24,63.",
-      "why": "Filoni A/B: scegliere il runtime sul carico reale, separando avvio, generazione e concorrenza.",
-      "limits": "Misure del progetto, 512 token in ingresso e 128 in uscita per richiesta. Nessuno dei sei output a caldo era identico: non misura qualità. Niente 12 GB, WSL2 o offload comparabile.",
-      "test": "Ripetere con modelli e impostazioni uguali, su contesti realistici, misurando anche correttezza e tempo al risultato.",
-      "sources": [
-        {
-          "title": "Rapporto e dati dei benchmark LocalAI",
-          "url": "https://github.com/mudler/qwen4-benchmarks#localai-since-v520",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T14:35:00Z"
-    },
-    {
-      "id": "llamacpp-34911-inkling-multidevice-expert-cache",
-      "title": "llama.cpp: la cache Inkling distingue le copie degli esperti su più dispositivi",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #34911 associa la cache degli esperti al dispositivo, non solo al tensore. Per Inkling ricorsivo, due passaggi su dispositivi diversi non si sovrascrivono più. L’autore riporta 614 controlli superati sia su RPC CPU sia su RTX PRO 6000 con RPC CUDA.",
-      "why": "Filoni A/B: mira a mantenere corretta l’inferenza quando lo stesso banco di esperti è usato da layer distribuiti.",
-      "limits": "PR aperta; non misurata su Metal, né su un modello completo per memoria o velocità. Il bug non si manifestava sul percorso a dispositivo singolo.",
-      "test": "Verificare parità tra dispositivo singolo e layer divisi, poi misurare memoria e latenza.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #34911 e controlli",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34911",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T14:35:00Z"
     }
   ]
 }
