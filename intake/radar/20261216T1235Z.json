@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9974-gtx1660-qwen4-dense-prefill",
+      "title": "Strata: Qwen4 legge il prompt oltre due volte più in fretta su GTX 1660 SUPER",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9974 introduce un kernel INT8 per proiezioni dense senza Tensor Core. Su GTX 1660 SUPER 6 GB e Linux con 64 GB RAM, Qwen4 UD-IQ4_XS legge 17,6k token in 60,52 s invece di 131,66 s. Picco invariato a 5.424 MiB; generazione non modificata, 50,3 tok/s nel caso lungo.",
+      "why": "Filoni A/B: rende più pratico un modello grande su alcune schede economiche già disponibili; beneficia il prompt, non il ragionamento.",
+      "limits": "Misure dell’autore su una sola GTX, finestra configurata a 64k, KV int8 e MTP 3. Parità greedy su 160 token soltanto. Disattivo di default sulle RTX con Tensor Core; non estendere il risultato a WSL2 o a 32 GB RAM.",
+      "test": "Controllare latenza e picchi RAM/VRAM a 30–60k su GPU senza Tensor Core, con più prove di correttezza.",
+      "sources": [
+        {
+          "title": "PR Strata #9974 e benchmark",
+          "url": "https://github.com/Niko1221/Strata/pull/9974",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9973-hipblaslt72-qwen4-prefill",
+      "title": "Strata: tabella per Qwen4 su Radeon RX 7900 XTX e ROCm 7.2",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #9973 aggiunge una tabella opt-in hipBLASLt 1.2.2. Su Radeon RX 7900 XTX Linux, ISTA IQ3_S su un prompt di 63.926 token passa da circa 4.097 a 5.545 tok/s di prefill. Con UD-IQ4_XS su sei prompt, l’autore riporta +31–39%. Nessun guadagno sistematico in generazione.",
+      "why": "Filoni A/B: accelera la lettura del materiale già in contesto su una configurazione AMD abbastanza diffusa.",
+      "limits": "Solo RX 7900 XTX e ROCm 7.2.1; la tabella di altre versioni non è intercambiabile. Due cicli ToolCall-15 riusciti, nessuna parità token-per-token o misura di qualità a lungo contesto.",
+      "test": "Confrontare primo token, esito di tool call e risultati scientifici con e senza la tabella sulla stessa release.",
+      "sources": [
+        {
+          "title": "PR Strata #9973 e misure appaiate",
+          "url": "https://github.com/Niko1221/Strata/pull/9973",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34902-hexagon-gdn-precision",
+      "title": "llama.cpp: la precisione di un kernel può cambiare i punteggi dello stesso checkpoint",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con la PR #34902, il backend Hexagon aumenta la precisione della scalatura finale Gated DeltaNet. Su dispositivo v81, l’autore riporta MMLU 5-shot 79,54→83,19 per Qwen3.6-35B-A3B Q4_0, vicino al riferimento FP16 HMX di 83,20.",
+      "why": "Filoni A/B: una differenza di qualità può venire dal runtime, non dal fine-tune o dalla quantizzazione in sé.",
+      "limits": "PR aperta; non sono indicati tempi, modello preciso del dispositivo, dimensione effettiva del campione o risultati per Qwen4/CUDA. Non è un confronto con i solver.",
+      "test": "Verificare accuratezza e costo a parità di pesi, dataset e configurazione del backend.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34902 e risultato MMLU",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34902",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171031-stale-confirmation-summary",
+      "title": "Hermes rigenera i riassunti quando una conferma non è più valida",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #171031 invalida un riassunto salvato se il replay ha rimosso una vecchia conferma; la normale riscrittura di risultati può ancora riutilizzarlo. In una sessione SQLite chiusa e riaperta, un marcatore sintetico prima ricompariva nel riassunto e dopo la patch resta assente.",
+      "why": "Filoni A/B: una conferma vecchia non dovrebbe passare per una nuova autorizzazione dopo la ripresa della chat.",
+      "limits": "Prova deterministica dell’autore, senza un modello ospitato. Non cancella la cronologia originale e non dimostra l’efficacia dei controlli su altri canali.",
+      "test": "Controllare che la ripresa conservi fatti operativi ma distingua sempre approvazioni scadute e nuove.",
+      "sources": [
+        {
+          "title": "PR Hermes #171031 e verifica SQLite",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171031",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
