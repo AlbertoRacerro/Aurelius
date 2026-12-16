@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "localai-qwen4-16714e5e-serving",
+      "title": "LocalAI: Qwen4 genera più in fretta in una chat, ma non in otto",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 5090, Qwen4 APEX e drafting automatico, la build 16714e5e di LocalAI passa da 184,43 a 225,68 tok/s in generazione a caldo rispetto a v5.2.0. A otto richieste il flusso totale scende da 326,66 a 291,42. Il primo testo a freddo arriva in 27,04 s contro 24,63.",
+      "why": "Filoni A/B: scegliere il runtime sul carico reale, separando avvio, generazione e concorrenza.",
+      "limits": "Misure del progetto, 512 token in ingresso e 128 in uscita per richiesta. Nessuno dei sei output a caldo era identico: non misura qualità. Niente 12 GB, WSL2 o offload comparabile.",
+      "test": "Ripetere con modelli e impostazioni uguali, su contesti realistici, misurando anche correttezza e tempo al risultato.",
+      "sources": [
+        {
+          "title": "Rapporto e dati dei benchmark LocalAI",
+          "url": "https://github.com/mudler/qwen4-benchmarks#localai-since-v520",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34911-inkling-multidevice-expert-cache",
+      "title": "llama.cpp: la cache Inkling distingue le copie degli esperti su più dispositivi",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR #34911 associa la cache degli esperti al dispositivo, non solo al tensore. Per Inkling ricorsivo, due passaggi su dispositivi diversi non si sovrascrivono più. L’autore riporta 614 controlli superati sia su RPC CPU sia su RTX PRO 6000 con RPC CUDA.",
+      "why": "Filoni A/B: mira a mantenere corretta l’inferenza quando lo stesso banco di esperti è usato da layer distribuiti.",
+      "limits": "PR aperta; non misurata su Metal, né su un modello completo per memoria o velocità. Il bug non si manifestava sul percorso a dispositivo singolo.",
+      "test": "Verificare parità tra dispositivo singolo e layer divisi, poi misurare memoria e latenza.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #34911 e controlli",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34911",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171063-partial-tool-batch-unknown",
+      "title": "Hermes distingue azioni senza esito registrato da azioni mai eseguite",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR #171063 conserva un avviso di esito ignoto per un’azione senza risposta in un gruppo di chiamate salvato solo in parte. Mantiene i risultati effettivi e non ritenta in automatico. Gli autori riportano verifiche con SQLite e arresto improvviso in ambiente isolato.",
+      "why": "Filoni A/B: un’azione con esito ignoto va verificata prima di ripeterla, soprattutto se può scrivere dati.",
+      "limits": "PR aperta. Test offline; non copre turni interamente senza risposta, identificativi ambigui o riavvii con un provider reale.",
+      "test": "Confrontare azioni interrotte prima e dopo l’effetto, verificando che la ripresa non induca scritture duplicate.",
+      "sources": [
+        {
+          "title": "PR Hermes #171063 e test di ripresa",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171063",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
