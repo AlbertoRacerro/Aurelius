@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-33987-liquid-d1-typed-decisions",
+      "title": "llama.cpp supporta nuove risposte strutturate dei decision model Liquid d1-2B",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Integrata la PR #33987: d1-2B e d1-Omni-2B supportano scelta multipla, stime su intervalli, riquadri e opzioni di astensione nel server. La PR aggiunge lettura della calibrazione e richiede di rigenerare il GGUF.",
+      "why": "Filone A: candidato compatto per scegliere una o più famiglie di strumenti o astenersi; non è il modello che esegue il solver.",
+      "limits": "Verifica dichiarata contro l’implementazione Hugging Face, senza nuove misure di latenza, calibrazione sul dominio o accuratezza di routing. Alcuni tipi di estrazione restano fuori dalla PR.",
+      "test": "Confrontare con routing semantico semplice e modello grande su cataloghi reali; verificare falsi positivi, astensioni e latenza CPU.",
+      "sources": [
+        {
+          "title": "PR llama.cpp #33987, integrata a monte",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33987",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170172-retain-python-child-state",
+      "title": "Hermes mantiene lo stato Python di un subagente durante la compressione",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "Integrata la PR #170172. La compressione può cambiare l’ID di sessione senza cambiare il kernel Python del subagente. In una prova controllata, sei subagenti lasciavano sei kernel aperti prima della correzione e zero subito dopo; i kernel di subagenti fratelli restano distinti.",
+      "why": "Filoni A/B: preserva lo stato di calcolo durante sessioni delegate lunghe e libera la memoria a fine lavoro.",
+      "limits": "Prova con kernel reali e rotazione controllata dell’ID, non con una compressione decisa da un modello in una sessione operativa. Kernel remoti non verificati a parte.",
+      "test": "Verificare prosecuzione del calcolo, isolamento dei fratelli e rilascio risorse con carichi lunghi.",
+      "sources": [
+        {
+          "title": "PR Hermes #170172, test e merge",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170172",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
