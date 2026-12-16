@@ -1,15 +1,91 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T06:35:00Z",
-  "last_success_at": "2026-12-16T06:35:00Z",
+  "last_attempt_at": "2026-12-16T07:35:00Z",
+  "last_success_at": "2026-12-16T07:35:00Z",
   "new_ids": [
-    "strata-9926-swift-arc-b70",
-    "llamacpp-34854-qwen4-cpu-projector-mmap",
-    "llamacpp-34855-inkling-missing-header-parser",
-    "hermes-agent-170897-qwen4-effort-recovery"
+    "strata-9927-qwen4-w8a8-prefill",
+    "strata-9937-qwen4-turing-prefill",
+    "llamacpp-34861-q4k-avx512-small-batches",
+    "llamacpp-34865-batch-stream-null-events"
   ],
   "items": [
+    {
+      "id": "strata-9927-qwen4-w8a8-prefill",
+      "title": "Strata: prefill Qwen4 più breve con W8A8 su RTX 3060 Ti 8 GB",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Qwen4 35B GSQ-RCO IQ3_XXS, i test dell’autore vedono il prefill a freddo scendere da 7,87 a 7,42 s a 32k e da 67,88 a 64,13 s a 256k. Risultati di recupero e hash delle risposte greedy uguali nei casi provati.",
+      "why": "Intervento sulle moltiplicazioni dense durante il prefill: è distinto dalle patch INT8 degli esperti e non modifica il GGUF.",
+      "limits": "PR aperta, opzione spenta di default. L’aritmetica non è identica a FP16; non c’è evidenza di parità generale o prova su Blackwell.",
+      "test": "Confronto sulla stessa RTX 3060 Ti con due misure per configurazione nella conferma.",
+      "sources": [
+        {
+          "title": "Strata #9927: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9927",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T07:35:00Z"
+    },
+    {
+      "id": "strata-9937-qwen4-turing-prefill",
+      "title": "Qwen4 35B: proposta per accelerare il prefill sulle GPU NVIDIA Turing",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B UD-Q4_K_XL su Quadro RTX 6000, l’autore riporta circa 2.000→2.600 tok/s di prefill a 80k e 100→115–125 tok/s di decode. La bozza porta nel ramo principale due modifiche per i kernel degli esperti e il percorso ricorrente GDN.",
+      "why": "Aggiunge una strada per sfruttare hardware più vecchio senza cambiare checkpoint o quantizzazione.",
+      "limits": "I numeri provengono dal fork; la combinazione proposta non è ancora stata compilata sul ramo corrente. Non ci sono dati Blackwell o prove di qualità.",
+      "test": "Confronto dichiarato su Qwen4 UD-Q4_K_XL con la versione del fork già in uso su Turing.",
+      "sources": [
+        {
+          "title": "Strata #9937: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9937",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T07:35:00Z"
+    },
+    {
+      "id": "llamacpp-34861-q4k-avx512-small-batches",
+      "title": "llama.cpp: AVX-512 accelera piccoli gruppi di token su CPU compatibili",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Qwen3.8 27B in Q4_K puro, il nuovo percorso AVX-512 porta un batch da sei token da 16,87 a 19,52 tok/s su Sapphire Rapids e da 9,84 a 10,71 su Zen 4. In generazione multithread il guadagno scende rispettivamente al 4,3% e allo 0,6%.",
+      "why": "Il limite passa dal calcolo alla banda di memoria. Il beneficio dei piccoli batch non va letto come guadagno generale di decode.",
+      "limits": "PR aperta; non copre il prefill in grandi batch né i pesi ripacchettati. Nessun test su offload misto o sul laptop.",
+      "test": "llama-bench CPU su Q4_K puro; cinque repliche per i piccoli batch e dieci per il decode multithread.",
+      "sources": [
+        {
+          "title": "llama.cpp #34861: risultati e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34861",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T07:35:00Z"
+    },
+    {
+      "id": "llamacpp-34865-batch-stream-null-events",
+      "title": "llama.cpp: le risposte in streaming non includono più gli eventi di avvio degli slot",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con più prompt nella stessa richiesta, il server poteva inviare un evento nullo in più per ogni slot successivo. Nella verifica CPU con SmolLM2 135M, la patch conserva tutte le risposte e invia un solo segnale di fine. L’autore riporta 10 casi superati.",
+      "why": "Riduce il rischio che un client scambi un evento interno per una risposta.",
+      "limits": "PR aperta; prove di protocollo in CPU, non un benchmark di velocità o accuratezza.",
+      "test": "Batch da uno a tre prompt con e senza conteggio dell’uso, oltre a controlli con più risposte per un prompt.",
+      "sources": [
+        {
+          "title": "llama.cpp #34865: risultati e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34865",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-16T07:35:00Z"
+    },
     {
       "id": "strata-9926-swift-arc-b70",
       "title": "Swift Qwen4 Q4_K_XL su Intel Arc B70: 98 tok/s a 16k, con due errori di formato",
@@ -394,82 +470,6 @@
         }
       ],
       "observed_at": "2026-12-15T21:35:00Z"
-    },
-    {
-      "id": "hermes-170457-plugin-config-concurrent-review",
-      "title": "Hermes: aggiornare un plugin senza perdere una modifica concorrente alla configurazione",
-      "event_date": "2026-12-15",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La revisione 54b165ac5 coordina il salvataggio locale e l’aggiornamento dei plugin con lo stesso blocco. Su Linux ARM64, spostare il collegamento di un profilo durante l’attesa faceva perdere un’impostazione nella revisione precedente; la nuova interrompe l’operazione e l’impostazione sopravvive al successivo tentativo.",
-      "why": "Riduce il rischio di tornare al modello o al provider precedente senza accorgersene dopo un aggiornamento.",
-      "limits": "PR aperta. Copre i processi locali che rispettano il blocco, non gli editor esterni. Nessun test Windows o macOS dichiarato.",
-      "test": "L’autore riporta 33 test di pubblicazione superati per 10 esecuzioni senza retry, oltre al confronto mirato fra revisioni.",
-      "sources": [
-        {
-          "title": "Hermes #170457: caso di concorrenza e verifiche",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/170457",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T21:35:00Z"
-    },
-    {
-      "id": "strata-7291-inkling-int8-rdna4-prefill-rebase",
-      "title": "Inkling 2 Mini: prefill RDNA4 più veloce senza cambiare i logit osservati",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Nel rebase 649f6138d su Radeon AI PRO R9700 Linux, Strata con Inkling 2 Mini SQ-20 passa da 1.011 a 1.923 tok/s nel prefill interamente int8 a 29,5k token. In modalità predefinita, che usa FP8 nella maggior parte dei layer, passa da 2.964 a 3.257 tok/s (+9,9%); a 108k da 1.748 a 1.848 (+5,8%). Logit identici nei controlli 18/18.",
-      "why": "Distingue il guadagno del percorso int8 dal beneficio realmente osservato con le impostazioni predefinite. È un intervento sul runtime, non sui pesi.",
-      "limits": "PR aperta; due repliche per configurazione. Nessuna verifica su RX 9070/9060, NVIDIA, altre quantizzazioni o qualità dei compiti.",
-      "test": "Nel confronto pubblicato cambiano i kernel, non il checkpoint. Le misure riguardano il prefill, non la generazione o il tempo totale.",
-      "sources": [
-        {
-          "title": "Strata #7291: misure e test di parità",
-          "url": "https://github.com/Niko1221/Strata/pull/7291",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T20:35:00Z"
-    },
-    {
-      "id": "strata-7021-inkling-mixed-prefill-decode-rebase",
-      "title": "Inkling 2 Mini: meno attesa per una chat mentre un’altra carica un prompt lungo",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Radeon AI PRO R9700 Linux con Inkling SQ-20 e due slot, il rebase 8e25f9b32 alterna passi di generazione e prefill. Durante un prefill da 29.468 token, la prima chat passa da 0,78 a 5,15 tok/s (due prove) e il prefill da 21,8 a 11,8–11,9 s. In questa configurazione i token greedy tornano a coincidere con le esecuzioni isolate.",
-      "why": "Riguarda il caso misto, diverso dal batching tra due chat già in generazione. Riduce l’attesa percepita senza modificare il checkpoint.",
-      "limits": "Patch aperta e disattivata di default; nessuna verifica CUDA o con speculative decoding. Quando entrambi gli slot generano, la parità richiede un intervento distinto.",
-      "test": "Un prompt di codice in generazione mentre il secondo legge 29,5k token, confrontati con le esecuzioni isolate.",
-      "sources": [
-        {
-          "title": "Strata #7021: test con due richieste concorrenti",
-          "url": "https://github.com/Niko1221/Strata/pull/7021",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T20:35:00Z"
-    },
-    {
-      "id": "strata-7086-inkling-hip-batched-greedy-parity",
-      "title": "Inkling su Radeon: due richieste in parallelo conservano i token delle prove separate",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "In un nuovo test di #7086 su Radeon AI PRO R9700 Linux, con Inkling 2 Mini SQ-20, la generazione greedy con due slot simultanei torna a coincidere in 8/8 confronti con le richieste separate. Nei due casi la velocità per slot sale da 49,9 a 53,5 e da 40,7 a 43,1 tok/s.",
-      "why": "La simultaneità non dovrebbe cambiare le risposte quando modello, prompt e campionamento greedy restano uguali.",
-      "limits": "PR aperta; non copre il prefill concorrente, la verifica speculativa o il percorso fast kernels. Una sola GPU, non la versione Q2 su CUDA.",
-      "test": "Ripetere variando la lunghezza del prompt e il numero di richieste; verificare la parità dei token prima dei tok/s.",
-      "sources": [
-        {
-          "title": "PR Strata #7086 e test del 15 dicembre",
-          "url": "https://github.com/Niko1221/Strata/pull/7086",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-15T19:35:00Z"
     }
   ]
 }
