@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-agent-170897-qwen4-effort-recovery",
+      "title": "Hermes: recupero più preciso quando vLLM rifiuta l’effort di Qwen4",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Se vLLM rifiutava il livello medium e riportava i livelli accettati nel testo di errore, Hermes non li riconosceva e toglieva la configurazione di reasoning per il resto della sessione. La patch legge quell’elenco, ritenta con low nell’esempio e conserva i livelli consentiti.",
+      "why": "Evita che un test prosegua con un effort diverso da quello atteso senza un ripiego esplicito.",
+      "limits": "PR aperta; non aggiunge il livello medium a Qwen4 e non misura la qualità dopo il ripiego.",
+      "test": "11 test mirati dichiarati, incluso il retry con il livello supportato più vicino.",
+      "sources": [
+        {
+          "title": "hermes-agent #170897: risultati e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170897",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llama.cpp-34865-batch-stream-null-events",
+      "title": "llama.cpp: le risposte in streaming non includono più gli eventi di avvio degli slot",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con più prompt nella stessa richiesta, il server poteva inviare un evento nullo in più per ogni slot successivo. Nella verifica CPU con SmolLM2 135M, la patch conserva tutte le risposte e invia un solo segnale di fine. L’autore riporta 10 casi superati.",
+      "why": "Riduce il rischio che un client scambi un evento interno per una risposta.",
+      "limits": "PR aperta; prove di protocollo in CPU, non un benchmark di velocità o accuratezza.",
+      "test": "Batch da uno a tre prompt con e senza conteggio dell’uso, oltre a controlli con più risposte per un prompt.",
+      "sources": [
+        {
+          "title": "llama.cpp #34865: risultati e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34865",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-9943-cgroup-memory-limit-startup",
+      "title": "Strata: il log distingue quale limite Linux sta vincolando la memoria",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Un limite Linux di 200 MiB produceva la stessa riga generica per memory.high e memory.max. La bozza mostra il nome del limite effettivamente scelto. L’autore lo verifica con due servizi systemd isolati, lasciando intatte soglie e precedenze.",
+      "why": "Aiuta a distinguere una restrizione del processo dalla RAM fisica disponibile, utile quando si indaga un problema di offload.",
+      "limits": "PR aperta. Verificati il campionatore e il log, non l’avvio di un modello; build CUDA e HIP ancora da verificare.",
+      "test": "Due servizi con lo stesso valore ma limiti diversi; 204 controlli del rilevatore dichiarati.",
+      "sources": [
+        {
+          "title": "Strata #9943: risultati e verifiche",
+          "url": "https://github.com/Niko1221/Strata/pull/9943",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
