@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-16T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-9921-qwen4-q2k-int8-prefill",
+      "title": "Strata: il prefill INT8 di Qwen4 si estende agli esperti Q2_K",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Estendendo a Q2_K il percorso INT8 già proposto per Q3_K, Strata usa il nuovo percorso in 40 layer su 40, contro 19 su 40 con il solo Q3_K. Su due TITAN Xp con Qwen4-35B-A3B ISTA GSQ-RCO Q3_K, l’autore riporta +17,1–44,7% di prefill rispetto alla prima patch; a 24k il primo token arriva in 16,51 s contro 21,51 s sul ramo base.",
+      "why": "Interviene su un GGUF misto già esistente. Il beneficio è nella lettura del prompt, non nella velocità di generazione o nelle capacità del checkpoint.",
+      "limits": "Bozza opt-in, niente prova su HIP, GPU singola o Blackwell. 27/27 risposte greedy uguali nel campione non garantiscono parità generale.",
+      "test": "CUDA 12.9 su due TITAN Xp. Intervallo 256–24.576 token; decode circa 56,5 tok/s, senza variazione dichiarata.",
+      "sources": [
+        {
+          "title": "Strata #9921: confronto con il percorso solo Q3_K",
+          "url": "https://github.com/Niko1221/Strata/pull/9921",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34849-qwen25vl-batched-image-windows",
+      "title": "llama.cpp: Qwen2.5-VL legge le immagini più in fretta su Strix Halo",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Accorpare finestre visive della stessa dimensione evita una maschera densa. Su Radeon 8060S con Qwen2.5-VL 3B Q4_K_M, l’encoder scende da 1.801 a 600 ms e la latenza HTTP al primo token da 1.999 a 773 ms. In CPU la codifica passa da 4.470 a 2.785 ms.",
+      "why": "Mostra un miglioramento del percorso immagine confermato anche nella latenza del server, non soltanto nel kernel.",
+      "limits": "PR aperta. Una JPEG 1.024×800 nel benchmark; 16 token greedy identici, non un test di accuratezza. Nessun dato CUDA, Metal o Vulkan.",
+      "test": "Cinque richieste a caldo per lato nella misura HTTP senza riuso della cache.",
+      "sources": [
+        {
+          "title": "llama.cpp #34849: benchmark visivo e latenza HTTP",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34849",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-170779-register-entire-split-before-start",
+      "title": "Hermes: la delega a più gruppi viene registrata prima di avviare i figli",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "In una delega a tre gruppi con l’ultimo ID già occupato, la base avviava i primi due. La proposta registra l’intero gruppo in una transazione SQLite e non avvia alcun figlio se la registrazione viene rifiutata. Nella prova con due processi concorrenti, dopo la riapertura rimane solo la richiesta accettata.",
+      "why": "Estende il controllo sui duplicati dal singolo ID alla registrazione di un gruppo, evitando che un rifiuto lasci lavoro parzialmente avviato.",
+      "limits": "PR aperta e dipendente da #170753. Atomicità della registrazione, non dell’esecuzione. Verifica con figli simulati.",
+      "test": "Registro e SQLite reali isolati, collisione sull’ultimo ID e controlli di ripristino.",
+      "sources": [
+        {
+          "title": "Hermes #170779: prove su registrazione di gruppo",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170779",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
