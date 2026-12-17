@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T13:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-10084-ple-aware-conversation-cache",
+      "title": "Strata: il budget della cache include la RAM occupata dalla tabella n-gram",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Una segnalazione su un host da 62,7 GiB documenta un arresto per esaurimento RAM: il budget automatico della cache contava un modello da 19 GiB ma non la tabella Q8 da 20,3 GiB bloccata in memoria. La PR include entrambi i file nella stima; 18 test unitari passati, incluso il caso documentato.",
+      "why": "Filoni A/B: evita di sovrastimare la RAM libera per conservare le conversazioni quando la tabella PLE è residente.",
+      "limits": "Correzione di contabilità, non riduzione del peso del modello. Nessun nuovo A/B sul sistema che ha registrato l'arresto; altri buffer e file ausiliari possono restare esclusi.",
+      "test": "Cercare misure dopo l'avvio su host da 32 GB con PLE in RAM e con lettura da SSD.",
+      "sources": [
+        {
+          "title": "Strata PR #10084: budget RAM e tabella PLE",
+          "url": "https://github.com/Niko1221/Strata/pull/10084",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10091-benchmark-truncation-flags",
+      "title": "Strata: il benchmark segnala quando tutte le risposte arrivano al tetto di token",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR propone di salvare il motivo di fine risposta e marcare le fasi in cui tutte le richieste riuscite finiscono per limite di lunghezza. L'autore riporta 27 test, inclusi esiti misti o falliti che non fanno scattare il segnale.",
+      "why": "Filoni A/B: evita di leggere un alto throughput come buona prestazione quando il modello non termina spontaneamente.",
+      "limits": "Test con motore simulato; avviso limitato alle fasi chat e prompt. Se un endpoint non invia il motivo, il segnale non scatta. Il flag non valuta accuratezza.",
+      "test": "Verificare su checkpoint con diversi budget e confrontare il tempo alla prima risposta completa e corretta.",
+      "sources": [
+        {
+          "title": "Strata PR #10091: motivi di arresto nel benchmark",
+          "url": "https://github.com/Niko1221/Strata/pull/10091",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171739-live-approval-revocation",
+      "title": "Hermes propone di applicare la revoca di un permesso anche alle chat aperte",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR fa sì che la rimozione di un permesso permanente valga anche per le richieste successive nelle chat già aperte; i permessi dati esplicitamente per la sessione restano separati. L'autore riporta una demo Desktop isolata e 3.928 test mirati passati, uno saltato.",
+      "why": "Filoni A/B: riduce la discrepanza tra i permessi mostrati e quelli applicati dai worker.",
+      "limits": "Non interrompe azioni già avviate. Con configurazione illeggibile il worker può mantenere gli ultimi permessi validi. PR aperta; non è un audit completo.",
+      "test": "Attendere integrazione upstream e verifica dei casi di revoca con worker già in esecuzione.",
+      "sources": [
+        {
+          "title": "Hermes PR #171739: revoca di permessi persistenti",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171739",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
