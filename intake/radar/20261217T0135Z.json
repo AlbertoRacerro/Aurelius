@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T01:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-10031-qwen4-trailing-effort-template",
+      "title": "Strata prova a cambiare l’effort senza rileggere 130 mila token",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows, RTX 3090 24 GB, stesso motore 0.1.83 e Qwen4 35B GSQ-RCO IQ3_S, spostare la direttiva di effort a fine prompt fa riusare 130.054 token su 130.071. Per i due retry passa da circa 31 secondi di prefill a 68–72 ms. La prima lettura resta a circa 31 secondi.",
+      "why": "A/B: rende molto meno costoso riprovare la stessa domanda con effort diverso; intervento sul template, distinto dalla correzione della cache nel motore.",
+      "limits": "Bozza, una storia lunga, tutti gli esperti residenti. Il nuovo ordine cambia la quantità di ragionamento anche a parità di risposta; nessuna prova di qualità generale, vantaggio ad effort fisso o su WSL2 12 GB.",
+      "test": "Confrontare accuratezza e costo dei retry a cache calda prima di modificare il template di default.",
+      "sources": [
+        {
+          "title": "PR #10031: proposta e misure dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10031",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34959-qwen4-qsa-kv-pair",
+      "title": "llama.cpp riduce il lavoro dell’attenzione sparsa nel prefill Qwen4",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR passa da otto a due token per lista di righe K/V condivisa, così si calcolano meno celle che poi verrebbero scartate. Su Radeon 890M Vulkan e Qwen4 35B UD-Q4_K_XL, il prefill di 2.048 token migliora del 4%, 11% e 14% con contesti già a 8K, 32K e 64K. Prompt nuovo a 16K: +4%.",
+      "why": "A/B: ottimizzazione del runtime, utile soprattutto quando si aggiunge testo a una conversazione lunga.",
+      "limits": "PR in bozza, solo una GPU misurata; decode invariato per progetto e qualità non valutata. Il test usa 128 GB di RAM, non dimostra lo stesso risultato su 12 GB con offload.",
+      "test": "Confrontare prefill da freddo e in continuazione su CUDA, tenendo fissi quantizzazione, cache e prompt.",
+      "sources": [
+        {
+          "title": "PR #34959: proposta e misure dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34959",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171279-vision-question-passthrough",
+      "title": "Hermes prova una richiesta più mirata per i piccoli modelli visivi",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR trasmette la domanda al modello visivo ausiliario senza chiedere prima una descrizione esaustiva. Su una schermata di Blender a temperatura 0, Qwen2.5-VL 7B elimina un’etichetta inventata senza perdere la descrizione corretta. Gemma 3 4B continua a confondere l’app con Maya.",
+      "why": "A: un prompt più stretto può ridurre le invenzioni nella lettura di interfacce tecniche, senza cambiare i pesi.",
+      "limits": "PR aperta, una sola immagine e due modelli. I 112 test di integrazione verificano il cablaggio, non la precisione visiva. Il percorso visivo nativo non cambia.",
+      "test": "Separare la lettura corretta dei dettagli dall’identificazione dell’app e dai dettagli inventati.",
+      "sources": [
+        {
+          "title": "PR #171279: proposta e misure dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171279",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
