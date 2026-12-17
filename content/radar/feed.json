@@ -1,15 +1,91 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T11:35:00Z",
-  "last_success_at": "2026-12-17T11:35:00Z",
+  "last_attempt_at": "2026-12-17T12:35:00Z",
+  "last_success_at": "2026-12-17T12:35:00Z",
   "new_ids": [
-    "apex-qwen4-matched-gpqa-3seed",
-    "llamacpp-34992-prq-formats-cpu",
-    "strata-10078-ple-download-plan",
-    "hermes-171447-usage-observed-destinations"
+    "llamacpp-35003-prq-cuda-ops",
+    "llamacpp-34996-deepseek-shared-kv",
+    "strata-10081-windows-q4s-mapped-pages",
+    "hermes-171708-goal-reminder-dedup"
   ],
   "items": [
+    {
+      "id": "llamacpp-35003-prq-cuda-ops",
+      "title": "llama.cpp: primi kernel CUDA per i sei formati PRQ",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Dopo la proposta CPU, la PR aggiunge decodifica dei pesi PRQ, lettura righe e prodotto matrice-vettore per modelli densi e MoE. L'autore riporta 1.596/1.596 verifiche delle nuove operazioni CUDA su RTX PRO 6000 Blackwell/Windows.",
+      "why": "Filoni A/B: passo verso l'uso su GPU delle nuove quantizzazioni; finora valida operazioni, non modelli.",
+      "limits": "Per batch grandi si passa da dequantizzazione a cuBLAS. Niente kernel FP4 nativo Blackwell in questa PR, né dati su accuratezza o throughput di un checkpoint PRQ completo.",
+      "test": "Attendere GGUF pubblico e misure appaiate di prefill, decode e qualità.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #35003: prime operazioni PRQ CUDA",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35003",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T12:35:00Z"
+    },
+    {
+      "id": "llamacpp-34996-deepseek-shared-kv",
+      "title": "llama.cpp: cache DeepSeek condivisa fra conversazioni con lo stesso prefisso",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR consente alle sequenze con cronologia comune di condividere blocchi compressi. Su DGX Spark con DeepSeek V4 Flash (esperti Q2_K, resto Q8_0) e DSpark, throughput aggregato a otto slot da 68,1 a 72,7 tok/s; a quattro da 54,3 a 54,6.",
+      "why": "Filoni A/B: riduce la duplicazione della cache quando sessioni concorrenti rileggono lo stesso prefisso.",
+      "limits": "La memoria a più slot è misurata solo su un modello di test, non sul checkpoint reale. V4.1 reale non provato; con cache unificata, 96,2% di accordo sul primo token contro la vecchia configurazione.",
+      "test": "Attendere RAM e latenza a parità di contesto su un checkpoint V4.1 reale.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34996: cache DeepSeek su pool condivisi",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34996",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T12:35:00Z"
+    },
+    {
+      "id": "strata-10081-windows-q4s-mapped-pages",
+      "title": "Strata: rilascio delle pagine RAM dei pesi Q4S già caricati",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR estende a Windows e SYCL l'opzione di rilascio delle pagine mappate Q4S dopo l'upload. In una prova Windows con un file da 64 MiB, il working set scende da 83,93 a 19,94 MiB e il checksum resta uguale; la rilettura sale da circa 16 a 50 ms.",
+      "why": "Filoni A/B: può ridurre RAM residente duplicata per i pacchetti Qwen4 senza modificare i pesi.",
+      "limits": "È una prova isolata, non un modello in esercizio. La memoria privata impegnata resta uguale. Nessuna misura con offload parziale, WSL2 o latenza dei veri esperti.",
+      "test": "Attendere A/B su Qwen4, con RAM dopo l'avvio, tempi di rilettura e parità dei token.",
+      "sources": [
+        {
+          "title": "Strata PR #10081: pagine mappate Q4S",
+          "url": "https://github.com/Niko1221/Strata/pull/10081",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T12:35:00Z"
+    },
+    {
+      "id": "hermes-171708-goal-reminder-dedup",
+      "title": "Hermes propone di non accodare più promemoria duplicati dello stesso obiettivo",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Nel test Linux con gateway isolato, i richiami accodati mentre lavorava un subagente scendono da 4 a 0 e l'esecuzione riparte dopo il suo risultato. Da una coda iniziale con cinque richiami precedenti ne parte uno, senza perdere il messaggio utente in attesa.",
+      "why": "Filone B: evita turni duplicati mentre l'esecutore lavora e conserva la continuità del turno padre.",
+      "limits": "La pausa automatica aspetta i subagenti, non i processi terminale in background: resta necessario attendere esplicitamente quando servono. Inferenza simulata; PR aperta.",
+      "test": "Attendere verifica con connettori reali e lavori terminale che producono un risultato necessario.",
+      "sources": [
+        {
+          "title": "Hermes PR #171708: un solo richiamo in attesa",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171708",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T12:35:00Z"
+    },
     {
       "id": "apex-qwen4-matched-gpqa-3seed",
       "title": "Apex Qwen4: il vantaggio su GPQA scende a +1,52 punti nel test appaiato",
@@ -389,82 +465,6 @@
         }
       ],
       "observed_at": "2026-12-17T06:35:00Z"
-    },
-    {
-      "id": "llamacpp-33774-qwen4-sparse-kv-offload",
-      "title": "llama.cpp prova l’offload selettivo della cache Qwen4 su un laptop da 8 GB",
-      "event_date": "2026-12-17",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "La PR aggiornata sposta in RAM la cache KV sparsa, ma lascia sulla GPU l’indice e lo stato ricorrente. Con Qwen4 35B UD-Q2_K_XL, RTX 5070 Laptop 8 GB/32 GB RAM e Windows nativo, a 64K la VRAM passa da 7.052 a 6.364 MiB; su un prompt da 16,5K il prefill scende da 320 a 224 token/s e la generazione da 55,1 a 48,2.",
-      "why": "A/B: alternativa all’offload dei soli pesi; il risparmio di VRAM ha un costo misurabile sul prompt lungo.",
-      "limits": "PR aperta. La configurazione 512K è un limite impostato, non una prova con prompt da 512K: il report misura fino a circa 32K. Test dell’autore, non su WSL2.",
-      "test": "Separare contesto impostato e realmente elaborato; confrontare VRAM, RAM, prefill e generazione a pari cache.",
-      "sources": [
-        {
-          "title": "PR #33774: aggiornamento e verifiche dell’autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33774",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T05:35:00Z"
-    },
-    {
-      "id": "llamacpp-34968-vulkan-in-graph-moe",
-      "title": "llama.cpp porta la cache degli esperti MoE nel grafo Vulkan",
-      "event_date": "2026-12-17",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX PRO 6000, Qwen3.5 35B Q8_0 e cache esperti da 3.300 MiB, il confronto dell’autore mostra 32,10→21,82 ms/token su 256 token generati e 20,54→16,01 ms/token su un prompt da 1.503 token. Il testo coincide nei confronti; in un caso la perplexity varia leggermente.",
-      "why": "A/B: riduce le attese tra CPU e GPU per caricare gli esperti mancanti; non modifica il checkpoint.",
-      "limits": "PR aperta. Su altre GPU solo test delle operazioni, non benchmark del modello; niente Windows, MTP o prove su Qwen4. Con calcolo misto degli esperti su CPU la ricerca resta sull’host.",
-      "test": "Provare su Vulkan con GPU più piccole e misurare qualità e costo delle copie separatamente.",
-      "sources": [
-        {
-          "title": "PR #34968: aggiornamento e verifiche dell’autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34968",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T05:35:00Z"
-    },
-    {
-      "id": "hermes-171512-review-previous-turn",
-      "title": "Hermes propone di rivedere le modifiche di un singolo turno",
-      "event_date": "2026-12-17",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR apre dal messaggio il confronto Git di quel turno, includendo i commit intermedi ma non le modifiche dei turni successivi. La demo dell’autore usa Electron, un repo di prova e cinque turni con provider simulato; mostra anche il confronto con un riferimento Git fissato al momento della selezione.",
-      "why": "B: aiuta a capire che cosa ha toccato l’agente senza confonderlo con tutte le modifiche al ramo.",
-      "limits": "PR aperta. Modifiche contemporanee possono apparire nel confronto; i riferimenti dei turni non sono permanenti e non sopravvivono al riavvio di Desktop.",
-      "test": "Verificare il confronto con modifiche concorrenti e lo stato mostrato quando uno snapshot non esiste più.",
-      "sources": [
-        {
-          "title": "PR #171512: aggiornamento e verifiche dell’autore",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171512",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T05:35:00Z"
-    },
-    {
-      "id": "llamacpp-34964-qwen4-unified-cache-reserve",
-      "title": "llama.cpp riduce la riserva di calcolo per la cache unificata di Qwen4",
-      "event_date": "2026-12-17",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Con Qwen4 35B Q4_K_M su RTX PRO 6000, quattro slot e contesto da 1M, la riserva GPU scende da 3.707 a 974 MiB, quella host da 1.108 a 295 MiB. A 16K il risparmio GPU è di circa 13 MiB. Con MTP il risparmio riportato riguarda ciascun contesto di calcolo.",
-      "why": "A/B: libera memoria di lavoro senza comprimere i pesi o la cache; il guadagno dipende soprattutto dal contesto e dal numero di slot.",
-      "limits": "PR aperta, solo CUDA. Se molti slot condividono un prefisso molto lungo può tornare alla riserva precedente. A cache MoE fissa una prova a 32K cede agli esperti 8 layer anziché 9.",
-      "test": "Confrontare picco VRAM e tempi a 16K, 32K e oltre, con e senza prefissi condivisi.",
-      "sources": [
-        {
-          "title": "PR #34964: aggiornamento e verifiche dell’autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34964",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T04:35:00Z"
     }
   ]
 }
