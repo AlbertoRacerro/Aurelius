@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T15:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-35005-intel-gdn-prefill",
+      "title": "llama.cpp: prefill Qwen4 fino a +8,5% su Intel Arc B60",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR elabora a blocchi i layer Gated DeltaNet in SYCL. Con Qwen4 35B UD-Q4_K_XL su una Arc B60, a 1.024 token il prefill passa da 1.629 a 1.767 tok/s; a 2.048 da 1.722 a 1.858. Decode a 32 token quasi invariato (51,01 → 51,15 tok/s).",
+      "why": "Filoni A/B: accelera la lettura del prompt su GPU Intel senza cambiare il checkpoint.",
+      "limits": "Lavoro in corso: parte del calcolo passa da FP32 a FP16; mancano confronti di qualità e contesti lunghi. Non è un risultato CUDA né una misura sulla GPU laptop.",
+      "test": "Attendere risultati su prefill a 32–64K e confronti di parità numerica e di risposta.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #35005: prefill Gated DeltaNet su Intel",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35005",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171793-bounded-tool-json-repair",
+      "title": "Hermes propone un tentativo limitato di recupero delle chiamate JSON malformate",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR applica la stessa riparazione sintattica già usata nella cronologia anche al bridge dei tool. Conserva la validazione dei parametri e scarta i casi ambigui. L'autore riporta 45 test, inclusi sei nuovi casi di formato e rifiuto.",
+      "why": "Filoni A/B: può evitare tentativi identici quando il modello produce una chiamata quasi valida; non migliora la scelta dello strumento.",
+      "limits": "PR aperta; non è una misura di successo agentico. Recuperare un JSON non dimostra che gli argomenti siano quelli intesi dal modello.",
+      "test": "Cercare risultati su chiamate reali e distinguere recuperi corretti, rifiuti e correzioni semanticamente errate.",
+      "sources": [
+        {
+          "title": "Hermes PR #171793: riparazione JSON nel bridge",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171793",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10103-retained-verified-weights",
+      "title": "Strata: riuso dei pesi già scaricati quando il checksum coincide",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR recupera un file conservato dopo un download rifiutato solo se dimensione e checksum corrispondono. Nel confronto Linux e Windows 11 con uno shard da 2,6 MB, il file valido è riusato senza richieste HTTP; una differenza di un byte provoca un nuovo download verificato.",
+      "why": "Filoni A/B: evita di riscaricare pesi validi; il caso segnalato riguardava uno shard Qwen4 da 20,9 GB.",
+      "limits": "Il caso a dimensione reale e la causa della prima discordanza nel checksum non sono verificati. Non modifica pesi o inferenza.",
+      "test": "Attendere conferma sullo shard originale e su file recuperati dopo un'interruzione reale.",
+      "sources": [
+        {
+          "title": "Strata PR #10103: riuso degli shard verificati",
+          "url": "https://github.com/Niko1221/Strata/pull/10103",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
