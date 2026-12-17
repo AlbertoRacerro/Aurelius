@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T03:19:10.588Z",
+  "generated_at": "2026-12-17T11:03:09.679Z",
   "window": {
-    "since": "2026-12-10T03:19:10.588Z",
+    "since": "2026-12-10T11:03:09.679Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-06-10T11:38:01.000Z"
+      "oldest": "2026-06-10T16:42:56.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-08T07:02:06.000Z"
+      "oldest": "2026-12-08T20:01:13.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 73,
+      "records": 74,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -135,7 +135,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2025-07-17T19:53:55.000Z"
+      "oldest": "2025-08-06T16:30:49.000Z"
     },
     {
       "source": "hf-created:HuggingFaceTB",
@@ -207,7 +207,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-08T03:45:19.000Z"
+      "oldest": "2026-10-08T03:49:30.000Z"
     },
     {
       "source": "hf-created:Qwen",
@@ -263,7 +263,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2025-09-25T15:11:17.000Z"
+      "oldest": "2025-10-02T17:21:38.000Z"
     },
     {
       "source": "hf-updated:HuggingFaceTB",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-16T18:34:42.000Z"
+      "oldest": "2026-11-19T15:10:47.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -359,7 +359,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-26T07:45:13.000Z"
+      "oldest": "2026-11-27T09:50:06.000Z"
     },
     {
       "source": "hf-updated:THUDM",
@@ -380,13 +380,211 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 473,
+      "records": 472,
       "invalid": 27,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:LiquidAI/d1-Omni-2B-GGUF:model-card-or-repo-updated:7caa4b216831f7bc2db635f1a8e996c4b0e2d2d7",
+      "kind": "hf-updated",
+      "id": "LiquidAI/d1-Omni-2B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "LiquidAI/d1-Omni-2B-GGUF",
+      "url": "https://huggingface.co/LiquidAI/d1-Omni-2B-GGUF",
+      "date": "2026-12-17T10:49:38.000Z",
+      "revision": "7caa4b216831f7bc2db635f1a8e996c4b0e2d2d7",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:LiquidAI/d1-2B-GGUF:model-card-or-repo-updated:929bede74eacc1f46df9785207e979717818c639",
+      "kind": "hf-updated",
+      "id": "LiquidAI/d1-2B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "LiquidAI/d1-2B-GGUF",
+      "url": "https://huggingface.co/LiquidAI/d1-2B-GGUF",
+      "date": "2026-12-17T10:49:35.000Z",
+      "revision": "929bede74eacc1f46df9785207e979717818c639",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13413",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13413",
+      "title": "b13413",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13413",
+      "date": "2026-12-17T09:27:26.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos3-H-Dreams:model-card-or-repo-updated:de527533579d40a6c8a33c5ce83e98a8e737a71e",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-H-Dreams",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-H-Dreams",
+      "url": "https://huggingface.co/nvidia/Cosmos3-H-Dreams",
+      "date": "2026-12-17T09:22:57.000Z",
+      "revision": "de527533579d40a6c8a33c5ce83e98a8e737a71e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/LIVoice-Simul-4B:model-card-or-repo-updated:a132ea1882f9787da1471b8dc01e9df801d59fed",
+      "kind": "hf-updated",
+      "id": "tencent/LIVoice-Simul-4B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/LIVoice-Simul-4B",
+      "url": "https://huggingface.co/tencent/LIVoice-Simul-4B",
+      "date": "2026-12-17T09:22:49.000Z",
+      "revision": "a132ea1882f9787da1471b8dc01e9df801d59fed",
+      "prerelease": null
+    },
+    {
+      "key": "github:anomalyco/opencode:release:v2.6.0",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:v2.6.0",
+      "title": "v2.6.0",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.0",
+      "date": "2026-12-17T08:44:52.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "hf-updated:tencent/Qwen3-8B-DSpine-b16:model-card-or-repo-updated:bdf1fb7373e72ef19139f66b4b259b9cac49bee6",
+      "kind": "hf-updated",
+      "id": "tencent/Qwen3-8B-DSpine-b16",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Qwen3-8B-DSpine-b16",
+      "url": "https://huggingface.co/tencent/Qwen3-8B-DSpine-b16",
+      "date": "2026-12-17T08:44:38.000Z",
+      "revision": "bdf1fb7373e72ef19139f66b4b259b9cac49bee6",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:tencent/Qwen3.8-27B-DSpine-b16:model-card-or-repo-updated:1167cb08d2b08e2f8710494d83235be2e6640712",
+      "kind": "hf-updated",
+      "id": "tencent/Qwen3.8-27B-DSpine-b16",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Qwen3.8-27B-DSpine-b16",
+      "url": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
+      "date": "2026-12-17T08:43:22.000Z",
+      "revision": "1167cb08d2b08e2f8710494d83235be2e6640712",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13412",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13412",
+      "title": "b13412",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13412",
+      "date": "2026-12-17T08:26:09.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13411",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13411",
+      "title": "b13411",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13411",
+      "date": "2026-12-17T08:04:13.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13410",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13410",
+      "title": "b13410",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13410",
+      "date": "2026-12-17T07:43:54.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261217T064500Z-v1.0.6",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261217T064500Z-v1.0.6",
+      "title": "Hermes Agent canary canary.20261217T064500Z-v1.0.6",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261217T064500Z-v1.0.6",
+      "date": "2026-12-17T07:22:00.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen4-35B-A3B-NVFP4:model-card-or-repo-updated:3f0746aa3aadf3faeb526d415e8c502c485ea3b7",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
+      "date": "2026-12-17T07:13:53.000Z",
+      "revision": "3f0746aa3aadf3faeb526d415e8c502c485ea3b7",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:moonshotai/Kimi-K3.1-Pro:model-card-or-repo-updated:c51ef0766d2cef8b78c972f97710245f9866c939",
+      "kind": "hf-updated",
+      "id": "moonshotai/Kimi-K3.1-Pro",
+      "event": "model-card-or-repo-updated",
+      "title": "moonshotai/Kimi-K3.1-Pro",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "date": "2026-12-17T06:50:19.000Z",
+      "revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13409",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13409",
+      "title": "b13409",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13409",
+      "date": "2026-12-17T05:23:33.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13408",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13408",
+      "title": "b13408",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13408",
+      "date": "2026-12-17T04:47:58.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13407",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13407",
+      "title": "b13407",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13407",
+      "date": "2026-12-17T03:55:05.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13406",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13406",
+      "title": "b13406",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13406",
+      "date": "2026-12-17T03:37:04.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13405",
       "kind": "github",
@@ -663,6 +861,39 @@
       "prerelease": true
     },
     {
+      "key": "hf-updated:google/glr-v4:model-card-or-repo-updated:e7139c988ea7c1c6f0fc481fc0a5d7198f0f217a",
+      "kind": "hf-updated",
+      "id": "google/glr-v4",
+      "event": "model-card-or-repo-updated",
+      "title": "google/glr-v4",
+      "url": "https://huggingface.co/google/glr-v4",
+      "date": "2026-12-16T14:32:55.000Z",
+      "revision": "e7139c988ea7c1c6f0fc481fc0a5d7198f0f217a",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:google/gmr-v4:model-card-or-repo-updated:d035e2875e132e7b82924862c5e05974b041364c",
+      "kind": "hf-updated",
+      "id": "google/gmr-v4",
+      "event": "model-card-or-repo-updated",
+      "title": "google/gmr-v4",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "date": "2026-12-16T14:32:07.000Z",
+      "revision": "d035e2875e132e7b82924862c5e05974b041364c",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:google/gnm-expression-mapper-v4:model-card-or-repo-updated:90363294a9c1d3cefc2e983c6ab9e75ae34d178f",
+      "kind": "hf-updated",
+      "id": "google/gnm-expression-mapper-v4",
+      "event": "model-card-or-repo-updated",
+      "title": "google/gnm-expression-mapper-v4",
+      "url": "https://huggingface.co/google/gnm-expression-mapper-v4",
+      "date": "2026-12-16T14:07:27.000Z",
+      "revision": "90363294a9c1d3cefc2e983c6ab9e75ae34d178f",
+      "prerelease": null
+    },
+    {
       "key": "github:NousResearch/hermes-agent:release:v1.0.5",
       "kind": "github",
       "id": "NousResearch/hermes-agent",
@@ -716,6 +947,39 @@
       "date": "2026-12-16T11:31:48.000Z",
       "revision": null,
       "prerelease": true
+    },
+    {
+      "key": "hf-created:google/gmr-v4:model-created",
+      "kind": "hf-created",
+      "id": "google/gmr-v4",
+      "event": "model-created",
+      "title": "google/gmr-v4",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "date": "2026-12-16T11:04:45.000Z",
+      "revision": "d035e2875e132e7b82924862c5e05974b041364c",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:google/glr-v4:model-created",
+      "kind": "hf-created",
+      "id": "google/glr-v4",
+      "event": "model-created",
+      "title": "google/glr-v4",
+      "url": "https://huggingface.co/google/glr-v4",
+      "date": "2026-12-16T11:03:05.000Z",
+      "revision": "e7139c988ea7c1c6f0fc481fc0a5d7198f0f217a",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:google/gnm-expression-mapper-v4:model-created",
+      "kind": "hf-created",
+      "id": "google/gnm-expression-mapper-v4",
+      "event": "model-created",
+      "title": "google/gnm-expression-mapper-v4",
+      "url": "https://huggingface.co/google/gnm-expression-mapper-v4",
+      "date": "2026-12-16T11:01:30.000Z",
+      "revision": "90363294a9c1d3cefc2e983c6ab9e75ae34d178f",
+      "prerelease": null
     },
     {
       "key": "github:ggml-org/llama.cpp:release:b13368",
@@ -960,17 +1224,6 @@
       "prerelease": true
     },
     {
-      "key": "catalog:qwen/qwen3.8-flash-next:provider-listing",
-      "kind": "catalog",
-      "id": "qwen/qwen3.8-flash-next",
-      "event": "provider-listing",
-      "title": "Qwen: Qwen3.8 Flash Next",
-      "url": "https://openrouter.ai/qwen/qwen3.8-flash-next",
-      "date": "2026-12-15T20:32:31.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
       "key": "github:ggml-org/llama.cpp:release:b13342",
       "kind": "github",
       "id": "ggml-org/llama.cpp",
@@ -1081,17 +1334,6 @@
       "prerelease": true
     },
     {
-      "key": "hf-updated:nvidia/Cosmos3-H-Dreams:model-card-or-repo-updated:21ce325e14295c6311fe9253082c03d0ad8c8656",
-      "kind": "hf-updated",
-      "id": "nvidia/Cosmos3-H-Dreams",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Cosmos3-H-Dreams",
-      "url": "https://huggingface.co/nvidia/Cosmos3-H-Dreams",
-      "date": "2026-12-15T14:04:09.000Z",
-      "revision": "21ce325e14295c6311fe9253082c03d0ad8c8656",
-      "prerelease": null
-    },
-    {
       "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4:model-card-or-repo-updated:ef1a265d1bb1cf78685ef48cf249a9e3e0b28535",
       "kind": "hf-updated",
       "id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
@@ -1156,17 +1398,6 @@
       "date": "2026-12-15T10:29:42.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "hf-updated:tencent/LIVoice-Simul-4B:model-card-or-repo-updated:320d1a026829f1296b85879c106fd808f31384db",
-      "kind": "hf-updated",
-      "id": "tencent/LIVoice-Simul-4B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/LIVoice-Simul-4B",
-      "url": "https://huggingface.co/tencent/LIVoice-Simul-4B",
-      "date": "2026-12-15T08:43:53.000Z",
-      "revision": "320d1a026829f1296b85879c106fd808f31384db",
-      "prerelease": null
     },
     {
       "key": "hf-updated:HuggingFaceTB/SmolLM3-3B:model-card-or-repo-updated:fcdab600285a1a9288ed2b08a38e2499bb9cca79",
@@ -1356,17 +1587,6 @@
       "prerelease": false
     },
     {
-      "key": "hf-updated:nvidia/Qwen4-35B-A3B-NVFP4:model-card-or-repo-updated:8e5a3e908c39c939720386f56dccabdcc4da79d1",
-      "kind": "hf-updated",
-      "id": "nvidia/Qwen4-35B-A3B-NVFP4",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Qwen4-35B-A3B-NVFP4",
-      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
-      "date": "2026-12-14T20:39:12.000Z",
-      "revision": "8e5a3e908c39c939720386f56dccabdcc4da79d1",
-      "prerelease": null
-    },
-    {
       "key": "hf-created:nvidia/Qwen4-35B-A3B-NVFP4:model-created",
       "kind": "hf-created",
       "id": "nvidia/Qwen4-35B-A3B-NVFP4",
@@ -1374,7 +1594,7 @@
       "title": "nvidia/Qwen4-35B-A3B-NVFP4",
       "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
       "date": "2026-12-14T20:00:33.000Z",
-      "revision": "8e5a3e908c39c939720386f56dccabdcc4da79d1",
+      "revision": "3f0746aa3aadf3faeb526d415e8c502c485ea3b7",
       "prerelease": null
     },
     {
@@ -1517,7 +1737,7 @@
       "title": "tencent/LIVoice-Simul-4B",
       "url": "https://huggingface.co/tencent/LIVoice-Simul-4B",
       "date": "2026-12-14T11:42:36.000Z",
-      "revision": "320d1a026829f1296b85879c106fd808f31384db",
+      "revision": "a132ea1882f9787da1471b8dc01e9df801d59fed",
       "prerelease": null
     },
     {
@@ -2331,94 +2551,6 @@
       "title": "b13144",
       "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13144",
       "date": "2026-12-10T12:31:25.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13141",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13141",
-      "title": "b13141",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13141",
-      "date": "2026-12-10T10:40:32.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:canary.20261210T065530Z-v1.0.0",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:canary.20261210T065530Z-v1.0.0",
-      "title": "Hermes Agent canary canary.20261210T065530Z-v1.0.0",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261210T065530Z-v1.0.0",
-      "date": "2026-12-10T07:49:57.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.5",
-      "kind": "github",
-      "id": "anomalyco/opencode",
-      "event": "release:cli-rs-v0.1.0-preview.5",
-      "title": "opencode-native 0.1.0-preview.5",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.5",
-      "date": "2026-12-10T06:35:57.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-9B-GGUF:model-card-or-repo-updated:a346a01fdf94d1d5a028306902a8f602c3aa9184",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-9B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-9B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-9B-GGUF",
-      "date": "2026-12-10T05:10:07.000Z",
-      "revision": "a346a01fdf94d1d5a028306902a8f602c3aa9184",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-4B-GGUF:model-card-or-repo-updated:a04cabbcab0932a59ea7542a7cba1ac5b215262e",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-4B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-4B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-4B-GGUF",
-      "date": "2026-12-10T05:09:58.000Z",
-      "revision": "a04cabbcab0932a59ea7542a7cba1ac5b215262e",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Embedding-2B-GGUF:model-card-or-repo-updated:0c5aab338976dccc22c14e6c193e65a219f5b854",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Embedding-2B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Embedding-2B-GGUF",
-      "url": "https://huggingface.co/tencent/WeMM-Embedding-2B-GGUF",
-      "date": "2026-12-10T05:09:53.000Z",
-      "revision": "0c5aab338976dccc22c14e6c193e65a219f5b854",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy-Embodied-Apexio-1.0-nano-hy05:model-card-or-repo-updated:83689dbb105cdf9317172d097f74db4c93e0291b",
-      "kind": "hf-updated",
-      "id": "tencent/Hy-Embodied-Apexio-1.0-nano-hy05",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy-Embodied-Apexio-1.0-nano-hy05",
-      "url": "https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-nano-hy05",
-      "date": "2026-12-10T04:08:30.000Z",
-      "revision": "83689dbb105cdf9317172d097f74db4c93e0291b",
-      "prerelease": null
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:canary.20261210T022429Z-v1.0.0",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:canary.20261210T022429Z-v1.0.0",
-      "title": "Hermes Agent canary canary.20261210T022429Z-v1.0.0",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261210T022429Z-v1.0.0",
-      "date": "2026-12-10T03:21:40.000Z",
       "revision": null,
       "prerelease": true
     }
