@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T10:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "xyntetik-qwen4-v9a-iq3-fidelity",
+      "title": "Qwen4 v9A: GGUF IQ3 più vicino al BF16 su estratti a 32K",
+      "event_date": "2026-12-14",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Con Runner 1.25.0 su RTX 5060 Ti 16 GB/Linux, gli autori riportano su 32.773 predizioni di codice con cache FP4 una divergenza KL di 0,0524 contro 0,0583 per Unsloth UD-IQ2_S. Un controllo distinto su otto estratti tecnici mostra −11,9% di KL, ma la perplexity della chat peggiora da 3,44 a 3,57.",
+      "why": "Filoni A/B: recupero di fedeltà dopo quantizzazione, non un fine-tune scientifico; pubblicati risultati per posizione e manifest.",
+      "limits": "File da 37,08 GB, 11,54 GB più del confronto, con tabella Q8 in RAM da 21,77 GB. I 640K sono capacità configurata, non contesto validato; niente MTP, visione o prova su 12 GB.",
+      "test": "Cercare un confronto a pari ingombro, e misure sulla correttezza dei task oltre alla distanza dal BF16.",
+      "sources": [
+        {
+          "title": "Xyntetik: v9A, pesi GGUF e dati accoppiati",
+          "url": "https://huggingface.co/Joakimpalm-Zen/Qwen4-35B-A3B-IQ3-640K-recovered-GGUF",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10071-kvarn-streaming-asymmetric",
+      "title": "Strata: cache KVarN asimmetrica in streaming, qualificazione prestazionale non superata",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR unifica lo streaming della cache, precisioni separate per chiavi e valori, slot concorrenti e split GPU. Con Qwen4 35B UD-Q5_K_S, due RTX 3090 Windows e quattro slot, cinque round appaiati per riga: 6/4 bit 35,2 contro 38,5 tok/s aggregati per INT8; 4/6 bit 27,8 contro 33,2.",
+      "why": "Filoni A/B: permette di valutare un compromesso memoria-latenza per più conversazioni lunghe senza toccare i pesi.",
+      "limits": "Entrambe le coppie mancano almeno una soglia di latenza o throughput per slot. Campagna interrotta per throttling; non dimostrato che spieghi i risultati precedenti. Nessuna prova sulla qualità scientifica.",
+      "test": "Attendere campagna completa con clock registrati e misure di memoria, qualità e latenza a GPU singola.",
+      "sources": [
+        {
+          "title": "Strata PR #10071: KVarN streaming e precisione asimmetrica",
+          "url": "https://github.com/Niko1221/Strata/pull/10071",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10074-hipblaslt-150-qwen4-prefill",
+      "title": "Strata: tabella HIP 1.5.0 per accelerare il prefill Qwen4 su Radeon RX 7900",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR aggiunge profili GEMM di Qwen4 35B alla tabella hipBLASLt 1.5.0. Su RX 7900 XT Windows, Strata 0.1.73 e IQ3_XXS, prefill a 47K da 2.962 a 3.869 tok/s (+30,6%), con gli stessi token greedy. La proposta a 94 righe riporta anche un test Windows 11 Q4_K_M da circa 2.600–2.700 a 4.175 tok/s.",
+      "why": "Filoni A/B: accelera la lettura del contesto, non il ragionamento; tabella distinta da quella per hipBLASLt 1.2.2.",
+      "limits": "Il test 47K usa la variante a 64 righe, non la tabella proposta a 94; risultati sensibili a GPU, build e dimensione del blocco. Non applicabile a CUDA.",
+      "test": "Confrontare la tabella finale con la baseline sulle stesse schede, riportando prefill, decode e parità delle risposte.",
+      "sources": [
+        {
+          "title": "Strata PR #10074: tabella Radeon hipBLASLt 1.5.0",
+          "url": "https://github.com/Niko1221/Strata/pull/10074",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171664-restore-file-retrieval",
+      "title": "Hermes: dopo la compattazione si possono rileggere i risultati scartati",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR azzera per il task il contatore anti-ripetizione quando il contesto viene compattato. Nel confronto controllato dell'autore, i tentativi di rilettura che restituiscono contenuto passano da 3/8 a 8/8; le ricerche da 0/8 a 8/8. Senza compattazione i tentativi ripetuti restano bloccati.",
+      "why": "Filoni A/B: recupera accesso a file e ricerche che il modello non vede più, senza rimuovere il limite ai cicli nella sessione.",
+      "limits": "Test costruiti senza rete e con compattazione pilotata; non misurano frequenza o risoluzione di casi reali. PR aperta.",
+      "test": "Attendere verifica con sessioni reali, includendo task paralleli e controllo della provenienza.",
+      "sources": [
+        {
+          "title": "Hermes PR #171664: recupero di letture e ricerche",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171664",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
