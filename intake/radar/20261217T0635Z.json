@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T06:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34973-moe-cache-numerical-parity",
+      "title": "Qwen4 Q8: llama.cpp prova ad allineare la cache MoE al calcolo interamente su GPU",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR allinea le operazioni CUDA usate con e senza ricerca degli esperti sull’host. Nel confronto dell’autore su Qwen4 35B Q8, il primo token per probabilità coincide con il riferimento tutto su GPU nel 100% anziché nel 98,143% delle posizioni. KLD media da 0,014746 a circa zero.",
+      "why": "A/B: l’offload può alterare i risultati anche a pesi invariati se seleziona un nucleo di calcolo diverso.",
+      "limits": "PR aperta; non sono indicati GPU, numero di posizioni, suite o prestazioni. Parità sul campione, non garanzia per altri contesti o quantizzazioni.",
+      "test": "Confrontare token e tempo di risposta sulle stesse richieste, con identici pesi e budget.",
+      "sources": [
+        {
+          "title": "Scheda upstream e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34973",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34974-state-restore-cleanup",
+      "title": "llama.cpp propone di ripulire la cache se il ripristino fallisce a metà",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Quando un ripristino fallisce, la PR rimuove lo stato parziale e preserva le parti della sequenza che non dovevano cambiare. L’autore riporta 156/156 architetture generate e 13 test superati, 6 saltati, con i pesi reali Llama 3.2 3B Q4_K_M su Linux/CUDA.",
+      "why": "A/B: riprendere una sessione non dovrebbe lasciare memoria incoerente dopo un errore di lettura.",
+      "limits": "PR aperta; le 156 architetture sono casi generati, non modelli reali. Nessun dato su latenza o frequenza degli incidenti.",
+      "test": "Verificare il recupero su sessioni attive e la conservazione dello stato delle altre sequenze.",
+      "sources": [
+        {
+          "title": "Scheda upstream e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34974",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-release-1-0-6",
+      "title": "Hermes Agent 1.0.6 corregge le notifiche mobili dopo l’associazione",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La release mantiene le notifiche in uscita del Team Gateway anche in modalità relay e conserva l’esito di un riavvio quando subentra un nuovo processo. Su Desktop segnala il recupero da crash; in chat evita di azzerare la sessione quando il provider rifiuta una richiesta troppo grande.",
+      "why": "A/B: interventi di affidabilità disponibili in una release, non solo come proposte.",
+      "limits": "Riguarda il gateway Hermes Cloud per le notifiche. Le note indicano che un test end-to-end di installazione e aggiornamento Windows è fallito ed è stato derogato prima della pubblicazione.",
+      "test": "Verificare separatamente consegna push, ripresa dopo riavvio e aggiornamento Windows.",
+      "sources": [
+        {
+          "title": "Scheda upstream e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
