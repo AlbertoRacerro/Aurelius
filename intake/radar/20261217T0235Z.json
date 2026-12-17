@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T02:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34869-mmap-ram-budget",
+      "title": "llama.cpp prova a ridurre l’attesa quando Qwen4 Q8 non entra in RAM",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR limita la lettura anticipata di mmap alla memoria disponibile. Con Qwen4 35B UD-Q8_K_XL (circa 58 GiB), esperti su CPU e limite RAM di 24 GiB, la prova passa da 606 a 166 s; con limite di 32 GiB da 147 a 91 s. A 64 GiB la differenza è piccola: 88,5 vs 85,5 s.",
+      "why": "A/B: meno attesa al primo uso di checkpoint grandi, senza ridurre il peso del modello.",
+      "limits": "PR aperta; Linux, RTX 5090 e SSD SATA con limiti di memoria imposti. Tempi dell’intero comando con 32 token richiesti, non velocità a caldo o prova di compatibilità con WSL2.",
+      "test": "Misurare avvio a freddo e generazione a caldo separatamente, usando lo stesso SSD e lo stesso tetto di RAM.",
+      "sources": [
+        {
+          "title": "PR #34869: proposta e misure dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34869",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10036-adaptive-batch-dflash",
+      "title": "Strata adatta il drafting DFlash2 al numero di chat concorrenti",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su R9700 32 GB, Qwen4 35B UD-IQ4_XS, Strata 0.2.33 e cache int8, l’autore riporta 40→8–9 ricostruzioni del grafo. Contro il drafting disattivato, i token/s aggregati sono 113,8→193,1 con due chat, 209,4→242,1 con quattro e 348,5→351,2 con otto.",
+      "why": "A/B: mostra perché una politica di drafting unica non conviene a tutti i livelli di concorrenza.",
+      "limits": "PR in bozza, Linux e tutti gli esperti su GPU. Nei casi a sette e otto slot la configurazione spegne il drafting. Il +69,7% non è un guadagno per una chat singola o per RTX Laptop.",
+      "test": "Confrontare latenza per sessione e velocità aggregata a più carichi, includendo il costo in VRAM.",
+      "sources": [
+        {
+          "title": "PR #10036: proposta e misure dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10036",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10037-shared-r9700-kv",
+      "title": "Strata condivide la cache di otto chat Qwen4 lunghe su R9700",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B UD-IQ4_XS e Linux, su R9700 32 GB il test dell’autore passa da otto slot privati da 32K a otto da 64K, oppure otto slot da 128K con 524.288 celle int8 condivise (5,16 GiB). In una prova separata su RTX 3090, gli snapshot BF16 di una chat da 19,3K passano da 559,9 a 395,2 MB.",
+      "why": "A/B: distingue il limite di contesto per slot dalla memoria realmente disponibile per tutte le chat.",
+      "limits": "Bozza su due altre PR. Otto slot da 128K non equivalgono a otto cache piene e indipendenti. Test dichiarato 40/41 nel caso condiviso, nessuna prova scientifica o su WSL2 12 GB.",
+      "test": "Confrontare consumo e accuratezza con storie che condividono molto, poco o nessun contesto.",
+      "sources": [
+        {
+          "title": "PR #10037: proposta e misure dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10037",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171421-queued-delegation",
+      "title": "Hermes separa il numero di lavori in coda da quelli in esecuzione",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR consente di accodare un gruppo più grande senza alzare la concorrenza. Nella prova CLI con un provider simulato, nove attività entrano in coda con un massimo di due contemporanee e i risultati tornano nell’ordine richiesto.",
+      "why": "B: limita il carico simultaneo senza costringere chi coordina a spezzare manualmente il lavoro.",
+      "limits": "PR aperta e opzionale; contatori Desktop non ancora verificati dal vivo. Limitare la concorrenza non limita il costo totale delle attività.",
+      "test": "Verificare il picco di concorrenza, il costo totale e l’annullamento delle attività ancora in attesa.",
+      "sources": [
+        {
+          "title": "PR #171421: proposta e misure dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171421",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
