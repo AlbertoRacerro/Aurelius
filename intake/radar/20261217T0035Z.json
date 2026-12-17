@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T00:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "strata-10029-effort-retry-preserves-prefix",
+      "title": "Strata mantiene il contesto passando da effort basso ad alto e poi a xhigh",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows, RTX 3090 24 GB, Strata 0.2.33 e Qwen4 35B GSQ-RCO IQ3_S, al terzo tentativo il ramo base rilegge 1.951 token in 562 ms. La patch ne riusa 1.933 e legge solo gli ultimi 18 in 47 ms. Un messaggio utente diverso non viene riusato in nessuna versione.",
+      "why": "A/B: aumentare l’effort su uno stesso problema non dovrebbe richiedere di rileggere la conversazione.",
+      "limits": "PR in bozza, un solo caso con cache da una voce. Nessuna prova su WSL2 12 GB o pipeline multi-GPU; non è una misura del tempo totale alla risposta.",
+      "test": "Contare i token riletti nei retry a effort diverso, con e senza variazione della conversazione.",
+      "sources": [
+        {
+          "title": "PR #10029: proposta e verifiche dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10029",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10025-single-gpu-batch-mtp",
+      "title": "Strata legge i turni brevi senza spostare la cache tra sessioni",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 3090 24 GB, Windows, Strata 0.2.33 e Qwen4 35B GSQ-RCO IQ3_S con batch MTP, due chat con 53K token ciascuna completano i follow-up in 1,051 s contro 1,164 s di mediana (tre coppie). A circa 11,6K nessun guadagno chiaro; identici i token dei 36 follow-up confrontati.",
+      "why": "A/B: può evitare copie inutili quando più conversazioni lunghe condividono una GPU.",
+      "limits": "PR opzionale in bozza. Solo 24 token nuovi per chat nel test cronometrato; primo prefill escluso. Nessuna misura su RTX Laptop, WSL2 o altri backend.",
+      "test": "Misurare separatamente primo prefill e follow-up concorrenti, tenendo fissi cache, contesto e drafter.",
+      "sources": [
+        {
+          "title": "PR #10025: proposta e verifiche dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10025",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171401-python-compile-check",
+      "title": "Hermes rileva errori Python dopo una modifica senza eseguire il file",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La proposta sostituisce il solo controllo dell’albero sintattico con la compilazione in memoria. In una prova dell’autore, due modifiche che lasciavano break o continue fuori da un ciclo prima risultavano valide; dopo vengono segnalate. Le versioni valide restano accettate.",
+      "why": "B: riduce i falsi esiti positivi del controllo automatico mentre un agente modifica il codice.",
+      "limits": "PR aperta; non impedisce il salvataggio, non esegue il codice e non rileva quindi errori che emergono solo a runtime.",
+      "test": "Verificare che gli errori segnalati siano riportati correttamente e restino distinti dai risultati dei test di esecuzione.",
+      "sources": [
+        {
+          "title": "PR #171401: proposta e verifiche dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171401",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
