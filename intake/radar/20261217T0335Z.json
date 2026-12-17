@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T03:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34963-cuda-padding-finite",
+      "title": "llama.cpp isola il padding della cache CUDA dalle righe reali",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR fa sì che l’attenzione tratti le righe di padding come zeri anziché leggere la cache reale. Nell’esperimento numerico dell’autore su A100, Qwen4 35B Q4_K_M con cache Q8 e offload degli esperti passa da output ripetitivo a valori finiti. Superati 195/195 casi CUDA supportati contro il riferimento CPU.",
+      "why": "A/B: evita una causa di risposte corrotte durante l’inferenza concorrente; non è un miglioramento dei pesi.",
+      "limits": "PR aperta; test costruito apposta, causa originaria dei valori non finiti ignota. Due microprove Q8 peggiorano da circa 31–34 a 38–39 µs; manca il tempo end-to-end.",
+      "test": "Valutare stabilità e latenza in uso concorrente senza inferire la frequenza del problema dal test controllato.",
+      "sources": [
+        {
+          "title": "PR #34963: proposta e misure dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34963",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10045-mtp-wide-q8-prefill",
+      "title": "Strata accelera la preparazione del drafter MTP su due RX 6900 XT",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con due RX 6900 XT, Linux ROCm 10 e Qwen4 35B UD-Q4_K_XL, elaborare gruppi più larghi nelle proiezioni Q8 del drafter migliora il prefill del 2,4–3,2% a 4K–32K. In 4.051 posizioni i logit del modello principale sono identici; velocità di generazione sostanzialmente invariata.",
+      "why": "A/B: il drafter ha un costo anche prima della generazione, misurabile separatamente.",
+      "limits": "PR aperta e opzionale, una sessione su due GPU. Nessuna verifica CUDA o a GPU singola; i calcoli interni del drafter possono differire senza cambiare quelli del modello principale.",
+      "test": "Confrontare prefill, tasso di accettazione e tempo al risultato su una singola GPU.",
+      "sources": [
+        {
+          "title": "PR #10045: proposta e misure dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10045",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
