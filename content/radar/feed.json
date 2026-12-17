@@ -1,13 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T04:35:00Z",
-  "last_success_at": "2026-12-17T04:35:00Z",
+  "last_attempt_at": "2026-12-17T05:35:00Z",
+  "last_success_at": "2026-12-17T05:35:00Z",
   "new_ids": [
-    "llamacpp-34964-qwen4-unified-cache-reserve",
-    "hermes-171506-payload-and-cron-recovery"
+    "llamacpp-33774-qwen4-sparse-kv-offload",
+    "llamacpp-34968-vulkan-in-graph-moe",
+    "hermes-171512-review-previous-turn"
   ],
   "items": [
+    {
+      "id": "llamacpp-33774-qwen4-sparse-kv-offload",
+      "title": "llama.cpp prova l’offload selettivo della cache Qwen4 su un laptop da 8 GB",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata sposta in RAM la cache KV sparsa, ma lascia sulla GPU l’indice e lo stato ricorrente. Con Qwen4 35B UD-Q2_K_XL, RTX 5070 Laptop 8 GB/32 GB RAM e Windows nativo, a 64K la VRAM passa da 7.052 a 6.364 MiB; su un prompt da 16,5K il prefill scende da 320 a 224 token/s e la generazione da 55,1 a 48,2.",
+      "why": "A/B: alternativa all’offload dei soli pesi; il risparmio di VRAM ha un costo misurabile sul prompt lungo.",
+      "limits": "PR aperta. La configurazione 512K è un limite impostato, non una prova con prompt da 512K: il report misura fino a circa 32K. Test dell’autore, non su WSL2.",
+      "test": "Separare contesto impostato e realmente elaborato; confrontare VRAM, RAM, prefill e generazione a pari cache.",
+      "sources": [
+        {
+          "title": "PR #33774: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33774",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T05:35:00Z"
+    },
+    {
+      "id": "llamacpp-34968-vulkan-in-graph-moe",
+      "title": "llama.cpp porta la cache degli esperti MoE nel grafo Vulkan",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX PRO 6000, Qwen3.5 35B Q8_0 e cache esperti da 3.300 MiB, il confronto dell’autore mostra 32,10→21,82 ms/token su 256 token generati e 20,54→16,01 ms/token su un prompt da 1.503 token. Il testo coincide nei confronti; in un caso la perplexity varia leggermente.",
+      "why": "A/B: riduce le attese tra CPU e GPU per caricare gli esperti mancanti; non modifica il checkpoint.",
+      "limits": "PR aperta. Su altre GPU solo test delle operazioni, non benchmark del modello; niente Windows, MTP o prove su Qwen4. Con calcolo misto degli esperti su CPU la ricerca resta sull’host.",
+      "test": "Provare su Vulkan con GPU più piccole e misurare qualità e costo delle copie separatamente.",
+      "sources": [
+        {
+          "title": "PR #34968: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34968",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T05:35:00Z"
+    },
+    {
+      "id": "hermes-171512-review-previous-turn",
+      "title": "Hermes propone di rivedere le modifiche di un singolo turno",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR apre dal messaggio il confronto Git di quel turno, includendo i commit intermedi ma non le modifiche dei turni successivi. La demo dell’autore usa Electron, un repo di prova e cinque turni con provider simulato; mostra anche il confronto con un riferimento Git fissato al momento della selezione.",
+      "why": "B: aiuta a capire che cosa ha toccato l’agente senza confonderlo con tutte le modifiche al ramo.",
+      "limits": "PR aperta. Modifiche contemporanee possono apparire nel confronto; i riferimenti dei turni non sono permanenti e non sopravvivono al riavvio di Desktop.",
+      "test": "Verificare il confronto con modifiche concorrenti e lo stato mostrato quando uno snapshot non esiste più.",
+      "sources": [
+        {
+          "title": "PR #171512: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171512",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T05:35:00Z"
+    },
     {
       "id": "llamacpp-34964-qwen4-unified-cache-reserve",
       "title": "llama.cpp riduce la riserva di calcolo per la cache unificata di Qwen4",
@@ -406,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T21:35:00Z"
-    },
-    {
-      "id": "llamacpp-34873-preserve-incoming-prompt-cache",
-      "title": "llama.cpp preserva il prompt da ripristinare quando la cache è piena",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR protegge lo stato che la prossima richiesta sta per ripristinare. Se lo stato uscente non entra accanto a quello protetto, ne salta il salvataggio senza superare il limite di RAM. In una sequenza A/B/A su Windows CPU, la terza richiesta passa da 0 a 1.000 token riusati.",
-      "why": "A/B: evita di rielaborare il contesto dell’attività a cui si torna quando c’è spazio per un solo stato.",
-      "limits": "PR aperta; test a uno slot e 1 MiB. Nessuna misura di latenza su contesti lunghi o GPU; due test non correlati falliscono in entrambe le versioni.",
-      "test": "Con più sessioni a RAM fissa, misurare token riusati e tempo al primo token separatamente per il prompt in ingresso e quello uscente.",
-      "sources": [
-        {
-          "title": "PR #34873: proposta e misure dell’autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34873",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T20:35:00Z"
-    },
-    {
-      "id": "hermes-171211-preserve-delegated-goal",
-      "title": "Hermes preserva il mandato delegato durante la compattazione",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR mantiene il mandato iniziale nelle compattazioni locali. Quando ricostruisce una conversazione per il provider, conserva prima le correzioni recenti e usa il budget residuo per recuperare dalla fine del mandato obiettivo e requisiti dell’output. L’autore riporta 130 test mirati superati.",
-      "why": "A/B: riduce il rischio che un compito lungo perda la consegna originale dopo una correzione intermedia.",
-      "limits": "PR aperta. I test verificano il contenuto trasmesso, non la qualità del lavoro; se manca spazio anche per le istruzioni, il limite prevale.",
-      "test": "Controllare se il mandato e i vincoli restano presenti dopo due compattazioni con messaggi intermedi molto lunghi.",
-      "sources": [
-        {
-          "title": "PR #171211: proposta e misure dell’autore",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171211",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T20:35:00Z"
-    },
-    {
-      "id": "strata-10009-deepseek41-asymmetric-peer",
-      "title": "Strata prova il riparto degli esperti DeepSeek V4.1 su due GPU diverse",
-      "event_date": "2026-12-16",
-      "category": "hardware",
-      "evidence": "author-claim",
-      "summary": "La proposta tiene strati non sparsi, cache KV e DSpark sulla GPU principale e affida parte degli esperti caldi a una seconda GPU. L’autore riporta 13,60 token/s su RTX 5080 + RTX 4060 Ti, Linux/CUDA 13.5, con 45 bozze accettate su 53 e cache SSD attiva.",
-      "why": "A/B: dimostra che la configurazione sperimentale può distribuire gli esperti su GPU eterogenee.",
-      "limits": "PR aperta, una singola prova. Mancano confronto a parità di configurazione con la modalità split, lunghezza del prompt e misure di qualità; non prova la fattibilità su una sola GPU.",
-      "test": "Confrontare peer, split e una sola GPU mantenendo modello, cache, prompt e budget identici.",
-      "sources": [
-        {
-          "title": "PR #10009: proposta e misure dell’autore",
-          "url": "https://github.com/Niko1221/Strata/pull/10009",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T20:35:00Z"
     }
   ]
 }
