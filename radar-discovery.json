@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T17:15:08.419Z",
+  "generated_at": "2026-12-17T21:22:13.013Z",
   "window": {
-    "since": "2026-12-10T17:15:08.419Z",
+    "since": "2026-12-10T21:22:13.013Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-06-10T18:00:28.000Z"
+      "oldest": "2026-06-12T02:19:40.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-09T00:56:00.000Z"
+      "oldest": "2026-12-09T03:04:19.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -388,6 +388,72 @@
   ],
   "candidates": [
     {
+      "key": "github:anomalyco/opencode:release:v2.6.3",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:v2.6.3",
+      "title": "v2.6.3",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.3",
+      "date": "2026-12-17T20:43:56.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13435",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13435",
+      "title": "b13435",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
+      "date": "2026-12-17T19:03:14.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen4-35B-A3B-NVFP4:model-card-or-repo-updated:00b1f612ea8c24739c2fc38d010d92ce54349e22",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
+      "date": "2026-12-17T18:49:20.000Z",
+      "revision": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13433",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13433",
+      "title": "b13433",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13433",
+      "date": "2026-12-17T18:46:39.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13432",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13432",
+      "title": "b13432",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13432",
+      "date": "2026-12-17T18:27:43.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:bc99044e7a0f40f04f349437a65aa4d4677124fc",
+      "kind": "hf-updated",
+      "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "event": "model-card-or-repo-updated",
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "date": "2026-12-17T17:29:31.000Z",
+      "revision": "bc99044e7a0f40f04f349437a65aa4d4677124fc",
+      "prerelease": null
+    },
+    {
       "key": "hf-updated:google/embeddinggemma-biomed:model-card-or-repo-updated:a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56",
       "kind": "hf-updated",
       "id": "google/embeddinggemma-biomed",
@@ -396,17 +462,6 @@
       "url": "https://huggingface.co/google/embeddinggemma-biomed",
       "date": "2026-12-17T16:52:04.000Z",
       "revision": "a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:9f04c09b0444936bcae65aff4709310582a5650a",
-      "kind": "hf-updated",
-      "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "event": "model-card-or-repo-updated",
-      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "date": "2026-12-17T16:29:36.000Z",
-      "revision": "9f04c09b0444936bcae65aff4709310582a5650a",
       "prerelease": null
     },
     {
@@ -661,17 +716,6 @@
       "date": "2026-12-17T07:22:00.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/Qwen4-35B-A3B-NVFP4:model-card-or-repo-updated:3f0746aa3aadf3faeb526d415e8c502c485ea3b7",
-      "kind": "hf-updated",
-      "id": "nvidia/Qwen4-35B-A3B-NVFP4",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Qwen4-35B-A3B-NVFP4",
-      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
-      "date": "2026-12-17T07:13:53.000Z",
-      "revision": "3f0746aa3aadf3faeb526d415e8c502c485ea3b7",
-      "prerelease": null
     },
     {
       "key": "hf-updated:moonshotai/Kimi-K3.1-Pro:model-card-or-repo-updated:c51ef0766d2cef8b78c972f97710245f9866c939",
@@ -1066,7 +1110,7 @@
       "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "date": "2026-12-16T13:27:53.000Z",
-      "revision": "9f04c09b0444936bcae65aff4709310582a5650a",
+      "revision": "bc99044e7a0f40f04f349437a65aa4d4677124fc",
       "prerelease": null
     },
     {
@@ -1759,7 +1803,7 @@
       "title": "nvidia/Qwen4-35B-A3B-NVFP4",
       "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
       "date": "2026-12-14T20:00:33.000Z",
-      "revision": "3f0746aa3aadf3faeb526d415e8c502c485ea3b7",
+      "revision": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
       "prerelease": null
     },
     {
@@ -2641,17 +2685,6 @@
       "date": "2026-12-10T21:52:39.000Z",
       "revision": null,
       "prerelease": false
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-Audio-2B-GGUF:model-card-or-repo-updated:16545e15b5d3a32fb419bc7a35a5874eff7ff830",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-Audio-2B-GGUF",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-Audio-2B-GGUF",
-      "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF",
-      "date": "2026-12-10T19:33:34.000Z",
-      "revision": "16545e15b5d3a32fb419bc7a35a5874eff7ff830",
-      "prerelease": null
     }
   ]
 }
