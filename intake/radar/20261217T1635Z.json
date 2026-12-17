@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T16:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "hermes-170027-inkling-64k",
+      "title": "Hermes aggiunge un preset Inkling 2 Mini per GPU da 16 GB",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Il merge aggiunge un preset 64K per Inkling UD-IQ3_XXS, calcolando 48 cache dei layer ricorsivi anziché 24 e riducendo il microbatch quando serve. Su RTX 5090 con llama.cpp b12969 ha misurato 13,82 GiB dopo tool call, immagine e prompt da 51K; su RTX Spark 64 GB, 13,44 GiB.",
+      "why": "Per chat ingegneristica e coding, un profilo pronto all'uso è utile solo se il conteggio include le cache di tutti i passaggi.",
+      "limits": "La PR non ha misurato le due macchine target (GPU da 16 GB e Spark da 32 GB). Il preset non attesta un fit su 12 GB; quattro controlli funzionali non misurano qualità agentica.",
+      "test": "Verificare il picco di memoria con un prompt lungo e GPU già parzialmente occupata, prima di aumentare la finestra.",
+      "sources": [
+        {
+          "title": "hermes-agent #170027",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170027",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10110-inkling-fp8-kv",
+      "title": "Strata prova un decode Inkling più veloce con cache FP8 lunga",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 3090, Inkling 2 Mini SQv2-20 e Strata v0.2.29, l'autore misura a 256K 23,0→16,5 ms per passo nella sola attenzione di decode. Una prova a 182K passa da 40,4 a 45,4–45,7 tok/s; 180 confronti del kernel sono bit-identici.",
+      "why": "Il guadagno riguarda la fase di generazione su contesti molto lunghi, non il caricamento del prompt né la qualità del modello.",
+      "limits": "PR aperta, opzione spenta di default; prove di throughput singole. Non testato su Blackwell laptop, WSL2, cache diverse o con quella parte della cache in RAM.",
+      "test": "Confrontare il tempo totale e il picco VRAM su due sessioni identiche a 32–64K prima di contare sul guadagno.",
+      "sources": [
+        {
+          "title": "Strata #10110",
+          "url": "https://github.com/Niko1221/Strata/pull/10110",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34891-inkling-relative-index",
+      "title": "llama.cpp sposta sulla GPU il calcolo delle posizioni di Inkling 2",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 5090 Windows con Inkling UD-Q4_K_XL, la PR riporta prefill 3.506→3.710 tok/s per 2K token dopo 32K di contesto. Il decode normale resta piatto; con DSpark guadagna circa il 3% a 120K e il 6% a 240K. A 128K, con microbatch 512, il buffer host scende da 398 a 139 MiB.",
+      "why": "Riduce lavoro host e trasferimenti senza cambiare i pesi: interessa soprattutto le sessioni lunghe con Inkling.",
+      "limits": "PR aperta; a 256K il buffer GPU cresce di 475 MiB. Test su Q4 e 5090, non su Q2 o 12 GB con offload; parità degli output osservata su un insieme limitato.",
+      "test": "Verificare a 32–64K se il minor traffico host riduce il tempo al primo token con margine VRAM sufficiente.",
+      "sources": [
+        {
+          "title": "llama.cpp #34891",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34891",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10108-qwen4-mtp-index-memory",
+      "title": "Strata elimina una tabella inutilizzata dal drafter Qwen4",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4-35B-A3B q4_lite, drafter Q2_0 e RTX 4090 D su Linux, l'autore riporta 32 MiB risparmiati a 256K e 128 MiB a 1M per stato MTP fuori dalla modalità ring. In ciascuna prova i 48 token e i 40 round speculativi coincidono con la baseline.",
+      "why": "Conta soprattutto con più sessioni lunghe, perché ciascuno stato di draft paga separatamente quella memoria.",
+      "limits": "PR aperta. Il risparmio è limitato a un buffer del drafter: non riduce i pesi né dimostra più velocità o migliore qualità. HIP/SYCL e 12 GB non misurati.",
+      "test": "Misurare la VRAM libera nel carico reale con e senza MTP, senza attribuire al fix il costo del resto della cache.",
+      "sources": [
+        {
+          "title": "Strata #10108",
+          "url": "https://github.com/Niko1221/Strata/pull/10108",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
