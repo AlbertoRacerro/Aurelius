@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T17:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "nvidia-qwen4-nvfp4-sglang-dec17",
+      "title": "Qwen4 NVFP4 di NVIDIA: qualità vicina al BF16, supporto SGLang documentato",
+      "event_date": "2026-12-17",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "La card aggiornata il 17 dicembre documenta SGLang su un GB300. Nei test NVIDIA su 4 GB300 con vLLM, xhigh e cache BF16 senza MTP: GPQA 86,53→86,70%, SciCode 45,58→46,27%, Terminal-Bench 2.1 83,71→85,67%, MMMU-Pro 73,66→73,36% rispetto a Qwen4 BF16.",
+      "why": "Dà un riferimento su scienza e coding per una quantizzazione, non un nuovo fine-tune. Il pacchetto scende da 113,65 a 46,88 GB grazie a esperti W4A4 e tabella n-gram FP8.",
+      "limits": "Misure dell'autore; card senza intervalli di confidenza. Non trasferire i punteggi a GGUF, a SGLang o al laptop con offload: l'esecuzione dimostrata usa GB300.",
+      "test": "Usare il confronto come riferimento di fedeltà della quantizzazione, non come prova di qualità superiore al BF16.",
+      "sources": [
+        {
+          "title": "NVIDIA: card e benchmark",
+          "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
+          "kind": "primary"
+        },
+        {
+          "title": "NVIDIA: aggiornamento SGLang del 17 dicembre",
+          "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4/commits/main",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-35028-nemochonk-initial-support",
+      "title": "NemoChonk Nano e Flash: prima proposta di supporto in llama.cpp",
+      "event_date": "2026-12-17",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Una PR propone supporto testuale per Nano 95B-A7B e Flash 422B-A24B. L'autore confronta su CPU e Metal i logits di porzioni dei pesi reali con un riferimento PyTorch. È un primo passo del runtime, non una release di GGUF o un benchmark completo.",
+      "why": "Il Nano è un candidato da seguire per scienza e coding, ma i circa 7B attivi non sono i pesi da caricare: a 3 bit medi, 95B richiedono circa 36 GB di soli pesi prima di cache e buffer.",
+      "limits": "PR aperta; implementazione limitata a 2.048 token, senza attenzione sparsa DSA, MTP o visione. Non verificati i checkpoint completi su CUDA, il fit con offload o benchmark comparabili.",
+      "test": "Aspettare una conversione verificabile con dati su RAM, VRAM e latenza a contesto utile, poi confrontare qualità e costo con un 35B.",
+      "sources": [
+        {
+          "title": "llama.cpp #35028: supporto testuale e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35028",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171857-resume-duplicate-writes",
+      "title": "Hermes propone di bloccare le scritture duplicate dopo un'interruzione",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Quando un sottoagente si interrompe prima di registrare l'esito di una scrittura, la PR propone di rileggere il risultato se possibile e bloccare la ripetizione identica se resta incerto. Riutilizza la ricevuta di delega esistente e lascia proseguire le letture. L'autore riporta 125 test su ambiente isolato.",
+      "why": "Per agenti di coding, evita che un recupero innocuo ripeta una modifica che era già riuscita, anche dopo compattazione della cronologia.",
+      "limits": "PR aperta. Non garantisce esattamente una sola esecuzione: riconosce nome del tool e argomenti canonici, non due operazioni diverse ma equivalenti. Nessuna prova su servizi esterni reali.",
+      "test": "Verificare che un'operazione interrotta resti in sospeso senza duplicazione e che il recupero possa continuare in sola lettura.",
+      "sources": [
+        {
+          "title": "Hermes #171857: recupero dopo interruzione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171857",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
