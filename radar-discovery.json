@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T23:07:05.700Z",
+  "generated_at": "2026-12-17T03:19:10.588Z",
   "window": {
-    "since": "2026-12-09T23:07:05.700Z",
+    "since": "2026-12-10T03:19:10.588Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-07T12:01:28.000Z"
+      "oldest": "2026-12-08T07:02:06.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 72,
+      "records": 73,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -387,6 +387,171 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13405",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13405",
+      "title": "b13405",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13405",
+      "date": "2026-12-17T03:17:55.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13404",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13404",
+      "title": "b13404",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13404",
+      "date": "2026-12-17T03:00:21.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13403",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13403",
+      "title": "b13403",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13403",
+      "date": "2026-12-17T02:45:46.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13401",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13401",
+      "title": "b13401",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13401",
+      "date": "2026-12-17T02:25:03.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13400",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13400",
+      "title": "b13400",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13400",
+      "date": "2026-12-17T02:05:11.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13399",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13399",
+      "title": "b13399",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13399",
+      "date": "2026-12-17T01:49:20.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13398",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13398",
+      "title": "b13398",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13398",
+      "date": "2026-12-17T01:33:19.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13397",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13397",
+      "title": "b13397",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13397",
+      "date": "2026-12-17T01:13:04.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13396",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13396",
+      "title": "b13396",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13396",
+      "date": "2026-12-17T00:41:17.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261216T232433Z-v1.0.6",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261216T232433Z-v1.0.6",
+      "title": "Hermes Agent canary canary.20261216T232433Z-v1.0.6",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261216T232433Z-v1.0.6",
+      "date": "2026-12-17T00:03:51.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13394",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13394",
+      "title": "b13394",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13394",
+      "date": "2026-12-17T00:02:02.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13393",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13393",
+      "title": "b13393",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13393",
+      "date": "2026-12-16T23:43:57.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13392",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13392",
+      "title": "b13392",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13392",
+      "date": "2026-12-16T23:22:43.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-spec-8B:model-card-or-repo-updated:2070dd9aca4639c8b79745afd6491823446e73fe",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "date": "2026-12-16T23:14:22.000Z",
+      "revision": "2070dd9aca4639c8b79745afd6491823446e73fe",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Sigma-distill-spec-3B:model-card-or-repo-updated:7e27d48179b21c6295cba31fb51522f8d2b81795",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "date": "2026-12-16T23:14:03.000Z",
+      "revision": "7e27d48179b21c6295cba31fb51522f8d2b81795",
+      "prerelease": null
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13391",
       "kind": "github",
@@ -1180,15 +1345,15 @@
       "prerelease": null
     },
     {
-      "key": "github:ollama/ollama:release:v0.40.23-rc4",
+      "key": "github:ollama/ollama:release:v0.40.23",
       "kind": "github",
       "id": "ollama/ollama",
-      "event": "release:v0.40.23-rc4",
+      "event": "release:v0.40.23",
       "title": "v0.40.23",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23-rc4",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
       "date": "2026-12-14T20:48:44.000Z",
       "revision": null,
-      "prerelease": true
+      "prerelease": false
     },
     {
       "key": "hf-updated:nvidia/Qwen4-35B-A3B-NVFP4:model-card-or-repo-updated:8e5a3e908c39c939720386f56dccabdcc4da79d1",
@@ -2256,17 +2421,6 @@
       "date": "2026-12-10T03:21:40.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/MiniMax-H3-NVFP4:model-card-or-repo-updated:b0f44f37fd76614f31270c0ba40944aab95340c5",
-      "kind": "hf-updated",
-      "id": "nvidia/MiniMax-H3-NVFP4",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/MiniMax-H3-NVFP4",
-      "url": "https://huggingface.co/nvidia/MiniMax-H3-NVFP4",
-      "date": "2026-12-10T00:37:29.000Z",
-      "revision": "b0f44f37fd76614f31270c0ba40944aab95340c5",
-      "prerelease": null
     }
   ]
 }
