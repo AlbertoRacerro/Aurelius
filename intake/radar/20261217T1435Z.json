@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T14:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-35007-ssd-expert-prefetch",
+      "title": "llama.cpp: prefetch degli esperti da SSD accelera i prompt Qwen4 su Mac",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Mac mini M4 da 16 GB, Qwen4 35B UD-Q4_K_M con esperti letti da SSD: prefill a 16K da 97,7 a 119,3 tok/s (+22%, tre round), decode sostanzialmente invariato e testo greedy identico. Un secondo tester su Mac mini M6 riporta +12,3% a 16K e +13,1% a 120K.",
+      "why": "Filoni A/B: sovrappone letture SSD e calcolo nei batch grandi senza modificare il modello.",
+      "limits": "Nella prova M4 a 16K il picco aumenta da 7,33 a 7,88 GiB e le letture da 234 a 255 GiB. Provato solo con Metal, singola GPU e lettura diretta. Non misura qualità per task.",
+      "test": "Cercare replica CUDA a pari ingombro, e quantificare l'usura e la latenza su workload ripetuti.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #35007: lettura anticipata degli esperti",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35007",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-35010-lazy-ple-fit-accounting",
+      "title": "llama.cpp separa la memoria residente dalle tabelle lette su richiesta",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Sul Mac Studio M5 Ultra a 4K, la stima per Qwen4 35B Q4_K_M passa da 31,3 a 20,6 GiB più 10,7 GiB letti su richiesta. Per DeepSeek V4.1 Flash 1214 Q2_K_S passa da 278,1 a 175,1 GiB più 103,0 GiB letti su richiesta.",
+      "why": "Filoni A/B: evita di classificare automaticamente tutta la tabella n-gram come RAM residente nel calcolo di fit.",
+      "limits": "È una correzione della stima, non una compressione. Tabelle e file rimangono; non dimostra l'avvio su 12 GB, né misura il costo della lettura su SSD a contesto lungo.",
+      "test": "Confrontare stima, memoria effettiva e latenza a diverse politiche di residenza.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #35010: stima dei pesi letti su richiesta",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35010",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-35008-prq-blackwell-mmq",
+      "title": "llama.cpp: i kernel PRQ aggiungono il percorso FP4 nativo Blackwell",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La nuova PR estende il supporto PRQ alle moltiplicazioni a batch più grandi. Su RTX PRO 6000 Blackwell, per una forma sintetica, PRQ2 impiega 106 µs con attivazioni FP4 e 190 µs con Q8_1; IQ2_XXS con Q8_1 impiega 195 µs. L'autore riporta 1.620 test delle operazioni PRQ passati.",
+      "why": "Filoni A/B: supera il precedente percorso che dequantizzava i batch grandi; separa l'effetto del formato da quello delle attivazioni FP4.",
+      "limits": "Microbenchmark di un'operazione, due passaggi, non prefill end-to-end. FP4 può cambiare l'accuratezza; non ci sono risultati su un checkpoint completo o sulla GPU laptop.",
+      "test": "Attendere GGUF pubblico e misura appaiata di velocità e accuratezza con attivazioni FP4 e Q8.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #35008: MMQ PRQ e FP4 Blackwell",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35008",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
