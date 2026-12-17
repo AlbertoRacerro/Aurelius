@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T05:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-33774-qwen4-sparse-kv-offload",
+      "title": "llama.cpp prova l’offload selettivo della cache Qwen4 su un laptop da 8 GB",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR aggiornata sposta in RAM la cache KV sparsa, ma lascia sulla GPU l’indice e lo stato ricorrente. Con Qwen4 35B UD-Q2_K_XL, RTX 5070 Laptop 8 GB/32 GB RAM e Windows nativo, a 64K la VRAM passa da 7.052 a 6.364 MiB; su un prompt da 16,5K il prefill scende da 320 a 224 token/s e la generazione da 55,1 a 48,2.",
+      "why": "A/B: alternativa all’offload dei soli pesi; il risparmio di VRAM ha un costo misurabile sul prompt lungo.",
+      "limits": "PR aperta. La configurazione 512K è un limite impostato, non una prova con prompt da 512K: il report misura fino a circa 32K. Test dell’autore, non su WSL2.",
+      "test": "Separare contesto impostato e realmente elaborato; confrontare VRAM, RAM, prefill e generazione a pari cache.",
+      "sources": [
+        {
+          "title": "PR #33774: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33774",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34968-vulkan-in-graph-moe",
+      "title": "llama.cpp porta la cache degli esperti MoE nel grafo Vulkan",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX PRO 6000, Qwen3.5 35B Q8_0 e cache esperti da 3.300 MiB, il confronto dell’autore mostra 32,10→21,82 ms/token su 256 token generati e 20,54→16,01 ms/token su un prompt da 1.503 token. Il testo coincide nei confronti; in un caso la perplexity varia leggermente.",
+      "why": "A/B: riduce le attese tra CPU e GPU per caricare gli esperti mancanti; non modifica il checkpoint.",
+      "limits": "PR aperta. Su altre GPU solo test delle operazioni, non benchmark del modello; niente Windows, MTP o prove su Qwen4. Con calcolo misto degli esperti su CPU la ricerca resta sull’host.",
+      "test": "Provare su Vulkan con GPU più piccole e misurare qualità e costo delle copie separatamente.",
+      "sources": [
+        {
+          "title": "PR #34968: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34968",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171512-review-previous-turn",
+      "title": "Hermes propone di rivedere le modifiche di un singolo turno",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR apre dal messaggio il confronto Git di quel turno, includendo i commit intermedi ma non le modifiche dei turni successivi. La demo dell’autore usa Electron, un repo di prova e cinque turni con provider simulato; mostra anche il confronto con un riferimento Git fissato al momento della selezione.",
+      "why": "B: aiuta a capire che cosa ha toccato l’agente senza confonderlo con tutte le modifiche al ramo.",
+      "limits": "PR aperta. Modifiche contemporanee possono apparire nel confronto; i riferimenti dei turni non sono permanenti e non sopravvivono al riavvio di Desktop.",
+      "test": "Verificare il confronto con modifiche concorrenti e lo stato mostrato quando uno snapshot non esiste più.",
+      "sources": [
+        {
+          "title": "PR #171512: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171512",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
