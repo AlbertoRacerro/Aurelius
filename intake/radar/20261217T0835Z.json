@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T08:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34982-hopper-batch1-decode",
+      "title": "llama.cpp: fino al 10% di decode in più su Hopper, senza cambiare i pesi",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR estende l'uso di un kernel esistente nel decode a batch 1. Su H200, il Qwen4 35B A3B Q4_K_M riportato passa da 145,21 a 157,22 tok/s su 128 token, media di due passaggi; il prefill a 512 token resta quasi invariato. Sui modelli provati con H100/H200, guadagni da circa 2% a 10%.",
+      "why": "Filoni A/B: accelerazione mirata per inferenza su GPU da server, non un miglioramento del ragionamento.",
+      "limits": "Solo Hopper, non Blackwell o GPU laptop. Pesi integralmente su GPU, test breve, nessuna misura con offload o di tempo alla soluzione.",
+      "test": "Attendere risultati upstream su contesti e carichi più lunghi prima di estendere il confronto.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34982: decode CUDA batch 1 su Hopper",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34982",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171591-compaction-user-leading",
+      "title": "Hermes: la compattazione evita chiamate ai tool senza il turno utente iniziale",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR corregge due percorsi che potevano produrre una cronologia che iniziava con una chiamata a uno strumento invece che con un turno utente, formato rifiutato da alcune API. L'autore riporta 79 test locali, inclusi scenari con 20 scambi di strumenti prima del primo turno conservato.",
+      "why": "Filoni A/B: un errore nella cronologia può bloccare intere sessioni lunghe senza implicare un errore del checkpoint.",
+      "limits": "PR aperta; non è una misura su provider in produzione né sulla fedeltà scientifica dei riassunti.",
+      "test": "Cercare conferma su sessioni reali lunghe con strumenti dopo revisione upstream.",
+      "sources": [
+        {
+          "title": "Hermes PR #171591: formato della cronologia compattata",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171591",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171601-reviewed-plan-executor",
+      "title": "Hermes propone di separare il modello che pianifica da quello che esegue",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR aggiunge la consegna di un piano salvato a un esecutore configurato separatamente, conservando il modello della chat. Nella demo desktop, il gateway non ha chiamato l'esecutore dopo il rifiuto e lo ha chiamato due volte dopo l'accettazione. Uso e dichiarazioni di completamento sono mostrati separatamente.",
+      "why": "Filone B: consente di scegliere un esecutore diverso dopo una revisione esplicita, senza cambiare il modello di pianificazione.",
+      "limits": "Modelli sintetici in loopback, nessuna implementazione reale eseguita; i progressi dichiarati dall'esecutore non verificano il lavoro. PR aperta.",
+      "test": "Attendere una prova di consegna con esecutore reale, verifica indipendente dell'output e copertura del terminale.",
+      "sources": [
+        {
+          "title": "Hermes PR #171601: delega di piani con revisione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171601",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
