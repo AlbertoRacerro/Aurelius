@@ -1,13 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T03:35:00Z",
-  "last_success_at": "2026-12-17T03:35:00Z",
+  "last_attempt_at": "2026-12-17T04:35:00Z",
+  "last_success_at": "2026-12-17T04:35:00Z",
   "new_ids": [
-    "llamacpp-34963-cuda-padding-finite",
-    "strata-10045-mtp-wide-q8-prefill"
+    "llamacpp-34964-qwen4-unified-cache-reserve",
+    "hermes-171506-payload-and-cron-recovery"
   ],
   "items": [
+    {
+      "id": "llamacpp-34964-qwen4-unified-cache-reserve",
+      "title": "llama.cpp riduce la riserva di calcolo per la cache unificata di Qwen4",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B Q4_K_M su RTX PRO 6000, quattro slot e contesto da 1M, la riserva GPU scende da 3.707 a 974 MiB, quella host da 1.108 a 295 MiB. A 16K il risparmio GPU è di circa 13 MiB. Con MTP il risparmio riportato riguarda ciascun contesto di calcolo.",
+      "why": "A/B: libera memoria di lavoro senza comprimere i pesi o la cache; il guadagno dipende soprattutto dal contesto e dal numero di slot.",
+      "limits": "PR aperta, solo CUDA. Se molti slot condividono un prefisso molto lungo può tornare alla riserva precedente. A cache MoE fissa una prova a 32K cede agli esperti 8 layer anziché 9.",
+      "test": "Confrontare picco VRAM e tempi a 16K, 32K e oltre, con e senza prefissi condivisi.",
+      "sources": [
+        {
+          "title": "PR #34964: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34964",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T04:35:00Z"
+    },
+    {
+      "id": "hermes-171506-payload-and-cron-recovery",
+      "title": "Hermes propone un tentativo di recupero quando una richiesta è troppo grande",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR nasce da un job che ha ricevuto un HTTP 413 dopo aver esaurito i tentativi di sintesi. Propone un budget separato e limitato, rimuove vecchi risultati di tool se la sintesi non riduce il payload e ritenta solo se cala la dimensione. Esclude inoltre i documenti dei job falliti dal recupero dell’ultimo risultato valido.",
+      "why": "A/B: una richiesta troppo grande non dovrebbe bloccare il lavoro né sostituire l’ultimo risultato valido con il log di errore.",
+      "limits": "PR aperta; non dimostra l’affidabilità del recupero con provider diversi. Ridurre il payload può perdere dettagli utili.",
+      "test": "Verificare che il retry riduca davvero i byte e mantenga le informazioni necessarie; controllare separatamente il recupero del contesto cron.",
+      "sources": [
+        {
+          "title": "PR #171506: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171506",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T04:35:00Z"
+    },
     {
       "id": "llamacpp-34963-cuda-padding-finite",
       "title": "llama.cpp isola il padding della cache CUDA dalle righe reali",
@@ -425,44 +463,6 @@
         }
       ],
       "observed_at": "2026-12-16T20:35:00Z"
-    },
-    {
-      "id": "strata-10005-rtx2070-qwen4-prefill",
-      "title": "Qwen4 su RTX 2070 8 GB: prefill più rapido con proiezioni BF16, decode non migliore",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "In un confronto comunitario con Strata 0.1.77 e Qwen4 GSQ-RCO IQ3_XXS, l’opzione BF16 per Tensor Core porta il primo token a 32k da 23,90 a 18,52 s. Il decode mediano in chat passa da 65,9 a 60,3 tok/s, con intervalli sovrapposti. Il richiamo della parola nascosta resta 3/3 a circa 28,7k.",
-      "why": "Filoni A/B: su hardware meno potente, separare velocità di lettura e generazione cambia il verdetto sull’opzione.",
-      "limits": "Un avvio per configurazione, nove richieste brevi per riga e nessun confronto di qualità scientifica. Non estrapolare a CUDA Blackwell, WSL2 o a contesti più lunghi.",
-      "test": "Verificare il tempo al risultato su prompt freddo e su sessioni multi-turno, non il prefill isolato.",
-      "sources": [
-        {
-          "title": "Benchmark comunitario Strata #10005",
-          "url": "https://github.com/Niko1221/Strata/pull/10005",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-16T19:35:00Z"
-    },
-    {
-      "id": "strata-10008-inkling-metal-drafting-parity",
-      "title": "Inkling su Metal: confronto più fedele tra drafting attivo e disattivo",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #10008 ripropone a monte i kernel con lo stesso ordine di somma del decode a un token. Nei test precedenti con il medesimo codice su M5 Pro, Inkling 2 Mini con DFlash2 e temperatura zero ha prodotto risposte identiche in 255 di 257 quesiti MBPP, con gli stessi casi passati.",
-      "why": "Filoni A/B: riduce una differenza numerica dovuta al runtime, non al checkpoint. Due risposte diverse restano un limite utile.",
-      "limits": "PR aperta e opt-in; misure sul ramo precedente, non nuova replica dopo il merge del ramo di prova. Niente DSpark end-to-end, altre GPU o più sessioni.",
-      "test": "Misurare anche le differenze di output restanti, il tempo totale e i casi di tool calling.",
-      "sources": [
-        {
-          "title": "PR Strata #10008 e test MBPP",
-          "url": "https://github.com/Niko1221/Strata/pull/10008",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T19:35:00Z"
     }
   ]
 }
