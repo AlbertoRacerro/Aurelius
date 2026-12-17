@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T07:35:00Z",
-  "last_success_at": "2026-12-17T07:35:00Z",
+  "last_attempt_at": "2026-12-17T08:35:00Z",
+  "last_success_at": "2026-12-17T08:35:00Z",
   "new_ids": [
-    "thinkingcap-nvfp4-calibrated-task-eval",
-    "strata-10061-short-prefix-checkpoint",
-    "llamacpp-34980-remote-chat-template"
+    "llamacpp-34982-hopper-batch1-decode",
+    "hermes-171591-compaction-user-leading",
+    "hermes-171601-reviewed-plan-executor"
   ],
   "items": [
+    {
+      "id": "llamacpp-34982-hopper-batch1-decode",
+      "title": "llama.cpp: fino al 10% di decode in più su Hopper, senza cambiare i pesi",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR estende l'uso di un kernel esistente nel decode a batch 1. Su H200, il Qwen4 35B A3B Q4_K_M riportato passa da 145,21 a 157,22 tok/s su 128 token, media di due passaggi; il prefill a 512 token resta quasi invariato. Sui modelli provati con H100/H200, guadagni da circa 2% a 10%.",
+      "why": "Filoni A/B: accelerazione mirata per inferenza su GPU da server, non un miglioramento del ragionamento.",
+      "limits": "Solo Hopper, non Blackwell o GPU laptop. Pesi integralmente su GPU, test breve, nessuna misura con offload o di tempo alla soluzione.",
+      "test": "Attendere risultati upstream su contesti e carichi più lunghi prima di estendere il confronto.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34982: decode CUDA batch 1 su Hopper",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34982",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T08:35:00Z"
+    },
+    {
+      "id": "hermes-171591-compaction-user-leading",
+      "title": "Hermes: la compattazione evita chiamate ai tool senza il turno utente iniziale",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR corregge due percorsi che potevano produrre una cronologia che iniziava con una chiamata a uno strumento invece che con un turno utente, formato rifiutato da alcune API. L'autore riporta 79 test locali, inclusi scenari con 20 scambi di strumenti prima del primo turno conservato.",
+      "why": "Filoni A/B: un errore nella cronologia può bloccare intere sessioni lunghe senza implicare un errore del checkpoint.",
+      "limits": "PR aperta; non è una misura su provider in produzione né sulla fedeltà scientifica dei riassunti.",
+      "test": "Cercare conferma su sessioni reali lunghe con strumenti dopo revisione upstream.",
+      "sources": [
+        {
+          "title": "Hermes PR #171591: formato della cronologia compattata",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171591",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T08:35:00Z"
+    },
+    {
+      "id": "hermes-171601-reviewed-plan-executor",
+      "title": "Hermes propone di separare il modello che pianifica da quello che esegue",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR aggiunge la consegna di un piano salvato a un esecutore configurato separatamente, conservando il modello della chat. Nella demo desktop, il gateway non ha chiamato l'esecutore dopo il rifiuto e lo ha chiamato due volte dopo l'accettazione. Uso e dichiarazioni di completamento sono mostrati separatamente.",
+      "why": "Filone B: consente di scegliere un esecutore diverso dopo una revisione esplicita, senza cambiare il modello di pianificazione.",
+      "limits": "Modelli sintetici in loopback, nessuna implementazione reale eseguita; i progressi dichiarati dall'esecutore non verificano il lavoro. PR aperta.",
+      "test": "Attendere una prova di consegna con esecutore reale, verifica indipendente dell'output e copertura del terminale.",
+      "sources": [
+        {
+          "title": "Hermes PR #171601: delega di piani con revisione",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171601",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T08:35:00Z"
+    },
     {
       "id": "thinkingcap-nvfp4-calibrated-task-eval",
       "title": "ThinkingCap Qwen4 NVFP4: GPQA quasi invariato rispetto al suo BF16",
@@ -407,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-17T00:35:00Z"
-    },
-    {
-      "id": "strata-10025-single-gpu-batch-mtp",
-      "title": "Strata legge i turni brevi senza spostare la cache tra sessioni",
-      "event_date": "2026-12-17",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 3090 24 GB, Windows, Strata 0.2.33 e Qwen4 35B GSQ-RCO IQ3_S con batch MTP, due chat con 53K token ciascuna completano i follow-up in 1,051 s contro 1,164 s di mediana (tre coppie). A circa 11,6K nessun guadagno chiaro; identici i token dei 36 follow-up confrontati.",
-      "why": "A/B: può evitare copie inutili quando più conversazioni lunghe condividono una GPU.",
-      "limits": "PR opzionale in bozza. Solo 24 token nuovi per chat nel test cronometrato; primo prefill escluso. Nessuna misura su RTX Laptop, WSL2 o altri backend.",
-      "test": "Misurare separatamente primo prefill e follow-up concorrenti, tenendo fissi cache, contesto e drafter.",
-      "sources": [
-        {
-          "title": "PR #10025: proposta e verifiche dell’autore",
-          "url": "https://github.com/Niko1221/Strata/pull/10025",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T00:35:00Z"
-    },
-    {
-      "id": "hermes-171401-python-compile-check",
-      "title": "Hermes rileva errori Python dopo una modifica senza eseguire il file",
-      "event_date": "2026-12-17",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La proposta sostituisce il solo controllo dell’albero sintattico con la compilazione in memoria. In una prova dell’autore, due modifiche che lasciavano break o continue fuori da un ciclo prima risultavano valide; dopo vengono segnalate. Le versioni valide restano accettate.",
-      "why": "B: riduce i falsi esiti positivi del controllo automatico mentre un agente modifica il codice.",
-      "limits": "PR aperta; non impedisce il salvataggio, non esegue il codice e non rileva quindi errori che emergono solo a runtime.",
-      "test": "Verificare che gli errori segnalati siano riportati correttamente e restino distinti dai risultati dei test di esecuzione.",
-      "sources": [
-        {
-          "title": "PR #171401: proposta e verifiche dell’autore",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171401",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T00:35:00Z"
-    },
-    {
-      "id": "llamacpp-34953-metal-tq1",
-      "title": "llama.cpp prova il calcolo Metal nativo per i pesi ternari TQ1_0",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Apple M5, l’autore riporta 59 test mirati superati sia su CPU sia su Metal. Sul prototipo originale con Loyal-6GB ha osservato 0,18 token/s su CPU e 4,22–5,87 su Metal, senza un benchmark a parità di condizioni.",
-      "why": "A/B: sposta in GPU una parte del calcolo per un formato ternario già esistente; non allarga automaticamente la compatibilità a tutti i ternari.",
-      "limits": "PR aperta. Loyal-6GB richiede ancora una patch separata; nessun test completo su altri modelli, Qwen4 T3/P5 o CUDA.",
-      "test": "Confrontare tempi e qualità sulla stessa revisione con lo stesso modello, prompt e budget.",
-      "sources": [
-        {
-          "title": "PR #34953: proposta e verifiche dell’autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34953",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T23:35:00Z"
     }
   ]
 }
