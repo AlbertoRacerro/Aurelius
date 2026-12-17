@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T12:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-35003-prq-cuda-ops",
+      "title": "llama.cpp: primi kernel CUDA per i sei formati PRQ",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Dopo la proposta CPU, la PR aggiunge decodifica dei pesi PRQ, lettura righe e prodotto matrice-vettore per modelli densi e MoE. L'autore riporta 1.596/1.596 verifiche delle nuove operazioni CUDA su RTX PRO 6000 Blackwell/Windows.",
+      "why": "Filoni A/B: passo verso l'uso su GPU delle nuove quantizzazioni; finora valida operazioni, non modelli.",
+      "limits": "Per batch grandi si passa da dequantizzazione a cuBLAS. Niente kernel FP4 nativo Blackwell in questa PR, né dati su accuratezza o throughput di un checkpoint PRQ completo.",
+      "test": "Attendere GGUF pubblico e misure appaiate di prefill, decode e qualità.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #35003: prime operazioni PRQ CUDA",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/35003",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34996-deepseek-shared-kv",
+      "title": "llama.cpp: cache DeepSeek condivisa fra conversazioni con lo stesso prefisso",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR consente alle sequenze con cronologia comune di condividere blocchi compressi. Su DGX Spark con DeepSeek V4 Flash (esperti Q2_K, resto Q8_0) e DSpark, throughput aggregato a otto slot da 68,1 a 72,7 tok/s; a quattro da 54,3 a 54,6.",
+      "why": "Filoni A/B: riduce la duplicazione della cache quando sessioni concorrenti rileggono lo stesso prefisso.",
+      "limits": "La memoria a più slot è misurata solo su un modello di test, non sul checkpoint reale. V4.1 reale non provato; con cache unificata, 96,2% di accordo sul primo token contro la vecchia configurazione.",
+      "test": "Attendere RAM e latenza a parità di contesto su un checkpoint V4.1 reale.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34996: cache DeepSeek su pool condivisi",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34996",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10081-windows-q4s-mapped-pages",
+      "title": "Strata: rilascio delle pagine RAM dei pesi Q4S già caricati",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "La PR estende a Windows e SYCL l'opzione di rilascio delle pagine mappate Q4S dopo l'upload. In una prova Windows con un file da 64 MiB, il working set scende da 83,93 a 19,94 MiB e il checksum resta uguale; la rilettura sale da circa 16 a 50 ms.",
+      "why": "Filoni A/B: può ridurre RAM residente duplicata per i pacchetti Qwen4 senza modificare i pesi.",
+      "limits": "È una prova isolata, non un modello in esercizio. La memoria privata impegnata resta uguale. Nessuna misura con offload parziale, WSL2 o latenza dei veri esperti.",
+      "test": "Attendere A/B su Qwen4, con RAM dopo l'avvio, tempi di rilettura e parità dei token.",
+      "sources": [
+        {
+          "title": "Strata PR #10081: pagine mappate Q4S",
+          "url": "https://github.com/Niko1221/Strata/pull/10081",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171708-goal-reminder-dedup",
+      "title": "Hermes propone di non accodare più promemoria duplicati dello stesso obiettivo",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "Nel test Linux con gateway isolato, i richiami accodati mentre lavorava un subagente scendono da 4 a 0 e l'esecuzione riparte dopo il suo risultato. Da una coda iniziale con cinque richiami precedenti ne parte uno, senza perdere il messaggio utente in attesa.",
+      "why": "Filone B: evita turni duplicati mentre l'esecutore lavora e conserva la continuità del turno padre.",
+      "limits": "La pausa automatica aspetta i subagenti, non i processi terminale in background: resta necessario attendere esplicitamente quando servono. Inferenza simulata; PR aperta.",
+      "test": "Attendere verifica con connettori reali e lavori terminale che producono un risultato necessario.",
+      "sources": [
+        {
+          "title": "Hermes PR #171708: un solo richiamo in attesa",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171708",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
