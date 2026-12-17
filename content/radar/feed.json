@@ -1,14 +1,91 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T15:35:00Z",
-  "last_success_at": "2026-12-17T15:35:00Z",
+  "last_attempt_at": "2026-12-17T16:35:00Z",
+  "last_success_at": "2026-12-17T16:35:00Z",
   "new_ids": [
-    "llamacpp-35005-intel-gdn-prefill",
-    "hermes-171793-bounded-tool-json-repair",
-    "strata-10103-retained-verified-weights"
+    "hermes-170027-inkling-64k",
+    "strata-10110-inkling-fp8-kv",
+    "llamacpp-34891-inkling-relative-index",
+    "strata-10108-qwen4-mtp-index-memory"
   ],
   "items": [
+    {
+      "id": "hermes-170027-inkling-64k",
+      "title": "Hermes aggiunge un preset Inkling 2 Mini per GPU da 16 GB",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "official",
+      "summary": "Il merge aggiunge un preset 64K per Inkling UD-IQ3_XXS, calcolando 48 cache dei layer ricorsivi anziché 24 e riducendo il microbatch quando serve. Su RTX 5090 con llama.cpp b12969 ha misurato 13,82 GiB dopo tool call, immagine e prompt da 51K; su RTX Spark 64 GB, 13,44 GiB.",
+      "why": "Per chat ingegneristica e coding, un profilo pronto all'uso è utile solo se il conteggio include le cache di tutti i passaggi.",
+      "limits": "La PR non ha misurato le due macchine target (GPU da 16 GB e Spark da 32 GB). Il preset non attesta un fit su 12 GB; quattro controlli funzionali non misurano qualità agentica.",
+      "test": "Verificare il picco di memoria con un prompt lungo e GPU già parzialmente occupata, prima di aumentare la finestra.",
+      "sources": [
+        {
+          "title": "hermes-agent #170027",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/170027",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T16:35:00Z"
+    },
+    {
+      "id": "strata-10110-inkling-fp8-kv",
+      "title": "Strata prova un decode Inkling più veloce con cache FP8 lunga",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 3090, Inkling 2 Mini SQv2-20 e Strata v0.2.29, l'autore misura a 256K 23,0→16,5 ms per passo nella sola attenzione di decode. Una prova a 182K passa da 40,4 a 45,4–45,7 tok/s; 180 confronti del kernel sono bit-identici.",
+      "why": "Il guadagno riguarda la fase di generazione su contesti molto lunghi, non il caricamento del prompt né la qualità del modello.",
+      "limits": "PR aperta, opzione spenta di default; prove di throughput singole. Non testato su Blackwell laptop, WSL2, cache diverse o con quella parte della cache in RAM.",
+      "test": "Confrontare il tempo totale e il picco VRAM su due sessioni identiche a 32–64K prima di contare sul guadagno.",
+      "sources": [
+        {
+          "title": "Strata #10110",
+          "url": "https://github.com/Niko1221/Strata/pull/10110",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T16:35:00Z"
+    },
+    {
+      "id": "llamacpp-34891-inkling-relative-index",
+      "title": "llama.cpp sposta sulla GPU il calcolo delle posizioni di Inkling 2",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 5090 Windows con Inkling UD-Q4_K_XL, la PR riporta prefill 3.506→3.710 tok/s per 2K token dopo 32K di contesto. Il decode normale resta piatto; con DSpark guadagna circa il 3% a 120K e il 6% a 240K. A 128K, con microbatch 512, il buffer host scende da 398 a 139 MiB.",
+      "why": "Riduce lavoro host e trasferimenti senza cambiare i pesi: interessa soprattutto le sessioni lunghe con Inkling.",
+      "limits": "PR aperta; a 256K il buffer GPU cresce di 475 MiB. Test su Q4 e 5090, non su Q2 o 12 GB con offload; parità degli output osservata su un insieme limitato.",
+      "test": "Verificare a 32–64K se il minor traffico host riduce il tempo al primo token con margine VRAM sufficiente.",
+      "sources": [
+        {
+          "title": "llama.cpp #34891",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34891",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T16:35:00Z"
+    },
+    {
+      "id": "strata-10108-qwen4-mtp-index-memory",
+      "title": "Strata elimina una tabella inutilizzata dal drafter Qwen4",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4-35B-A3B q4_lite, drafter Q2_0 e RTX 4090 D su Linux, l'autore riporta 32 MiB risparmiati a 256K e 128 MiB a 1M per stato MTP fuori dalla modalità ring. In ciascuna prova i 48 token e i 40 round speculativi coincidono con la baseline.",
+      "why": "Conta soprattutto con più sessioni lunghe, perché ciascuno stato di draft paga separatamente quella memoria.",
+      "limits": "PR aperta. Il risparmio è limitato a un buffer del drafter: non riduce i pesi né dimostra più velocità o migliore qualità. HIP/SYCL e 12 GB non misurati.",
+      "test": "Misurare la VRAM libera nel carico reale con e senza MTP, senza attribuire al fix il costo del resto della cache.",
+      "sources": [
+        {
+          "title": "Strata #10108",
+          "url": "https://github.com/Niko1221/Strata/pull/10108",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T16:35:00Z"
+    },
     {
       "id": "llamacpp-35005-intel-gdn-prefill",
       "title": "llama.cpp: prefill Qwen4 fino a +8,5% su Intel Arc B60",
@@ -388,82 +465,6 @@
         }
       ],
       "observed_at": "2026-12-17T10:35:00Z"
-    },
-    {
-      "id": "hermes-171664-restore-file-retrieval",
-      "title": "Hermes: dopo la compattazione si possono rileggere i risultati scartati",
-      "event_date": "2026-12-17",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR azzera per il task il contatore anti-ripetizione quando il contesto viene compattato. Nel confronto controllato dell'autore, i tentativi di rilettura che restituiscono contenuto passano da 3/8 a 8/8; le ricerche da 0/8 a 8/8. Senza compattazione i tentativi ripetuti restano bloccati.",
-      "why": "Filoni A/B: recupera accesso a file e ricerche che il modello non vede più, senza rimuovere il limite ai cicli nella sessione.",
-      "limits": "Test costruiti senza rete e con compattazione pilotata; non misurano frequenza o risoluzione di casi reali. PR aperta.",
-      "test": "Attendere verifica con sessioni reali, includendo task paralleli e controllo della provenienza.",
-      "sources": [
-        {
-          "title": "Hermes PR #171664: recupero di letture e ricerche",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171664",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T10:35:00Z"
-    },
-    {
-      "id": "llamacpp-33975-qwen4-bf16-activations",
-      "title": "llama.cpp: attivazioni BF16 accelerano il prefill di Qwen4 su DGX Spark",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR ora misura Qwen4 35B con attivazioni BF16 al posto di FP32. A 16K sul DGX Spark, UD-Q4_K_M passa da 2.598 a 3.512 tok/s nel prefill (+35%); NVFP4 da 2.720 a 4.114 (+51%). Con UD-Q4_K_M su RTX 5090 il guadagno è +8%; decode quasi invariato.",
-      "why": "Filoni A/B: ottimizzazione d'inferenza, non una nuova quantizzazione dei pesi o un guadagno di qualità.",
-      "limits": "Richiede pesi e cache su CUDA; esclude esperti in RAM, cache MoE e LoRA. Le misure usano anche la PR #34787; PPL quasi invariata su Spark ma nessuna prova scientifica per task.",
-      "test": "Verificare il tempo al primo token con richieste reali e attendere eventuale supporto per offload.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #33975: attivazioni BF16",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/33975",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T09:35:00Z"
-    },
-    {
-      "id": "llamacpp-34987-bpe-repeat-cache",
-      "title": "llama.cpp: la cache delle parole ripetute riduce il costo della tokenizzazione",
-      "event_date": "2026-12-17",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Xeon W-2123/Linux, il tokenizer Qwen3.5 impiega 43,7 → 19,8 ms mediani per un file di codice da 53.441 token; sul README da 2.202 token 2,44 → 2,04 ms. Gli ID coincidono. L'autore riporta 16 test e 180 input per vocabolario con quattro impostazioni dei token speciali, incluso un vocabolario Qwen4 IQ3_XXS.",
-      "why": "Filoni A/B: può ridurre una piccola parte del costo dei prompt ripetitivi senza modificare i token inviati al modello.",
-      "limits": "Tempi CPU del solo tokenizer; le misure di velocità citate sono per il vocabolario Qwen3.5 e non misurano il prefill GPU o le risposte.",
-      "test": "Cercare misure end-to-end con cronologie estese e grandi cataloghi di tool.",
-      "sources": [
-        {
-          "title": "llama.cpp PR #34987: riuso dei token BPE",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34987",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T09:35:00Z"
-    },
-    {
-      "id": "hermes-171639-routine-paused-machine-copy",
-      "title": "Hermes propone di copiare le routine su un'altra macchina lasciandole in pausa",
-      "event_date": "2026-12-17",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR permette di scegliere una macchina connessa per una nuova routine e controlla modello, skill e destinazioni prima del salvataggio. Se si cambia macchina durante la modifica, crea una copia separata in pausa. Nella demo con due backend, l'originale resta invariato e la copia non ha una prossima esecuzione.",
-      "why": "Filoni A/B: si possono verificare le dipendenze prima di attivare una routine su un altro computer, evitando di avviarne due per errore.",
-      "limits": "Backend isolati sullo stesso host, provider simulato, nessuna routine eseguita; 226 test Desktop dichiarati. Gli script locali non vengono copiati.",
-      "test": "Attendere prova su due macchine reali, con destinazioni e dipendenze effettive.",
-      "sources": [
-        {
-          "title": "Hermes PR #171639: destinazione e copia in pausa",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171639",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T09:35:00Z"
     }
   ]
 }
