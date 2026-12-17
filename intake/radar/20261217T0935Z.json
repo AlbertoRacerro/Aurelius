@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T09:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-33975-qwen4-bf16-activations",
+      "title": "llama.cpp: attivazioni BF16 accelerano il prefill di Qwen4 su DGX Spark",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR ora misura Qwen4 35B con attivazioni BF16 al posto di FP32. A 16K sul DGX Spark, UD-Q4_K_M passa da 2.598 a 3.512 tok/s nel prefill (+35%); NVFP4 da 2.720 a 4.114 (+51%). Con UD-Q4_K_M su RTX 5090 il guadagno è +8%; decode quasi invariato.",
+      "why": "Filoni A/B: ottimizzazione d'inferenza, non una nuova quantizzazione dei pesi o un guadagno di qualità.",
+      "limits": "Richiede pesi e cache su CUDA; esclude esperti in RAM, cache MoE e LoRA. Le misure usano anche la PR #34787; PPL quasi invariata su Spark ma nessuna prova scientifica per task.",
+      "test": "Verificare il tempo al primo token con richieste reali e attendere eventuale supporto per offload.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #33975: attivazioni BF16",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33975",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34987-bpe-repeat-cache",
+      "title": "llama.cpp: la cache delle parole ripetute riduce il costo della tokenizzazione",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Xeon W-2123/Linux, il tokenizer Qwen3.5 impiega 43,7 → 19,8 ms mediani per un file di codice da 53.441 token; sul README da 2.202 token 2,44 → 2,04 ms. Gli ID coincidono. L'autore riporta 16 test e 180 input per vocabolario con quattro impostazioni dei token speciali, incluso un vocabolario Qwen4 IQ3_XXS.",
+      "why": "Filoni A/B: può ridurre una piccola parte del costo dei prompt ripetitivi senza modificare i token inviati al modello.",
+      "limits": "Tempi CPU del solo tokenizer; le misure di velocità citate sono per il vocabolario Qwen3.5 e non misurano il prefill GPU o le risposte.",
+      "test": "Cercare misure end-to-end con cronologie estese e grandi cataloghi di tool.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34987: riuso dei token BPE",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34987",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171639-routine-paused-machine-copy",
+      "title": "Hermes propone di copiare le routine su un'altra macchina lasciandole in pausa",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR permette di scegliere una macchina connessa per una nuova routine e controlla modello, skill e destinazioni prima del salvataggio. Se si cambia macchina durante la modifica, crea una copia separata in pausa. Nella demo con due backend, l'originale resta invariato e la copia non ha una prossima esecuzione.",
+      "why": "Filoni A/B: si possono verificare le dipendenze prima di attivare una routine su un altro computer, evitando di avviarne due per errore.",
+      "limits": "Backend isolati sullo stesso host, provider simulato, nessuna routine eseguita; 226 test Desktop dichiarati. Gli script locali non vengono copiati.",
+      "test": "Attendere prova su due macchine reali, con destinazioni e dipendenze effettive.",
+      "sources": [
+        {
+          "title": "Hermes PR #171639: destinazione e copia in pausa",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171639",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
