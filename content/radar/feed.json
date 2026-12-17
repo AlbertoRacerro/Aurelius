@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T05:35:00Z",
-  "last_success_at": "2026-12-17T05:35:00Z",
+  "last_attempt_at": "2026-12-17T06:35:00Z",
+  "last_success_at": "2026-12-17T06:35:00Z",
   "new_ids": [
-    "llamacpp-33774-qwen4-sparse-kv-offload",
-    "llamacpp-34968-vulkan-in-graph-moe",
-    "hermes-171512-review-previous-turn"
+    "llamacpp-34973-moe-cache-numerical-parity",
+    "llamacpp-34974-state-restore-cleanup",
+    "hermes-release-1-0-6"
   ],
   "items": [
+    {
+      "id": "llamacpp-34973-moe-cache-numerical-parity",
+      "title": "Qwen4 Q8: llama.cpp prova ad allineare la cache MoE al calcolo interamente su GPU",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR allinea le operazioni CUDA usate con e senza ricerca degli esperti sull’host. Nel confronto dell’autore su Qwen4 35B Q8, il primo token per probabilità coincide con il riferimento tutto su GPU nel 100% anziché nel 98,143% delle posizioni. KLD media da 0,014746 a circa zero.",
+      "why": "A/B: l’offload può alterare i risultati anche a pesi invariati se seleziona un nucleo di calcolo diverso.",
+      "limits": "PR aperta; non sono indicati GPU, numero di posizioni, suite o prestazioni. Parità sul campione, non garanzia per altri contesti o quantizzazioni.",
+      "test": "Confrontare token e tempo di risposta sulle stesse richieste, con identici pesi e budget.",
+      "sources": [
+        {
+          "title": "Scheda upstream e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34973",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T06:35:00Z"
+    },
+    {
+      "id": "llamacpp-34974-state-restore-cleanup",
+      "title": "llama.cpp propone di ripulire la cache se il ripristino fallisce a metà",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Quando un ripristino fallisce, la PR rimuove lo stato parziale e preserva le parti della sequenza che non dovevano cambiare. L’autore riporta 156/156 architetture generate e 13 test superati, 6 saltati, con i pesi reali Llama 3.2 3B Q4_K_M su Linux/CUDA.",
+      "why": "A/B: riprendere una sessione non dovrebbe lasciare memoria incoerente dopo un errore di lettura.",
+      "limits": "PR aperta; le 156 architetture sono casi generati, non modelli reali. Nessun dato su latenza o frequenza degli incidenti.",
+      "test": "Verificare il recupero su sessioni attive e la conservazione dello stato delle altre sequenze.",
+      "sources": [
+        {
+          "title": "Scheda upstream e verifiche",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34974",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T06:35:00Z"
+    },
+    {
+      "id": "hermes-release-1-0-6",
+      "title": "Hermes Agent 1.0.6 corregge le notifiche mobili dopo l’associazione",
+      "event_date": "2026-12-16",
+      "category": "agents",
+      "evidence": "official",
+      "summary": "La release mantiene le notifiche in uscita del Team Gateway anche in modalità relay e conserva l’esito di un riavvio quando subentra un nuovo processo. Su Desktop segnala il recupero da crash; in chat evita di azzerare la sessione quando il provider rifiuta una richiesta troppo grande.",
+      "why": "A/B: interventi di affidabilità disponibili in una release, non solo come proposte.",
+      "limits": "Riguarda il gateway Hermes Cloud per le notifiche. Le note indicano che un test end-to-end di installazione e aggiornamento Windows è fallito ed è stato derogato prima della pubblicazione.",
+      "test": "Verificare separatamente consegna push, ripresa dopo riavvio e aggiornamento Windows.",
+      "sources": [
+        {
+          "title": "Scheda upstream e verifiche",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T06:35:00Z"
+    },
     {
       "id": "llamacpp-33774-qwen4-sparse-kv-offload",
       "title": "llama.cpp prova l’offload selettivo della cache Qwen4 su un laptop da 8 GB",
@@ -407,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T22:35:00Z"
-    },
-    {
-      "id": "inkling-laquant-v200-12gb-comparison",
-      "title": "Inkling 2 Mini a 2,4 bit: meno memoria, ma nessun vantaggio netto sulla qualità",
-      "event_date": "2026-12-16",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "LA-Quant v2.0.0, 7,74 GB, confrontato dall’autore con Unsloth UD-IQ2_XXS, 8,49 GB, su RTX 3060 12 GB e llama.cpp b12818: HumanEval 85,4% vs 88,4% (164), MBPP 82% pari (100), GSM8K 93,3% pari (60), tool 100/100 per entrambi. Con DSpark: 61,8 vs 50,4 token/s; VRAM 11.172 vs 11.983 MiB.",
-      "why": "A/B: alternativa quando conta il margine di memoria. Nello stesso report il pruning a 64 esperti, a 7,74 GB, scende al 46% su MBPP contro 82% del 2,4 bit.",
-      "limits": "Benchmark dell’autore, coding con effort 0; nessun confronto su solver o sul checkpoint Q2 specifico di altri utenti. La prova 64K senza DSpark è distinta dal dato 61,8 token/s.",
-      "test": "Verificare il tempo al risultato corretto a parità di budget, contesto e drafter.",
-      "sources": [
-        {
-          "title": "Scheda LA-Quant v2.0.0 e tabelle di confronto",
-          "url": "https://huggingface.co/saimcodes/Inkling-2-Mini-LA-Quant-GGUF",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T21:35:00Z"
-    },
-    {
-      "id": "strata-10013-recover-think-eos",
-      "title": "Strata prova a recuperare le risposte interrotte durante il ragionamento",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su RTX 3080 Ti 12 GB, Qwen3.8 Flash-Next IQ3_S, loop T=2 e MTP, un prompt mirato causa 6 risposte vuote su 6 con i recuperi disattivati e 0 su 6 con le nuove impostazioni attive. L’autore riporta anche una revisione di codice a 65.833 token completata dopo il recupero.",
-      "why": "A/B: risolve un modo preciso in cui un turno può terminare senza restituire una risposta.",
-      "limits": "PR aperta e opzionale. Test piccolo, mirato e non eseguito su Windows. Questi risultati non dimostrano un miglioramento del ragionamento; Inkling non è coperto.",
-      "test": "Distinguere risposte recuperate, output alterati e consumo extra di token.",
-      "sources": [
-        {
-          "title": "Strata PR #10013",
-          "url": "https://github.com/Niko1221/Strata/pull/10013",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T21:35:00Z"
-    },
-    {
-      "id": "hermes-171053-restart-recovery",
-      "title": "Hermes propone di riprendere chat e job interrotti dal riavvio",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR riprende il turno anche se il salvataggio contiene una risposta parziale e propone retry programmatici limitati per i job interrotti dall’arresto del gateway. Il test di regressione riproduce un turno di delega interrotto da SIGTERM e riavviato una volta.",
-      "why": "A/B: rende più affidabile la continuità del lavoro lungo e distingue un’interruzione da una risposta effettiva.",
-      "limits": "PR aperta e dipendente da altre PR. I job terminati con arresto forzato non vengono ritentati: non si sa se abbiano già prodotto effetti. Nessuna prova generale di assenza di duplicati esterni.",
-      "test": "Verificare riavvio, annullamento e caso di esito esterno ambiguo con un’operazione simulata.",
-      "sources": [
-        {
-          "title": "Hermes PR #171053",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171053",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T21:35:00Z"
     }
   ]
 }
