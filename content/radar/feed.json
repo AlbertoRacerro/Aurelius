@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-16T23:35:00Z",
-  "last_success_at": "2026-12-16T23:35:00Z",
+  "last_attempt_at": "2026-12-17T00:35:00Z",
+  "last_success_at": "2026-12-17T00:35:00Z",
   "new_ids": [
-    "llamacpp-34953-metal-tq1",
-    "llamacpp-34951-hf-lfs-integrity",
-    "hermes-171317-memory-source-view"
+    "strata-10029-effort-retry-preserves-prefix",
+    "strata-10025-single-gpu-batch-mtp",
+    "hermes-171401-python-compile-check"
   ],
   "items": [
+    {
+      "id": "strata-10029-effort-retry-preserves-prefix",
+      "title": "Strata mantiene il contesto passando da effort basso ad alto e poi a xhigh",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Windows, RTX 3090 24 GB, Strata 0.2.33 e Qwen4 35B GSQ-RCO IQ3_S, al terzo tentativo il ramo base rilegge 1.951 token in 562 ms. La patch ne riusa 1.933 e legge solo gli ultimi 18 in 47 ms. Un messaggio utente diverso non viene riusato in nessuna versione.",
+      "why": "A/B: aumentare l’effort su uno stesso problema non dovrebbe richiedere di rileggere la conversazione.",
+      "limits": "PR in bozza, un solo caso con cache da una voce. Nessuna prova su WSL2 12 GB o pipeline multi-GPU; non è una misura del tempo totale alla risposta.",
+      "test": "Contare i token riletti nei retry a effort diverso, con e senza variazione della conversazione.",
+      "sources": [
+        {
+          "title": "PR #10029: proposta e verifiche dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10029",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T00:35:00Z"
+    },
+    {
+      "id": "strata-10025-single-gpu-batch-mtp",
+      "title": "Strata legge i turni brevi senza spostare la cache tra sessioni",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su RTX 3090 24 GB, Windows, Strata 0.2.33 e Qwen4 35B GSQ-RCO IQ3_S con batch MTP, due chat con 53K token ciascuna completano i follow-up in 1,051 s contro 1,164 s di mediana (tre coppie). A circa 11,6K nessun guadagno chiaro; identici i token dei 36 follow-up confrontati.",
+      "why": "A/B: può evitare copie inutili quando più conversazioni lunghe condividono una GPU.",
+      "limits": "PR opzionale in bozza. Solo 24 token nuovi per chat nel test cronometrato; primo prefill escluso. Nessuna misura su RTX Laptop, WSL2 o altri backend.",
+      "test": "Misurare separatamente primo prefill e follow-up concorrenti, tenendo fissi cache, contesto e drafter.",
+      "sources": [
+        {
+          "title": "PR #10025: proposta e verifiche dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10025",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T00:35:00Z"
+    },
+    {
+      "id": "hermes-171401-python-compile-check",
+      "title": "Hermes rileva errori Python dopo una modifica senza eseguire il file",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La proposta sostituisce il solo controllo dell’albero sintattico con la compilazione in memoria. In una prova dell’autore, due modifiche che lasciavano break o continue fuori da un ciclo prima risultavano valide; dopo vengono segnalate. Le versioni valide restano accettate.",
+      "why": "B: riduce i falsi esiti positivi del controllo automatico mentre un agente modifica il codice.",
+      "limits": "PR aperta; non impedisce il salvataggio, non esegue il codice e non rileva quindi errori che emergono solo a runtime.",
+      "test": "Verificare che gli errori segnalati siano riportati correttamente e restino distinti dai risultati dei test di esecuzione.",
+      "sources": [
+        {
+          "title": "PR #171401: proposta e verifiche dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171401",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T00:35:00Z"
+    },
     {
       "id": "llamacpp-34953-metal-tq1",
       "title": "llama.cpp prova il calcolo Metal nativo per i pesi ternari TQ1_0",
@@ -407,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-16T16:35:00Z"
-    },
-    {
-      "id": "llamacpp-34927-tool-arguments-template",
-      "title": "llama.cpp: il parser rispetta i template che aspettano argomenti come stringhe JSON",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #34927 corregge l’analisi pre-avvio dei template quando gli argomenti dei tool vanno passati come stringhe. L’autore riporta avvio e risposta su CPU con Apertus-8B-Instruct Q4_K_M; il rilevamento delle capacità è invariato su altri 86 template del repository.",
-      "why": "Filoni A/B: distingue un problema di compatibilità del template dalla capacità del modello di capire e usare lo strumento.",
-      "limits": "PR aperta; non estende la compatibilità delle definizioni dei tool e non misura la correttezza semantica delle chiamate.",
-      "test": "Provare template che accettano stringhe e oggetti, includendo cronologia, chiamate e risultati reali.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #34927 e controlli",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34927",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T16:35:00Z"
-    },
-    {
-      "id": "llamacpp-34174-qwen4-mapped-qsa-cache",
-      "title": "llama.cpp: Qwen4 può spostare parte della cache dal dispositivo a RAM e disco",
-      "event_date": "2026-12-15",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La revisione #34174 mappa la cache K/V QSA su file, lasciando indice e stato GDN sul dispositivo. Con Qwen4 Q4_K_M e cache Q8 su RTX PRO 6000, a 32k e con cache in RAM, la lettura passa da 10.535 a 7.822 tok/s e il decode da 5,69 a 6,96 ms/token rispetto alla cache in VRAM.",
-      "why": "Filoni A/B: circa 10,9 dei 13,6 KB/token della cache QSA e indice si spostano fuori dalla GPU; compromesso memoria-latenza.",
-      "limits": "PR aperta, un giro per confronto. Quando la cache non entra in RAM il disco penalizza il prefill. Windows non supportato e nessuna prova con WSL2 su 12 GB; il risparmio non riguarda pesi o PLE.",
-      "test": "Misurare latenza e picchi a 30–60k con cache GPU o mappata, mantenendo quant e output confrontabili.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #34174 e benchmark",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34174",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T15:35:00Z"
-    },
-    {
-      "id": "hermes-v105-release-machines",
-      "title": "Hermes Agent 1.0.5 aggiunge macchine SSH nominate tra i dispositivi",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "Rilasciata la versione 1.0.5 per CLI, desktop e Docker. Le note includono macchine SSH nominate selezionabili come dispositivi, il comando di elenco delle macchine e il mantenimento in vista dell’ultima risposta durante il ridimensionamento della chat.",
-      "why": "Filoni A/B: distinguere la macchina della chat da quella che esegue il lavoro aiuta a scegliere dove restano file e calcoli.",
-      "limits": "Note sintetiche: nessun benchmark di affidabilità o latenza e nessuna dimostrazione di isolamento del calcolo o dei dati.",
-      "test": "Verificare scelta esplicita della macchina, provenienza dei file e comportamento se quella macchina non è disponibile.",
-      "sources": [
-        {
-          "title": "Release ufficiale Hermes Agent v1.0.5",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.5",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T15:35:00Z"
     }
   ]
 }
