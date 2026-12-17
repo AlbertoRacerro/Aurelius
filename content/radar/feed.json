@@ -1,14 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T08:35:00Z",
-  "last_success_at": "2026-12-17T08:35:00Z",
+  "last_attempt_at": "2026-12-17T09:35:00Z",
+  "last_success_at": "2026-12-17T09:35:00Z",
   "new_ids": [
-    "llamacpp-34982-hopper-batch1-decode",
-    "hermes-171591-compaction-user-leading",
-    "hermes-171601-reviewed-plan-executor"
+    "llamacpp-33975-qwen4-bf16-activations",
+    "llamacpp-34987-bpe-repeat-cache",
+    "hermes-171639-routine-paused-machine-copy"
   ],
   "items": [
+    {
+      "id": "llamacpp-33975-qwen4-bf16-activations",
+      "title": "llama.cpp: attivazioni BF16 accelerano il prefill di Qwen4 su DGX Spark",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR ora misura Qwen4 35B con attivazioni BF16 al posto di FP32. A 16K sul DGX Spark, UD-Q4_K_M passa da 2.598 a 3.512 tok/s nel prefill (+35%); NVFP4 da 2.720 a 4.114 (+51%). Con UD-Q4_K_M su RTX 5090 il guadagno è +8%; decode quasi invariato.",
+      "why": "Filoni A/B: ottimizzazione d'inferenza, non una nuova quantizzazione dei pesi o un guadagno di qualità.",
+      "limits": "Richiede pesi e cache su CUDA; esclude esperti in RAM, cache MoE e LoRA. Le misure usano anche la PR #34787; PPL quasi invariata su Spark ma nessuna prova scientifica per task.",
+      "test": "Verificare il tempo al primo token con richieste reali e attendere eventuale supporto per offload.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #33975: attivazioni BF16",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/33975",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T09:35:00Z"
+    },
+    {
+      "id": "llamacpp-34987-bpe-repeat-cache",
+      "title": "llama.cpp: la cache delle parole ripetute riduce il costo della tokenizzazione",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su Xeon W-2123/Linux, il tokenizer Qwen3.5 impiega 43,7 → 19,8 ms mediani per un file di codice da 53.441 token; sul README da 2.202 token 2,44 → 2,04 ms. Gli ID coincidono. L'autore riporta 16 test e 180 input per vocabolario con quattro impostazioni dei token speciali, incluso un vocabolario Qwen4 IQ3_XXS.",
+      "why": "Filoni A/B: può ridurre una piccola parte del costo dei prompt ripetitivi senza modificare i token inviati al modello.",
+      "limits": "Tempi CPU del solo tokenizer; le misure di velocità citate sono per il vocabolario Qwen3.5 e non misurano il prefill GPU o le risposte.",
+      "test": "Cercare misure end-to-end con cronologie estese e grandi cataloghi di tool.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34987: riuso dei token BPE",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34987",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T09:35:00Z"
+    },
+    {
+      "id": "hermes-171639-routine-paused-machine-copy",
+      "title": "Hermes propone di copiare le routine su un'altra macchina lasciandole in pausa",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR permette di scegliere una macchina connessa per una nuova routine e controlla modello, skill e destinazioni prima del salvataggio. Se si cambia macchina durante la modifica, crea una copia separata in pausa. Nella demo con due backend, l'originale resta invariato e la copia non ha una prossima esecuzione.",
+      "why": "Filoni A/B: si possono verificare le dipendenze prima di attivare una routine su un altro computer, evitando di avviarne due per errore.",
+      "limits": "Backend isolati sullo stesso host, provider simulato, nessuna routine eseguita; 226 test Desktop dichiarati. Gli script locali non vengono copiati.",
+      "test": "Attendere prova su due macchine reali, con destinazioni e dipendenze effettive.",
+      "sources": [
+        {
+          "title": "Hermes PR #171639: destinazione e copia in pausa",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171639",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T09:35:00Z"
+    },
     {
       "id": "llamacpp-34982-hopper-batch1-decode",
       "title": "llama.cpp: fino al 10% di decode in più su Hopper, senza cambiare i pesi",
@@ -407,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-17T01:35:00Z"
-    },
-    {
-      "id": "llamacpp-34959-qwen4-qsa-kv-pair",
-      "title": "llama.cpp riduce il lavoro dell’attenzione sparsa nel prefill Qwen4",
-      "event_date": "2026-12-17",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR passa da otto a due token per lista di righe K/V condivisa, così si calcolano meno celle che poi verrebbero scartate. Su Radeon 890M Vulkan e Qwen4 35B UD-Q4_K_XL, il prefill di 2.048 token migliora del 4%, 11% e 14% con contesti già a 8K, 32K e 64K. Prompt nuovo a 16K: +4%.",
-      "why": "A/B: ottimizzazione del runtime, utile soprattutto quando si aggiunge testo a una conversazione lunga.",
-      "limits": "PR in bozza, solo una GPU misurata; decode invariato per progetto e qualità non valutata. Il test usa 128 GB di RAM, non dimostra lo stesso risultato su 12 GB con offload.",
-      "test": "Confrontare prefill da freddo e in continuazione su CUDA, tenendo fissi quantizzazione, cache e prompt.",
-      "sources": [
-        {
-          "title": "PR #34959: proposta e misure dell’autore",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34959",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T01:35:00Z"
-    },
-    {
-      "id": "hermes-171279-vision-question-passthrough",
-      "title": "Hermes prova una richiesta più mirata per i piccoli modelli visivi",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR trasmette la domanda al modello visivo ausiliario senza chiedere prima una descrizione esaustiva. Su una schermata di Blender a temperatura 0, Qwen2.5-VL 7B elimina un’etichetta inventata senza perdere la descrizione corretta. Gemma 3 4B continua a confondere l’app con Maya.",
-      "why": "A: un prompt più stretto può ridurre le invenzioni nella lettura di interfacce tecniche, senza cambiare i pesi.",
-      "limits": "PR aperta, una sola immagine e due modelli. I 112 test di integrazione verificano il cablaggio, non la precisione visiva. Il percorso visivo nativo non cambia.",
-      "test": "Separare la lettura corretta dei dettagli dall’identificazione dell’app e dai dettagli inventati.",
-      "sources": [
-        {
-          "title": "PR #171279: proposta e misure dell’autore",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171279",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T01:35:00Z"
-    },
-    {
-      "id": "strata-10029-effort-retry-preserves-prefix",
-      "title": "Strata mantiene il contesto passando da effort basso ad alto e poi a xhigh",
-      "event_date": "2026-12-17",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "Su Windows, RTX 3090 24 GB, Strata 0.2.33 e Qwen4 35B GSQ-RCO IQ3_S, al terzo tentativo il ramo base rilegge 1.951 token in 562 ms. La patch ne riusa 1.933 e legge solo gli ultimi 18 in 47 ms. Un messaggio utente diverso non viene riusato in nessuna versione.",
-      "why": "A/B: aumentare l’effort su uno stesso problema non dovrebbe richiedere di rileggere la conversazione.",
-      "limits": "PR in bozza, un solo caso con cache da una voce. Nessuna prova su WSL2 12 GB o pipeline multi-GPU; non è una misura del tempo totale alla risposta.",
-      "test": "Contare i token riletti nei retry a effort diverso, con e senza variazione della conversazione.",
-      "sources": [
-        {
-          "title": "PR #10029: proposta e verifiche dell’autore",
-          "url": "https://github.com/Niko1221/Strata/pull/10029",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T00:35:00Z"
     }
   ]
 }
