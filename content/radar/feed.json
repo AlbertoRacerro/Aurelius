@@ -1,15 +1,51 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T02:35:00Z",
-  "last_success_at": "2026-12-17T02:35:00Z",
+  "last_attempt_at": "2026-12-17T03:35:00Z",
+  "last_success_at": "2026-12-17T03:35:00Z",
   "new_ids": [
-    "llamacpp-34869-mmap-ram-budget",
-    "strata-10036-adaptive-batch-dflash",
-    "strata-10037-shared-r9700-kv",
-    "hermes-171421-queued-delegation"
+    "llamacpp-34963-cuda-padding-finite",
+    "strata-10045-mtp-wide-q8-prefill"
   ],
   "items": [
+    {
+      "id": "llamacpp-34963-cuda-padding-finite",
+      "title": "llama.cpp isola il padding della cache CUDA dalle righe reali",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR fa sì che l’attenzione tratti le righe di padding come zeri anziché leggere la cache reale. Nell’esperimento numerico dell’autore su A100, Qwen4 35B Q4_K_M con cache Q8 e offload degli esperti passa da output ripetitivo a valori finiti. Superati 195/195 casi CUDA supportati contro il riferimento CPU.",
+      "why": "A/B: evita una causa di risposte corrotte durante l’inferenza concorrente; non è un miglioramento dei pesi.",
+      "limits": "PR aperta; test costruito apposta, causa originaria dei valori non finiti ignota. Due microprove Q8 peggiorano da circa 31–34 a 38–39 µs; manca il tempo end-to-end.",
+      "test": "Valutare stabilità e latenza in uso concorrente senza inferire la frequenza del problema dal test controllato.",
+      "sources": [
+        {
+          "title": "PR #34963: proposta e misure dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34963",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T03:35:00Z"
+    },
+    {
+      "id": "strata-10045-mtp-wide-q8-prefill",
+      "title": "Strata accelera la preparazione del drafter MTP su due RX 6900 XT",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Con due RX 6900 XT, Linux ROCm 10 e Qwen4 35B UD-Q4_K_XL, elaborare gruppi più larghi nelle proiezioni Q8 del drafter migliora il prefill del 2,4–3,2% a 4K–32K. In 4.051 posizioni i logit del modello principale sono identici; velocità di generazione sostanzialmente invariata.",
+      "why": "A/B: il drafter ha un costo anche prima della generazione, misurabile separatamente.",
+      "limits": "PR aperta e opzionale, una sessione su due GPU. Nessuna verifica CUDA o a GPU singola; i calcoli interni del drafter possono differire senza cambiare quelli del modello principale.",
+      "test": "Confrontare prefill, tasso di accettazione e tempo al risultato su una singola GPU.",
+      "sources": [
+        {
+          "title": "PR #10045: proposta e misure dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10045",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T03:35:00Z"
+    },
     {
       "id": "llamacpp-34869-mmap-ram-budget",
       "title": "llama.cpp prova a ridurre l’attesa quando Qwen4 Q8 non entra in RAM",
@@ -427,44 +463,6 @@
         }
       ],
       "observed_at": "2026-12-16T19:35:00Z"
-    },
-    {
-      "id": "hermes-171189-delegated-ssh-cwd",
-      "title": "Hermes isola la directory di lavoro dei subagenti sulla stessa macchina SSH",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "author-claim",
-      "summary": "La PR #171189 evita che il cambio di directory di un subagente sposti anche la sessione shell del genitore. I test verificano deleghe annidate, fratelli e percorsi relativi; l’autore riporta 141 test superati su 11 file.",
-      "why": "Filoni A/B: riduce il rischio di leggere o scrivere nel progetto sbagliato quando più incarichi condividono una macchina remota.",
-      "limits": "Prova con backend simulato, non su un host SSH reale. L’isolamento della directory non equivale a isolamento di file o permessi.",
-      "test": "Verificare due deleghe simultanee su un host di prova, con percorsi relativi e cambio macchina.",
-      "sources": [
-        {
-          "title": "PR Hermes #171189 e test",
-          "url": "https://github.com/NousResearch/hermes-agent/pull/171189",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T19:35:00Z"
-    },
-    {
-      "id": "strata-7904-qwen4-mtp-5070ti-desktop",
-      "title": "Qwen4: MTP quantizzato più rapido della ricerca nel prompt su RTX 5070 Ti desktop",
-      "event_date": "2026-12-08",
-      "category": "inference",
-      "evidence": "independent",
-      "summary": "Misure comunitarie su RTX 5070 Ti desktop 16 GB, Linux, Strata 0.1.73 e Qwen4 Q4_K_M: passando dal drafting per ricerca nel prompt al modulo MTP IQ4_NL, il decode passa da 143,9 a 172,9 tok/s in chat e da 152,2 a 190,2 in una sessione agentica. Il picco netto riportato sale di 34 MiB, perché l’allocazione automatica riduce la cache degli esperti.",
-      "why": "Filoni A/B: confronto sulla stessa macchina tra due metodi di drafting, utile per l’offload. Non confronta MTP con il decode semplice.",
-      "limits": "Test del contributore, tre run per configurazione e pochi controlli di correttezza. Non è la 5070 Ti Laptop 12 GB e non prova WSL2, contesti oltre 32k o prestazioni scientifiche.",
-      "test": "Separare velocità di generazione e lettura, misurando la capacità persa nella cache degli esperti e il tempo al risultato.",
-      "sources": [
-        {
-          "title": "Benchmark comunitario Strata #7904",
-          "url": "https://github.com/Niko1221/Strata/pull/7904",
-          "kind": "independent"
-        }
-      ],
-      "observed_at": "2026-12-16T18:35:00Z"
     }
   ]
 }
