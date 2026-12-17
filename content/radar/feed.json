@@ -1,15 +1,71 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T12:35:00Z",
-  "last_success_at": "2026-12-17T12:35:00Z",
+  "last_attempt_at": "2026-12-17T13:35:00Z",
+  "last_success_at": "2026-12-17T13:35:00Z",
   "new_ids": [
-    "llamacpp-35003-prq-cuda-ops",
-    "llamacpp-34996-deepseek-shared-kv",
-    "strata-10081-windows-q4s-mapped-pages",
-    "hermes-171708-goal-reminder-dedup"
+    "strata-10084-ple-aware-conversation-cache",
+    "strata-10091-benchmark-truncation-flags",
+    "hermes-171739-live-approval-revocation"
   ],
   "items": [
+    {
+      "id": "strata-10084-ple-aware-conversation-cache",
+      "title": "Strata: il budget della cache include la RAM occupata dalla tabella n-gram",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Una segnalazione su un host da 62,7 GiB documenta un arresto per esaurimento RAM: il budget automatico della cache contava un modello da 19 GiB ma non la tabella Q8 da 20,3 GiB bloccata in memoria. La PR include entrambi i file nella stima; 18 test unitari passati, incluso il caso documentato.",
+      "why": "Filoni A/B: evita di sovrastimare la RAM libera per conservare le conversazioni quando la tabella PLE è residente.",
+      "limits": "Correzione di contabilità, non riduzione del peso del modello. Nessun nuovo A/B sul sistema che ha registrato l'arresto; altri buffer e file ausiliari possono restare esclusi.",
+      "test": "Cercare misure dopo l'avvio su host da 32 GB con PLE in RAM e con lettura da SSD.",
+      "sources": [
+        {
+          "title": "Strata PR #10084: budget RAM e tabella PLE",
+          "url": "https://github.com/Niko1221/Strata/pull/10084",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T13:35:00Z"
+    },
+    {
+      "id": "strata-10091-benchmark-truncation-flags",
+      "title": "Strata: il benchmark segnala quando tutte le risposte arrivano al tetto di token",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR propone di salvare il motivo di fine risposta e marcare le fasi in cui tutte le richieste riuscite finiscono per limite di lunghezza. L'autore riporta 27 test, inclusi esiti misti o falliti che non fanno scattare il segnale.",
+      "why": "Filoni A/B: evita di leggere un alto throughput come buona prestazione quando il modello non termina spontaneamente.",
+      "limits": "Test con motore simulato; avviso limitato alle fasi chat e prompt. Se un endpoint non invia il motivo, il segnale non scatta. Il flag non valuta accuratezza.",
+      "test": "Verificare su checkpoint con diversi budget e confrontare il tempo alla prima risposta completa e corretta.",
+      "sources": [
+        {
+          "title": "Strata PR #10091: motivi di arresto nel benchmark",
+          "url": "https://github.com/Niko1221/Strata/pull/10091",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T13:35:00Z"
+    },
+    {
+      "id": "hermes-171739-live-approval-revocation",
+      "title": "Hermes propone di applicare la revoca di un permesso anche alle chat aperte",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR fa sì che la rimozione di un permesso permanente valga anche per le richieste successive nelle chat già aperte; i permessi dati esplicitamente per la sessione restano separati. L'autore riporta una demo Desktop isolata e 3.928 test mirati passati, uno saltato.",
+      "why": "Filoni A/B: riduce la discrepanza tra i permessi mostrati e quelli applicati dai worker.",
+      "limits": "Non interrompe azioni già avviate. Con configurazione illeggibile il worker può mantenere gli ultimi permessi validi. PR aperta; non è un audit completo.",
+      "test": "Attendere integrazione upstream e verifica dei casi di revoca con worker già in esecuzione.",
+      "sources": [
+        {
+          "title": "Hermes PR #171739: revoca di permessi persistenti",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171739",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T13:35:00Z"
+    },
     {
       "id": "llamacpp-35003-prq-cuda-ops",
       "title": "llama.cpp: primi kernel CUDA per i sei formati PRQ",
@@ -408,63 +464,6 @@
         }
       ],
       "observed_at": "2026-12-17T07:35:00Z"
-    },
-    {
-      "id": "llamacpp-34973-moe-cache-numerical-parity",
-      "title": "Qwen4 Q8: llama.cpp prova ad allineare la cache MoE al calcolo interamente su GPU",
-      "event_date": "2026-12-17",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR allinea le operazioni CUDA usate con e senza ricerca degli esperti sull’host. Nel confronto dell’autore su Qwen4 35B Q8, il primo token per probabilità coincide con il riferimento tutto su GPU nel 100% anziché nel 98,143% delle posizioni. KLD media da 0,014746 a circa zero.",
-      "why": "A/B: l’offload può alterare i risultati anche a pesi invariati se seleziona un nucleo di calcolo diverso.",
-      "limits": "PR aperta; non sono indicati GPU, numero di posizioni, suite o prestazioni. Parità sul campione, non garanzia per altri contesti o quantizzazioni.",
-      "test": "Confrontare token e tempo di risposta sulle stesse richieste, con identici pesi e budget.",
-      "sources": [
-        {
-          "title": "Scheda upstream e verifiche",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34973",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T06:35:00Z"
-    },
-    {
-      "id": "llamacpp-34974-state-restore-cleanup",
-      "title": "llama.cpp propone di ripulire la cache se il ripristino fallisce a metà",
-      "event_date": "2026-12-17",
-      "category": "memory",
-      "evidence": "author-claim",
-      "summary": "Quando un ripristino fallisce, la PR rimuove lo stato parziale e preserva le parti della sequenza che non dovevano cambiare. L’autore riporta 156/156 architetture generate e 13 test superati, 6 saltati, con i pesi reali Llama 3.2 3B Q4_K_M su Linux/CUDA.",
-      "why": "A/B: riprendere una sessione non dovrebbe lasciare memoria incoerente dopo un errore di lettura.",
-      "limits": "PR aperta; le 156 architetture sono casi generati, non modelli reali. Nessun dato su latenza o frequenza degli incidenti.",
-      "test": "Verificare il recupero su sessioni attive e la conservazione dello stato delle altre sequenze.",
-      "sources": [
-        {
-          "title": "Scheda upstream e verifiche",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34974",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T06:35:00Z"
-    },
-    {
-      "id": "hermes-release-1-0-6",
-      "title": "Hermes Agent 1.0.6 corregge le notifiche mobili dopo l’associazione",
-      "event_date": "2026-12-16",
-      "category": "agents",
-      "evidence": "official",
-      "summary": "La release mantiene le notifiche in uscita del Team Gateway anche in modalità relay e conserva l’esito di un riavvio quando subentra un nuovo processo. Su Desktop segnala il recupero da crash; in chat evita di azzerare la sessione quando il provider rifiuta una richiesta troppo grande.",
-      "why": "A/B: interventi di affidabilità disponibili in una release, non solo come proposte.",
-      "limits": "Riguarda il gateway Hermes Cloud per le notifiche. Le note indicano che un test end-to-end di installazione e aggiornamento Windows è fallito ed è stato derogato prima della pubblicazione.",
-      "test": "Verificare separatamente consegna push, ripresa dopo riavvio e aggiornamento Windows.",
-      "sources": [
-        {
-          "title": "Scheda upstream e verifiche",
-          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.6",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-17T06:35:00Z"
     }
   ]
 }
