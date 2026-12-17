@@ -1,14 +1,91 @@
 {
   "schema": 1,
   "status": "ok",
-  "last_attempt_at": "2026-12-17T01:35:00Z",
-  "last_success_at": "2026-12-17T01:35:00Z",
+  "last_attempt_at": "2026-12-17T02:35:00Z",
+  "last_success_at": "2026-12-17T02:35:00Z",
   "new_ids": [
-    "strata-10031-qwen4-trailing-effort-template",
-    "llamacpp-34959-qwen4-qsa-kv-pair",
-    "hermes-171279-vision-question-passthrough"
+    "llamacpp-34869-mmap-ram-budget",
+    "strata-10036-adaptive-batch-dflash",
+    "strata-10037-shared-r9700-kv",
+    "hermes-171421-queued-delegation"
   ],
   "items": [
+    {
+      "id": "llamacpp-34869-mmap-ram-budget",
+      "title": "llama.cpp prova a ridurre l’attesa quando Qwen4 Q8 non entra in RAM",
+      "event_date": "2026-12-16",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR limita la lettura anticipata di mmap alla memoria disponibile. Con Qwen4 35B UD-Q8_K_XL (circa 58 GiB), esperti su CPU e limite RAM di 24 GiB, la prova passa da 606 a 166 s; con limite di 32 GiB da 147 a 91 s. A 64 GiB la differenza è piccola: 88,5 vs 85,5 s.",
+      "why": "A/B: meno attesa al primo uso di checkpoint grandi, senza ridurre il peso del modello.",
+      "limits": "PR aperta; Linux, RTX 5090 e SSD SATA con limiti di memoria imposti. Tempi dell’intero comando con 32 token richiesti, non velocità a caldo o prova di compatibilità con WSL2.",
+      "test": "Misurare avvio a freddo e generazione a caldo separatamente, usando lo stesso SSD e lo stesso tetto di RAM.",
+      "sources": [
+        {
+          "title": "PR #34869: proposta e misure dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34869",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T02:35:00Z"
+    },
+    {
+      "id": "strata-10036-adaptive-batch-dflash",
+      "title": "Strata adatta il drafting DFlash2 al numero di chat concorrenti",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Su R9700 32 GB, Qwen4 35B UD-IQ4_XS, Strata 0.2.33 e cache int8, l’autore riporta 40→8–9 ricostruzioni del grafo. Contro il drafting disattivato, i token/s aggregati sono 113,8→193,1 con due chat, 209,4→242,1 con quattro e 348,5→351,2 con otto.",
+      "why": "A/B: mostra perché una politica di drafting unica non conviene a tutti i livelli di concorrenza.",
+      "limits": "PR in bozza, Linux e tutti gli esperti su GPU. Nei casi a sette e otto slot la configurazione spegne il drafting. Il +69,7% non è un guadagno per una chat singola o per RTX Laptop.",
+      "test": "Confrontare latenza per sessione e velocità aggregata a più carichi, includendo il costo in VRAM.",
+      "sources": [
+        {
+          "title": "PR #10036: proposta e misure dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10036",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T02:35:00Z"
+    },
+    {
+      "id": "strata-10037-shared-r9700-kv",
+      "title": "Strata condivide la cache di otto chat Qwen4 lunghe su R9700",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B UD-IQ4_XS e Linux, su R9700 32 GB il test dell’autore passa da otto slot privati da 32K a otto da 64K, oppure otto slot da 128K con 524.288 celle int8 condivise (5,16 GiB). In una prova separata su RTX 3090, gli snapshot BF16 di una chat da 19,3K passano da 559,9 a 395,2 MB.",
+      "why": "A/B: distingue il limite di contesto per slot dalla memoria realmente disponibile per tutte le chat.",
+      "limits": "Bozza su due altre PR. Otto slot da 128K non equivalgono a otto cache piene e indipendenti. Test dichiarato 40/41 nel caso condiviso, nessuna prova scientifica o su WSL2 12 GB.",
+      "test": "Confrontare consumo e accuratezza con storie che condividono molto, poco o nessun contesto.",
+      "sources": [
+        {
+          "title": "PR #10037: proposta e misure dell’autore",
+          "url": "https://github.com/Niko1221/Strata/pull/10037",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T02:35:00Z"
+    },
+    {
+      "id": "hermes-171421-queued-delegation",
+      "title": "Hermes separa il numero di lavori in coda da quelli in esecuzione",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR consente di accodare un gruppo più grande senza alzare la concorrenza. Nella prova CLI con un provider simulato, nove attività entrano in coda con un massimo di due contemporanee e i risultati tornano nell’ordine richiesto.",
+      "why": "B: limita il carico simultaneo senza costringere chi coordina a spezzare manualmente il lavoro.",
+      "limits": "PR aperta e opzionale; contatori Desktop non ancora verificati dal vivo. Limitare la concorrenza non limita il costo totale delle attività.",
+      "test": "Verificare il picco di concorrenza, il costo totale e l’annullamento delle attività ancora in attesa.",
+      "sources": [
+        {
+          "title": "PR #171421: proposta e misure dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171421",
+          "kind": "primary"
+        }
+      ],
+      "observed_at": "2026-12-17T02:35:00Z"
+    },
     {
       "id": "strata-10031-qwen4-trailing-effort-template",
       "title": "Strata prova a cambiare l’effort senza rileggere 130 mila token",
@@ -388,82 +465,6 @@
         }
       ],
       "observed_at": "2026-12-16T18:35:00Z"
-    },
-    {
-      "id": "strata-9996-mtp-terminal-kv-refresh",
-      "title": "Strata: i turni MTP chiusi non dovrebbero lasciare al successivo una cache obsoleta",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9996 propone di aggiornare la cache del modello di bozza anche quando il turno finisce al token di stop o al limite di lunghezza. In una prova storica su Strata-V100 il difetto cambiava le confidenze del drafter al turno successivo, non l’output finale. La revisione upstream supera cinque test mirati CPU per ciascuna delle due build.",
-      "why": "Filoni A/B: riduce la possibilità che il rendimento del drafting dipenda da come si è concluso il turno precedente.",
-      "limits": "PR aperta; non misurata sull’engine upstream con carichi GPU reali. Alcune cache MTP esistenti diventano incompatibili e vanno rilette.",
-      "test": "Verificare risposta finale, accettazione delle bozze e tempi dopo stop naturale, limite di output e ripristino.",
-      "sources": [
-        {
-          "title": "PR Strata #9996 e prove",
-          "url": "https://github.com/Niko1221/Strata/pull/9996",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T18:35:00Z"
-    },
-    {
-      "id": "strata-9999-mtp-repair-retain-context",
-      "title": "Strata conserva il contesto scelto quando ripara il modulo MTP di Qwen4",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9999 evita che la riparazione automatica del modulo MTP sovrascriva una finestra impostata a 32k con il valore di famiglia 128k. L’autore riporta 8 test mirati su Windows 11; i piani dell’installer rispettano 32k e 64k su Windows e Linux.",
-      "why": "Filoni A/B: conserva una scelta che incide sulla memoria e rende confrontabili le prove prima e dopo la riparazione.",
-      "limits": "PR aperta. Test del piano d’installazione e fixture, non riparazione completa del pacchetto Compact né inferenza GPU.",
-      "test": "Controllare la finestra effettiva dopo una riparazione completa e verificare che la cache continui a rientrare nel budget.",
-      "sources": [
-        {
-          "title": "PR Strata #9999 e verifica del contesto",
-          "url": "https://github.com/Niko1221/Strata/pull/9999",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T18:35:00Z"
-    },
-    {
-      "id": "llamacpp-34752-qwen4-more-active-experts",
-      "title": "Qwen4 con 16 esperti attivi: vantaggio piccolo nel primo confronto di coding",
-      "event_date": "2026-12-15",
-      "category": "models",
-      "evidence": "author-claim",
-      "summary": "La PR #34752 propone di calibrare il contributo degli esperti quando se ne attivano più o meno di quanti previsti in addestramento. In un prototipo CUDA separato, Qwen4 GSQ-RCO IQ3_XXS passa da 8 a 16 esperti attivi e da 20 a 21/34 problemi SWE-bench Verified con un solo passaggio; a due passaggi adattivi, 21/34 in entrambi i casi.",
-      "why": "Filoni A/B: possibile modo di cambiare il calcolo per token senza riaddestrare né cambiare checkpoint; nessuna prova di un salto di qualità.",
-      "limits": "Prototipo su RTX 4090, PLE BF16, KV Q8, MTP e budget 2.048. Nessun confronto di velocità a 8 vs 16 e nessun dato su 12 GB. Il kernel CUDA del prototipo non è incluso nella PR.",
-      "test": "Separare effetto della calibrazione da numero di esperti e budget, misurando anche latenza, memoria e ragionamento scientifico.",
-      "sources": [
-        {
-          "title": "PR llama.cpp #34752 e confronto del prototipo",
-          "url": "https://github.com/ggml-org/llama.cpp/pull/34752",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T17:35:00Z"
-    },
-    {
-      "id": "strata-9992-restart-conversation-restore",
-      "title": "Strata: una chat da 232k token riparte da SSD anche al primo avvio",
-      "event_date": "2026-12-16",
-      "category": "inference",
-      "evidence": "author-claim",
-      "summary": "La PR #9992 prepara la copia GPU all’avvio e salva su SSD le chat parcheggiate in RAM durante la chiusura ordinata. Su RTX 3070 e Qwen4 con esperti nativi, l’autore riporta 232.034 token ripresi da SSD in circa 2 s, contro circa 85 s di rilettura completa prima della patch.",
-      "why": "Filoni A/B: conservare il contesto dopo il riavvio può ridurre molto l’attesa senza accelerare la generazione.",
-      "limits": "PR aperta: un sistema Windows/CUDA e chiusura ordinata. Nessuna garanzia dopo arresto forzato o su altri backend; i 2 s sono il tempo di lettura SSD, non l’intera ripartenza.",
-      "test": "Misurare la prima risposta dopo riavvio e distinguere chiusura ordinata, arresto improvviso e primo avvio senza cache.",
-      "sources": [
-        {
-          "title": "PR Strata #9992 e prova su RTX 3070",
-          "url": "https://github.com/Niko1221/Strata/pull/9992",
-          "kind": "primary"
-        }
-      ],
-      "observed_at": "2026-12-16T17:35:00Z"
     }
   ]
 }
