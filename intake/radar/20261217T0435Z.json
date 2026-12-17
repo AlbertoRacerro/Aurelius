@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T04:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "llamacpp-34964-qwen4-unified-cache-reserve",
+      "title": "llama.cpp riduce la riserva di calcolo per la cache unificata di Qwen4",
+      "event_date": "2026-12-17",
+      "category": "memory",
+      "evidence": "author-claim",
+      "summary": "Con Qwen4 35B Q4_K_M su RTX PRO 6000, quattro slot e contesto da 1M, la riserva GPU scende da 3.707 a 974 MiB, quella host da 1.108 a 295 MiB. A 16K il risparmio GPU è di circa 13 MiB. Con MTP il risparmio riportato riguarda ciascun contesto di calcolo.",
+      "why": "A/B: libera memoria di lavoro senza comprimere i pesi o la cache; il guadagno dipende soprattutto dal contesto e dal numero di slot.",
+      "limits": "PR aperta, solo CUDA. Se molti slot condividono un prefisso molto lungo può tornare alla riserva precedente. A cache MoE fissa una prova a 32K cede agli esperti 8 layer anziché 9.",
+      "test": "Confrontare picco VRAM e tempi a 16K, 32K e oltre, con e senza prefissi condivisi.",
+      "sources": [
+        {
+          "title": "PR #34964: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34964",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "hermes-171506-payload-and-cron-recovery",
+      "title": "Hermes propone un tentativo di recupero quando una richiesta è troppo grande",
+      "event_date": "2026-12-17",
+      "category": "agents",
+      "evidence": "author-claim",
+      "summary": "La PR nasce da un job che ha ricevuto un HTTP 413 dopo aver esaurito i tentativi di sintesi. Propone un budget separato e limitato, rimuove vecchi risultati di tool se la sintesi non riduce il payload e ritenta solo se cala la dimensione. Esclude inoltre i documenti dei job falliti dal recupero dell’ultimo risultato valido.",
+      "why": "A/B: una richiesta troppo grande non dovrebbe bloccare il lavoro né sostituire l’ultimo risultato valido con il log di errore.",
+      "limits": "PR aperta; non dimostra l’affidabilità del recupero con provider diversi. Ridurre il payload può perdere dettagli utili.",
+      "test": "Verificare che il retry riduca davvero i byte e mantenga le informazioni necessarie; controllare separatamente il recupero del contesto cron.",
+      "sources": [
+        {
+          "title": "PR #171506: aggiornamento e verifiche dell’autore",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/171506",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
