@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "slot_at": "2026-12-17T07:35:00Z",
+  "coverage": "partial",
+  "outcome": "news",
+  "items": [
+    {
+      "id": "thinkingcap-nvfp4-calibrated-task-eval",
+      "title": "ThinkingCap Qwen4 NVFP4: GPQA quasi invariato rispetto al suo BF16",
+      "event_date": "2026-12-16",
+      "category": "models",
+      "evidence": "author-claim",
+      "summary": "Bottlecap AI confronta la quantizzazione W4A16 con lo stesso fine-tune BF16, non con Qwen4 stock. Su B300/vLLM, effort low, GPQA Diamond 78,35% → 77,78% (198 quesiti × 8 seed; IC 95% da −2,8 a +1,6 punti); AIME 2026 80,8% in entrambi. Su RTX PRO 6000 96 GB, GPQA in singolo flusso con MTP: 201 → 262 tok/s su 128 prompt.",
+      "why": "Filoni A/B: confronto appaiato di qualità per una quantizzazione del derivato rapido; non indica un guadagno sul checkpoint originale.",
+      "limits": "45,7 GB di pesi, inclusi 20,5 GB di tabella n-gram FP8. La velocità esclude il prefill; nessuna prova con 12 GB, offload o benchmark di coding agentico completi.",
+      "test": "Cercare misure pubbliche della stessa revisione a contesto lungo e a parità di budget, con tempo alla risposta corretta.",
+      "sources": [
+        {
+          "title": "Bottlecap AI: ThinkingCap NVFP4, accuratezza e velocità",
+          "url": "https://huggingface.co/bottlecapai/ThinkingCap-Qwen4-35B-A3B-NVFP4",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "strata-10061-short-prefix-checkpoint",
+      "title": "Strata: riuso delle istruzioni condivise nelle richieste brevi",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "Draft opt-in: su RTX 5080 Windows, Qwen4 35B GSQ-RCO IQ3_S, DFlash2, contesto 32K ed effort high, i follow-up con cataloghi simulati da 112 e 310 percorsi passano da 596 a 225 ms e da 571 a 265 ms mediani. Sui 48 prompt funzionali, 43 risposte corrette in entrambi i modi, ma non le stesse.",
+      "why": "Filoni A/B: riduce la rilettura di istruzioni e cataloghi stabili senza modificare i pesi.",
+      "limits": "Con due chat alternate il totale peggiora da 4,72 a 4,93 s. Il taglio può cambiare l'arrotondamento; modalità deterministica esclusa. Nessuna prova su WSL2 o solver reali.",
+      "test": "Attendere risultati su cache condivisa con richieste miste e stessa qualità delle chiamate ai tool.",
+      "sources": [
+        {
+          "title": "Strata PR #10061: checkpoint per prefissi brevi",
+          "url": "https://github.com/Niko1221/Strata/pull/10061",
+          "kind": "primary"
+        }
+      ]
+    },
+    {
+      "id": "llamacpp-34980-remote-chat-template",
+      "title": "llama.cpp: la conversione remota GGUF recupera anche il template della chat",
+      "event_date": "2026-12-17",
+      "category": "inference",
+      "evidence": "author-claim",
+      "summary": "La PR propone di includere il template Jinja separato nella conversione remota Hugging Face → GGUF, come già avviene per il percorso locale. L'autore ha verificato che il GGUF BF16 convertito da Qwen3.8 Flash-Next ora contenga il template nei metadati.",
+      "why": "Filoni A/B: evita di perdere il formato della chat nella confezione del modello; non cambia i pesi.",
+      "limits": "Una conversione manuale, PR aperta al controllo. Non misura qualità delle risposte né correttezza delle chiamate ai tool.",
+      "test": "Attendere una verifica con un modello per cui il template separato definisce i turni e le chiamate agli strumenti.",
+      "sources": [
+        {
+          "title": "llama.cpp PR #34980: chat template in conversione remota",
+          "url": "https://github.com/ggml-org/llama.cpp/pull/34980",
+          "kind": "primary"
+        }
+      ]
+    }
+  ]
+}
