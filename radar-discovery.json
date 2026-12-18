@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T01:32:30.328Z",
+  "generated_at": "2026-12-18T08:28:12.369Z",
   "window": {
-    "since": "2026-12-11T01:32:30.328Z",
+    "since": "2026-12-11T08:28:12.369Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 74,
+      "records": 76,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -231,7 +231,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-29T08:29:16.000Z"
+      "oldest": "2026-11-07T14:20:29.000Z"
     },
     {
       "source": "hf-created:THUDM",
@@ -359,7 +359,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-27T09:50:06.000Z"
+      "oldest": "2026-11-27T09:50:08.000Z"
     },
     {
       "source": "hf-updated:THUDM",
@@ -387,6 +387,50 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261218T064609Z-v1.0.6",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261218T064609Z-v1.0.6",
+      "title": "Hermes Agent canary canary.20261218T064609Z-v1.0.6",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261218T064609Z-v1.0.6",
+      "date": "2026-12-18T07:22:18.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:v1.0.7",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:v1.0.7",
+      "title": "Hermes Agent v1.0.7",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7",
+      "date": "2026-12-18T07:05:25.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "hf-updated:tencent/Qwen4-35B-A3B-DSpine2-b8:model-card-or-repo-updated:47f77798d3ed2c4f69be796ff3e43f35b244d80c",
+      "kind": "hf-updated",
+      "id": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "date": "2026-12-18T06:25:27.000Z",
+      "revision": "47f77798d3ed2c4f69be796ff3e43f35b244d80c",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Alpamayo2-Edge-Robotics:model-card-or-repo-updated:fbd9aa15a8c6a7cc26623f29e8e915d5143a02d6",
+      "kind": "hf-updated",
+      "id": "nvidia/Alpamayo2-Edge-Robotics",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Alpamayo2-Edge-Robotics",
+      "url": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
+      "date": "2026-12-18T02:28:24.000Z",
+      "revision": "fbd9aa15a8c6a7cc26623f29e8e915d5143a02d6",
+      "prerelease": null
+    },
     {
       "key": "hf-updated:LiquidAI/LFM3-Omni-2B:model-card-or-repo-updated:481be81f08f3a8f6bec402b3f413a8f07fa9f660",
       "kind": "hf-updated",
@@ -454,15 +498,15 @@
       "prerelease": null
     },
     {
-      "key": "github:ollama/ollama:release:v0.40.24-rc1",
+      "key": "github:ollama/ollama:release:v0.40.24",
       "kind": "github",
       "id": "ollama/ollama",
-      "event": "release:v0.40.24-rc1",
+      "event": "release:v0.40.24",
       "title": "v0.40.24",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc1",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
       "date": "2026-12-17T22:05:01.000Z",
       "revision": null,
-      "prerelease": true
+      "prerelease": false
     },
     {
       "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:418b84aa0a1f4c912fe220f544f515a44b259389",
@@ -639,6 +683,17 @@
       "date": "2026-12-17T12:11:59.000Z",
       "revision": null,
       "prerelease": true
+    },
+    {
+      "key": "hf-created:tencent/Qwen4-35B-A3B-DSpine2-b8:model-created",
+      "kind": "hf-created",
+      "id": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "event": "model-created",
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "date": "2026-12-17T11:44:28.000Z",
+      "revision": "47f77798d3ed2c4f69be796ff3e43f35b244d80c",
+      "prerelease": null
     },
     {
       "key": "github:ggml-org/llama.cpp:release:b13414",
@@ -2530,204 +2585,6 @@
       "url": "https://openrouter.ai/openai/gpt-6.3-astra",
       "date": "2026-12-11T13:42:30.000Z",
       "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:v1.0.2",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:v1.0.2",
-      "title": "Hermes Agent v1.0.2",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.2",
-      "date": "2026-12-11T08:05:57.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:canary.20261211T065518Z-v1.0.1",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:canary.20261211T065518Z-v1.0.1",
-      "title": "Hermes Agent canary canary.20261211T065518Z-v1.0.1",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261211T065518Z-v1.0.1",
-      "date": "2026-12-11T07:32:54.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13171",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13171",
-      "title": "b13171",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13171",
-      "date": "2026-12-11T06:49:18.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13170",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13170",
-      "title": "b13170",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13170",
-      "date": "2026-12-11T05:58:04.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13159",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13159",
-      "title": "b13159",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13159",
-      "date": "2026-12-11T05:25:54.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:microsoft/moge-3-vitl:model-card-or-repo-updated:cad1078e31a8f138e2d36af43f456832294eb814",
-      "kind": "hf-updated",
-      "id": "microsoft/moge-3-vitl",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/moge-3-vitl",
-      "url": "https://huggingface.co/microsoft/moge-3-vitl",
-      "date": "2026-12-11T05:14:29.000Z",
-      "revision": "cad1078e31a8f138e2d36af43f456832294eb814",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:microsoft/moge-3-vitg:model-card-or-repo-updated:338f3b634fe6f67af2481d74e923542ff994c57d",
-      "kind": "hf-updated",
-      "id": "microsoft/moge-3-vitg",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/moge-3-vitg",
-      "url": "https://huggingface.co/microsoft/moge-3-vitg",
-      "date": "2026-12-11T05:14:17.000Z",
-      "revision": "338f3b634fe6f67af2481d74e923542ff994c57d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:microsoft/moge-2-vitl:model-card-or-repo-updated:5d29d9b5bfe84bf9bb6426e0222894818865d5a8",
-      "kind": "hf-updated",
-      "id": "microsoft/moge-2-vitl",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/moge-2-vitl",
-      "url": "https://huggingface.co/microsoft/moge-2-vitl",
-      "date": "2026-12-11T05:14:07.000Z",
-      "revision": "5d29d9b5bfe84bf9bb6426e0222894818865d5a8",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:microsoft/moge-2-vitl-normal:model-card-or-repo-updated:645fabb53d03bef4aba84af20855c47b5dc0fe50",
-      "kind": "hf-updated",
-      "id": "microsoft/moge-2-vitl-normal",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/moge-2-vitl-normal",
-      "url": "https://huggingface.co/microsoft/moge-2-vitl-normal",
-      "date": "2026-12-11T05:13:57.000Z",
-      "revision": "645fabb53d03bef4aba84af20855c47b5dc0fe50",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:microsoft/moge-2-vits-normal:model-card-or-repo-updated:3e105a1bb4e1b8e432f7533703854b9397fd8905",
-      "kind": "hf-updated",
-      "id": "microsoft/moge-2-vits-normal",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/moge-2-vits-normal",
-      "url": "https://huggingface.co/microsoft/moge-2-vits-normal",
-      "date": "2026-12-11T05:13:46.000Z",
-      "revision": "3e105a1bb4e1b8e432f7533703854b9397fd8905",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:microsoft/moge-2-vitb-normal:model-card-or-repo-updated:a32d7d4f2bfc13a25229a5a660683971ba5d51b7",
-      "kind": "hf-updated",
-      "id": "microsoft/moge-2-vitb-normal",
-      "event": "model-card-or-repo-updated",
-      "title": "microsoft/moge-2-vitb-normal",
-      "url": "https://huggingface.co/microsoft/moge-2-vitb-normal",
-      "date": "2026-12-11T05:12:48.000Z",
-      "revision": "a32d7d4f2bfc13a25229a5a660683971ba5d51b7",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-3.5-Parse:model-card-or-repo-updated:c06ae3d0360b0c7ad02dd2c8ca678eb8d379f423",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-3.5-Parse",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-3.5-Parse",
-      "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse",
-      "date": "2026-12-11T04:07:18.000Z",
-      "revision": "c06ae3d0360b0c7ad02dd2c8ca678eb8d379f423",
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:microsoft/moge-2-vitb-normal:model-created",
-      "kind": "hf-created",
-      "id": "microsoft/moge-2-vitb-normal",
-      "event": "model-created",
-      "title": "microsoft/moge-2-vitb-normal",
-      "url": "https://huggingface.co/microsoft/moge-2-vitb-normal",
-      "date": "2026-12-11T03:57:35.000Z",
-      "revision": "a32d7d4f2bfc13a25229a5a660683971ba5d51b7",
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:microsoft/moge-2-vits-normal:model-created",
-      "kind": "hf-created",
-      "id": "microsoft/moge-2-vits-normal",
-      "event": "model-created",
-      "title": "microsoft/moge-2-vits-normal",
-      "url": "https://huggingface.co/microsoft/moge-2-vits-normal",
-      "date": "2026-12-11T03:55:30.000Z",
-      "revision": "3e105a1bb4e1b8e432f7533703854b9397fd8905",
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:microsoft/moge-2-vitl-normal:model-created",
-      "kind": "hf-created",
-      "id": "microsoft/moge-2-vitl-normal",
-      "event": "model-created",
-      "title": "microsoft/moge-2-vitl-normal",
-      "url": "https://huggingface.co/microsoft/moge-2-vitl-normal",
-      "date": "2026-12-11T03:53:27.000Z",
-      "revision": "645fabb53d03bef4aba84af20855c47b5dc0fe50",
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:microsoft/moge-2-vitl:model-created",
-      "kind": "hf-created",
-      "id": "microsoft/moge-2-vitl",
-      "event": "model-created",
-      "title": "microsoft/moge-2-vitl",
-      "url": "https://huggingface.co/microsoft/moge-2-vitl",
-      "date": "2026-12-11T03:50:48.000Z",
-      "revision": "5d29d9b5bfe84bf9bb6426e0222894818865d5a8",
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:microsoft/moge-3-vitg:model-created",
-      "kind": "hf-created",
-      "id": "microsoft/moge-3-vitg",
-      "event": "model-created",
-      "title": "microsoft/moge-3-vitg",
-      "url": "https://huggingface.co/microsoft/moge-3-vitg",
-      "date": "2026-12-11T02:53:07.000Z",
-      "revision": "338f3b634fe6f67af2481d74e923542ff994c57d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:microsoft/moge-3-vitl:model-created",
-      "kind": "hf-created",
-      "id": "microsoft/moge-3-vitl",
-      "event": "model-created",
-      "title": "microsoft/moge-3-vitl",
-      "url": "https://huggingface.co/microsoft/moge-3-vitl",
-      "date": "2026-12-11T02:47:08.000Z",
-      "revision": "cad1078e31a8f138e2d36af43f456832294eb814",
       "prerelease": null
     }
   ]
