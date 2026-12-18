@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T21:22:13.013Z",
+  "generated_at": "2026-12-18T01:32:30.328Z",
   "window": {
-    "since": "2026-12-10T21:22:13.013Z",
+    "since": "2026-12-11T01:32:30.328Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -95,7 +95,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-02-21T06:40:46.000Z"
+      "oldest": "2026-02-24T15:00:28.000Z"
     },
     {
       "source": "gh:pytorch/ao",
@@ -380,13 +380,112 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 473,
+      "records": 472,
       "invalid": 27,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:LiquidAI/LFM3-Omni-2B:model-card-or-repo-updated:481be81f08f3a8f6bec402b3f413a8f07fa9f660",
+      "kind": "hf-updated",
+      "id": "LiquidAI/LFM3-Omni-2B",
+      "event": "model-card-or-repo-updated",
+      "title": "LiquidAI/LFM3-Omni-2B",
+      "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
+      "date": "2026-12-18T01:25:53.000Z",
+      "revision": "481be81f08f3a8f6bec402b3f413a8f07fa9f660",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:LiquidAI/LFM3-VL-2B:model-card-or-repo-updated:f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
+      "kind": "hf-updated",
+      "id": "LiquidAI/LFM3-VL-2B",
+      "event": "model-card-or-repo-updated",
+      "title": "LiquidAI/LFM3-VL-2B",
+      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+      "date": "2026-12-18T01:25:51.000Z",
+      "revision": "f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:LiquidAI/LFM3-1.7B-Base:model-card-or-repo-updated:9078183e52eccec520d59cbd482ab1562709634e",
+      "kind": "hf-updated",
+      "id": "LiquidAI/LFM3-1.7B-Base",
+      "event": "model-card-or-repo-updated",
+      "title": "LiquidAI/LFM3-1.7B-Base",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
+      "date": "2026-12-18T01:25:48.000Z",
+      "revision": "9078183e52eccec520d59cbd482ab1562709634e",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:LiquidAI/LFM3-1.7B:model-card-or-repo-updated:f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "kind": "hf-updated",
+      "id": "LiquidAI/LFM3-1.7B",
+      "event": "model-card-or-repo-updated",
+      "title": "LiquidAI/LFM3-1.7B",
+      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "date": "2026-12-18T01:25:46.000Z",
+      "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:LiquidAI/LFM2.5-2.6B:model-card-or-repo-updated:3048f2902ed66200b45e63a9610e026785fc3607",
+      "kind": "hf-updated",
+      "id": "LiquidAI/LFM2.5-2.6B",
+      "event": "model-card-or-repo-updated",
+      "title": "LiquidAI/LFM2.5-2.6B",
+      "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
+      "date": "2026-12-18T01:25:43.000Z",
+      "revision": "3048f2902ed66200b45e63a9610e026785fc3607",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:LiquidAI/LFM2.5-24B-A2B:model-card-or-repo-updated:4d5edc994e9146ba9c02985c126b1c5c10be758e",
+      "kind": "hf-updated",
+      "id": "LiquidAI/LFM2.5-24B-A2B",
+      "event": "model-card-or-repo-updated",
+      "title": "LiquidAI/LFM2.5-24B-A2B",
+      "url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
+      "date": "2026-12-18T01:25:41.000Z",
+      "revision": "4d5edc994e9146ba9c02985c126b1c5c10be758e",
+      "prerelease": null
+    },
+    {
+      "key": "github:ollama/ollama:release:v0.40.24-rc1",
+      "kind": "github",
+      "id": "ollama/ollama",
+      "event": "release:v0.40.24-rc1",
+      "title": "v0.40.24",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.24-rc1",
+      "date": "2026-12-17T22:05:01.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:418b84aa0a1f4c912fe220f544f515a44b259389",
+      "kind": "hf-updated",
+      "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "event": "model-card-or-repo-updated",
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "date": "2026-12-17T22:03:11.000Z",
+      "revision": "418b84aa0a1f4c912fe220f544f515a44b259389",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:mistralai/NemoChonk-Nano-95B-A7B-Preview:model-card-or-repo-updated:734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "kind": "hf-updated",
+      "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "event": "model-card-or-repo-updated",
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "date": "2026-12-17T22:03:08.000Z",
+      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "prerelease": null
+    },
     {
       "key": "github:anomalyco/opencode:release:v2.6.3",
       "kind": "github",
@@ -443,17 +542,6 @@
       "prerelease": true
     },
     {
-      "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:bc99044e7a0f40f04f349437a65aa4d4677124fc",
-      "kind": "hf-updated",
-      "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "event": "model-card-or-repo-updated",
-      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "date": "2026-12-17T17:29:31.000Z",
-      "revision": "bc99044e7a0f40f04f349437a65aa4d4677124fc",
-      "prerelease": null
-    },
-    {
       "key": "hf-updated:google/embeddinggemma-biomed:model-card-or-repo-updated:a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56",
       "kind": "hf-updated",
       "id": "google/embeddinggemma-biomed",
@@ -462,17 +550,6 @@
       "url": "https://huggingface.co/google/embeddinggemma-biomed",
       "date": "2026-12-17T16:52:04.000Z",
       "revision": "a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:mistralai/NemoChonk-Nano-95B-A7B-Preview:model-card-or-repo-updated:9cd610c3f4de49ebdaed5ca745acee74757713d6",
-      "kind": "hf-updated",
-      "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "event": "model-card-or-repo-updated",
-      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "date": "2026-12-17T16:29:35.000Z",
-      "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
       "prerelease": null
     },
     {
@@ -1088,7 +1165,7 @@
       "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "date": "2026-12-16T13:29:19.000Z",
-      "revision": "9cd610c3f4de49ebdaed5ca745acee74757713d6",
+      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
       "prerelease": null
     },
     {
@@ -1110,7 +1187,7 @@
       "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "date": "2026-12-16T13:27:53.000Z",
-      "revision": "bc99044e7a0f40f04f349437a65aa4d4677124fc",
+      "revision": "418b84aa0a1f4c912fe220f544f515a44b259389",
       "prerelease": null
     },
     {
@@ -1928,6 +2005,17 @@
       "prerelease": null
     },
     {
+      "key": "catalog:deepseek/deepseek-v4.1-flash-1214:tee:provider-listing",
+      "kind": "catalog",
+      "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+      "event": "provider-listing",
+      "title": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214%3Atee",
+      "date": "2026-12-14T12:23:00.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
       "key": "github:ggml-org/llama.cpp:release:b13263",
       "kind": "github",
       "id": "ggml-org/llama.cpp",
@@ -2641,50 +2729,6 @@
       "date": "2026-12-11T02:47:08.000Z",
       "revision": "cad1078e31a8f138e2d36af43f456832294eb814",
       "prerelease": null
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:v1.0.1",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:v1.0.1",
-      "title": "Hermes Agent v1.0.1",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
-      "date": "2026-12-11T00:41:13.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "hf-updated:nvidia/Alpamayo-R1-10B:model-card-or-repo-updated:3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
-      "kind": "hf-updated",
-      "id": "nvidia/Alpamayo-R1-10B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Alpamayo-R1-10B",
-      "url": "https://huggingface.co/nvidia/Alpamayo-R1-10B",
-      "date": "2026-12-11T00:00:02.000Z",
-      "revision": "3300d8ff0d06f688dd15cf1a10bf1da821f2b190",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Alpamayo-1.5-10B:model-card-or-repo-updated:b12f967150b28ca76775aadc89a6dcc3140041bc",
-      "kind": "hf-updated",
-      "id": "nvidia/Alpamayo-1.5-10B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Alpamayo-1.5-10B",
-      "url": "https://huggingface.co/nvidia/Alpamayo-1.5-10B",
-      "date": "2026-12-10T23:59:28.000Z",
-      "revision": "b12f967150b28ca76775aadc89a6dcc3140041bc",
-      "prerelease": null
-    },
-    {
-      "key": "github:earendil-works/pi:release:v1.9.1",
-      "kind": "github",
-      "id": "earendil-works/pi",
-      "event": "release:v1.9.1",
-      "title": "v1.9.1",
-      "url": "https://github.com/earendil-works/pi/releases/tag/v1.9.1",
-      "date": "2026-12-10T21:52:39.000Z",
-      "revision": null,
-      "prerelease": false
     }
   ]
 }
