@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T08:28:12.369Z",
+  "generated_at": "2026-12-18T15:50:54.864Z",
   "window": {
-    "since": "2026-12-11T08:28:12.369Z",
+    "since": "2026-12-11T15:50:54.864Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-06-12T02:19:40.000Z"
+      "oldest": "2026-06-13T19:59:05.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -388,6 +388,28 @@
   ],
   "candidates": [
     {
+      "key": "hf-updated:tencent/Qwen4-35B-A3B-DSpine2-b8:model-card-or-repo-updated:52c91fbb36fb9e9e6de6300869b931fd9b18c97e",
+      "kind": "hf-updated",
+      "id": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "date": "2026-12-18T11:44:33.000Z",
+      "revision": "52c91fbb36fb9e9e6de6300869b931fd9b18c97e",
+      "prerelease": null
+    },
+    {
+      "key": "github:anomalyco/opencode:release:v2.6.4",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:v2.6.4",
+      "title": "v2.6.4",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
+      "date": "2026-12-18T11:30:33.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
       "key": "github:NousResearch/hermes-agent:release:canary.20261218T064609Z-v1.0.6",
       "kind": "github",
       "id": "NousResearch/hermes-agent",
@@ -408,17 +430,6 @@
       "date": "2026-12-18T07:05:25.000Z",
       "revision": null,
       "prerelease": false
-    },
-    {
-      "key": "hf-updated:tencent/Qwen4-35B-A3B-DSpine2-b8:model-card-or-repo-updated:47f77798d3ed2c4f69be796ff3e43f35b244d80c",
-      "kind": "hf-updated",
-      "id": "tencent/Qwen4-35B-A3B-DSpine2-b8",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8",
-      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
-      "date": "2026-12-18T06:25:27.000Z",
-      "revision": "47f77798d3ed2c4f69be796ff3e43f35b244d80c",
-      "prerelease": null
     },
     {
       "key": "hf-updated:nvidia/Alpamayo2-Edge-Robotics:model-card-or-repo-updated:fbd9aa15a8c6a7cc26623f29e8e915d5143a02d6",
@@ -692,7 +703,7 @@
       "title": "tencent/Qwen4-35B-A3B-DSpine2-b8",
       "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
       "date": "2026-12-17T11:44:28.000Z",
-      "revision": "47f77798d3ed2c4f69be796ff3e43f35b244d80c",
+      "revision": "52c91fbb36fb9e9e6de6300869b931fd9b18c97e",
       "prerelease": null
     },
     {
@@ -2530,61 +2541,6 @@
       "url": "https://huggingface.co/nvidia/NV-KERMT-70M-v2-1",
       "date": "2026-12-11T19:13:44.000Z",
       "revision": "6a53abeb85e6ce8fa549c7bc6d6d4ed42ff0367b",
-      "prerelease": null
-    },
-    {
-      "key": "github:huggingface/transformers:release:v5.27.1",
-      "kind": "github",
-      "id": "huggingface/transformers",
-      "event": "release:v5.27.1",
-      "title": "Patch release v5.27.1",
-      "url": "https://github.com/huggingface/transformers/releases/tag/v5.27.1",
-      "date": "2026-12-11T15:38:15.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "hf-updated:google/datagemma-rig-27b-it:model-card-or-repo-updated:f998949fcf28daf6ed1797c42d9fdbf0c795e76e",
-      "kind": "hf-updated",
-      "id": "google/datagemma-rig-27b-it",
-      "event": "model-card-or-repo-updated",
-      "title": "google/datagemma-rig-27b-it",
-      "url": "https://huggingface.co/google/datagemma-rig-27b-it",
-      "date": "2026-12-11T14:22:07.000Z",
-      "revision": "f998949fcf28daf6ed1797c42d9fdbf0c795e76e",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:google/datagemma-rag-27b-it:model-card-or-repo-updated:fcd4500086c3583f1690578edea370f82aa71340",
-      "kind": "hf-updated",
-      "id": "google/datagemma-rag-27b-it",
-      "event": "model-card-or-repo-updated",
-      "title": "google/datagemma-rag-27b-it",
-      "url": "https://huggingface.co/google/datagemma-rag-27b-it",
-      "date": "2026-12-11T14:22:05.000Z",
-      "revision": "fcd4500086c3583f1690578edea370f82aa71340",
-      "prerelease": null
-    },
-    {
-      "key": "catalog:openai/gpt-6.3-astra:batch:provider-listing",
-      "kind": "catalog",
-      "id": "openai/gpt-6.3-astra:batch",
-      "event": "provider-listing",
-      "title": "OpenAI: GPT-6.3 Astra (batch)",
-      "url": "https://openrouter.ai/openai/gpt-6.3-astra%3Abatch",
-      "date": "2026-12-11T13:42:30.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "catalog:openai/gpt-6.3-astra:provider-listing",
-      "kind": "catalog",
-      "id": "openai/gpt-6.3-astra",
-      "event": "provider-listing",
-      "title": "OpenAI: GPT-6.3 Astra",
-      "url": "https://openrouter.ai/openai/gpt-6.3-astra",
-      "date": "2026-12-11T13:42:30.000Z",
-      "revision": null,
       "prerelease": null
     }
   ]
