@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T15:50:54.864Z",
+  "generated_at": "2026-12-18T20:37:01.336Z",
   "window": {
-    "since": "2026-12-11T15:50:54.864Z",
+    "since": "2026-12-11T20:37:01.336Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-09T03:04:19.000Z"
+      "oldest": "2026-12-09T03:36:15.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -380,13 +380,90 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 472,
+      "records": 475,
       "invalid": 27,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:nvidia/Cosmos3-H-Dreams:model-card-or-repo-updated:5c400457a050a83ba361e2db276e8701370bf304",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos3-H-Dreams",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos3-H-Dreams",
+      "url": "https://huggingface.co/nvidia/Cosmos3-H-Dreams",
+      "date": "2026-12-18T20:12:36.000Z",
+      "revision": "5c400457a050a83ba361e2db276e8701370bf304",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13467",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13467",
+      "title": "b13467",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13467",
+      "date": "2026-12-18T18:56:35.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:5941d164b2d55751022d52304750b9878eafac29",
+      "kind": "hf-updated",
+      "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "event": "model-card-or-repo-updated",
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "date": "2026-12-18T17:04:41.000Z",
+      "revision": "5941d164b2d55751022d52304750b9878eafac29",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:mistralai/NemoChonk-Nano-95B-A7B-Preview:model-card-or-repo-updated:8b1fcd46eae2d962c3ccdab0d1dc929990ac2a07",
+      "kind": "hf-updated",
+      "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "event": "model-card-or-repo-updated",
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "date": "2026-12-18T17:04:27.000Z",
+      "revision": "8b1fcd46eae2d962c3ccdab0d1dc929990ac2a07",
+      "prerelease": null
+    },
+    {
+      "key": "catalog:google/gemini-helium:batch:provider-listing",
+      "kind": "catalog",
+      "id": "google/gemini-helium:batch",
+      "event": "provider-listing",
+      "title": "Google: Gemini Helium (batch)",
+      "url": "https://openrouter.ai/google/gemini-helium%3Abatch",
+      "date": "2026-12-18T16:45:38.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "catalog:google/gemini-helium:provider-listing",
+      "kind": "catalog",
+      "id": "google/gemini-helium",
+      "event": "provider-listing",
+      "title": "Google: Gemini Helium",
+      "url": "https://openrouter.ai/google/gemini-helium",
+      "date": "2026-12-18T16:45:38.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13465",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13465",
+      "title": "b13465",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13465",
+      "date": "2026-12-18T16:37:13.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "hf-updated:tencent/Qwen4-35B-A3B-DSpine2-b8:model-card-or-repo-updated:52c91fbb36fb9e9e6de6300869b931fd9b18c97e",
       "kind": "hf-updated",
@@ -518,28 +595,6 @@
       "date": "2026-12-17T22:05:01.000Z",
       "revision": null,
       "prerelease": false
-    },
-    {
-      "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:418b84aa0a1f4c912fe220f544f515a44b259389",
-      "kind": "hf-updated",
-      "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "event": "model-card-or-repo-updated",
-      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "date": "2026-12-17T22:03:11.000Z",
-      "revision": "418b84aa0a1f4c912fe220f544f515a44b259389",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:mistralai/NemoChonk-Nano-95B-A7B-Preview:model-card-or-repo-updated:734979ee6f2e51b194a223139ce58b00f7a6dde2",
-      "kind": "hf-updated",
-      "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "event": "model-card-or-repo-updated",
-      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "date": "2026-12-17T22:03:08.000Z",
-      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
-      "prerelease": null
     },
     {
       "key": "github:anomalyco/opencode:release:v2.6.3",
@@ -729,6 +784,17 @@
       "prerelease": false
     },
     {
+      "key": "catalog:nex-agi/nex-ic:provider-listing",
+      "kind": "catalog",
+      "id": "nex-agi/nex-ic",
+      "event": "provider-listing",
+      "title": "Nex AGI: Nex-IC",
+      "url": "https://openrouter.ai/nex-agi/nex-ic",
+      "date": "2026-12-17T10:50:10.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
       "key": "hf-updated:LiquidAI/d1-Omni-2B-GGUF:model-card-or-repo-updated:7caa4b216831f7bc2db635f1a8e996c4b0e2d2d7",
       "kind": "hf-updated",
       "id": "LiquidAI/d1-Omni-2B-GGUF",
@@ -760,17 +826,6 @@
       "date": "2026-12-17T09:27:26.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/Cosmos3-H-Dreams:model-card-or-repo-updated:de527533579d40a6c8a33c5ce83e98a8e737a71e",
-      "kind": "hf-updated",
-      "id": "nvidia/Cosmos3-H-Dreams",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Cosmos3-H-Dreams",
-      "url": "https://huggingface.co/nvidia/Cosmos3-H-Dreams",
-      "date": "2026-12-17T09:22:57.000Z",
-      "revision": "de527533579d40a6c8a33c5ce83e98a8e737a71e",
-      "prerelease": null
     },
     {
       "key": "hf-updated:tencent/LIVoice-Simul-4B:model-card-or-repo-updated:a132ea1882f9787da1471b8dc01e9df801d59fed",
@@ -1231,7 +1286,7 @@
       "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "date": "2026-12-16T13:29:19.000Z",
-      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "revision": "8b1fcd46eae2d962c3ccdab0d1dc929990ac2a07",
       "prerelease": null
     },
     {
@@ -1253,7 +1308,7 @@
       "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "date": "2026-12-16T13:27:53.000Z",
-      "revision": "418b84aa0a1f4c912fe220f544f515a44b259389",
+      "revision": "5941d164b2d55751022d52304750b9878eafac29",
       "prerelease": null
     },
     {
@@ -2497,50 +2552,6 @@
       "url": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4",
       "date": "2026-12-11T20:37:50.000Z",
       "revision": "56a67cc68a0deeb2fb1e243f786dbfc63117822d",
-      "prerelease": null
-    },
-    {
-      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.6",
-      "kind": "github",
-      "id": "anomalyco/opencode",
-      "event": "release:cli-rs-v0.1.0-preview.6",
-      "title": "opencode-native 0.1.0-preview.6",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.6",
-      "date": "2026-12-11T19:49:29.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-created:nvidia/Amazon-FMR-Ergo-NVFP4:model-created",
-      "kind": "hf-created",
-      "id": "nvidia/Amazon-FMR-Ergo-NVFP4",
-      "event": "model-created",
-      "title": "nvidia/Amazon-FMR-Ergo-NVFP4",
-      "url": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4",
-      "date": "2026-12-11T19:48:16.000Z",
-      "revision": "56a67cc68a0deeb2fb1e243f786dbfc63117822d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/NV-KERMT-70M-v2-1:model-card-or-repo-updated:6a53abeb85e6ce8fa549c7bc6d6d4ed42ff0367b",
-      "kind": "hf-updated",
-      "id": "nvidia/NV-KERMT-70M-v2-1",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/NV-KERMT-70M-v2-1",
-      "url": "https://huggingface.co/nvidia/NV-KERMT-70M-v2-1",
-      "date": "2026-12-11T19:22:50.000Z",
-      "revision": "6a53abeb85e6ce8fa549c7bc6d6d4ed42ff0367b",
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:nvidia/NV-KERMT-70M-v2-1:model-created",
-      "kind": "hf-created",
-      "id": "nvidia/NV-KERMT-70M-v2-1",
-      "event": "model-created",
-      "title": "nvidia/NV-KERMT-70M-v2-1",
-      "url": "https://huggingface.co/nvidia/NV-KERMT-70M-v2-1",
-      "date": "2026-12-11T19:13:44.000Z",
-      "revision": "6a53abeb85e6ce8fa549c7bc6d6d4ed42ff0367b",
       "prerelease": null
     }
   ]
