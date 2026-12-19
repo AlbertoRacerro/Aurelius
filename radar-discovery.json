@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T13:23:07.207Z",
+  "generated_at": "2026-12-19T18:33:47.810Z",
   "window": {
-    "since": "2026-12-12T13:23:07.207Z",
+    "since": "2026-12-12T18:33:47.810Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -35,11 +35,11 @@
     },
     {
       "source": "gh:ggml-org/llama.cpp",
-      "status": "ok",
+      "status": "partial",
       "records": 100,
       "invalid": 0,
-      "capped": false,
-      "oldest": "2026-12-09T21:51:03.000Z"
+      "capped": true,
+      "oldest": "2026-12-14T13:08:37.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -387,6 +387,127 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13523",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13523",
+      "title": "b13523",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13523",
+      "date": "2026-12-19T17:43:34.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13522",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13522",
+      "title": "b13522",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13522",
+      "date": "2026-12-19T17:18:45.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13521",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13521",
+      "title": "b13521",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13521",
+      "date": "2026-12-19T16:58:09.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13520",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13520",
+      "title": "b13520",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13520",
+      "date": "2026-12-19T16:43:39.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13519",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13519",
+      "title": "b13519",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13519",
+      "date": "2026-12-19T16:27:45.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13518",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13518",
+      "title": "b13518",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13518",
+      "date": "2026-12-19T16:01:37.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13517",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13517",
+      "title": "b13517",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13517",
+      "date": "2026-12-19T14:58:26.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13516",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13516",
+      "title": "b13516",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13516",
+      "date": "2026-12-19T14:41:46.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13515",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13515",
+      "title": "b13515",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13515",
+      "date": "2026-12-19T14:25:25.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13514",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13514",
+      "title": "b13514",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13514",
+      "date": "2026-12-19T13:54:20.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13513",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13513",
+      "title": "b13513",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13513",
+      "date": "2026-12-19T13:33:28.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13512",
       "kind": "github",
@@ -2335,17 +2456,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13264",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13264",
-      "title": "b13264",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13264",
-      "date": "2026-12-14T12:48:10.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:google/gnm-v3:model-card-or-repo-updated:76f76c8ecdb506e1ac5970d0d88338d2b8f61555",
       "kind": "hf-updated",
       "id": "google/gnm-v3",
@@ -2388,17 +2498,6 @@
       "date": "2026-12-14T12:23:00.000Z",
       "revision": null,
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13263",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13263",
-      "title": "b13263",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13263",
-      "date": "2026-12-14T11:55:10.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "hf-created:tencent/LIVoice-Simul-4B:model-created",
@@ -2729,28 +2828,6 @@
       "date": "2026-12-12T20:35:40.000Z",
       "revision": null,
       "prerelease": false
-    },
-    {
-      "key": "hf-updated:nvidia/Halos-Safety-Reasoner:model-card-or-repo-updated:1b886dd181da2ee71a91edc1180ae695a620247a",
-      "kind": "hf-updated",
-      "id": "nvidia/Halos-Safety-Reasoner",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Halos-Safety-Reasoner",
-      "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
-      "date": "2026-12-12T18:26:32.000Z",
-      "revision": "1b886dd181da2ee71a91edc1180ae695a620247a",
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:deepseek-ai/DeepSeek-V4.1-Flash-1214:model-created",
-      "kind": "hf-created",
-      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "event": "model-created",
-      "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "date": "2026-12-12T15:40:56.000Z",
-      "revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
-      "prerelease": null
     }
   ]
 }
