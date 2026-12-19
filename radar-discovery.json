@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T00:40:05.365Z",
+  "generated_at": "2026-12-19T06:27:25.801Z",
   "window": {
-    "since": "2026-12-12T00:40:05.365Z",
+    "since": "2026-12-12T06:27:25.801Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-09T03:57:17.000Z"
+      "oldest": "2026-12-09T07:31:50.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -380,13 +380,79 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 478,
+      "records": 477,
       "invalid": 28,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13494",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13494",
+      "title": "b13494",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
+      "date": "2026-12-19T02:29:50.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "catalog:prime-intellect/intellect-4:free:provider-listing",
+      "kind": "catalog",
+      "id": "prime-intellect/intellect-4:free",
+      "event": "provider-listing",
+      "title": "Prime Intellect: INTELLECT-4 (free)",
+      "url": "https://openrouter.ai/prime-intellect/intellect-4%3Afree",
+      "date": "2026-12-19T02:07:52.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "catalog:prime-intellect/intellect-4:provider-listing",
+      "kind": "catalog",
+      "id": "prime-intellect/intellect-4",
+      "event": "provider-listing",
+      "title": "Prime Intellect: INTELLECT-4",
+      "url": "https://openrouter.ai/prime-intellect/intellect-4",
+      "date": "2026-12-19T02:07:52.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13492",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13492",
+      "title": "b13492",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13492",
+      "date": "2026-12-19T01:50:11.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13491",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13491",
+      "title": "b13491",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13491",
+      "date": "2026-12-19T01:35:21.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13489",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13489",
+      "title": "b13489",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13489",
+      "date": "2026-12-19T01:04:03.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "hf-updated:nvidia/Nemotron-Labs-Cascade-3-30B-A3B:model-card-or-repo-updated:69f8b672dd1512d2c3025183798d2276ef400c52",
       "kind": "hf-updated",
