@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T20:37:01.336Z",
+  "generated_at": "2026-12-19T00:40:05.365Z",
   "window": {
-    "since": "2026-12-11T20:37:01.336Z",
+    "since": "2026-12-12T00:40:05.365Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-12-09T03:36:15.000Z"
+      "oldest": "2026-12-09T03:57:17.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -207,7 +207,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-08T03:49:30.000Z"
+      "oldest": "2026-10-08T03:50:09.000Z"
     },
     {
       "source": "hf-created:Qwen",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-19T15:10:47.000Z"
+      "oldest": "2026-11-19T22:38:38.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -380,13 +380,35 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 475,
-      "invalid": 27,
+      "records": 478,
+      "invalid": 28,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:nvidia/Nemotron-Labs-Cascade-3-30B-A3B:model-card-or-repo-updated:69f8b672dd1512d2c3025183798d2276ef400c52",
+      "kind": "hf-updated",
+      "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "date": "2026-12-19T00:12:06.000Z",
+      "revision": "69f8b672dd1512d2c3025183798d2276ef400c52",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13468",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13468",
+      "title": "b13468",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
+      "date": "2026-12-18T22:00:33.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "hf-updated:nvidia/Cosmos3-H-Dreams:model-card-or-repo-updated:5c400457a050a83ba361e2db276e8701370bf304",
       "kind": "hf-updated",
@@ -507,6 +529,17 @@
       "date": "2026-12-18T07:05:25.000Z",
       "revision": null,
       "prerelease": false
+    },
+    {
+      "key": "hf-created:nvidia/Nemotron-Labs-Cascade-3-30B-A3B:model-created",
+      "kind": "hf-created",
+      "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "event": "model-created",
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "date": "2026-12-18T05:31:50.000Z",
+      "revision": "69f8b672dd1512d2c3025183798d2276ef400c52",
+      "prerelease": null
     },
     {
       "key": "hf-updated:nvidia/Alpamayo2-Edge-Robotics:model-card-or-repo-updated:fbd9aa15a8c6a7cc26623f29e8e915d5143a02d6",
@@ -2509,50 +2542,6 @@
       "date": "2026-12-12T07:26:52.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "github:anomalyco/opencode:release:process-daemon-v0.6.1",
-      "kind": "github",
-      "id": "anomalyco/opencode",
-      "event": "release:process-daemon-v0.6.1",
-      "title": "process-daemon v0.6.1",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/process-daemon-v0.6.1",
-      "date": "2026-12-11T22:48:24.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "github:earendil-works/pi:release:v1.10.0",
-      "kind": "github",
-      "id": "earendil-works/pi",
-      "event": "release:v1.10.0",
-      "title": "v1.10.0",
-      "url": "https://github.com/earendil-works/pi/releases/tag/v1.10.0",
-      "date": "2026-12-11T22:48:19.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "hf-created:nvidia/EgoHand-v2-EA:model-created",
-      "kind": "hf-created",
-      "id": "nvidia/EgoHand-v2-EA",
-      "event": "model-created",
-      "title": "nvidia/EgoHand-v2-EA",
-      "url": "https://huggingface.co/nvidia/EgoHand-v2-EA",
-      "date": "2026-12-11T20:41:39.000Z",
-      "revision": "fbdd05d2a3136ad98999702985da29c98281e264",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Amazon-FMR-Ergo-NVFP4:model-card-or-repo-updated:56a67cc68a0deeb2fb1e243f786dbfc63117822d",
-      "kind": "hf-updated",
-      "id": "nvidia/Amazon-FMR-Ergo-NVFP4",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Amazon-FMR-Ergo-NVFP4",
-      "url": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4",
-      "date": "2026-12-11T20:37:50.000Z",
-      "revision": "56a67cc68a0deeb2fb1e243f786dbfc63117822d",
-      "prerelease": null
     }
   ]
 }
