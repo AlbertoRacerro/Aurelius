@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-20T01:59:24.239Z",
+  "generated_at": "2026-12-20T08:22:36.734Z",
   "window": {
-    "since": "2026-12-13T01:59:24.239Z",
+    "since": "2026-12-13T08:22:36.734Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-06-13T22:39:10.000Z"
+      "oldest": "2026-06-14T18:49:23.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-14T23:58:06.000Z"
+      "oldest": "2026-12-15T10:29:42.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 76,
+      "records": 78,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -387,6 +387,94 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13530",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13530",
+      "title": "b13530",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13530",
+      "date": "2026-12-20T08:19:03.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:v1.0.8",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:v1.0.8",
+      "title": "Hermes Agent v1.0.8",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.8",
+      "date": "2026-12-20T08:07:16.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13529",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13529",
+      "title": "b13529",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13529",
+      "date": "2026-12-20T08:03:38.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:anomalyco/opencode:release:v2.6.6",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:v2.6.6",
+      "title": "v2.6.6",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+      "date": "2026-12-20T07:28:46.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261220T064359Z-v1.0.7",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261220T064359Z-v1.0.7",
+      "title": "Hermes Agent canary canary.20261220T064359Z-v1.0.7",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261220T064359Z-v1.0.7",
+      "date": "2026-12-20T07:23:31.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13528",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13528",
+      "title": "b13528",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13528",
+      "date": "2026-12-20T07:02:44.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13527",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13527",
+      "title": "b13527",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13527",
+      "date": "2026-12-20T06:37:34.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:zai-org/SCAIL-2:model-card-or-repo-updated:c572a39c7213ee28737d1f380795304e19d9843e",
+      "kind": "hf-updated",
+      "id": "zai-org/SCAIL-2",
+      "event": "model-card-or-repo-updated",
+      "title": "zai-org/SCAIL-2",
+      "url": "https://huggingface.co/zai-org/SCAIL-2",
+      "date": "2026-12-20T06:21:11.000Z",
+      "revision": "c572a39c7213ee28737d1f380795304e19d9843e",
+      "prerelease": null
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13526",
       "kind": "github",
@@ -2324,50 +2412,6 @@
       "prerelease": null
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13304",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13304",
-      "title": "b13304",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13304",
-      "date": "2026-12-15T00:46:15.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13302",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13302",
-      "title": "b13302",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13302",
-      "date": "2026-12-15T00:30:01.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13299",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13299",
-      "title": "b13299",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13299",
-      "date": "2026-12-15T00:15:20.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13298",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13298",
-      "title": "b13298",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13298",
-      "date": "2026-12-14T23:58:06.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec:model-card-or-repo-updated:8f01660ad4665bd330d83f98b753b968b716b4a3",
       "kind": "hf-updated",
       "id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
@@ -2784,17 +2828,6 @@
       "date": "2026-12-14T02:48:29.000Z",
       "revision": "34ab1b382201436efdc9868de50921981585958b",
       "prerelease": null
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:canary.20261213T065224Z-v1.0.3",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:canary.20261213T065224Z-v1.0.3",
-      "title": "Hermes Agent canary canary.20261213T065224Z-v1.0.3",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261213T065224Z-v1.0.3",
-      "date": "2026-12-13T07:29:29.000Z",
-      "revision": null,
-      "prerelease": true
     }
   ]
 }
