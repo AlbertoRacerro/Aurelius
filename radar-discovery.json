@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T22:17:37.331Z",
+  "generated_at": "2026-12-20T01:59:24.239Z",
   "window": {
-    "since": "2026-12-12T22:17:37.331Z",
+    "since": "2026-12-13T01:59:24.239Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-14T18:29:05.000Z"
+      "oldest": "2026-12-14T23:58:06.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -387,6 +387,17 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13526",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13526",
+      "title": "b13526",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13526",
+      "date": "2026-12-19T22:41:55.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:anomalyco/opencode:release:v2.6.5",
       "kind": "github",
@@ -2410,17 +2421,6 @@
       "date": "2026-12-14T20:00:33.000Z",
       "revision": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13269",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13269",
-      "title": "b13269",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13269",
-      "date": "2026-12-14T18:29:05.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "github:NousResearch/hermes-agent:release:canary.20261214T150348Z-v1.0.4",
