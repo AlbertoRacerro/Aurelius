@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T11:45:44.808Z",
+  "generated_at": "2026-12-22T19:27:35.141Z",
   "window": {
-    "since": "2026-12-15T11:45:44.808Z",
+    "since": "2026-12-15T19:27:35.141Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-06-21T00:03:11.000Z"
+      "oldest": "2026-06-24T20:37:42.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-17T14:19:32.000Z"
+      "oldest": "2026-12-19T01:50:11.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -207,7 +207,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-08T03:50:47.000Z"
+      "oldest": "2026-10-08T18:24:21.000Z"
     },
     {
       "source": "hf-created:Qwen",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-20T02:17:10.000Z"
+      "oldest": "2026-11-24T17:14:38.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -387,6 +387,182 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13633",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13633",
+      "title": "b13633",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13633",
+      "date": "2026-12-22T18:51:06.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/FoundationFlow:model-card-or-repo-updated:352963fb054263c7e79b06db19c016ac172e6f96",
+      "kind": "hf-updated",
+      "id": "nvidia/FoundationFlow",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/FoundationFlow",
+      "url": "https://huggingface.co/nvidia/FoundationFlow",
+      "date": "2026-12-22T18:44:32.000Z",
+      "revision": "352963fb054263c7e79b06db19c016ac172e6f96",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13630",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13630",
+      "title": "b13630",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13630",
+      "date": "2026-12-22T18:32:05.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13628",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13628",
+      "title": "b13628",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13628",
+      "date": "2026-12-22T18:17:24.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13627",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13627",
+      "title": "b13627",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13627",
+      "date": "2026-12-22T17:59:38.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF:model-card-or-repo-updated:a08b6fd522cfca5b2a5d63cb075073da944125c9",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "date": "2026-12-22T17:52:49.000Z",
+      "revision": "a08b6fd522cfca5b2a5d63cb075073da944125c9",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4:model-card-or-repo-updated:f022d0a377748caa0442ee6b008d2b7f1113a7d2",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "date": "2026-12-22T17:52:25.000Z",
+      "revision": "f022d0a377748caa0442ee6b008d2b7f1113a7d2",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16:model-card-or-repo-updated:d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "date": "2026-12-22T17:51:58.000Z",
+      "revision": "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13623",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13623",
+      "title": "b13623",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13623",
+      "date": "2026-12-22T17:35:53.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Amazon-FMR-Ergo-NVFP4:model-card-or-repo-updated:8ad79815973eeef1b1d82682a48c0b9f54c0eeaa",
+      "kind": "hf-updated",
+      "id": "nvidia/Amazon-FMR-Ergo-NVFP4",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Amazon-FMR-Ergo-NVFP4",
+      "url": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4",
+      "date": "2026-12-22T17:24:46.000Z",
+      "revision": "8ad79815973eeef1b1d82682a48c0b9f54c0eeaa",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13614",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13614",
+      "title": "b13614",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13614",
+      "date": "2026-12-22T17:12:58.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13611",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13611",
+      "title": "b13611",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13611",
+      "date": "2026-12-22T16:59:33.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13608",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13608",
+      "title": "b13608",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13608",
+      "date": "2026-12-22T16:40:26.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-created:nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF:model-created",
+      "kind": "hf-created",
+      "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "event": "model-created",
+      "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "date": "2026-12-22T16:14:25.000Z",
+      "revision": "a08b6fd522cfca5b2a5d63cb075073da944125c9",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13605",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13605",
+      "title": "b13605",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13605",
+      "date": "2026-12-22T15:58:37.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.8",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:cli-rs-v0.1.0-preview.8",
+      "title": "opencode-native 0.1.0-preview.8",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.8",
+      "date": "2026-12-22T13:31:20.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13604",
       "kind": "github",
@@ -718,6 +894,17 @@
       "prerelease": null
     },
     {
+      "key": "catalog:anthropic/claude-opus-5.6:batch:provider-listing",
+      "kind": "catalog",
+      "id": "anthropic/claude-opus-5.6:batch",
+      "event": "provider-listing",
+      "title": "Anthropic: Claude Opus 5.6 (batch)",
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6%3Abatch",
+      "date": "2026-12-21T18:22:39.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
       "key": "catalog:anthropic/claude-opus-5.6:provider-listing",
       "kind": "catalog",
       "id": "anthropic/claude-opus-5.6",
@@ -725,6 +912,17 @@
       "title": "Anthropic: Claude Opus 5.6",
       "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
       "date": "2026-12-21T18:22:39.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "catalog:anthropic/claude-sonnet-5.6:batch:provider-listing",
+      "kind": "catalog",
+      "id": "anthropic/claude-sonnet-5.6:batch",
+      "event": "provider-listing",
+      "title": "Anthropic: Claude Sonnet 5.6 (batch)",
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6%3Abatch",
+      "date": "2026-12-21T18:22:38.000Z",
       "revision": null,
       "prerelease": null
     },
@@ -1466,6 +1664,28 @@
       "prerelease": null
     },
     {
+      "key": "hf-created:nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4:model-created",
+      "kind": "hf-created",
+      "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "event": "model-created",
+      "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "date": "2026-12-20T00:57:35.000Z",
+      "revision": "f022d0a377748caa0442ee6b008d2b7f1113a7d2",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16:model-created",
+      "kind": "hf-created",
+      "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "event": "model-created",
+      "title": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "date": "2026-12-20T00:56:37.000Z",
+      "revision": "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
+      "prerelease": null
+    },
+    {
       "key": "github:ggml-org/llama.cpp:release:b13526",
       "kind": "github",
       "id": "ggml-org/llama.cpp",
@@ -1818,39 +2038,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13491",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13491",
-      "title": "b13491",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13491",
-      "date": "2026-12-19T01:35:21.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13489",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13489",
-      "title": "b13489",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13489",
-      "date": "2026-12-19T01:04:03.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13468",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13468",
-      "title": "b13468",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13468",
-      "date": "2026-12-18T22:00:33.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "catalog:meta/muse-glimmer-1.5:provider-listing",
       "kind": "catalog",
       "id": "meta/muse-glimmer-1.5",
@@ -1871,17 +2058,6 @@
       "date": "2026-12-18T20:12:36.000Z",
       "revision": "5c400457a050a83ba361e2db276e8701370bf304",
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13467",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13467",
-      "title": "b13467",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13467",
-      "date": "2026-12-18T18:56:35.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:5941d164b2d55751022d52304750b9878eafac29",
@@ -1915,17 +2091,6 @@
       "date": "2026-12-18T16:45:38.000Z",
       "revision": null,
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13465",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13465",
-      "title": "b13465",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13465",
-      "date": "2026-12-18T16:37:13.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "github:anomalyco/opencode:release:v2.6.4",
@@ -2093,17 +2258,6 @@
       "prerelease": false
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13435",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13435",
-      "title": "b13435",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13435",
-      "date": "2026-12-17T19:03:14.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:nvidia/Qwen4-35B-A3B-NVFP4:model-card-or-repo-updated:00b1f612ea8c24739c2fc38d010d92ce54349e22",
       "kind": "hf-updated",
       "id": "nvidia/Qwen4-35B-A3B-NVFP4",
@@ -2113,28 +2267,6 @@
       "date": "2026-12-17T18:49:20.000Z",
       "revision": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13433",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13433",
-      "title": "b13433",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13433",
-      "date": "2026-12-17T18:46:39.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13432",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13432",
-      "title": "b13432",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13432",
-      "date": "2026-12-17T18:27:43.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "hf-updated:google/embeddinggemma-biomed:model-card-or-repo-updated:a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56",
@@ -2179,17 +2311,6 @@
       "date": "2026-12-17T14:42:40.000Z",
       "revision": "cb83b363e8cbef0b2345a5f656eee0c5fc820146",
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13418",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13418",
-      "title": "b13418",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13418",
-      "date": "2026-12-17T14:19:32.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "github:anomalyco/opencode:release:v2.6.1",
@@ -2585,50 +2706,6 @@
       "url": "https://openrouter.ai/juice/juice-1",
       "date": "2026-12-15T21:00:14.000Z",
       "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/EgoHand-v2-EA:model-card-or-repo-updated:fbdd05d2a3136ad98999702985da29c98281e264",
-      "kind": "hf-updated",
-      "id": "nvidia/EgoHand-v2-EA",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/EgoHand-v2-EA",
-      "url": "https://huggingface.co/nvidia/EgoHand-v2-EA",
-      "date": "2026-12-15T19:11:10.000Z",
-      "revision": "fbdd05d2a3136ad98999702985da29c98281e264",
-      "prerelease": null
-    },
-    {
-      "key": "catalog:scaledown/toolcall-fast:free:provider-listing",
-      "kind": "catalog",
-      "id": "scaledown/toolcall-fast:free",
-      "event": "provider-listing",
-      "title": "ScaleDown: Toolcall Fast (free)",
-      "url": "https://openrouter.ai/scaledown/toolcall-fast%3Afree",
-      "date": "2026-12-15T17:48:18.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "hf-created:google/gnm-v4:model-created",
-      "kind": "hf-created",
-      "id": "google/gnm-v4",
-      "event": "model-created",
-      "title": "google/gnm-v4",
-      "url": "https://huggingface.co/google/gnm-v4",
-      "date": "2026-12-15T15:45:16.000Z",
-      "revision": "8d61589a34a9d2edbaf29a36bf280421f3aab632",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM2.5-Embedding-350M:model-card-or-repo-updated:650bb3b73b340c6752956e2335c66c981557cc17",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM2.5-Embedding-350M",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM2.5-Embedding-350M",
-      "url": "https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M",
-      "date": "2026-12-15T12:08:45.000Z",
-      "revision": "650bb3b73b340c6752956e2335c66c981557cc17",
       "prerelease": null
     }
   ]
