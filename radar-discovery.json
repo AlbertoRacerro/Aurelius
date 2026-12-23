@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T00:33:54.684Z",
+  "generated_at": "2026-12-23T07:23:06.303Z",
   "window": {
-    "since": "2026-12-16T00:33:54.684Z",
+    "since": "2026-12-16T07:23:06.303Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-19T09:28:32.000Z"
+      "oldest": "2026-12-19T12:03:49.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -207,7 +207,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-08T18:24:21.000Z"
+      "oldest": "2026-10-08T18:25:07.000Z"
     },
     {
       "source": "hf-created:Qwen",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-24T17:14:38.000Z"
+      "oldest": "2026-11-24T17:14:40.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -380,13 +380,68 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 487,
+      "records": 488,
       "invalid": 30,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:nvidia/ADEPT:model-card-or-repo-updated:7c466f01408497133ab1b243fa0516890055ccb0",
+      "kind": "hf-updated",
+      "id": "nvidia/ADEPT",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/ADEPT",
+      "url": "https://huggingface.co/nvidia/ADEPT",
+      "date": "2026-12-23T07:15:19.000Z",
+      "revision": "7c466f01408497133ab1b243fa0516890055ccb0",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13642",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13642",
+      "title": "b13642",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13642",
+      "date": "2026-12-23T04:23:49.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13641",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13641",
+      "title": "b13641",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13641",
+      "date": "2026-12-23T04:09:08.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13640",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13640",
+      "title": "b13640",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13640",
+      "date": "2026-12-23T03:50:39.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13639",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13639",
+      "title": "b13639",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13639",
+      "date": "2026-12-23T03:35:42.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13638",
       "kind": "github",
@@ -1972,50 +2027,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13506",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13506",
-      "title": "b13506",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13506",
-      "date": "2026-12-19T11:47:44.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13505",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13505",
-      "title": "b13505",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13505",
-      "date": "2026-12-19T11:24:42.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13504",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13504",
-      "title": "b13504",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13504",
-      "date": "2026-12-19T10:06:15.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13502",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13502",
-      "title": "b13502",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13502",
-      "date": "2026-12-19T09:28:32.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "github:ollama/ollama:release:v0.40.25",
       "kind": "github",
       "id": "ollama/ollama",
@@ -2663,17 +2674,6 @@
       "date": "2026-12-16T07:25:08.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "hf-created:nvidia/Qwen4-35B-A3B-FP4-Local:model-created",
-      "kind": "hf-created",
-      "id": "nvidia/Qwen4-35B-A3B-FP4-Local",
-      "event": "model-created",
-      "title": "nvidia/Qwen4-35B-A3B-FP4-Local",
-      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-FP4-Local",
-      "date": "2026-12-16T03:50:17.000Z",
-      "revision": "fffdb878884da620f04712f9f7c787ef8c5cd546",
-      "prerelease": null
     }
   ]
 }
