@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-24T23:04:14.429Z",
+  "generated_at": "2026-12-25T03:12:55.216Z",
   "window": {
-    "since": "2026-12-17T23:04:14.429Z",
+    "since": "2026-12-18T03:12:55.216Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-21T06:18:50.000Z"
+      "oldest": "2026-12-21T06:56:56.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -388,6 +388,28 @@
   ],
   "candidates": [
     {
+      "key": "github:ggml-org/llama.cpp:release:b13708",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13708",
+      "title": "b13708",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13708",
+      "date": "2026-12-25T00:45:32.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13707",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13707",
+      "title": "b13707",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13707",
+      "date": "2026-12-24T23:19:03.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
       "key": "github:ggml-org/llama.cpp:release:b13706",
       "kind": "github",
       "id": "ggml-org/llama.cpp",
@@ -693,7 +715,7 @@
       "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
       "date": "2026-12-24T04:43:37.000Z",
       "revision": null,
-      "prerelease": true
+      "prerelease": false
     },
     {
       "key": "catalog:tencent/hy4.1-flash:provider-listing",
@@ -2313,28 +2335,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13561",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13561",
-      "title": "b13561",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13561",
-      "date": "2026-12-21T06:40:53.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13560",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13560",
-      "title": "b13560",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13560",
-      "date": "2026-12-21T06:18:50.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:nvidia/scenefields:model-card-or-repo-updated:8506c67e02088292276a7e039928cf458b19d40d",
       "kind": "hf-updated",
       "id": "nvidia/scenefields",
@@ -2574,83 +2574,6 @@
       "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
       "date": "2026-12-18T05:31:50.000Z",
       "revision": "382ac0c782af4bf77e1648df08cbfd219b99dcf1",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Alpamayo2-Edge-Robotics:model-card-or-repo-updated:fbd9aa15a8c6a7cc26623f29e8e915d5143a02d6",
-      "kind": "hf-updated",
-      "id": "nvidia/Alpamayo2-Edge-Robotics",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Alpamayo2-Edge-Robotics",
-      "url": "https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics",
-      "date": "2026-12-18T02:28:24.000Z",
-      "revision": "fbd9aa15a8c6a7cc26623f29e8e915d5143a02d6",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-Omni-2B:model-card-or-repo-updated:481be81f08f3a8f6bec402b3f413a8f07fa9f660",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-Omni-2B",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-Omni-2B",
-      "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
-      "date": "2026-12-18T01:25:53.000Z",
-      "revision": "481be81f08f3a8f6bec402b3f413a8f07fa9f660",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B:model-card-or-repo-updated:f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
-      "date": "2026-12-18T01:25:51.000Z",
-      "revision": "f0d0e1df7bbbfad5bee7ea013f07ab1e9045645e",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-Base:model-card-or-repo-updated:9078183e52eccec520d59cbd482ab1562709634e",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-Base",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-Base",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-Base",
-      "date": "2026-12-18T01:25:48.000Z",
-      "revision": "9078183e52eccec520d59cbd482ab1562709634e",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B:model-card-or-repo-updated:f72dfe953f534820b0cbbbff63b003fd2d43ced5",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
-      "date": "2026-12-18T01:25:46.000Z",
-      "revision": "f72dfe953f534820b0cbbbff63b003fd2d43ced5",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM2.5-2.6B:model-card-or-repo-updated:3048f2902ed66200b45e63a9610e026785fc3607",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM2.5-2.6B",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM2.5-2.6B",
-      "url": "https://huggingface.co/LiquidAI/LFM2.5-2.6B",
-      "date": "2026-12-18T01:25:43.000Z",
-      "revision": "3048f2902ed66200b45e63a9610e026785fc3607",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM2.5-24B-A2B:model-card-or-repo-updated:4d5edc994e9146ba9c02985c126b1c5c10be758e",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM2.5-24B-A2B",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM2.5-24B-A2B",
-      "url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B",
-      "date": "2026-12-18T01:25:41.000Z",
-      "revision": "4d5edc994e9146ba9c02985c126b1c5c10be758e",
       "prerelease": null
     }
   ]
