@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T10:48:02.368Z",
+  "generated_at": "2026-12-25T17:50:58.826Z",
   "window": {
-    "since": "2026-12-18T10:48:02.368Z",
+    "since": "2026-12-18T17:50:58.826Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-21T09:43:39.000Z"
+      "oldest": "2026-12-21T12:42:00.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -231,7 +231,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-16T08:55:23.000Z"
+      "oldest": "2026-11-16T11:50:56.000Z"
     },
     {
       "source": "hf-created:THUDM",
@@ -359,7 +359,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-27T09:50:19.000Z"
+      "oldest": "2026-11-27T09:50:22.000Z"
     },
     {
       "source": "hf-updated:THUDM",
@@ -380,13 +380,57 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 489,
+      "records": 490,
       "invalid": 30,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:tencent/Qwen4-35B-A3B-DSpine2-b8:model-card-or-repo-updated:8b1d19b17fe6ca9231eee11a6302c3782d5c97b7",
+      "kind": "hf-updated",
+      "id": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "date": "2026-12-25T16:24:25.000Z",
+      "revision": "8b1d19b17fe6ca9231eee11a6302c3782d5c97b7",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13712",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13712",
+      "title": "b13712",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13712",
+      "date": "2026-12-25T16:03:21.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8:model-card-or-repo-updated:2cb6d68d0533f9c227490f6c9a4f9cbe1023f364",
+      "kind": "hf-updated",
+      "id": "tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+      "url": "https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+      "date": "2026-12-25T15:54:43.000Z",
+      "revision": "2cb6d68d0533f9c227490f6c9a4f9cbe1023f364",
+      "prerelease": null
+    },
+    {
+      "key": "catalog:moonshotai/kimi-k3.2-flash:provider-listing",
+      "kind": "catalog",
+      "id": "moonshotai/kimi-k3.2-flash",
+      "event": "provider-listing",
+      "title": "MoonshotAI: Kimi K3.2 Flash",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "date": "2026-12-25T13:57:46.000Z",
+      "revision": null,
+      "prerelease": null
+    },
     {
       "key": "github:vllm-project/vllm:release:v0.36.0",
       "kind": "github",
@@ -1763,17 +1807,6 @@
       "prerelease": null
     },
     {
-      "key": "hf-updated:tencent/Qwen4-35B-A3B-DSpine2-b8:model-card-or-repo-updated:e7ec19cd8be5e94168ba24c5403c9edcafe2aff4",
-      "kind": "hf-updated",
-      "id": "tencent/Qwen4-35B-A3B-DSpine2-b8",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8",
-      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
-      "date": "2026-12-22T10:48:51.000Z",
-      "revision": "e7ec19cd8be5e94168ba24c5403c9edcafe2aff4",
-      "prerelease": null
-    },
-    {
       "key": "github:ggml-org/llama.cpp:release:b13602",
       "kind": "github",
       "id": "ggml-org/llama.cpp",
@@ -2324,17 +2357,6 @@
       "prerelease": null
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13565",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13565",
-      "title": "b13565",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13565",
-      "date": "2026-12-21T09:43:39.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:mistralai/NemoChonk-Nano-95B-A7B-Preview:model-card-or-repo-updated:001e8a39c5a0559a4da5683056bcc5547f0a2a18",
       "kind": "hf-updated",
       "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -2520,50 +2542,6 @@
       "date": "2026-12-18T20:12:36.000Z",
       "revision": "5c400457a050a83ba361e2db276e8701370bf304",
       "prerelease": null
-    },
-    {
-      "key": "hf-updated:mistralai/NemoChonk-Flash-422B-A24B-Preview:model-card-or-repo-updated:5941d164b2d55751022d52304750b9878eafac29",
-      "kind": "hf-updated",
-      "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "event": "model-card-or-repo-updated",
-      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "date": "2026-12-18T17:04:41.000Z",
-      "revision": "5941d164b2d55751022d52304750b9878eafac29",
-      "prerelease": null
-    },
-    {
-      "key": "catalog:google/gemini-helium:batch:provider-listing",
-      "kind": "catalog",
-      "id": "google/gemini-helium:batch",
-      "event": "provider-listing",
-      "title": "Google: Gemini Helium (batch)",
-      "url": "https://openrouter.ai/google/gemini-helium%3Abatch",
-      "date": "2026-12-18T16:45:38.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "catalog:google/gemini-helium:provider-listing",
-      "kind": "catalog",
-      "id": "google/gemini-helium",
-      "event": "provider-listing",
-      "title": "Google: Gemini Helium",
-      "url": "https://openrouter.ai/google/gemini-helium",
-      "date": "2026-12-18T16:45:38.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "github:anomalyco/opencode:release:v2.6.4",
-      "kind": "github",
-      "id": "anomalyco/opencode",
-      "event": "release:v2.6.4",
-      "title": "v2.6.4",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
-      "date": "2026-12-18T11:30:33.000Z",
-      "revision": null,
-      "prerelease": false
     }
   ]
 }
