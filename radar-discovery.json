@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T17:50:58.826Z",
+  "generated_at": "2026-12-25T23:03:02.135Z",
   "window": {
-    "since": "2026-12-18T17:50:58.826Z",
+    "since": "2026-12-18T23:03:02.135Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -31,7 +31,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-04-08T16:58:53.000Z"
+      "oldest": "2026-04-08T23:02:42.000Z"
     },
     {
       "source": "gh:ggml-org/llama.cpp",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-21T12:42:00.000Z"
+      "oldest": "2026-12-21T13:10:16.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -387,6 +387,39 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13714",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13714",
+      "title": "b13714",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13714",
+      "date": "2026-12-25T21:42:37.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13713",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13713",
+      "title": "b13713",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13713",
+      "date": "2026-12-25T20:38:53.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:earendil-works/pi:release:v1.12.0",
+      "kind": "github",
+      "id": "earendil-works/pi",
+      "event": "release:v1.12.0",
+      "title": "v1.12.0",
+      "url": "https://github.com/earendil-works/pi/releases/tag/v1.12.0",
+      "date": "2026-12-25T18:51:28.000Z",
+      "revision": null,
+      "prerelease": false
+    },
     {
       "key": "hf-updated:tencent/Qwen4-35B-A3B-DSpine2-b8:model-card-or-repo-updated:8b1d19b17fe6ca9231eee11a6302c3782d5c97b7",
       "kind": "hf-updated",
@@ -2324,28 +2357,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13568",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13568",
-      "title": "b13568",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13568",
-      "date": "2026-12-21T12:54:48.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13566",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13566",
-      "title": "b13566",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13566",
-      "date": "2026-12-21T12:42:00.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:tencent/Youtu-VL-A4B-Base:model-card-or-repo-updated:12d843fc04e2dc0a5c807f3e94892c1318cd7554",
       "kind": "hf-updated",
       "id": "tencent/Youtu-VL-A4B-Base",
@@ -2519,28 +2530,6 @@
       "url": "https://openrouter.ai/prime-intellect/intellect-4",
       "date": "2026-12-19T02:07:52.000Z",
       "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "catalog:meta/muse-glimmer-1.5:provider-listing",
-      "kind": "catalog",
-      "id": "meta/muse-glimmer-1.5",
-      "event": "provider-listing",
-      "title": "Meta: Muse Glimmer 1.5",
-      "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
-      "date": "2026-12-18T21:52:37.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Cosmos3-H-Dreams:model-card-or-repo-updated:5c400457a050a83ba361e2db276e8701370bf304",
-      "kind": "hf-updated",
-      "id": "nvidia/Cosmos3-H-Dreams",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Cosmos3-H-Dreams",
-      "url": "https://huggingface.co/nvidia/Cosmos3-H-Dreams",
-      "date": "2026-12-18T20:12:36.000Z",
-      "revision": "5c400457a050a83ba361e2db276e8701370bf304",
       "prerelease": null
     }
   ]
