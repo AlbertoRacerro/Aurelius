@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T10:16:51.295Z",
+  "generated_at": "2026-12-26T16:31:01.507Z",
   "window": {
-    "since": "2026-12-19T10:16:51.295Z",
+    "since": "2026-12-19T16:31:01.507Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-06-25T12:09:29.000Z"
+      "oldest": "2026-06-30T19:48:04.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -380,13 +380,24 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 491,
+      "records": 493,
       "invalid": 30,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.10",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:cli-rs-v0.1.0-preview.10",
+      "title": "opencode-native 0.1.0-preview.10",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
+      "date": "2026-12-26T12:11:03.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13721",
       "kind": "github",
