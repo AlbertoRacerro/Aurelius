@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T16:31:01.507Z",
+  "generated_at": "2026-12-26T20:58:14.549Z",
   "window": {
-    "since": "2026-12-19T16:31:01.507Z",
+    "since": "2026-12-19T20:58:14.549Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-21T15:47:44.000Z"
+      "oldest": "2026-12-21T17:09:49.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -381,12 +381,34 @@
       "source": "openrouter-model-catalog",
       "status": "partial",
       "records": 493,
-      "invalid": 30,
+      "invalid": 29,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13723",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13723",
+      "title": "b13723",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13723",
+      "date": "2026-12-26T18:47:06.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13722",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13722",
+      "title": "b13722",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13722",
+      "date": "2026-12-26T17:25:41.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.10",
       "kind": "github",
@@ -2366,28 +2388,6 @@
       "date": "2026-12-21T16:14:37.000Z",
       "revision": null,
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13578",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13578",
-      "title": "b13578",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13578",
-      "date": "2026-12-21T16:12:26.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13576",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13576",
-      "title": "b13576",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13576",
-      "date": "2026-12-21T15:47:44.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "hf-updated:tencent/Youtu-VL-A4B-Base:model-card-or-repo-updated:12d843fc04e2dc0a5c807f3e94892c1318cd7554",
