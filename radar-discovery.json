@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T03:07:56.576Z",
+  "generated_at": "2026-12-26T10:16:51.295Z",
   "window": {
-    "since": "2026-12-19T03:07:56.576Z",
+    "since": "2026-12-19T10:16:51.295Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-21T15:24:57.000Z"
+      "oldest": "2026-12-21T15:47:44.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -380,13 +380,35 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 490,
+      "records": 491,
       "invalid": 30,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13721",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13721",
+      "title": "b13721",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13721",
+      "date": "2026-12-26T09:58:49.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261226T064437Z-v1.1.1",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261226T064437Z-v1.1.1",
+      "title": "Hermes Agent canary canary.20261226T064437Z-v1.1.1",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T064437Z-v1.1.1",
+      "date": "2026-12-26T07:38:18.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13718",
       "kind": "github",
@@ -878,6 +900,17 @@
       "event": "provider-listing",
       "title": "Tencent: Hy4.1 flash",
       "url": "https://openrouter.ai/tencent/hy4.1-flash",
+      "date": "2026-12-24T04:01:42.000Z",
+      "revision": null,
+      "prerelease": null
+    },
+    {
+      "key": "catalog:tencent/hy4.1-flash:tee:provider-listing",
+      "kind": "catalog",
+      "id": "tencent/hy4.1-flash:tee",
+      "event": "provider-listing",
+      "title": "Tencent: Hy4.1 flash (TEE)",
+      "url": "https://openrouter.ai/tencent/hy4.1-flash%3Atee",
       "date": "2026-12-24T04:01:42.000Z",
       "revision": null,
       "prerelease": null
@@ -2346,17 +2379,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13574",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13574",
-      "title": "b13574",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13574",
-      "date": "2026-12-21T15:24:57.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:tencent/Youtu-VL-A4B-Base:model-card-or-repo-updated:12d843fc04e2dc0a5c807f3e94892c1318cd7554",
       "kind": "hf-updated",
       "id": "tencent/Youtu-VL-A4B-Base",
@@ -2487,28 +2509,6 @@
       "date": "2026-12-19T21:22:27.000Z",
       "revision": null,
       "prerelease": false
-    },
-    {
-      "key": "github:ollama/ollama:release:v0.40.25",
-      "kind": "github",
-      "id": "ollama/ollama",
-      "event": "release:v0.40.25",
-      "title": "v0.40.25",
-      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
-      "date": "2026-12-19T09:09:59.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:canary.20261219T064340Z-v1.0.7",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:canary.20261219T064340Z-v1.0.7",
-      "title": "Hermes Agent canary canary.20261219T064340Z-v1.0.7",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261219T064340Z-v1.0.7",
-      "date": "2026-12-19T07:24:10.000Z",
-      "revision": null,
-      "prerelease": true
     }
   ]
 }
