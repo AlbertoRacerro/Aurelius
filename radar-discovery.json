@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T23:03:02.135Z",
+  "generated_at": "2026-12-26T03:07:56.576Z",
   "window": {
-    "since": "2026-12-18T23:03:02.135Z",
+    "since": "2026-12-19T03:07:56.576Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-21T13:10:16.000Z"
+      "oldest": "2026-12-21T15:24:57.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -387,6 +387,39 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13718",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13718",
+      "title": "b13718",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13718",
+      "date": "2026-12-26T01:58:01.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13717",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13717",
+      "title": "b13717",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13717",
+      "date": "2026-12-26T01:35:25.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13716",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13716",
+      "title": "b13716",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13716",
+      "date": "2026-12-26T00:26:01.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13714",
       "kind": "github",
@@ -2324,39 +2357,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13572",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13572",
-      "title": "b13572",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13572",
-      "date": "2026-12-21T14:14:47.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13571",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13571",
-      "title": "b13571",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13571",
-      "date": "2026-12-21T14:01:37.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13569",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13569",
-      "title": "b13569",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13569",
-      "date": "2026-12-21T13:10:16.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:tencent/Youtu-VL-A4B-Base:model-card-or-repo-updated:12d843fc04e2dc0a5c807f3e94892c1318cd7554",
       "kind": "hf-updated",
       "id": "tencent/Youtu-VL-A4B-Base",
@@ -2509,28 +2509,6 @@
       "date": "2026-12-19T07:24:10.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "catalog:prime-intellect/intellect-4:free:provider-listing",
-      "kind": "catalog",
-      "id": "prime-intellect/intellect-4:free",
-      "event": "provider-listing",
-      "title": "Prime Intellect: INTELLECT-4 (free)",
-      "url": "https://openrouter.ai/prime-intellect/intellect-4%3Afree",
-      "date": "2026-12-19T02:07:52.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "catalog:prime-intellect/intellect-4:provider-listing",
-      "kind": "catalog",
-      "id": "prime-intellect/intellect-4",
-      "event": "provider-listing",
-      "title": "Prime Intellect: INTELLECT-4",
-      "url": "https://openrouter.ai/prime-intellect/intellect-4",
-      "date": "2026-12-19T02:07:52.000Z",
-      "revision": null,
-      "prerelease": null
     }
   ]
 }
