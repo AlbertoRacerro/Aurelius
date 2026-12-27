@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T20:58:14.549Z",
+  "generated_at": "2026-12-27T00:56:16.491Z",
   "window": {
-    "since": "2026-12-19T20:58:14.549Z",
+    "since": "2026-12-20T00:56:16.491Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-21T17:09:49.000Z"
+      "oldest": "2026-12-21T17:59:56.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -84,7 +84,7 @@
     {
       "source": "gh:NousResearch/hermes-agent",
       "status": "ok",
-      "records": 84,
+      "records": 85,
       "invalid": 0,
       "capped": false,
       "oldest": "2026-03-12T10:07:34.000Z"
@@ -380,13 +380,46 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 493,
+      "records": 495,
       "invalid": 29,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13725",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13725",
+      "title": "b13725",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13725",
+      "date": "2026-12-27T00:00:06.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13724",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13724",
+      "title": "b13724",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13724",
+      "date": "2026-12-26T23:30:14.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261226T205946Z-v1.1.1",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261226T205946Z-v1.1.1",
+      "title": "Hermes Agent canary canary.20261226T205946Z-v1.1.1",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T205946Z-v1.1.1",
+      "date": "2026-12-26T21:33:59.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13723",
       "kind": "github",
@@ -2269,17 +2302,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13580",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13580",
-      "title": "b13580",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13580",
-      "date": "2026-12-21T17:23:50.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:LiquidAI/LFM3-VL-2B-DFlash2:model-card-or-repo-updated:dcde2473c3979cbdc00417ed5d2db6ff97759b40",
       "kind": "hf-updated",
       "id": "LiquidAI/LFM3-VL-2B-DFlash2",
@@ -2300,17 +2322,6 @@
       "date": "2026-12-21T17:10:54.000Z",
       "revision": "2e5428869729d8afd7824b06d88c531d06593a92",
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13579",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13579",
-      "title": "b13579",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13579",
-      "date": "2026-12-21T17:09:49.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "hf-updated:LiquidAI/LFM3-VL-2B-DSpark-GGUF:model-card-or-repo-updated:72de8b7c68c5d25a7e08ec09ffaf38033d5f8575",
@@ -2509,17 +2520,6 @@
       "date": "2026-12-20T00:56:37.000Z",
       "revision": "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
       "prerelease": null
-    },
-    {
-      "key": "github:anomalyco/opencode:release:v2.6.5",
-      "kind": "github",
-      "id": "anomalyco/opencode",
-      "event": "release:v2.6.5",
-      "title": "v2.6.5",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.5",
-      "date": "2026-12-19T21:22:27.000Z",
-      "revision": null,
-      "prerelease": false
     }
   ]
 }
