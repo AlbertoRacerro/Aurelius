@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T20:46:12.656Z",
+  "generated_at": "2026-12-28T01:21:03.630Z",
   "window": {
-    "since": "2026-12-20T20:46:12.656Z",
+    "since": "2026-12-21T01:21:03.630Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -2443,17 +2443,6 @@
       "date": "2026-12-21T07:32:23.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/scenefields:model-card-or-repo-updated:8506c67e02088292276a7e039928cf458b19d40d",
-      "kind": "hf-updated",
-      "id": "nvidia/scenefields",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/scenefields",
-      "url": "https://huggingface.co/nvidia/scenefields",
-      "date": "2026-12-20T22:23:20.000Z",
-      "revision": "8506c67e02088292276a7e039928cf458b19d40d",
-      "prerelease": null
     }
   ]
 }
