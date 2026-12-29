@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T20:53:52.358Z",
+  "generated_at": "2026-12-29T03:46:24.060Z",
   "window": {
-    "since": "2026-12-21T20:53:52.358Z",
+    "since": "2026-12-22T03:46:24.060Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-23T03:50:39.000Z"
+      "oldest": "2026-12-23T08:16:46.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-26T00:50:23.000Z"
+      "oldest": "2026-11-26T00:50:28.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -387,6 +387,83 @@
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:nvidia/PhysicalAI-Simulation-VoMP-Model:model-card-or-repo-updated:254ad92b8cadebd4bc03980dc08ef9948f2c622b",
+      "kind": "hf-updated",
+      "id": "nvidia/PhysicalAI-Simulation-VoMP-Model",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/PhysicalAI-Simulation-VoMP-Model",
+      "url": "https://huggingface.co/nvidia/PhysicalAI-Simulation-VoMP-Model",
+      "date": "2026-12-29T01:17:55.000Z",
+      "revision": "254ad92b8cadebd4bc03980dc08ef9948f2c622b",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13792",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13792",
+      "title": "b13792",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13792",
+      "date": "2026-12-29T00:07:23.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13791",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13791",
+      "title": "b13791",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13791",
+      "date": "2026-12-28T23:52:06.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13789",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13789",
+      "title": "b13789",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13789",
+      "date": "2026-12-28T23:31:17.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13774",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13774",
+      "title": "b13774",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13774",
+      "date": "2026-12-28T22:59:15.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13773",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13773",
+      "title": "b13773",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13773",
+      "date": "2026-12-28T22:36:04.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13762",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13762",
+      "title": "b13762",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13762",
+      "date": "2026-12-28T21:49:10.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13760",
       "kind": "github",
@@ -2082,39 +2159,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13645",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13645",
-      "title": "b13645",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13645",
-      "date": "2026-12-23T07:58:55.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13644",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13644",
-      "title": "b13644",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13644",
-      "date": "2026-12-23T07:44:39.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13643",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13643",
-      "title": "b13643",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13643",
-      "date": "2026-12-23T07:30:47.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:nvidia/ADEPT:model-card-or-repo-updated:7c466f01408497133ab1b243fa0516890055ccb0",
       "kind": "hf-updated",
       "id": "nvidia/ADEPT",
@@ -2124,39 +2168,6 @@
       "date": "2026-12-23T07:15:19.000Z",
       "revision": "7c466f01408497133ab1b243fa0516890055ccb0",
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13642",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13642",
-      "title": "b13642",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13642",
-      "date": "2026-12-23T04:23:49.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13641",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13641",
-      "title": "b13641",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13641",
-      "date": "2026-12-23T04:09:08.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13640",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13640",
-      "title": "b13640",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13640",
-      "date": "2026-12-23T03:50:39.000Z",
-      "revision": null,
-      "prerelease": true
     },
     {
       "key": "hf-updated:nvidia/Amazon-FMR-Ergo-NVFP4:model-card-or-repo-updated:8ad79815973eeef1b1d82682a48c0b9f54c0eeaa",
@@ -2278,61 +2289,6 @@
       "date": "2026-12-22T05:08:06.000Z",
       "revision": null,
       "prerelease": false
-    },
-    {
-      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.7",
-      "kind": "github",
-      "id": "anomalyco/opencode",
-      "event": "release:cli-rs-v0.1.0-preview.7",
-      "title": "opencode-native 0.1.0-preview.7",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.7",
-      "date": "2026-12-21T22:27:34.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:earendil-works/pi:release:v1.11.0",
-      "kind": "github",
-      "id": "earendil-works/pi",
-      "event": "release:v1.11.0",
-      "title": "v1.11.0",
-      "url": "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
-      "date": "2026-12-21T22:24:09.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "catalog:openai/gpt-6.2-cyber:provider-listing",
-      "kind": "catalog",
-      "id": "openai/gpt-6.2-cyber",
-      "event": "provider-listing",
-      "title": "OpenAI: GPT-6.2 Cyber",
-      "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
-      "date": "2026-12-21T21:25:42.000Z",
-      "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:google/gnm-v4:model-card-or-repo-updated:8d61589a34a9d2edbaf29a36bf280421f3aab632",
-      "kind": "hf-updated",
-      "id": "google/gnm-v4",
-      "event": "model-card-or-repo-updated",
-      "title": "google/gnm-v4",
-      "url": "https://huggingface.co/google/gnm-v4",
-      "date": "2026-12-21T21:24:26.000Z",
-      "revision": "8d61589a34a9d2edbaf29a36bf280421f3aab632",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/Qwen4-35B-A3B-FP4-Local:model-card-or-repo-updated:fffdb878884da620f04712f9f7c787ef8c5cd546",
-      "kind": "hf-updated",
-      "id": "nvidia/Qwen4-35B-A3B-FP4-Local",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Qwen4-35B-A3B-FP4-Local",
-      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-FP4-Local",
-      "date": "2026-12-21T21:02:47.000Z",
-      "revision": "fffdb878884da620f04712f9f7c787ef8c5cd546",
-      "prerelease": null
     }
   ]
 }
