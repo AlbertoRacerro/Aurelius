@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T01:55:48.027Z",
+  "generated_at": "2026-12-30T09:31:02.640Z",
   "window": {
-    "since": "2026-12-23T01:55:48.027Z",
+    "since": "2026-12-23T09:31:02.640Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-23T20:36:23.000Z"
+      "oldest": "2026-12-23T20:52:01.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -231,7 +231,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-16T11:50:56.000Z"
+      "oldest": "2026-11-17T02:07:23.000Z"
     },
     {
       "source": "hf-created:THUDM",
@@ -359,7 +359,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-27T09:50:22.000Z"
+      "oldest": "2026-11-27T09:50:24.000Z"
     },
     {
       "source": "hf-updated:THUDM",
@@ -387,6 +387,39 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13812",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13812",
+      "title": "b13812",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13812",
+      "date": "2026-12-30T09:03:20.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20261230T064714Z-v1.1.2",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20261230T064714Z-v1.1.2",
+      "title": "Hermes Agent canary canary.20261230T064714Z-v1.1.2",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261230T064714Z-v1.1.2",
+      "date": "2026-12-30T07:24:10.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:tencent/Joi-C1-Avatar:model-card-or-repo-updated:2602f28186087a1f5569ed9ff3ddf270ee051013",
+      "kind": "hf-updated",
+      "id": "tencent/Joi-C1-Avatar",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/Joi-C1-Avatar",
+      "url": "https://huggingface.co/tencent/Joi-C1-Avatar",
+      "date": "2026-12-30T02:25:42.000Z",
+      "revision": "2602f28186087a1f5569ed9ff3ddf270ee051013",
+      "prerelease": null
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13810",
       "kind": "github",
@@ -1862,17 +1895,6 @@
       "prerelease": false
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13667",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13667",
-      "title": "b13667",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13667",
-      "date": "2026-12-23T20:36:23.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:nvidia/FoundationFlow:model-card-or-repo-updated:099f320679a3a64c8564d6ceaf056211493aadd2",
       "kind": "hf-updated",
       "id": "nvidia/FoundationFlow",
@@ -2178,17 +2200,6 @@
       "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-4bit",
       "date": "2026-12-23T11:58:55.000Z",
       "revision": "356383899812cb71b07f5a0620e0835d316aa3f4",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:nvidia/ADEPT:model-card-or-repo-updated:7c466f01408497133ab1b243fa0516890055ccb0",
-      "kind": "hf-updated",
-      "id": "nvidia/ADEPT",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/ADEPT",
-      "url": "https://huggingface.co/nvidia/ADEPT",
-      "date": "2026-12-23T07:15:19.000Z",
-      "revision": "7c466f01408497133ab1b243fa0516890055ccb0",
       "prerelease": null
     }
   ]
