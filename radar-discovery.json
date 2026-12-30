@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T17:45:45.011Z",
+  "generated_at": "2026-12-30T23:45:31.903Z",
   "window": {
-    "since": "2026-12-23T17:45:45.011Z",
+    "since": "2026-12-23T23:45:31.903Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -23,7 +23,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-07-01T15:19:06.000Z"
+      "oldest": "2026-07-06T18:50:53.000Z"
     },
     {
       "source": "gh:earendil-works/pi",
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-23T23:09:24.000Z"
+      "oldest": "2026-12-24T05:12:11.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -167,7 +167,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-04-02T01:36:05.000Z"
+      "oldest": "2026-04-02T01:36:37.000Z"
     },
     {
       "source": "hf-created:MiniMaxAI",
@@ -295,7 +295,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-04-02T01:44:59.000Z"
+      "oldest": "2026-04-02T01:45:21.000Z"
     },
     {
       "source": "hf-updated:MiniMaxAI",
@@ -387,6 +387,94 @@
     }
   ],
   "candidates": [
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13843",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13843",
+      "title": "b13843",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13843",
+      "date": "2026-12-30T22:52:57.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB:model-card-or-repo-updated:e665aaf067ff0afb75a3501ed94d9350432632fd",
+      "kind": "hf-updated",
+      "id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "date": "2026-12-30T21:54:31.000Z",
+      "revision": "e665aaf067ff0afb75a3501ed94d9350432632fd",
+      "prerelease": null
+    },
+    {
+      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.11",
+      "kind": "github",
+      "id": "anomalyco/opencode",
+      "event": "release:cli-rs-v0.1.0-preview.11",
+      "title": "opencode-native 0.1.0-preview.11",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11",
+      "date": "2026-12-30T21:05:08.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13842",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13842",
+      "title": "b13842",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13842",
+      "date": "2026-12-30T20:01:57.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13841",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13841",
+      "title": "b13841",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13841",
+      "date": "2026-12-30T19:45:22.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13840",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13840",
+      "title": "b13840",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13840",
+      "date": "2026-12-30T19:08:17.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13839",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13839",
+      "title": "b13839",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13839",
+      "date": "2026-12-30T18:49:19.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13838",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13838",
+      "title": "b13838",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13838",
+      "date": "2026-12-30T18:24:12.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "hf-updated:nvidia/Qwen3.8-Flash-Next-FP4-Local:model-card-or-repo-updated:fa08c786a1d0239a9fd81aa1c6c6f2c2973d0418",
       "kind": "hf-updated",
@@ -1191,6 +1279,28 @@
       "prerelease": true
     },
     {
+      "key": "hf-updated:microsoft/MoGe-4D:model-card-or-repo-updated:fd96a459dbddc8b2d231bec7386e6d02ed9cc378",
+      "kind": "hf-updated",
+      "id": "microsoft/MoGe-4D",
+      "event": "model-card-or-repo-updated",
+      "title": "microsoft/MoGe-4D",
+      "url": "https://huggingface.co/microsoft/MoGe-4D",
+      "date": "2026-12-27T14:21:48.000Z",
+      "revision": "fd96a459dbddc8b2d231bec7386e6d02ed9cc378",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:microsoft/MoGe-4D:model-created",
+      "kind": "hf-created",
+      "id": "microsoft/MoGe-4D",
+      "event": "model-created",
+      "title": "microsoft/MoGe-4D",
+      "url": "https://huggingface.co/microsoft/MoGe-4D",
+      "date": "2026-12-27T14:21:15.000Z",
+      "revision": "fd96a459dbddc8b2d231bec7386e6d02ed9cc378",
+      "prerelease": null
+    },
+    {
       "key": "github:ggml-org/llama.cpp:release:b13731",
       "kind": "github",
       "id": "ggml-org/llama.cpp",
@@ -1829,39 +1939,6 @@
       "prerelease": null
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13681",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13681",
-      "title": "b13681",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13681",
-      "date": "2026-12-24T02:35:47.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13680",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13680",
-      "title": "b13680",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13680",
-      "date": "2026-12-24T02:15:04.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13679",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13679",
-      "title": "b13679",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13679",
-      "date": "2026-12-24T01:57:36.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:nvidia/Halos-Safety-Reasoner:model-card-or-repo-updated:f9a87f890a6d7c557cd7d19c74cc06705feab9e5",
       "kind": "hf-updated",
       "id": "nvidia/Halos-Safety-Reasoner",
@@ -1871,94 +1948,6 @@
       "date": "2026-12-24T00:16:42.000Z",
       "revision": "f9a87f890a6d7c557cd7d19c74cc06705feab9e5",
       "prerelease": null
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13678",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13678",
-      "title": "b13678",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13678",
-      "date": "2026-12-23T23:47:59.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13677",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13677",
-      "title": "b13677",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13677",
-      "date": "2026-12-23T23:29:57.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13676",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13676",
-      "title": "b13676",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13676",
-      "date": "2026-12-23T23:09:24.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "hf-updated:nvidia/Nemotron-Labs-Cascade-3-30B-A3B:model-card-or-repo-updated:382ac0c782af4bf77e1648df08cbfd219b99dcf1",
-      "kind": "hf-updated",
-      "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-      "date": "2026-12-23T22:19:24.000Z",
-      "revision": "382ac0c782af4bf77e1648df08cbfd219b99dcf1",
-      "prerelease": null
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:canary.20261223T203905Z-v1.1.0",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:canary.20261223T203905Z-v1.1.0",
-      "title": "Hermes Agent canary canary.20261223T203905Z-v1.1.0",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261223T203905Z-v1.1.0",
-      "date": "2026-12-23T21:26:28.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:v1.1.0",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:v1.1.0",
-      "title": "Hermes Agent v1.1.0 — The Marquee Release",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0",
-      "date": "2026-12-23T20:36:48.000Z",
-      "revision": null,
-      "prerelease": false
-    },
-    {
-      "key": "hf-updated:nvidia/FoundationFlow:model-card-or-repo-updated:099f320679a3a64c8564d6ceaf056211493aadd2",
-      "kind": "hf-updated",
-      "id": "nvidia/FoundationFlow",
-      "event": "model-card-or-repo-updated",
-      "title": "nvidia/FoundationFlow",
-      "url": "https://huggingface.co/nvidia/FoundationFlow",
-      "date": "2026-12-23T18:53:53.000Z",
-      "revision": "099f320679a3a64c8564d6ceaf056211493aadd2",
-      "prerelease": null
-    },
-    {
-      "key": "github:anomalyco/opencode:release:cli-rs-v0.1.0-preview.9",
-      "kind": "github",
-      "id": "anomalyco/opencode",
-      "event": "release:cli-rs-v0.1.0-preview.9",
-      "title": "opencode-native 0.1.0-preview.9",
-      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9",
-      "date": "2026-12-23T17:54:15.000Z",
-      "revision": null,
-      "prerelease": true
     }
   ]
 }
