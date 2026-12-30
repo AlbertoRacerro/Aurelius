@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T09:31:02.640Z",
+  "generated_at": "2026-12-30T17:45:45.011Z",
   "window": {
-    "since": "2026-12-23T09:31:02.640Z",
+    "since": "2026-12-23T17:45:45.011Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -39,7 +39,7 @@
       "records": 100,
       "invalid": 0,
       "capped": true,
-      "oldest": "2026-12-23T20:52:01.000Z"
+      "oldest": "2026-12-23T23:09:24.000Z"
     },
     {
       "source": "gh:ggml-org/whisper.cpp",
@@ -55,7 +55,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2025-05-06T20:59:20.000Z"
+      "oldest": "2025-05-13T09:50:02.000Z"
     },
     {
       "source": "gh:huggingface/optimum",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-26T00:50:28.000Z"
+      "oldest": "2026-11-30T16:15:28.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -387,6 +387,116 @@
     }
   ],
   "candidates": [
+    {
+      "key": "hf-updated:nvidia/Qwen3.8-Flash-Next-FP4-Local:model-card-or-repo-updated:fa08c786a1d0239a9fd81aa1c6c6f2c2973d0418",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "date": "2026-12-30T17:29:01.000Z",
+      "revision": "fa08c786a1d0239a9fd81aa1c6c6f2c2973d0418",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/Qwen4-35B-A3B-FP4-Local:model-card-or-repo-updated:06e1b4b830f9964d31ced556565973f779aeed24",
+      "kind": "hf-updated",
+      "id": "nvidia/Qwen4-35B-A3B-FP4-Local",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Qwen4-35B-A3B-FP4-Local",
+      "url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-FP4-Local",
+      "date": "2026-12-30T17:25:04.000Z",
+      "revision": "06e1b4b830f9964d31ced556565973f779aeed24",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13837",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13837",
+      "title": "b13837",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13837",
+      "date": "2026-12-30T16:53:48.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13836",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13836",
+      "title": "b13836",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13836",
+      "date": "2026-12-30T16:02:41.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:huggingface/huggingface_hub:release:v2.9.0",
+      "kind": "github",
+      "id": "huggingface/huggingface_hub",
+      "event": "release:v2.9.0",
+      "title": "[v2.9.0] Xet V2 uploads and copies, auth profiles, sandbox timeouts",
+      "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.9.0",
+      "date": "2026-12-30T15:47:18.000Z",
+      "revision": null,
+      "prerelease": false
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13833",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13833",
+      "title": "b13833",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13833",
+      "date": "2026-12-30T14:48:33.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13816",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13816",
+      "title": "b13816",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13816",
+      "date": "2026-12-30T14:21:13.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:nvidia/Cosmos-1.0-Guardrail:model-card-or-repo-updated:64eb7a042677d5003d02d49c0559f3fdba15c862",
+      "kind": "hf-updated",
+      "id": "nvidia/Cosmos-1.0-Guardrail",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/Cosmos-1.0-Guardrail",
+      "url": "https://huggingface.co/nvidia/Cosmos-1.0-Guardrail",
+      "date": "2026-12-30T13:03:53.000Z",
+      "revision": "64eb7a042677d5003d02d49c0559f3fdba15c862",
+      "prerelease": null
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13815",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13815",
+      "title": "b13815",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13815",
+      "date": "2026-12-30T10:31:19.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "github:ggml-org/llama.cpp:release:b13813",
+      "kind": "github",
+      "id": "ggml-org/llama.cpp",
+      "event": "release:b13813",
+      "title": "b13813",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13813",
+      "date": "2026-12-30T09:35:58.000Z",
+      "revision": null,
+      "prerelease": true
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13812",
       "kind": "github",
@@ -1796,28 +1906,6 @@
       "prerelease": true
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13675",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13675",
-      "title": "b13675",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13675",
-      "date": "2026-12-23T22:50:30.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13673",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13673",
-      "title": "b13673",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13673",
-      "date": "2026-12-23T22:33:31.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "hf-updated:nvidia/Nemotron-Labs-Cascade-3-30B-A3B:model-card-or-repo-updated:382ac0c782af4bf77e1648df08cbfd219b99dcf1",
       "kind": "hf-updated",
       "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
@@ -1829,28 +1917,6 @@
       "prerelease": null
     },
     {
-      "key": "github:ggml-org/llama.cpp:release:b13672",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13672",
-      "title": "b13672",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13672",
-      "date": "2026-12-23T22:09:07.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13671",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13671",
-      "title": "b13671",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13671",
-      "date": "2026-12-23T21:50:33.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
       "key": "github:NousResearch/hermes-agent:release:canary.20261223T203905Z-v1.1.0",
       "kind": "github",
       "id": "NousResearch/hermes-agent",
@@ -1858,28 +1924,6 @@
       "title": "Hermes Agent canary canary.20261223T203905Z-v1.1.0",
       "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261223T203905Z-v1.1.0",
       "date": "2026-12-23T21:26:28.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13669",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13669",
-      "title": "b13669",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13669",
-      "date": "2026-12-23T21:08:33.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:ggml-org/llama.cpp:release:b13668",
-      "kind": "github",
-      "id": "ggml-org/llama.cpp",
-      "event": "release:b13668",
-      "title": "b13668",
-      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13668",
-      "date": "2026-12-23T20:52:01.000Z",
       "revision": null,
       "prerelease": true
     },
@@ -1915,292 +1959,6 @@
       "date": "2026-12-23T17:54:15.000Z",
       "revision": null,
       "prerelease": true
-    },
-    {
-      "key": "hf-updated:zai-org/GLM-5.4-FP8:model-card-or-repo-updated:8821d1de13c36c09d7eb89c3b5c95dc6d24599cd",
-      "kind": "hf-updated",
-      "id": "zai-org/GLM-5.4-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "zai-org/GLM-5.4-FP8",
-      "url": "https://huggingface.co/zai-org/GLM-5.4-FP8",
-      "date": "2026-12-23T15:45:48.000Z",
-      "revision": "8821d1de13c36c09d7eb89c3b5c95dc6d24599cd",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:zai-org/GLM-5.4-BF16:model-card-or-repo-updated:a546af7b525aac32187222e5fcff6a67ed960a08",
-      "kind": "hf-updated",
-      "id": "zai-org/GLM-5.4-BF16",
-      "event": "model-card-or-repo-updated",
-      "title": "zai-org/GLM-5.4-BF16",
-      "url": "https://huggingface.co/zai-org/GLM-5.4-BF16",
-      "date": "2026-12-23T15:32:49.000Z",
-      "revision": "a546af7b525aac32187222e5fcff6a67ed960a08",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:zai-org/GLM-5.4:model-card-or-repo-updated:e123c583d8cea643b7fec941d9b4b925a4ca4c2b",
-      "kind": "hf-updated",
-      "id": "zai-org/GLM-5.4",
-      "event": "model-card-or-repo-updated",
-      "title": "zai-org/GLM-5.4",
-      "url": "https://huggingface.co/zai-org/GLM-5.4",
-      "date": "2026-12-23T15:32:13.000Z",
-      "revision": "e123c583d8cea643b7fec941d9b4b925a4ca4c2b",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy4-flash-base:model-card-or-repo-updated:82051a683eeb3e8e528b69c58fa6440b687898b6",
-      "kind": "hf-updated",
-      "id": "tencent/Hy4-flash-base",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy4-flash-base",
-      "url": "https://huggingface.co/tencent/Hy4-flash-base",
-      "date": "2026-12-23T12:38:50.000Z",
-      "revision": "82051a683eeb3e8e528b69c58fa6440b687898b6",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy4-flash:model-card-or-repo-updated:2c4299ecfbd53930f020d0ce4068d6682bf6e41d",
-      "kind": "hf-updated",
-      "id": "tencent/Hy4-flash",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy4-flash",
-      "url": "https://huggingface.co/tencent/Hy4-flash",
-      "date": "2026-12-23T12:38:28.000Z",
-      "revision": "2c4299ecfbd53930f020d0ce4068d6682bf6e41d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/Hy4-flash-FP8:model-card-or-repo-updated:c658d020bd502f2d388328caf73dbda42668de54",
-      "kind": "hf-updated",
-      "id": "tencent/Hy4-flash-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/Hy4-flash-FP8",
-      "url": "https://huggingface.co/tencent/Hy4-flash-FP8",
-      "date": "2026-12-23T12:35:14.000Z",
-      "revision": "c658d020bd502f2d388328caf73dbda42668de54",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B-ONNX:model-card-or-repo-updated:0c5aadd2510ffacb6ad7f6f5a3606ba658ac1e88",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B-ONNX",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B-ONNX",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-ONNX",
-      "date": "2026-12-23T11:59:28.000Z",
-      "revision": "0c5aadd2510ffacb6ad7f6f5a3606ba658ac1e88",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B-NVFP4:model-card-or-repo-updated:e2fb810bb90ccae90109f168956633aa95ed6d10",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B-NVFP4",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B-NVFP4",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-NVFP4",
-      "date": "2026-12-23T11:59:27.000Z",
-      "revision": "e2fb810bb90ccae90109f168956633aa95ed6d10",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B-MLX-bf16:model-card-or-repo-updated:a15ccebcca0f5a7ad4ab9ac666d98ad891d4c53e",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B-MLX-bf16",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B-MLX-bf16",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-MLX-bf16",
-      "date": "2026-12-23T11:59:25.000Z",
-      "revision": "a15ccebcca0f5a7ad4ab9ac666d98ad891d4c53e",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B-MLX-8bit:model-card-or-repo-updated:6f87926d335c4f28198685a25df40c88601f0e50",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B-MLX-8bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B-MLX-8bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-MLX-8bit",
-      "date": "2026-12-23T11:59:24.000Z",
-      "revision": "6f87926d335c4f28198685a25df40c88601f0e50",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B-MLX-6bit:model-card-or-repo-updated:e3d07a2d02de0e8deb5c06a88fb178ea500da37e",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B-MLX-6bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B-MLX-6bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-MLX-6bit",
-      "date": "2026-12-23T11:59:23.000Z",
-      "revision": "e3d07a2d02de0e8deb5c06a88fb178ea500da37e",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B-MLX-5bit:model-card-or-repo-updated:886e49c7bcb4b2c548a8a620dc5e14b78396d389",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B-MLX-5bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B-MLX-5bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-MLX-5bit",
-      "date": "2026-12-23T11:59:21.000Z",
-      "revision": "886e49c7bcb4b2c548a8a620dc5e14b78396d389",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B-MLX-4bit:model-card-or-repo-updated:831b59a48ce5185dd1bb3b88bc9ed96df2ec5f7d",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B-MLX-4bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B-MLX-4bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-MLX-4bit",
-      "date": "2026-12-23T11:59:20.000Z",
-      "revision": "831b59a48ce5185dd1bb3b88bc9ed96df2ec5f7d",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-VL-2B-FP8:model-card-or-repo-updated:db1ea025b53950c5b3f727f99df8429f2abbd295",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-VL-2B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-VL-2B-FP8",
-      "url": "https://huggingface.co/LiquidAI/LFM3-VL-2B-FP8",
-      "date": "2026-12-23T11:59:19.000Z",
-      "revision": "db1ea025b53950c5b3f727f99df8429f2abbd295",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-Omni-2B-ONNX:model-card-or-repo-updated:74ea256a2eaee74ecb663b94370a214d15cb2a44",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-Omni-2B-ONNX",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-Omni-2B-ONNX",
-      "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-ONNX",
-      "date": "2026-12-23T11:59:18.000Z",
-      "revision": "74ea256a2eaee74ecb663b94370a214d15cb2a44",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-Omni-2B-MLX-bf16:model-card-or-repo-updated:6b543e7fc382d3163ad98393de97ce08c19e51aa",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-Omni-2B-MLX-bf16",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-Omni-2B-MLX-bf16",
-      "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-MLX-bf16",
-      "date": "2026-12-23T11:59:17.000Z",
-      "revision": "6b543e7fc382d3163ad98393de97ce08c19e51aa",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-Omni-2B-MLX-8bit:model-card-or-repo-updated:e9c83fbc175e559fd3692cb1bf7e372a05659fc2",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-Omni-2B-MLX-8bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-Omni-2B-MLX-8bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-MLX-8bit",
-      "date": "2026-12-23T11:59:16.000Z",
-      "revision": "e9c83fbc175e559fd3692cb1bf7e372a05659fc2",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-Omni-2B-MLX-4bit:model-card-or-repo-updated:4c62e4b7007ea0c7d7c12d27d11a84f739b5eab6",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-Omni-2B-MLX-4bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-Omni-2B-MLX-4bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B-MLX-4bit",
-      "date": "2026-12-23T11:59:15.000Z",
-      "revision": "4c62e4b7007ea0c7d7c12d27d11a84f739b5eab6",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-ONNX:model-card-or-repo-updated:44ce599cf0f10ae75fd573cacc3cf716cad080c4",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-ONNX",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-ONNX",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-ONNX",
-      "date": "2026-12-23T11:59:14.000Z",
-      "revision": "44ce599cf0f10ae75fd573cacc3cf716cad080c4",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-NVFP4:model-card-or-repo-updated:bdcb5186185598acccc63d91792205bb374c696f",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-NVFP4",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-NVFP4",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-NVFP4",
-      "date": "2026-12-23T11:59:13.000Z",
-      "revision": "bdcb5186185598acccc63d91792205bb374c696f",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-MLX-bf16:model-card-or-repo-updated:d087b5350472d999c80d99fbdabf6581af6e1e53",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-MLX-bf16",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-MLX-bf16",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-bf16",
-      "date": "2026-12-23T11:59:11.000Z",
-      "revision": "d087b5350472d999c80d99fbdabf6581af6e1e53",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-MLX-8bit:model-card-or-repo-updated:a796259df26f811fd81532417a069dff105a47bd",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-MLX-8bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-MLX-8bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-8bit",
-      "date": "2026-12-23T11:59:10.000Z",
-      "revision": "a796259df26f811fd81532417a069dff105a47bd",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-MLX-6bit:model-card-or-repo-updated:740cca2f8282eec4ba6cace3e17724ad2cb1bddb",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-MLX-6bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-MLX-6bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-6bit",
-      "date": "2026-12-23T11:59:08.000Z",
-      "revision": "740cca2f8282eec4ba6cace3e17724ad2cb1bddb",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-MLX-5bit:model-card-or-repo-updated:149f2efcbeec6d56e406797b9e96119001f22b44",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-MLX-5bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-MLX-5bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-5bit",
-      "date": "2026-12-23T11:59:07.000Z",
-      "revision": "149f2efcbeec6d56e406797b9e96119001f22b44",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-FP8:model-card-or-repo-updated:874fec9c845b0cdcc06adf38ad3ec2bb910b9e13",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-FP8",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-FP8",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-FP8",
-      "date": "2026-12-23T11:59:06.000Z",
-      "revision": "874fec9c845b0cdcc06adf38ad3ec2bb910b9e13",
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:LiquidAI/LFM3-1.7B-MLX-4bit:model-card-or-repo-updated:356383899812cb71b07f5a0620e0835d316aa3f4",
-      "kind": "hf-updated",
-      "id": "LiquidAI/LFM3-1.7B-MLX-4bit",
-      "event": "model-card-or-repo-updated",
-      "title": "LiquidAI/LFM3-1.7B-MLX-4bit",
-      "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-MLX-4bit",
-      "date": "2026-12-23T11:58:55.000Z",
-      "revision": "356383899812cb71b07f5a0620e0835d316aa3f4",
-      "prerelease": null
     }
   ]
 }
