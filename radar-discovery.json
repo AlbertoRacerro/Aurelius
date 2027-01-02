@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T01:16:44.708Z",
+  "generated_at": "2027-01-02T07:54:29.653Z",
   "window": {
-    "since": "2026-12-26T01:16:44.708Z",
+    "since": "2026-12-26T07:54:29.653Z",
     "lastSuccess": "2026-12-05T01:37:42.000Z",
     "gap": true
   },
@@ -207,7 +207,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-10-09T23:37:43.000Z"
+      "oldest": "2026-10-10T18:53:19.000Z"
     },
     {
       "source": "hf-created:Qwen",
@@ -335,7 +335,7 @@
       "records": 100,
       "invalid": 0,
       "capped": false,
-      "oldest": "2026-11-30T17:48:57.000Z"
+      "oldest": "2026-11-30T19:02:14.000Z"
     },
     {
       "source": "hf-updated:Qwen",
@@ -380,13 +380,57 @@
     {
       "source": "openrouter-model-catalog",
       "status": "partial",
-      "records": 490,
+      "records": 491,
       "invalid": 29,
       "capped": false,
       "oldest": "2023-07-02T00:00:00.000Z"
     }
   ],
   "candidates": [
+    {
+      "key": "github:NousResearch/hermes-agent:release:canary.20270102T064450Z-v1.1.3",
+      "kind": "github",
+      "id": "NousResearch/hermes-agent",
+      "event": "release:canary.20270102T064450Z-v1.1.3",
+      "title": "Hermes Agent canary canary.20270102T064450Z-v1.1.3",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20270102T064450Z-v1.1.3",
+      "date": "2027-01-02T07:19:40.000Z",
+      "revision": null,
+      "prerelease": true
+    },
+    {
+      "key": "hf-updated:tencent/WeMM-Decision-27B:model-card-or-repo-updated:05a6ca21c5a913f8c9232a3a5237e293c8c6af90",
+      "kind": "hf-updated",
+      "id": "tencent/WeMM-Decision-27B",
+      "event": "model-card-or-repo-updated",
+      "title": "tencent/WeMM-Decision-27B",
+      "url": "https://huggingface.co/tencent/WeMM-Decision-27B",
+      "date": "2027-01-02T04:48:45.000Z",
+      "revision": "05a6ca21c5a913f8c9232a3a5237e293c8c6af90",
+      "prerelease": null
+    },
+    {
+      "key": "hf-updated:nvidia/gr00t2-robodojo:model-card-or-repo-updated:21b0f99380a22ea44eaab7c332621de6773f5787",
+      "kind": "hf-updated",
+      "id": "nvidia/gr00t2-robodojo",
+      "event": "model-card-or-repo-updated",
+      "title": "nvidia/gr00t2-robodojo",
+      "url": "https://huggingface.co/nvidia/gr00t2-robodojo",
+      "date": "2027-01-02T04:01:10.000Z",
+      "revision": "21b0f99380a22ea44eaab7c332621de6773f5787",
+      "prerelease": null
+    },
+    {
+      "key": "hf-created:nvidia/gr00t2-robodojo:model-created",
+      "kind": "hf-created",
+      "id": "nvidia/gr00t2-robodojo",
+      "event": "model-created",
+      "title": "nvidia/gr00t2-robodojo",
+      "url": "https://huggingface.co/nvidia/gr00t2-robodojo",
+      "date": "2027-01-02T04:00:19.000Z",
+      "revision": "21b0f99380a22ea44eaab7c332621de6773f5787",
+      "prerelease": null
+    },
     {
       "key": "github:ggml-org/llama.cpp:release:b13895",
       "kind": "github",
@@ -550,17 +594,6 @@
       "url": "https://openrouter.ai/river/river-1-base",
       "date": "2027-01-01T13:53:18.000Z",
       "revision": null,
-      "prerelease": null
-    },
-    {
-      "key": "hf-updated:tencent/WeMM-Decision-27B:model-card-or-repo-updated:61ca249705f6430024c75ae3fb3d79e927b3bf0c",
-      "kind": "hf-updated",
-      "id": "tencent/WeMM-Decision-27B",
-      "event": "model-card-or-repo-updated",
-      "title": "tencent/WeMM-Decision-27B",
-      "url": "https://huggingface.co/tencent/WeMM-Decision-27B",
-      "date": "2027-01-01T11:47:18.000Z",
-      "revision": "61ca249705f6430024c75ae3fb3d79e927b3bf0c",
       "prerelease": null
     },
     {
@@ -1957,17 +1990,6 @@
       "title": "opencode-native 0.1.0-preview.10",
       "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
       "date": "2026-12-26T12:11:03.000Z",
-      "revision": null,
-      "prerelease": true
-    },
-    {
-      "key": "github:NousResearch/hermes-agent:release:canary.20261226T064437Z-v1.1.1",
-      "kind": "github",
-      "id": "NousResearch/hermes-agent",
-      "event": "release:canary.20261226T064437Z-v1.1.1",
-      "title": "Hermes Agent canary canary.20261226T064437Z-v1.1.1",
-      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261226T064437Z-v1.1.1",
-      "date": "2026-12-26T07:38:18.000Z",
       "revision": null,
       "prerelease": true
     }
